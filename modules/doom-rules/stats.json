@@ -13,9 +13,17 @@
   { "type": "derived", "id": "marksmanship", "name": "Marksmanship", "value": "self.reflex_mod + max(skill_level('sidearms'), skill_level('scatterguns'))", "show_on_sheet": true },
   { "type": "derived", "id": "brawl_bonus", "name": "Melee Bonus", "value": "self.grit_mod + skill_level('unarmed')", "show_on_sheet": true },
   { "type": "derived", "id": "perception", "name": "Field Perception", "value": "self.nerve_mod + skill_level('fieldcraft')", "show_on_sheet": true },
+  { "type": "derived", "id": "armor_ratio", "name": "Armor Absorption Ratio", "value": "0" },
 
   { "type": "track", "id": "hp", "name": "Health", "min": "0", "from_levels": true },
-  { "type": "track", "id": "armor", "name": "Armor", "min": "0", "max": "200" },
+  {
+    "type": "track",
+    "id": "armor",
+    "name": "Armor",
+    "min": "0",
+    "max": "200",
+    "absorbs": { "track": "hp", "ratio": "self.armor_ratio" }
+  },
   { "type": "track", "id": "ammo_bullets", "name": "Bullets", "min": "0", "max": "200" },
   { "type": "track", "id": "ammo_shells", "name": "Shells", "min": "0", "max": "50" },
 

@@ -63,7 +63,6 @@
           "kind": "hazard",
           "speed_scale": 0.85,
           "jump_scale": 0.9,
-          "on_enter": "nukage_burn",
           "min": [
             71.5,
             33,
@@ -73,14 +72,15 @@
             90.5,
             43.75,
             2.35
-          ]
+          ],
+          "on_stay": "nukage_burn",
+          "stay_interval_ms": 915
         },
         {
           "id": "nukage_sec55",
           "kind": "hazard",
           "speed_scale": 0.85,
           "jump_scale": 0.9,
-          "on_enter": "nukage_burn",
           "min": [
             110,
             41,
@@ -90,14 +90,15 @@
             116,
             48,
             3.35
-          ]
+          ],
+          "on_stay": "nukage_burn",
+          "stay_interval_ms": 915
         },
         {
           "id": "nukage_sec57",
           "kind": "hazard",
           "speed_scale": 0.85,
           "jump_scale": 0.9,
-          "on_enter": "nukage_burn",
           "min": [
             117.25,
             31,
@@ -107,14 +108,15 @@
             132.5,
             49,
             3.35
-          ]
+          ],
+          "on_stay": "nukage_burn",
+          "stay_interval_ms": 915
         },
         {
           "id": "nukage_sec61",
           "kind": "hazard",
           "speed_scale": 0.85,
           "jump_scale": 0.9,
-          "on_enter": "nukage_burn",
           "min": [
             110,
             31.25,
@@ -124,8 +126,19 @@
             121.25,
             46.5,
             3.35
-          ]
+          ],
+          "on_stay": "nukage_burn",
+          "stay_interval_ms": 915
         }
+      ],
+      "controls": "fps",
+      "fov": 90,
+      "sprint_scale": 1.75,
+      "primary_action": "fire_pistol",
+      "hotbar_items": [
+        "weapon_fist",
+        "weapon_pistol",
+        "weapon_shotgun"
       ]
     },
     "sky": {
@@ -1282,7 +1295,7 @@
       {
         "id": "pickup_0_2019",
         "name": "Combat Armor (Blue)",
-        "kind": "fixture",
+        "kind": "pickup",
         "pos": [
           81,
           38.5,
@@ -1294,12 +1307,15 @@
         "once": true,
         "label": "Take Combat Armor (Blue)",
         "event": "pickup_blue_armor",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200"
       },
       {
         "id": "pickup_1_2012",
         "name": "Medikit",
-        "kind": "fixture",
+        "kind": "pickup",
         "pos": [
           114,
           74,
@@ -1311,12 +1327,15 @@
         "once": true,
         "label": "Take Medikit",
         "event": "pickup_medikit",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.hp < 100"
       },
       {
         "id": "pickup_2_2007",
-        "name": "Ammo Clip (\u002B10 Bullets)",
-        "kind": "fixture",
+        "name": "Ammo Clip (+10 Bullets)",
+        "kind": "pickup",
         "pos": [
           109.5,
           66,
@@ -1326,14 +1345,17 @@
         "reach": 2.5,
         "sight": false,
         "once": true,
-        "label": "Take Ammo Clip (\u002B10 Bullets)",
+        "label": "Take Ammo Clip (+10 Bullets)",
         "event": "pickup_bullet_clip",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.ammo_bullets < 200"
       },
       {
         "id": "pickup_3_2007",
-        "name": "Ammo Clip (\u002B10 Bullets)",
-        "kind": "fixture",
+        "name": "Ammo Clip (+10 Bullets)",
+        "kind": "pickup",
         "pos": [
           126.5,
           66,
@@ -1343,14 +1365,17 @@
         "reach": 2.5,
         "sight": false,
         "once": true,
-        "label": "Take Ammo Clip (\u002B10 Bullets)",
+        "label": "Take Ammo Clip (+10 Bullets)",
         "event": "pickup_bullet_clip",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.ammo_bullets < 200"
       },
       {
         "id": "pickup_4_2014",
         "name": "Health Bonus",
-        "kind": "fixture",
+        "kind": "pickup",
         "pos": [
           28.5,
           34,
@@ -1362,12 +1387,15 @@
         "once": true,
         "label": "Take Health Bonus",
         "event": "pickup_health_bonus",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.hp < 200"
       },
       {
         "id": "pickup_5_2014",
         "name": "Health Bonus",
-        "kind": "fixture",
+        "kind": "pickup",
         "pos": [
           28.5,
           40,
@@ -1379,12 +1407,15 @@
         "once": true,
         "label": "Take Health Bonus",
         "event": "pickup_health_bonus",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.hp < 200"
       },
       {
         "id": "pickup_6_2014",
         "name": "Health Bonus",
-        "kind": "fixture",
+        "kind": "pickup",
         "pos": [
           27,
           42,
@@ -1396,12 +1427,15 @@
         "once": true,
         "label": "Take Health Bonus",
         "event": "pickup_health_bonus",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.hp < 200"
       },
       {
         "id": "pickup_7_2014",
         "name": "Health Bonus",
-        "kind": "fixture",
+        "kind": "pickup",
         "pos": [
           27,
           32,
@@ -1413,12 +1447,15 @@
         "once": true,
         "label": "Take Health Bonus",
         "event": "pickup_health_bonus",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.hp < 200"
       },
       {
         "id": "pickup_8_2015",
         "name": "Armor Bonus",
-        "kind": "fixture",
+        "kind": "pickup",
         "pos": [
           37.5,
           31,
@@ -1430,12 +1467,15 @@
         "once": true,
         "label": "Take Armor Bonus",
         "event": "pickup_armor_bonus",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200"
       },
       {
         "id": "pickup_9_2015",
         "name": "Armor Bonus",
-        "kind": "fixture",
+        "kind": "pickup",
         "pos": [
           37.5,
           43,
@@ -1447,12 +1487,15 @@
         "once": true,
         "label": "Take Armor Bonus",
         "event": "pickup_armor_bonus",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200"
       },
       {
         "id": "pickup_10_2015",
         "name": "Armor Bonus",
-        "kind": "fixture",
+        "kind": "pickup",
         "pos": [
           25,
           37,
@@ -1464,12 +1507,15 @@
         "once": true,
         "label": "Take Armor Bonus",
         "event": "pickup_armor_bonus",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200"
       },
       {
         "id": "pickup_11_2015",
         "name": "Armor Bonus",
-        "kind": "fixture",
+        "kind": "pickup",
         "pos": [
           23,
           37,
@@ -1481,12 +1527,15 @@
         "once": true,
         "label": "Take Armor Bonus",
         "event": "pickup_armor_bonus",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200"
       },
       {
         "id": "pickup_12_2014",
         "name": "Health Bonus",
-        "kind": "fixture",
+        "kind": "pickup",
         "pos": [
           65,
           46,
@@ -1498,12 +1547,15 @@
         "once": true,
         "label": "Take Health Bonus",
         "event": "pickup_health_bonus",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.hp < 200"
       },
       {
         "id": "pickup_13_2014",
         "name": "Health Bonus",
-        "kind": "fixture",
+        "kind": "pickup",
         "pos": [
           47,
           46,
@@ -1515,12 +1567,15 @@
         "once": true,
         "label": "Take Health Bonus",
         "event": "pickup_health_bonus",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.hp < 200"
       },
       {
         "id": "pickup_14_2015",
         "name": "Armor Bonus",
-        "kind": "fixture",
+        "kind": "pickup",
         "pos": [
           47,
           29,
@@ -1532,12 +1587,15 @@
         "once": true,
         "label": "Take Armor Bonus",
         "event": "pickup_armor_bonus",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200"
       },
       {
         "id": "pickup_15_2015",
         "name": "Armor Bonus",
-        "kind": "fixture",
+        "kind": "pickup",
         "pos": [
           54.5,
           27,
@@ -1549,12 +1607,15 @@
         "once": true,
         "label": "Take Armor Bonus",
         "event": "pickup_armor_bonus",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200"
       },
       {
         "id": "pickup_16_2014",
         "name": "Health Bonus",
-        "kind": "fixture",
+        "kind": "pickup",
         "pos": [
           107.5,
           22,
@@ -1566,12 +1627,15 @@
         "once": true,
         "label": "Take Health Bonus",
         "event": "pickup_health_bonus",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.hp < 200"
       },
       {
         "id": "pickup_17_2014",
         "name": "Health Bonus",
-        "kind": "fixture",
+        "kind": "pickup",
         "pos": [
           110,
           18.5,
@@ -1583,12 +1647,15 @@
         "once": true,
         "label": "Take Health Bonus",
         "event": "pickup_health_bonus",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.hp < 200"
       },
       {
         "id": "pickup_18_2008",
         "name": "4 Shotgun Shells",
-        "kind": "fixture",
+        "kind": "pickup",
         "pos": [
           113,
           48,
@@ -1600,12 +1667,15 @@
         "once": true,
         "label": "Take 4 Shotgun Shells",
         "event": "pickup_shell_pack",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.ammo_shells < 50"
       },
       {
         "id": "pickup_19_2008",
         "name": "4 Shotgun Shells",
-        "kind": "fixture",
+        "kind": "pickup",
         "pos": [
           118,
           60,
@@ -1617,12 +1687,15 @@
         "once": true,
         "label": "Take 4 Shotgun Shells",
         "event": "pickup_shell_pack",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.ammo_shells < 50"
       },
       {
         "id": "pickup_20_2014",
         "name": "Health Bonus",
-        "kind": "fixture",
+        "kind": "pickup",
         "pos": [
           123.5,
           66.5,
@@ -1634,12 +1707,15 @@
         "once": true,
         "label": "Take Health Bonus",
         "event": "pickup_health_bonus",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.hp < 200"
       },
       {
         "id": "pickup_21_2014",
         "name": "Health Bonus",
-        "kind": "fixture",
+        "kind": "pickup",
         "pos": [
           112.5,
           66.5,
@@ -1651,12 +1727,15 @@
         "once": true,
         "label": "Take Health Bonus",
         "event": "pickup_health_bonus",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.hp < 200"
       },
       {
         "id": "pickup_22_2014",
         "name": "Health Bonus",
-        "kind": "fixture",
+        "kind": "pickup",
         "pos": [
           109.5,
           67,
@@ -1668,12 +1747,15 @@
         "once": true,
         "label": "Take Health Bonus",
         "event": "pickup_health_bonus",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.hp < 200"
       },
       {
         "id": "pickup_23_2014",
         "name": "Health Bonus",
-        "kind": "fixture",
+        "kind": "pickup",
         "pos": [
           126.5,
           67,
@@ -1685,12 +1767,15 @@
         "once": true,
         "label": "Take Health Bonus",
         "event": "pickup_health_bonus",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.hp < 200"
       },
       {
         "id": "pickup_24_2014",
         "name": "Health Bonus",
-        "kind": "fixture",
+        "kind": "pickup",
         "pos": [
           126.5,
           75,
@@ -1702,12 +1787,15 @@
         "once": true,
         "label": "Take Health Bonus",
         "event": "pickup_health_bonus",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.hp < 200"
       },
       {
         "id": "pickup_25_2015",
         "name": "Armor Bonus",
-        "kind": "fixture",
+        "kind": "pickup",
         "pos": [
           109.5,
           75,
@@ -1719,12 +1807,15 @@
         "once": true,
         "label": "Take Armor Bonus",
         "event": "pickup_armor_bonus",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200"
       },
       {
         "id": "pickup_26_2015",
         "name": "Armor Bonus",
-        "kind": "fixture",
+        "kind": "pickup",
         "pos": [
           120,
           87,
@@ -1736,12 +1827,15 @@
         "once": true,
         "label": "Take Armor Bonus",
         "event": "pickup_armor_bonus",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200"
       },
       {
         "id": "pickup_27_2015",
         "name": "Armor Bonus",
-        "kind": "fixture",
+        "kind": "pickup",
         "pos": [
           116,
           87,
@@ -1753,12 +1847,15 @@
         "once": true,
         "label": "Take Armor Bonus",
         "event": "pickup_armor_bonus",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200"
       },
       {
         "id": "pickup_28_2015",
         "name": "Armor Bonus",
-        "kind": "fixture",
+        "kind": "pickup",
         "pos": [
           120,
           83,
@@ -1770,12 +1867,15 @@
         "once": true,
         "label": "Take Armor Bonus",
         "event": "pickup_armor_bonus",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200"
       },
       {
         "id": "pickup_29_2015",
         "name": "Armor Bonus",
-        "kind": "fixture",
+        "kind": "pickup",
         "pos": [
           116,
           83,
@@ -1787,12 +1887,15 @@
         "once": true,
         "label": "Take Armor Bonus",
         "event": "pickup_armor_bonus",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200"
       },
       {
         "id": "pickup_30_2011",
         "name": "Stimpack",
-        "kind": "fixture",
+        "kind": "pickup",
         "pos": [
           120,
           85,
@@ -1804,12 +1907,15 @@
         "once": true,
         "label": "Take Stimpack",
         "event": "pickup_stimpack",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.hp < 100"
       },
       {
         "id": "pickup_31_2012",
         "name": "Medikit",
-        "kind": "fixture",
+        "kind": "pickup",
         "pos": [
           96,
           62,
@@ -1821,12 +1927,15 @@
         "once": true,
         "label": "Take Medikit",
         "event": "pickup_medikit",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.hp < 100"
       },
       {
         "id": "pickup_32_2049",
-        "name": "Box of Shells (\u002B20)",
-        "kind": "fixture",
+        "name": "Box of Shells (+20)",
+        "kind": "pickup",
         "pos": [
           92,
           61,
@@ -1836,14 +1945,17 @@
         "reach": 2.5,
         "sight": false,
         "once": true,
-        "label": "Take Box of Shells (\u002B20)",
+        "label": "Take Box of Shells (+20)",
         "event": "pickup_shell_box",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.ammo_shells < 50"
       },
       {
         "id": "pickup_33_2048",
-        "name": "Box of Bullets (\u002B50)",
-        "kind": "fixture",
+        "name": "Box of Bullets (+50)",
+        "kind": "pickup",
         "pos": [
           100,
           61,
@@ -1853,14 +1965,17 @@
         "reach": 2.5,
         "sight": false,
         "once": true,
-        "label": "Take Box of Bullets (\u002B50)",
+        "label": "Take Box of Bullets (+50)",
         "event": "pickup_bullet_box",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.ammo_bullets < 200"
       },
       {
         "id": "pickup_34_2018",
         "name": "Security Armor (Green)",
-        "kind": "fixture",
+        "kind": "pickup",
         "pos": [
           17,
           37,
@@ -1872,12 +1987,15 @@
         "once": true,
         "label": "Take Security Armor (Green)",
         "event": "pickup_green_armor",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 100"
       },
       {
         "id": "pickup_35_2015",
         "name": "Armor Bonus",
-        "kind": "fixture",
+        "kind": "pickup",
         "pos": [
           93.5,
           8.5,
@@ -1889,12 +2007,15 @@
         "once": true,
         "label": "Take Armor Bonus",
         "event": "pickup_armor_bonus",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200"
       },
       {
         "id": "pickup_36_2015",
         "name": "Armor Bonus",
-        "kind": "fixture",
+        "kind": "pickup",
         "pos": [
           93.5,
           15.5,
@@ -1906,12 +2027,15 @@
         "once": true,
         "label": "Take Armor Bonus",
         "event": "pickup_armor_bonus",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200"
       },
       {
         "id": "pickup_37_2015",
         "name": "Armor Bonus",
-        "kind": "fixture",
+        "kind": "pickup",
         "pos": [
           95.5,
           15.5,
@@ -1923,12 +2047,15 @@
         "once": true,
         "label": "Take Armor Bonus",
         "event": "pickup_armor_bonus",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200"
       },
       {
         "id": "pickup_38_2015",
         "name": "Armor Bonus",
-        "kind": "fixture",
+        "kind": "pickup",
         "pos": [
           95.5,
           8.5,
@@ -1940,12 +2067,15 @@
         "once": true,
         "label": "Take Armor Bonus",
         "event": "pickup_armor_bonus",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200"
       },
       {
         "id": "pickup_39_2015",
         "name": "Armor Bonus",
-        "kind": "fixture",
+        "kind": "pickup",
         "pos": [
           77.5,
           3,
@@ -1957,12 +2087,15 @@
         "once": true,
         "label": "Take Armor Bonus",
         "event": "pickup_armor_bonus",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200"
       },
       {
         "id": "pickup_40_2015",
         "name": "Armor Bonus",
-        "kind": "fixture",
+        "kind": "pickup",
         "pos": [
           94,
           6.5,
@@ -1974,12 +2107,15 @@
         "once": true,
         "label": "Take Armor Bonus",
         "event": "pickup_armor_bonus",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200"
       },
       {
         "id": "pickup_41_2049",
-        "name": "Box of Shells (\u002B20)",
-        "kind": "fixture",
+        "name": "Box of Shells (+20)",
+        "kind": "pickup",
         "pos": [
           126,
           56.5,
@@ -1989,14 +2125,17 @@
         "reach": 2.5,
         "sight": false,
         "once": true,
-        "label": "Take Box of Shells (\u002B20)",
+        "label": "Take Box of Shells (+20)",
         "event": "pickup_shell_box",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.ammo_shells < 50"
       },
       {
         "id": "pickup_42_2001",
         "name": "Pump Shotgun",
-        "kind": "fixture",
+        "kind": "pickup",
         "pos": [
           126,
           59,
@@ -2008,12 +2147,14 @@
         "once": true,
         "label": "Take Pump Shotgun",
         "event": "pickup_shotgun",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35
       },
       {
         "id": "pickup_43_2012",
         "name": "Medikit",
-        "kind": "fixture",
+        "kind": "pickup",
         "pos": [
           125,
           55,
@@ -2025,12 +2166,15 @@
         "once": true,
         "label": "Take Medikit",
         "event": "pickup_medikit",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.hp < 100"
       },
       {
         "id": "pickup_44_2049",
-        "name": "Box of Shells (\u002B20)",
-        "kind": "fixture",
+        "name": "Box of Shells (+20)",
+        "kind": "pickup",
         "pos": [
           138,
           50,
@@ -2040,14 +2184,17 @@
         "reach": 2.5,
         "sight": false,
         "once": true,
-        "label": "Take Box of Shells (\u002B20)",
+        "label": "Take Box of Shells (+20)",
         "event": "pickup_shell_box",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.ammo_shells < 50"
       },
       {
         "id": "pickup_45_2015",
         "name": "Armor Bonus",
-        "kind": "fixture",
+        "kind": "pickup",
         "pos": [
           137,
           42,
@@ -2059,12 +2206,15 @@
         "once": true,
         "label": "Take Armor Bonus",
         "event": "pickup_armor_bonus",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200"
       },
       {
         "id": "pickup_46_2015",
         "name": "Armor Bonus",
-        "kind": "fixture",
+        "kind": "pickup",
         "pos": [
           140,
           38,
@@ -2076,12 +2226,15 @@
         "once": true,
         "label": "Take Armor Bonus",
         "event": "pickup_armor_bonus",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200"
       },
       {
         "id": "pickup_47_2015",
         "name": "Armor Bonus",
-        "kind": "fixture",
+        "kind": "pickup",
         "pos": [
           132.5,
           28.5,
@@ -2093,12 +2246,15 @@
         "once": true,
         "label": "Take Armor Bonus",
         "event": "pickup_armor_bonus",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200"
       },
       {
         "id": "pickup_48_2015",
         "name": "Armor Bonus",
-        "kind": "fixture",
+        "kind": "pickup",
         "pos": [
           129.5,
           30.5,
@@ -2110,12 +2266,15 @@
         "once": true,
         "label": "Take Armor Bonus",
         "event": "pickup_armor_bonus",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200"
       },
       {
         "id": "pickup_49_2015",
         "name": "Armor Bonus",
-        "kind": "fixture",
+        "kind": "pickup",
         "pos": [
           135.5,
           29.5,
@@ -2127,12 +2286,15 @@
         "once": true,
         "label": "Take Armor Bonus",
         "event": "pickup_armor_bonus",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200"
       },
       {
         "id": "pickup_50_2015",
         "name": "Armor Bonus",
-        "kind": "fixture",
+        "kind": "pickup",
         "pos": [
           137,
           32.5,
@@ -2144,12 +2306,15 @@
         "once": true,
         "label": "Take Armor Bonus",
         "event": "pickup_armor_bonus",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200"
       },
       {
         "id": "pickup_51_2015",
         "name": "Armor Bonus",
-        "kind": "fixture",
+        "kind": "pickup",
         "pos": [
           138.5,
           35,
@@ -2161,12 +2326,15 @@
         "once": true,
         "label": "Take Armor Bonus",
         "event": "pickup_armor_bonus",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200"
       },
       {
         "id": "pickup_52_2015",
         "name": "Armor Bonus",
-        "kind": "fixture",
+        "kind": "pickup",
         "pos": [
           138,
           56,
@@ -2178,7 +2346,10 @@
         "once": true,
         "label": "Take Armor Bonus",
         "event": "pickup_armor_bonus",
-        "automap_landmark": false
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200"
       }
     ]
   }

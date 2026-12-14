@@ -13,7 +13,7 @@
     "button_text": "#f0f3f7"
   },
   "layout": {
-    "log_share": 0.34,
+    "preset": "full_viewport",
     "text_scale": 1.0
   }
 }

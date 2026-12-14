@@ -5,8 +5,11 @@ turn 25
 pitch -5
 jump
 wait 400ms
+hotbar 1
+hotbar 2
+superhot on
+superhot off
 goto 17.5 37
-use pickup_34_2018
 goto 57 36
 goto 66 19
 goto 70.5 14

@@ -26,7 +26,7 @@
     "tracks": { "hp": "20", "armor": "0", "ammo_bullets": "20", "ammo_shells": "0" },
     "loot_table": "loot_zombieman",
     "actions": [
-      { "action": "ballistic_shot", "name": "Rifle Burst", "damage": "1d3 * 3" }
+      { "action": "trooper_rifle", "name": "Rifle Burst" }
     ]
   },
   {
@@ -38,7 +38,7 @@
     "tracks": { "hp": "30", "armor": "0", "ammo_bullets": "0", "ammo_shells": "12" },
     "loot_table": "loot_shotgun_guy",
     "actions": [
-      { "action": "ballistic_shot", "name": "Scattergun Blast", "damage": "3d3 * 2" }
+      { "action": "breacher_pellet", "name": "Scattergun Blast" }
     ]
   },
   {
@@ -49,8 +49,8 @@
     "stats": { "grit": 12, "reflex": 12, "tech": 6, "nerve": 10 },
     "tracks": { "hp": "60", "armor": "0", "ammo_bullets": "0", "ammo_shells": "0" },
     "actions": [
-      { "action": "melee_punch", "name": "Demon Claw", "damage": "1d8 * 3" },
-      { "action": "imp_flame", "name": "Hellfire Bolt", "damage": "1d8 * 3" }
+      { "action": "imp_scratch", "name": "Demon Claw" },
+      { "action": "imp_flame", "name": "Hellfire Bolt" }
     ]
   },
   {

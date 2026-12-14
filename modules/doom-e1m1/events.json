@@ -53,6 +53,7 @@
     "type": "event",
     "id": "nukage_burn_dmg",
     "kind": "effect",
+    "member": 1,
     "operations": [
       { "op": "damage", "track": "doom-rules:hp", "amount": "5", "damage_type": "nukage" }
     ]
@@ -109,6 +110,18 @@
   {
     "type": "event",
     "id": "on_barrel_exploded",
+    "kind": "blast",
+    "radius": 4.0,
+    "damage": "128",
+    "damage_type": "explosive",
+    "falloff": "linear",
+    "sight": true,
+    "hits_self": true,
+    "next": "on_barrel_exploded_msg"
+  },
+  {
+    "type": "event",
+    "id": "on_barrel_exploded_msg",
     "kind": "text",
     "text": "BOOM! The pressurized hazard drum ruptures in a fiery blast!"
   },
@@ -185,6 +198,7 @@
     "kind": "effect",
     "operations": [
       { "op": "heal", "track": "doom-rules:armor", "amount": "100" },
+      { "op": "remove_condition", "condition": "doom-rules:armor_blue" },
       { "op": "apply_condition", "condition": "doom-rules:armor_green" }
     ]
   },

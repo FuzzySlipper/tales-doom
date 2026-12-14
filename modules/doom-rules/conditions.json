@@ -3,25 +3,25 @@
     "type": "condition",
     "id": "armor_green",
     "name": "Security Armor (33%)",
-    "description": "Standard green composite vest reducing incoming damage (full track-backed 33% armor split arrives with rusty-tales #11702).",
+    "description": "Standard green composite vest absorbing 33% of incoming damage from the armor track.",
     "modifiers": [
-      { "damage_type": "all", "multiplier": "0.67" }
+      { "stat": "armor_ratio", "value": "0.33" }
     ]
   },
   {
     "type": "condition",
     "id": "armor_blue",
     "name": "Combat MegaArmor (50%)",
-    "description": "Heavy blue tactical vest reducing incoming damage (full track-backed 50% armor split arrives with rusty-tales #11702).",
+    "description": "Heavy blue tactical vest absorbing 50% of incoming damage from the armor track.",
     "modifiers": [
-      { "damage_type": "all", "multiplier": "0.5" }
+      { "stat": "armor_ratio", "value": "0.5" }
     ]
   },
   {
     "type": "condition",
     "id": "pained",
     "name": "Staggered",
-    "description": "Briefly flinching from impact.",
+    "description": "Briefly flinching from impact; interrupts windup.",
     "modifiers": [
       { "stat": "reflex", "value": "-2" }
     ]

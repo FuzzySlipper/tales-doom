@@ -11,13 +11,15 @@
       {
         "kind": "actions",
         "actions": [
+          { "label": "1: Fist", "command": "hotbar 1" },
+          { "label": "2: Pistol", "command": "hotbar 2" },
+          { "label": "3: Shotgun", "command": "hotbar 3" },
           { "label": "Fire Pistol", "command": "act fire_pistol" },
           { "label": "Fire Shotgun", "command": "act fire_shotgun" },
           { "label": "Punch", "command": "act punch" },
           { "label": "Use / Open", "command": "use" },
-          { "label": "Targets", "command": "targets" },
+          { "label": "RT / Turn", "command": "pacing toggle", "key": "Enter" },
           { "label": "Automap", "command": "map" },
-          { "label": "RT / Turn Toggle", "command": "pacing toggle", "key": "Enter" },
           { "label": "E1M1 Tallies", "command": "tallies" }
         ]
       }

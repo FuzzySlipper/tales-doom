@@ -23,16 +23,39 @@ seed 1
   Pose [57.00, 35.38, 4.99] yaw 25.0° pitch -5.0°, airborne.
   Pose [57.00, 35.21, 4.97] yaw 25.0° pitch -5.0°, airborne.
   Pose [57.00, 35.04, 4.89] yaw 25.0° pitch -5.0°, airborne.
+> hotbar 1
+  Marine equips Armored Fists.
+  Marine unequips UAC 9mm Pistol.
+  UAC 9mm Pistol goes to party inventory.
+> hotbar 2
+  Marine equips UAC 9mm Pistol.
+  Marine unequips Armored Fists.
+  Armored Fists goes to party inventory.
+> superhot on
+  Superhot active-time mode enabled: time moves only while you move, act, or hold pass_time.
+> superhot off
+  Superhot active-time mode disabled: real-time clock runs freely.
 > goto 17.5 37
-  Pose [17.35, 37.01, 8.27] yaw 264.5° pitch -5.0°.
-> use pickup_34_2018
-  use Security Armor (Green) (pickup_34_2018): activated.
+  collect Armor Bonus (pickup_10_2015): Collected Armor Bonus..
   doom-e1m1: items_collected is now 1.
   doom-e1m1: armor_tier is now green (33%).
   doom-e1m1: status_line is now E1M1: HANGAR — KILLS 0/29 | ITEMS 1 | SECRETS 0/3 | ARMOR: GREEN (33%).
+  Picked up an Armor Bonus (+1 Armor).
+  Marine regains 1 armor (1).
+  collect Armor Bonus (pickup_11_2015): Collected Armor Bonus..
+  doom-e1m1: items_collected is now 2.
+  doom-e1m1: armor_tier is now green (33%).
+  doom-e1m1: status_line is now E1M1: HANGAR — KILLS 0/29 | ITEMS 2 | SECRETS 0/3 | ARMOR: GREEN (33%).
+  Picked up an Armor Bonus (+1 Armor).
+  Marine regains 1 armor (2).
+  collect Security Armor (Green) (pickup_34_2018): Collected Security Armor (Green)..
+  doom-e1m1: items_collected is now 3.
+  doom-e1m1: armor_tier is now green (33%).
+  doom-e1m1: status_line is now E1M1: HANGAR — KILLS 0/29 | ITEMS 3 | SECRETS 0/3 | ARMOR: GREEN (33%).
   Picked up Security Armor (Green, 33% absorption).
-  Marine regains 100 armor (100).
+  Marine regains 100 armor (102).
   Marine is Security Armor (33%).
+  Pose [17.35, 37.01, 8.27] yaw 264.5° pitch -5.0°.
 > goto 57 36
   Pose [56.85, 36.00, 3.77] yaw 88.4° pitch -5.0°.
 > goto 66 19
@@ -63,10 +86,6 @@ seed 1
 > goto 118.5 38
   Pose [118.51, 38.03, 3.52] yaw 152.1° pitch -5.0°.
 > goto 116 48
-  Corrosive green nukage sears your boots!
-  Marine loses 3 health (nukage, 97 left).
-  Corrosive green nukage sears your boots!
-  Marine loses 3 health (nukage, 94 left).
   Pose [115.96, 48.11, 3.52] yaw 192.9° pitch -5.0°.
 > goto 116.5 56
   Pose [116.50, 56.08, 3.52] yaw 187.0° pitch -5.0°.
@@ -96,26 +115,33 @@ seed 1
   Former Trooper's Rifle Burst: commit (1720-1720 ms).
   Former Trooper's Rifle Burst: effect (1720-1770 ms).
   Former Trooper strikes Marine of UAC Marine at [116, 56] at 1720 ms.
-  Marine loses 2 health (ballistic, 92 left).  [1d3: 1 = 1]
+  Former Trooper rolls Hostile Fire Check (member 0): 2 + 3 + 0 = 5, needs 11: miss.  [1d20: 2 = 2]
   Former Trooper's Rifle Burst: commit (1720-1720 ms).
   Former Trooper's Rifle Burst: effect (1720-1770 ms).
-  Former Trooper strikes Marine of UAC Marine at [116, 56] at 1720 ms.
-  Marine loses 4 health (ballistic, 88 left).  [1d3: 2 = 2]
+  Former Trooper's Rifle Burst strikes the wall.
   Former Trooper's Rifle Burst: recovery (1770-2520 ms).
   Former Trooper's Rifle Burst: recovery (1770-2520 ms).
   Former Breacher's Scattergun Blast: commit (1780-1780 ms).
   Former Breacher's Scattergun Blast: effect (1780-1840 ms).
   Former Breacher strikes Marine of UAC Marine at [116, 56] at 1780 ms.
-  Marine loses 8 health (ballistic, 80 left).  [2d3: 2+2 = 4]
+  Former Breacher rolls Hostile Fire Check (member 0): 14 + 3 + 0 = 17, needs 11: hit.  [1d20: 14 = 14]
+  Marine loses 2 armor (ballistic, 100 left).
+  Marine loses 7 health (ballistic, 93 left).  [1d3: 3 = 3]
   Former Breacher's Scattergun Blast: recovery (1840-2760 ms).
 > goto 115.5 56
   doom-e1m1: secret_1 is now true.
   doom-e1m1: secrets_found is now 1.
-  doom-e1m1: status_line is now E1M1: HANGAR — KILLS 0/29 | ITEMS 1 | SECRETS 1/3 | ARMOR: GREEN (33%).
+  doom-e1m1: status_line is now E1M1: HANGAR — KILLS 0/29 | ITEMS 3 | SECRETS 1/3 | ARMOR: GREEN (33%).
   secret_1 is now true.
   A secret is revealed! (Hidden Service Door — 1/3)
   Pose [115.25, 55.93, 3.52] yaw 285.3° pitch -5.0°.
 > goto 118 59.5
+  collect 4 Shotgun Shells (pickup_19_2008): Collected 4 Shotgun Shells..
+  doom-e1m1: items_collected is now 4.
+  doom-e1m1: armor_tier is now green (33%).
+  doom-e1m1: status_line is now E1M1: HANGAR — KILLS 0/29 | ITEMS 4 | SECRETS 1/3 | ARMOR: GREEN (33%).
+  Picked up 4 Shotgun Shells.
+  Marine regains 4 shells (4).
   Pose [118.07, 59.50, 3.52] yaw 156.1° pitch -5.0°.
 > use use_door_sec76
   Door 'door_sec76' opens (0%).
@@ -133,14 +159,15 @@ seed 1
   Former Trooper's Rifle Burst: commit (3120-3120 ms).
   Former Trooper's Rifle Burst: effect (3120-3170 ms).
   Former Trooper strikes Marine of UAC Marine at [118, 59] at 3120 ms.
-  Marine loses 6 health (ballistic, 74 left).  [1d3: 3 = 3]
+  Former Trooper rolls Hostile Fire Check (member 0): 8 + 3 + 0 = 11, needs 11: hit.  [1d20: 8 = 8]
+  Marine loses 2 armor (ballistic, 98 left).
+  Marine loses 7 health (ballistic, 86 left).  [1d3: 3 = 3]
   Former Breacher's Scattergun Blast: windup (3150-3530 ms).
   Former Breacher's Scattergun Blast aims at UAC Marine.
   Former Trooper's Rifle Burst: recovery (3170-3920 ms).
   Former Breacher's Scattergun Blast: commit (3180-3180 ms).
   Former Breacher's Scattergun Blast: effect (3180-3240 ms).
-  Former Breacher strikes Marine of UAC Marine at [118, 59] at 3180 ms.
-  Marine loses 10 health (ballistic, 64 left).  [2d3: 3+2 = 5]
+  Former Breacher's Scattergun Blast strikes the wall.
   Former Breacher's Scattergun Blast: recovery (3240-4160 ms).
   Hellion Imp's Hellfire Bolt: commit (3340-3340 ms).
   Hellion Imp's Hellfire Bolt: effect (3340-3400 ms).
@@ -167,25 +194,25 @@ seed 1
   Former Trooper's Rifle Burst aims at UAC Marine.
   Former Breacher's Scattergun Blast: commit (3530-3530 ms).
   Former Breacher's Scattergun Blast: effect (3530-3590 ms).
-  Former Breacher's Scattergun Blast has nothing in reach.
+  Former Breacher's Scattergun Blast strikes the wall.
   Former Breacher's Scattergun Blast: recovery (3590-4510 ms).
   Hellion Imp #4 goes from idle to fireball at 3600 ms, after UAC Marine.
   Former Trooper's Rifle Burst: commit (3820-3820 ms).
   Former Trooper's Rifle Burst: effect (3820-3870 ms).
-  Former Trooper strikes Marine of UAC Marine at [118, 79] at 3820 ms.
-  Marine loses 2 health (ballistic, 62 left).  [1d3: 1 = 1]
+  Former Trooper's Rifle Burst strikes the wall.
   Former Trooper's Rifle Burst: commit (3820-3820 ms).
   Former Trooper's Rifle Burst: effect (3820-3870 ms).
   Former Trooper strikes Marine of UAC Marine at [118, 79] at 3820 ms.
-  Marine loses 2 health (ballistic, 60 left).  [1d3: 1 = 1]
+  Former Trooper rolls Hostile Fire Check (member 0): 14 + 3 + 0 = 17, needs 11: hit.  [1d20: 14 = 14]
+  Marine loses 2 armor (ballistic, 96 left).
+  Marine loses 7 health (ballistic, 79 left).  [1d3: 3 = 3]
+  Former Trooper's Rifle Burst: commit (3820-3820 ms).
+  Former Trooper's Rifle Burst: effect (3820-3870 ms).
+  Former Trooper's Rifle Burst strikes the wall.
   Former Trooper's Rifle Burst: commit (3820-3820 ms).
   Former Trooper's Rifle Burst: effect (3820-3870 ms).
   Former Trooper strikes Marine of UAC Marine at [118, 79] at 3820 ms.
-  Marine loses 6 health (ballistic, 54 left).  [1d3: 3 = 3]
-  Former Trooper's Rifle Burst: commit (3820-3820 ms).
-  Former Trooper's Rifle Burst: effect (3820-3870 ms).
-  Former Trooper strikes Marine of UAC Marine at [118, 79] at 3820 ms.
-  Marine loses 6 health (ballistic, 48 left).  [1d3: 3 = 3]
+  Former Trooper rolls Hostile Fire Check (member 0): 6 + 3 + 0 = 9, needs 11: miss.  [1d20: 6 = 6]
   Former Trooper's Rifle Burst: recovery (3870-4620 ms).
   Former Trooper's Rifle Burst: recovery (3870-4620 ms).
   Former Trooper's Rifle Burst: recovery (3870-4620 ms).
@@ -205,39 +232,53 @@ seed 1
   Pose [118.00, 82.86, 3.52] yaw 359.9° pitch -5.0°.
 > act fire_pistol
   Marine's Fire Pistol: windup (4400-4480 ms).
-  Marine's Fire Pistol aims at Hazard Drum #4.
+  Marine's Fire Pistol aims at Hellion Imp #3.
 > wait 500ms
   Shot 2 (Hellion Imp) strikes Marine of UAC Marine at [118, 82] at 4450 ms.
-  Marine loses 4 health (fire, 44 left).  [1d8: 2 = 2]
+  Hellion Imp rolls Hostile Fire Check (member 0): 6 + 4 + 0 = 10, needs 11: miss.  [1d20: 6 = 6]
   Marine's Fire Pistol: commit (4480-4480 ms).
   Marine loses 1 bullets (49 left).
   Marine's Fire Pistol: effect (4480-4520 ms).
-  Marine strikes Hazard Drum #4 at [116, 71] at 4480 ms.
-  Hazard Drum #5 (hazards) is provoked against party!
-  Hazard Drum #6 (hazards) is provoked against party!
-  Hazard Drum loses 15 health (ballistic, 5 left).  [1d3: 3 = 3]
+  Marine strikes Hellion Imp #3 at [117, 68] at 4480 ms.
+  Former Breacher #15 (demons) is provoked against party!
+  Former Trooper #4 (demons) is provoked against party!
+  Former Trooper #5 (demons) is provoked against party!
+  Former Trooper #6 (demons) is provoked against party!
+  Former Trooper #7 (demons) is provoked against party!
+  Marine rolls Marksmanship Check (member 1): 12 + 8 + 0 = 20, needs 11: hit.  [1d20: 12 = 12]
+  Hellion Imp loses 10 health (ballistic, 50 left).  [1d3: 2 = 2]
+  Hellion Imp's Hellfire Bolt is cut short in its windup at 4480 ms (pain: party).
+  Hellion Imp's Hellfire Bolt: windup (4500-4840 ms).
+  Hellion Imp's Hellfire Bolt aims at UAC Marine.
   Hellion Imp #4 goes from fireball to claw at 4500 ms, after UAC Marine.
   Former Breacher finishes Scattergun Blast at 4510 ms.
   Marine's Fire Pistol: recovery (4520-4800 ms).
-  Hellion Imp's Hellfire Bolt: commit (4540-4540 ms).
-  Hellion Imp's Hellfire Bolt: effect (4540-4600 ms).
-  Shot 3 flies from [117, 68] toward [118, 110] (4540-8359 ms).
-  Hellion Imp's Hellfire Bolt: recovery (4600-5380 ms).
   Former Trooper finishes Rifle Burst at 4620 ms.
   Former Trooper finishes Rifle Burst at 4620 ms.
   Former Trooper finishes Rifle Burst at 4620 ms.
   Former Trooper finishes Rifle Burst at 4620 ms.
+  Hellion Imp of Hellion Imp #3 is no longer Staggered at 4750 ms.
   Marine finishes Fire Pistol at 4800 ms.
+  Hellion Imp's Hellfire Bolt: commit (4840-4840 ms).
+  Hellion Imp's Hellfire Bolt: effect (4840-4900 ms).
+  Shot 3 flies from [117, 68] toward [118, 110] (4840-8659 ms).
+  Hellion Imp's Hellfire Bolt: recovery (4900-5680 ms).
 > goto 116.5 84.5
+  collect Armor Bonus (pickup_29_2015): Collected Armor Bonus..
+  doom-e1m1: items_collected is now 5.
+  doom-e1m1: armor_tier is now green (33%).
+  doom-e1m1: status_line is now E1M1: HANGAR — KILLS 0/29 | ITEMS 5 | SECRETS 1/3 | ARMOR: GREEN (33%).
+  Picked up an Armor Bonus (+1 Armor).
+  Marine regains 1 armor (97).
   Pose [116.27, 84.45, 3.52] yaw 282.5° pitch -5.0°.
 > use exit_switch
   use Hangar Exit Switch (exit_switch): activated.
   doom-e1m1: e1m1_completed is now true.
-  doom-e1m1: status_line is now E1M1: HANGAR [CLEARED] — KILLS 0/29 | ITEMS 1 | SECRETS 1/3 | ARMOR: GREEN (33%).
-  === E1M1: HANGAR FINISHED === Kills 0% (0/29) | Items 1 | Secrets 33% (1/3)
+  doom-e1m1: status_line is now E1M1: HANGAR [CLEARED] — KILLS 0/29 | ITEMS 5 | SECRETS 1/3 | ARMOR: GREEN (33%).
+  === E1M1: HANGAR FINISHED === Kills 0% (0/29) | Items 5 | Secrets 33% (1/3)
   e1m1_complete is now true.
   The heavy exit switch slams down! E1M1: Hangar Complete — Entering E1M2: Nuclear Plant (coming soon).
 > tallies
-  E1M1: Hangar — Kills: 0/29 (0%) | Items: 1 | Secrets: 1/3 (33%) | Barrels Detonated: 0 | Armor Tier: green (33%)
+  E1M1: Hangar — Kills: 0/29 (0%) | Items: 5 | Secrets: 1/3 (33%) | Barrels Detonated: 0 | Armor Tier: green (33%)
 > status
-  Marine (health 44/200, armor 100/200, bullets 49/200, shells 0/50, 0 xp) | uac credits 0 | carrying Armored Fists
+  Marine (health 79/200, armor 97/200, bullets 49/200, shells 4/50, 0 xp) | uac credits 0 | carrying Armored Fists

@@ -6,7 +6,12 @@
     "roll": "1d20",
     "bonus": "self.brawl_bonus + 4",
     "target": "target.evasion",
-    "succeeds": "at-least"
+    "succeeds": "at-least",
+    "tiers": [
+      { "name": "crit", "when": "check.total >= check.target + 10" },
+      { "name": "hit", "when": "check.total >= check.target" },
+      { "name": "graze", "when": "check.total < check.target" }
+    ]
   },
   {
     "type": "check",
@@ -15,7 +20,25 @@
     "roll": "1d20",
     "bonus": "self.marksmanship + 6",
     "target": "target.evasion",
-    "succeeds": "at-least"
+    "succeeds": "at-least",
+    "tiers": [
+      { "name": "crit", "when": "check.total >= check.target + 10" },
+      { "name": "hit", "when": "check.total >= check.target" },
+      { "name": "graze", "when": "check.total < check.target" }
+    ]
+  },
+  {
+    "type": "check",
+    "id": "enemy_ranged",
+    "name": "Hostile Fire Check",
+    "roll": "1d20",
+    "bonus": "self.reflex_mod + 3",
+    "target": "target.evasion",
+    "succeeds": "at-least",
+    "tiers": [
+      { "name": "hit", "when": "check.total >= check.target" },
+      { "name": "miss", "when": "check.total < check.target" }
+    ]
   },
   {
     "type": "check",
@@ -44,7 +67,9 @@
     "parameters": ["damage"],
     "check": "attack_melee",
     "outcomes": {
-      "success": [ { "op": "damage", "track": "hp", "amount": "use.damage", "damage_type": "bludgeoning" } ]
+      "crit": [ { "op": "damage", "track": "hp", "amount": "use.damage + 6", "damage_type": "bludgeoning" } ],
+      "hit": [ { "op": "damage", "track": "hp", "amount": "use.damage", "damage_type": "bludgeoning" } ],
+      "graze": [ { "op": "damage", "track": "hp", "amount": "1d4 + 2", "damage_type": "bludgeoning" } ]
     }
   },
   {
@@ -56,7 +81,42 @@
     "parameters": ["damage"],
     "check": "attack_ranged",
     "outcomes": {
-      "success": [ { "op": "damage", "track": "hp", "amount": "use.damage", "damage_type": "ballistic" } ]
+      "crit": [ { "op": "damage", "track": "hp", "amount": "use.damage + 5", "damage_type": "ballistic" } ],
+      "hit": [ { "op": "damage", "track": "hp", "amount": "use.damage", "damage_type": "ballistic" } ],
+      "graze": [ { "op": "damage", "track": "hp", "amount": "1d3 * 2", "damage_type": "ballistic" } ]
+    }
+  },
+  {
+    "type": "action",
+    "id": "trooper_rifle",
+    "name": "Rifle Burst",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "check": "enemy_ranged",
+    "outcomes": {
+      "hit": [ { "op": "damage", "track": "hp", "amount": "1d3 * 3", "damage_type": "ballistic" } ]
+    }
+  },
+  {
+    "type": "action",
+    "id": "breacher_pellet",
+    "name": "Scattergun Pellet",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "check": "enemy_ranged",
+    "outcomes": {
+      "hit": [ { "op": "damage", "track": "hp", "amount": "1d3 * 3", "damage_type": "ballistic" } ]
+    }
+  },
+  {
+    "type": "action",
+    "id": "imp_scratch",
+    "name": "Demon Claw",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "check": "enemy_ranged",
+    "outcomes": {
+      "hit": [ { "op": "damage", "track": "hp", "amount": "1d8 * 2", "damage_type": "bludgeoning" } ]
     }
   },
   {
@@ -65,10 +125,9 @@
     "name": "Hellfire Bolt",
     "cost": { "action": 1 },
     "target": "enemy",
-    "parameters": ["damage"],
-    "check": "attack_ranged",
+    "check": "enemy_ranged",
     "outcomes": {
-      "success": [ { "op": "damage", "track": "hp", "amount": "use.damage", "damage_type": "fire" } ]
+      "hit": [ { "op": "damage", "track": "hp", "amount": "1d8 * 3", "damage_type": "fire" } ]
     }
   },
   {
