@@ -1,0 +1,19 @@
+{
+  "schema": "asset-studio/imggen-workflow/1",
+  "id": "phobos-moss-texture",
+  "name": "Phobos VGA Production: Wall \u0026 Flat Textures (MOSS)",
+  "description": "Production 1993 MS-DOS VGA tileable wall, door, switch, floor, ceiling, and nukage textures.",
+  "category": "tileable-texture",
+  "engine": "comfyui",
+  "tags": [
+    "phobos-vga",
+    "production",
+    "moss"
+  ],
+  "status": "active",
+  "activeVersion": 1,
+  "recommendedVersion": 1,
+  "latestVersion": 1,
+  "createdAt": "2026-12-14T06:51:01Z",
+  "updatedAt": "2026-12-14T06:51:01Z"
+}

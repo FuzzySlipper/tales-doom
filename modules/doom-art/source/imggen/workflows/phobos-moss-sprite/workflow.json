@@ -1,0 +1,19 @@
+{
+  "schema": "asset-studio/imggen-workflow/1",
+  "id": "phobos-moss-sprite",
+  "name": "Phobos VGA Production: Monsters, Props \u0026 Pickups (MOSS)",
+  "description": "Production 1993 MS-DOS digitized clay-miniature \u0026 sprite art on clean flat medium-gray studio backdrop.",
+  "category": "character-sprite",
+  "engine": "comfyui",
+  "tags": [
+    "phobos-vga",
+    "production",
+    "moss"
+  ],
+  "status": "active",
+  "activeVersion": 1,
+  "recommendedVersion": 1,
+  "latestVersion": 1,
+  "createdAt": "2026-12-14T06:51:01Z",
+  "updatedAt": "2026-12-14T06:51:01Z"
+}

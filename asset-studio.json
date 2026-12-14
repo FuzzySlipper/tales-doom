@@ -49,9 +49,21 @@
     "hosts": [
       {
         "id": "den-nimo",
-        "label": "den-nimo (ROCm Krea 2)",
+        "label": "den-nimo (Strix Halo ROCm)",
         "url": "http://192.168.1.23:8188",
         "role": "both"
+      },
+      {
+        "id": "den-m5",
+        "label": "den-m5 (Strix Halo ROCm)",
+        "url": "http://192.168.1.24:8188",
+        "role": "both"
+      },
+      {
+        "id": "gpu-lab",
+        "label": "gpu-lab (RTX 5090)",
+        "url": "http://192.168.1.20:8188",
+        "role": "inference"
       }
     ]
   },

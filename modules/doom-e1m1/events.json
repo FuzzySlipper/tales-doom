@@ -3,6 +3,7 @@
     "type": "event",
     "id": "intro_hangar",
     "kind": "text",
+    "music": "doom-art:music_e1m1_cover",
     "text": "PHOBOS ANOMALY — E1M1: HANGAR. Your dropship is silent behind you. Security klaxons thrum behind the cobalt arrival floor. Armed with a standard 9mm pistol and 50 rounds, clear the Hangar and reach the exit airlock."
   },
   {

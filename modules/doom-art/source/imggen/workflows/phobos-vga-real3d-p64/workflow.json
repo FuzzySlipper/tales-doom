@@ -1,0 +1,19 @@
+{
+  "schema": "asset-studio/imggen-workflow/1",
+  "id": "phobos-vga-real3d-p64",
+  "name": "Phobos VGA Cal C: Pre-Rendered 90s 3D + Pixel64",
+  "description": "Early-90s digitized clay/3D miniature volume with restrained pixel64 cluster structure for crunchy PC VGA sprites and panels.",
+  "category": "style-calibration",
+  "engine": "comfyui",
+  "tags": [
+    "phobos-vga",
+    "calibration",
+    "krea2"
+  ],
+  "status": "active",
+  "activeVersion": 1,
+  "recommendedVersion": 1,
+  "latestVersion": 1,
+  "createdAt": "2026-12-14T05:57:42Z",
+  "updatedAt": "2026-12-14T05:57:42Z"
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "asset-studio/imggen-workflow/1",
+  "id": "phobos-moss-viewmodel",
+  "name": "Phobos VGA Production: First-Person Weapon Viewmodel (MOSS)",
+  "description": "Production 1993 MS-DOS center-mounted first-person weapon viewmodel anchored at bottom edge on flat chroma gray.",
+  "category": "weapon-viewmodel",
+  "engine": "comfyui",
+  "tags": [
+    "phobos-vga",
+    "production",
+    "moss"
+  ],
+  "status": "active",
+  "activeVersion": 1,
+  "recommendedVersion": 1,
+  "latestVersion": 1,
+  "createdAt": "2026-12-14T06:51:01Z",
+  "updatedAt": "2026-12-14T06:51:01Z"
+}

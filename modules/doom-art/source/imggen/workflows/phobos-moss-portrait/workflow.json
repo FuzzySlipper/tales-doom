@@ -1,0 +1,19 @@
+{
+  "schema": "asset-studio/imggen-workflow/1",
+  "id": "phobos-moss-portrait",
+  "name": "Phobos VGA Production: Marine HUD Portrait (MOSS)",
+  "description": "Production 1993 MS-DOS reactive Marine face HUD portrait states.",
+  "category": "portrait",
+  "engine": "comfyui",
+  "tags": [
+    "phobos-vga",
+    "production",
+    "moss"
+  ],
+  "status": "active",
+  "activeVersion": 1,
+  "recommendedVersion": 1,
+  "latestVersion": 1,
+  "createdAt": "2026-12-14T06:51:01Z",
+  "updatedAt": "2026-12-14T06:51:01Z"
+}

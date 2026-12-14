@@ -1,0 +1,19 @@
+{
+  "schema": "asset-studio/imggen-workflow/1",
+  "id": "phobos-moss-sky",
+  "name": "Phobos VGA Production: Sky Panorama (MOSS)",
+  "description": "Production 1993 MS-DOS VGA Phobos overcast mountain skyline panorama.",
+  "category": "skybox",
+  "engine": "comfyui",
+  "tags": [
+    "phobos-vga",
+    "production",
+    "moss"
+  ],
+  "status": "active",
+  "activeVersion": 1,
+  "recommendedVersion": 1,
+  "latestVersion": 1,
+  "createdAt": "2026-12-14T06:51:01Z",
+  "updatedAt": "2026-12-14T06:51:01Z"
+}

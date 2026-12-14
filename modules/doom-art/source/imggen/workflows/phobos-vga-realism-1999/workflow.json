@@ -1,0 +1,19 @@
+{
+  "schema": "asset-studio/imggen-workflow/1",
+  "id": "phobos-vga-realism-1999",
+  "name": "Phobos VGA Cal B: Digitized Realism + 1999 PC",
+  "description": "Digitized 1993 photographed metal textures and sculpted clay miniature aesthetic (Realism Engine + 1999 PC game shading), built for downstream Mode 13h 256-color quantization.",
+  "category": "style-calibration",
+  "engine": "comfyui",
+  "tags": [
+    "phobos-vga",
+    "calibration",
+    "krea2"
+  ],
+  "status": "active",
+  "activeVersion": 1,
+  "recommendedVersion": 1,
+  "latestVersion": 1,
+  "createdAt": "2026-12-14T05:57:42Z",
+  "updatedAt": "2026-12-14T05:57:42Z"
+}

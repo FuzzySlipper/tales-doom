@@ -1,0 +1,126 @@
+{
+  "schema": "asset-studio/imggen-workflow-version/1",
+  "workflowId": "phobos-vga-moss-lw2",
+  "version": 1,
+  "label": "MOSS Base bf16 + wy-livingworlds-v2-moss @ 1.0",
+  "changelog": "Initial version",
+  "status": "active",
+  "createdAt": "2026-12-14T06:19:37Z",
+  "contentHash": "sha256:510c555a47e4a922",
+  "structureHash": "sha256:54b80a00b9945de2",
+  "promptTemplate": {
+    "joiner": " ",
+    "sections": [
+      {
+        "id": "style",
+        "label": "Phobos 1993 PC VGA house style (LivingWorlds v2)",
+        "role": "generic",
+        "text": "wy_livingworlds, 1993 MS-DOS 256-color PC VGA game art, gritty industrial sci-fi moonbase aesthetic, rich painterly matte shading with stepped tonal bands and subtle ordered dithering, heavy wear and grime, dark moody overhead lighting, grounded realistic proportions, authentic 1990s PC shooter texture and sprite craft, no cartoon black outlines, no flat cell shading, no console chibi style, no soft modern airbrush glow."
+      },
+      {
+        "id": "subject",
+        "label": "Benchmark subject brief",
+        "role": "variable",
+        "text": "{{subject}}"
+      }
+    ],
+    "variables": [
+      {
+        "name": "subject",
+        "label": "Subject / texture / scene brief",
+        "type": "string",
+        "required": true,
+        "example": "Flat orthographic straight-on game wall texture tile..."
+      }
+    ],
+    "targets": [
+      {
+        "nodeId": "text",
+        "input": "text"
+      },
+      {
+        "nodeId": "negative",
+        "input": "text",
+        "isNegative": true
+      }
+    ]
+  },
+  "graph": {
+    "apiFile": "versions/v1.api.json",
+    "parameterBindings": {
+      "cfg": [
+        {
+          "nodeId": "sample",
+          "input": "cfg"
+        }
+      ],
+      "denoise": [
+        {
+          "nodeId": "sample",
+          "input": "denoise"
+        }
+      ],
+      "height": [
+        {
+          "nodeId": "latent",
+          "input": "height"
+        }
+      ],
+      "seed": [
+        {
+          "nodeId": "sample",
+          "input": "seed"
+        }
+      ],
+      "steps": [
+        {
+          "nodeId": "sample",
+          "input": "steps"
+        }
+      ],
+      "width": [
+        {
+          "nodeId": "latent",
+          "input": "width"
+        }
+      ]
+    }
+  },
+  "summary": {
+    "provider": "comfyui",
+    "stages": [
+      {
+        "name": "Stage 1",
+        "nodeId": "sample",
+        "unet": "moss_image_base_bf16.safetensors",
+        "steps": 25,
+        "cfg": 2.5,
+        "sampler": "er_sde",
+        "scheduler": "simple",
+        "denoise": 1
+      }
+    ],
+    "resolution": {
+      "width": 768,
+      "height": 768
+    },
+    "models": [
+      "flux2-vae.safetensors",
+      "moss_image_base_bf16.safetensors",
+      "qwen3.5_9b_bf16.safetensors"
+    ],
+    "loras": [
+      {
+        "name": "wy-livingworlds-v2-moss.safetensors",
+        "strengthModel": 1,
+        "nodeId": "lora0"
+      }
+    ],
+    "customNodes": [
+      "EmptyFlux2LatentImage",
+      "SkipLayerGuidanceDiTSimple"
+    ],
+    "nodeCount": 11
+  },
+  "notes": "Run on den-nimo. Uses wy-livingworlds-v2-moss.safetensors @ 1.0 with wy_livingworlds trigger."
+}

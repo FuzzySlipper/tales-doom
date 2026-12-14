@@ -1,0 +1,122 @@
+{
+  "schema": "asset-studio/imggen-workflow-version/1",
+  "workflowId": "phobos-vga-livingworlds-1999",
+  "version": 1,
+  "label": "Krea 2 Turbo + LivingWorlds 0.60 + Retro1999 0.60",
+  "changelog": "Initial version",
+  "status": "active",
+  "createdAt": "2026-12-14T05:57:42Z",
+  "contentHash": "sha256:74fec09477d1f8c9",
+  "structureHash": "sha256:41d6c810cd6db523",
+  "promptTemplate": {
+    "joiner": " ",
+    "sections": [
+      {
+        "id": "style",
+        "label": "Phobos 1993 PC VGA house style",
+        "role": "generic",
+        "text": "1993 MS-DOS 256-color PC game bitmap illustration, gritty industrial sci-fi moonbase aesthetic, rich painterly matte shading with stepped tonal bands, oxidized steel, riveted olive-tan plating, grime, heavy wear, dark moody overhead lighting, grounded realistic silhouettes, authentic 1990s PC shooter texture and sprite craft, no cartoon black outlines, no flat cell shading, no console chibi style, no soft modern airbrush glow."
+      },
+      {
+        "id": "subject",
+        "label": "Benchmark subject brief",
+        "role": "variable",
+        "text": "{{subject}}"
+      }
+    ],
+    "variables": [
+      {
+        "name": "subject",
+        "label": "Subject / texture / scene brief",
+        "type": "string",
+        "required": true,
+        "example": "Flat orthographic front-on seamless tileable sci-fi moonbase wall panel texture, riveted olive-tan and gunmetal steel plates with grime and conduit pipes."
+      }
+    ],
+    "targets": [
+      {
+        "nodeId": "6",
+        "input": "text"
+      }
+    ]
+  },
+  "graph": {
+    "apiFile": "versions/v1.api.json",
+    "parameterBindings": {
+      "cfg": [
+        {
+          "nodeId": "9",
+          "input": "cfg"
+        }
+      ],
+      "denoise": [
+        {
+          "nodeId": "9",
+          "input": "denoise"
+        }
+      ],
+      "height": [
+        {
+          "nodeId": "8",
+          "input": "height"
+        }
+      ],
+      "seed": [
+        {
+          "nodeId": "9",
+          "input": "seed"
+        }
+      ],
+      "steps": [
+        {
+          "nodeId": "9",
+          "input": "steps"
+        }
+      ],
+      "width": [
+        {
+          "nodeId": "8",
+          "input": "width"
+        }
+      ]
+    }
+  },
+  "summary": {
+    "provider": "comfyui",
+    "stages": [
+      {
+        "name": "Stage 1",
+        "nodeId": "9",
+        "unet": "krea2_turbo_fp8_scaled.safetensors",
+        "steps": 8,
+        "cfg": 1,
+        "sampler": "euler",
+        "scheduler": "simple",
+        "denoise": 1
+      }
+    ],
+    "resolution": {
+      "width": 768,
+      "height": 768
+    },
+    "models": [
+      "krea2_turbo_fp8_scaled.safetensors",
+      "qwen3vl_4b_fp8_scaled.safetensors",
+      "qwen_image_vae.safetensors"
+    ],
+    "loras": [
+      {
+        "name": "wy_livingworlds_r1_krea2_seg5_2500_steps_00001_.safetensors",
+        "strengthModel": 0.6,
+        "nodeId": "4"
+      },
+      {
+        "name": "civitai_retro_game_icons_1999.safetensors",
+        "strengthModel": 0.6,
+        "nodeId": "5"
+      }
+    ],
+    "nodeCount": 11
+  },
+  "notes": "Calibration Recipe D: LivingWorlds r1 seg5 (0.60) + Retro Game Icons 1999 (0.60) on den-nimo. Zero pixel-art LoRA to guarantee zero console-cartoon drift."
+}

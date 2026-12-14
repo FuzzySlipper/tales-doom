@@ -1,0 +1,19 @@
+{
+  "schema": "asset-studio/imggen-workflow/1",
+  "id": "phobos-vga-livingworlds-1999",
+  "name": "Phobos VGA Cal D: LivingWorlds + 1999 PC",
+  "description": "Pure 1993-1996 MS-DOS dark industrial painterly bitmap shading with zero pixel-art LoRA (zero console-outline risk), paired with deterministic Mode 13h VGA quantization.",
+  "category": "style-calibration",
+  "engine": "comfyui",
+  "tags": [
+    "phobos-vga",
+    "calibration",
+    "krea2"
+  ],
+  "status": "active",
+  "activeVersion": 1,
+  "recommendedVersion": 1,
+  "latestVersion": 1,
+  "createdAt": "2026-12-14T05:57:42Z",
+  "updatedAt": "2026-12-14T05:57:42Z"
+}

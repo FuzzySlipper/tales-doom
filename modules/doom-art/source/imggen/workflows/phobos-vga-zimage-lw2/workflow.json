@@ -1,0 +1,19 @@
+{
+  "schema": "asset-studio/imggen-workflow/1",
+  "id": "phobos-vga-zimage-lw2",
+  "name": "Phobos VGA Cal F: Z-Image Turbo + LivingWorlds v2",
+  "description": "Z-Image Turbo bf16 with LivingWorlds v2 LoRA (res_multistep/simple, 8 steps, cfg 1.0, AuraFlow shift 3) for 1993 MS-DOS VGA calibration.",
+  "category": "style-calibration",
+  "engine": "comfyui",
+  "tags": [
+    "phobos-vga",
+    "calibration",
+    "livingworlds-v2"
+  ],
+  "status": "active",
+  "activeVersion": 1,
+  "recommendedVersion": 1,
+  "latestVersion": 1,
+  "createdAt": "2026-12-14T06:19:37Z",
+  "updatedAt": "2026-12-14T06:19:37Z"
+}

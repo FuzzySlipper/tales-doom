@@ -1,0 +1,158 @@
+[
+  { "type": "asset", "id": "sfx_fist_punch", "media": "audio", "file": "audio/sfx_fist_punch.ogg" },
+  {
+    "type": "sound_bank",
+    "id": "fist_punch_bank",
+    "name": "Armored Fist Punch",
+    "clips": ["sfx_fist_punch"],
+    "volume": [0.9, 1.0],
+    "pitch": [0.94, 1.06],
+    "bus": "sfx",
+    "cooldown_ms": 60
+  },
+
+  { "type": "asset", "id": "sfx_pistol_fire", "media": "audio", "file": "audio/sfx_pistol_fire.ogg" },
+  {
+    "type": "sound_bank",
+    "id": "pistol_fire_bank",
+    "name": "9mm Service Pistol Shot",
+    "clips": ["sfx_pistol_fire"],
+    "volume": [0.92, 1.04],
+    "pitch": [0.95, 1.05],
+    "bus": "sfx",
+    "cooldown_ms": 40
+  },
+
+  { "type": "asset", "id": "sfx_shotgun_fire", "media": "audio", "file": "audio/sfx_shotgun_fire.ogg" },
+  {
+    "type": "sound_bank",
+    "id": "shotgun_fire_bank",
+    "name": "12-Gauge Pump Shotgun Blast",
+    "clips": ["sfx_shotgun_fire"],
+    "volume": [0.95, 1.08],
+    "pitch": [0.96, 1.04],
+    "bus": "sfx",
+    "cooldown_ms": 80
+  },
+
+  { "type": "asset", "id": "sfx_imp_fireball", "media": "audio", "file": "audio/sfx_imp_fireball.ogg" },
+  {
+    "type": "sound_bank",
+    "id": "imp_fireball_bank",
+    "name": "Hellion Imp Fireball Launch",
+    "clips": ["sfx_imp_fireball"],
+    "volume": [0.88, 1.0],
+    "pitch": [0.93, 1.07],
+    "bus": "sfx",
+    "cooldown_ms": 60
+  },
+
+  { "type": "asset", "id": "sfx_imp_hit", "media": "audio", "file": "audio/sfx_imp_hit.ogg" },
+  {
+    "type": "sound_bank",
+    "id": "imp_hit_bank",
+    "name": "Fireball / Impact Burst",
+    "clips": ["sfx_imp_hit"],
+    "volume": [0.88, 1.02],
+    "pitch": [0.92, 1.08],
+    "bus": "sfx",
+    "cooldown_ms": 40
+  },
+
+  { "type": "asset", "id": "sfx_barrel_explode", "media": "audio", "file": "audio/sfx_barrel_explode.ogg" },
+  {
+    "type": "sound_bank",
+    "id": "barrel_explode_bank",
+    "name": "Hazard Drum Detonation",
+    "clips": ["sfx_barrel_explode"],
+    "volume": [0.98, 1.1],
+    "pitch": [0.94, 1.04],
+    "bus": "sfx",
+    "cooldown_ms": 90
+  },
+
+  { "type": "asset", "id": "sfx_door_open", "media": "audio", "file": "audio/sfx_door_open.ogg" },
+  { "type": "asset", "id": "sfx_door_close", "media": "audio", "file": "audio/sfx_door_close.ogg" },
+  {
+    "type": "sound_bank",
+    "id": "blast_door_bank",
+    "name": "Phobos Blast Door",
+    "clips": ["sfx_door_open", "sfx_door_close"],
+    "volume": [0.85, 0.98],
+    "pitch": [0.96, 1.04],
+    "bus": "sfx",
+    "cooldown_ms": 120
+  },
+
+  { "type": "asset", "id": "sfx_lift_move", "media": "audio", "file": "audio/sfx_lift_move.ogg" },
+  {
+    "type": "sound_bank",
+    "id": "lift_move_bank",
+    "name": "Industrial Lift Mechanism",
+    "clips": ["sfx_lift_move"],
+    "volume": [0.85, 0.96],
+    "pitch": [0.97, 1.03],
+    "bus": "sfx",
+    "cooldown_ms": 120
+  },
+
+  { "type": "asset", "id": "sfx_switch_use", "media": "audio", "file": "audio/sfx_switch_use.ogg" },
+  {
+    "type": "sound_bank",
+    "id": "switch_use_bank",
+    "name": "UAC Wall Switch Relay",
+    "clips": ["sfx_switch_use"],
+    "volume": [0.9, 1.0],
+    "pitch": [0.98, 1.02],
+    "bus": "sfx",
+    "cooldown_ms": 80
+  },
+
+  { "type": "asset", "id": "sfx_item_pickup", "media": "audio", "file": "audio/sfx_item_pickup.ogg" },
+  {
+    "type": "sound_bank",
+    "id": "item_pickup_bank",
+    "name": "Supply & Ammo Pickup",
+    "clips": ["sfx_item_pickup"],
+    "volume": [0.88, 0.98],
+    "pitch": [0.97, 1.04],
+    "bus": "sfx",
+    "cooldown_ms": 40
+  },
+
+  { "type": "asset", "id": "sfx_weapon_pickup", "media": "audio", "file": "audio/sfx_weapon_pickup.ogg" },
+  {
+    "type": "sound_bank",
+    "id": "weapon_pickup_bank",
+    "name": "Weapon Rack Pickup",
+    "clips": ["sfx_weapon_pickup"],
+    "volume": [0.92, 1.02],
+    "pitch": [0.98, 1.02],
+    "bus": "sfx",
+    "cooldown_ms": 80
+  },
+
+  { "type": "asset", "id": "sfx_enemy_alert", "media": "audio", "file": "audio/sfx_enemy_alert.ogg" },
+  { "type": "asset", "id": "sfx_enemy_pain", "media": "audio", "file": "audio/sfx_enemy_pain.ogg" },
+  { "type": "asset", "id": "sfx_enemy_death", "media": "audio", "file": "audio/sfx_enemy_death.ogg" },
+  { "type": "asset", "id": "sfx_player_pain", "media": "audio", "file": "audio/sfx_player_pain.ogg" },
+  { "type": "asset", "id": "sfx_nukage_sizzle", "media": "audio", "file": "audio/sfx_nukage_sizzle.ogg" },
+  { "type": "asset", "id": "sfx_footstep_metal", "media": "audio", "file": "audio/sfx_footstep_metal.ogg" },
+  {
+    "type": "sound_bank",
+    "id": "footstep_metal_bank",
+    "name": "Marine Boot Steel Grating",
+    "clips": ["sfx_footstep_metal"],
+    "volume": [0.42, 0.56],
+    "pitch": [0.9, 1.12],
+    "bus": "sfx",
+    "cooldown_ms": 140
+  },
+
+  {
+    "type": "asset",
+    "id": "music_e1m1_cover",
+    "media": "audio",
+    "file": "audio/music_e1m1_cover.ogg"
+  }
+]

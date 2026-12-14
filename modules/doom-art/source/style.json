@@ -34,18 +34,21 @@
     }
   },
   "generation": {
-    "unet": "krea2_turbo_fp8_scaled.safetensors",
-    "clip": "qwen3vl_4b_fp8_scaled.safetensors",
-    "vae": "qwen_image_vae.safetensors",
-    "steps": 8,
-    "cfg": 1.0,
-    "sampler": "euler",
+    "unet": "moss_image_base_bf16.safetensors",
+    "clip": "qwen3.5_9b_bf16.safetensors",
+    "vae": "flux2-vae.safetensors",
+    "lora": "wy-livingworlds-v2-moss.safetensors",
+    "lora_strength": 1.0,
+    "steps": 25,
+    "cfg": 2.5,
+    "sampler": "er_sde",
     "scheduler": "simple",
-    "prefix": "1993 MS-DOS 256-color VGA pixel art, gritty industrial sci-fi moonbase aesthetic, crisp pixel clusters, ordered dithering, weathered riveted metal and concrete, stark overhead industrial lighting, limited cohesive VGA palette of gunmetal steel, olive tan, rust brown, cobalt blue, toxic green slime and alert crimson, authentic retro FPS art direction, sharp nearest-neighbor pixels, no anti-aliasing blur, no modern glossy 3D sheen, no watermarks."
+    "prefix": "wy_livingworlds, 1993 MS-DOS 256-color PC VGA game art, gritty industrial sci-fi moonbase aesthetic, rich painterly matte shading with stepped tonal bands and authentic VGA pixel stippling, heavy wear and grime, dark moody overhead lighting, grounded realistic proportions, authentic 1990s PC shooter texture and sprite craft, no cartoon black outlines, no flat cell shading, no console chibi style, no soft modern airbrush glow."
   },
   "notes": [
-    "All textures, sprites, viewmodels, portraits, sky panoramas, and audio in modules/doom-art/ are original creations inspired by the 1993 VGA aesthetic — never copied from id Software WAD assets.",
-    "Experiment with dedicated VGA pixel-art LoRAs via `studio imggen` on den-nimo to dial in cohesive tileable wall/flat textures and 8-direction monster sprite sheets.",
-    "Downsample/quantize outputs to crisp pixel grids with nearest-neighbor sampling and tight alpha cutouts before exporting into modules/doom-art/."
+    "Locked calibration winner (Task #4): MOSS Image Base bf16 + wy-livingworlds-v2-moss.safetensors @ 1.0 (25 steps, cfg 2.5, er_sde/simple, SkipLayerGuidanceDiTSimple layer 22) on den-nimo, followed by deterministic Mode 13h 256-color Bayer quantization via vga_quantize.py.",
+    "Backup seamless-tiling workflow when circular wrap is needed: Z-Image Base bf16 + wy-livingworlds-v2-zimage.safetensors @ 0.80 + SeamlessTileModelDiT + MakeCircularVAEDiT (copy_vae='Modify in place').",
+    "All textures, sprites, viewmodels, portraits, sky panoramas, and audio in modules/doom-art/ are 100% original creations inspired by the 1993 VGA aesthetic — never copied from id Software WAD assets.",
+    "Downsample/quantize outputs to crisp pixel grids with nearest-neighbor sampling and hard 1-bit alpha cutouts before exporting into modules/doom-art/."
   ]
 }

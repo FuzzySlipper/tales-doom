@@ -1,0 +1,19 @@
+{
+  "schema": "asset-studio/imggen-workflow/1",
+  "id": "phobos-vga-zimage-seamless-lw2",
+  "name": "Phobos VGA Cal G: Z-Image Base Seamless + LivingWorlds v2",
+  "description": "Z-Image Base bf16 with LivingWorlds v2 LoRA + SeamlessTileModelDiT + MakeCircularVAEDiT for natively circular-wrapping 1993 VGA wall/flat textures.",
+  "category": "style-calibration",
+  "engine": "comfyui",
+  "tags": [
+    "phobos-vga",
+    "calibration",
+    "livingworlds-v2"
+  ],
+  "status": "active",
+  "activeVersion": 1,
+  "recommendedVersion": 1,
+  "latestVersion": 1,
+  "createdAt": "2026-12-14T06:19:37Z",
+  "updatedAt": "2026-12-14T06:19:37Z"
+}

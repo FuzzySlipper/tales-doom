@@ -34,10 +34,10 @@ Every shipped original asset family under `modules/doom-art/` records its author
 
 | Asset Family | Runtime Path | Source Workspace | Generation Method / Provenance | Status |
 | --- | --- | --- | --- | --- |
-| Style Profile | — | `modules/doom-art/source/style.json` | Phobos Industrial VGA 256-color palette & prompt spec | Authored |
-| Wall & Flat Textures | `modules/doom-art/textures/` | `modules/doom-art/source/textures/` | 19 original procedural 64×64 VGA starter textures (M1); M2 upgrades via ComfyUI / VGA LoRA | Starter Shipped |
-| Enemy, Barrel & Pickup Sprites | `modules/doom-art/sprites/` | `modules/doom-art/source/sprites/` | 9 original procedural VGA starter sheets/icons (M1); M2 upgrades to 8-angle animated sheets | Starter Shipped |
-| First-Person Weapon Viewmodels | `modules/doom-art/viewmodels/` | `modules/doom-art/source/viewmodels/` | Original fist/pistol/shotgun VGA viewmodel frames + muzzle flashes | Planned |
-| Phobos Sky Panorama | `modules/doom-art/skies/` | `modules/doom-art/source/skies/` | Original procedural 512×256 seamless Phobos mountain sky (M1); M2 upgrades via VGA LoRA | Starter Shipped |
-| HUD Marine Portraits | `modules/doom-art/portraits/` | `modules/doom-art/source/portraits/` | Original procedural VGA Marine starter portrait (M1); M2 upgrades via `studio portrait` | Starter Shipped |
-| SFX & Synth Metal Music | `modules/doom-art/audio/` | `modules/doom-art/source/audio/` | Original retro weapon/door/lift/explosion/pain SFX & E1M1-inspired rock track | Planned |
+| Style Profile & Quantizer | — | `modules/doom-art/source/style.json`, `vga_quantize.py` | Locked MOSS Image Base bf16 + `wy-livingworlds-v2-moss` @ 1.0 + deterministic Mode 13h 256-color Bayer quantizer (calibrated in Task `#4`) | Shipped |
+| Wall & Flat Textures | `modules/doom-art/textures/` | `modules/doom-art/source/imggen/workflows/phobos-moss-texture/` | 19 original 128×128 RGBA Mode 13h VGA textures generated on `den-nimo` via MOSS LivingWorlds v2 + seamless wrapping & Bayer quantization | Shipped |
+| Phobos Sky Panorama | `modules/doom-art/skies/` | `modules/doom-art/source/imggen/workflows/phobos-moss-sky/` | Original 512×256 RGBA 360° seamlessly wrapped overcast Phobos skyline generated via MOSS LivingWorlds v2 | Shipped |
+| Enemy, Barrel & Pickup Sprites | `modules/doom-art/sprites/` | `modules/doom-art/source/imggen/workflows/phobos-moss-sprite/` | Original 96×96 5-view mirrored-to-8-angle `directional_stills` sheets (Trooper, Breacher, Imp) + animated Hazard Drum + 9 E1M1 pickup sprites (64×64 RGBA) via MOSS LivingWorlds v2 | Shipped |
+| First-Person Weapon Viewmodels | `modules/doom-art/viewmodels/` | `modules/doom-art/source/imggen/workflows/phobos-moss-viewmodel/` | Original 320×168 3-frame VGA viewmodel sheets (`vm_fist`, `vm_pistol`, `vm_shotgun`) + `vm_muzzle_flash` via MOSS LivingWorlds v2 | Shipped |
+| HUD Marine Portraits | `modules/doom-art/portraits/` | `modules/doom-art/source/imggen/workflows/phobos-moss-portrait/` | 6 original 64×64 RGBA reactive Marine HUD portraits (`healthy`, `scuffed`, `bruised`, `bloodied`, `critical`, `grin`) via MOSS LivingWorlds v2 | Shipped |
+| SFX & Synth Metal Music | `modules/doom-art/audio/` | `modules/doom-art/source/audio/synth_retro_sfx.py` | 18 original Sound Blaster 16 DSP-synthesized retro SFX (`.ogg`) + original 2m52s synth-metal E1M1 cover (`music_e1m1_cover.ogg`, Lyria 3.5, -16 LUFS) | Shipped |
