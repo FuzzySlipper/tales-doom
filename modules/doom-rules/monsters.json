@@ -1,0 +1,65 @@
+[
+  {
+    "type": "loot-table",
+    "id": "loot_zombieman",
+    "name": "Former Trooper Drop",
+    "rolls": 1,
+    "entries": [
+      { "weight": 1, "item": "ammo_clip" }
+    ]
+  },
+  {
+    "type": "loot-table",
+    "id": "loot_shotgun_guy",
+    "name": "Former Breacher Drop",
+    "rolls": 1,
+    "entries": [
+      { "weight": 1, "item": "ammo_shells_pack" }
+    ]
+  },
+  {
+    "type": "monster",
+    "id": "zombieman",
+    "name": "Former Trooper",
+    "xp": 50,
+    "stats": { "grit": 8, "reflex": 10, "tech": 8, "nerve": 6 },
+    "tracks": { "hp": "20", "armor": "0", "ammo_bullets": "20", "ammo_shells": "0" },
+    "loot_table": "loot_zombieman",
+    "actions": [
+      { "action": "ballistic_shot", "name": "Rifle Burst", "damage": "1d3 * 3" }
+    ]
+  },
+  {
+    "type": "monster",
+    "id": "shotgun_guy",
+    "name": "Former Breacher",
+    "xp": 80,
+    "stats": { "grit": 10, "reflex": 11, "tech": 8, "nerve": 8 },
+    "tracks": { "hp": "30", "armor": "0", "ammo_bullets": "0", "ammo_shells": "12" },
+    "loot_table": "loot_shotgun_guy",
+    "actions": [
+      { "action": "ballistic_shot", "name": "Scattergun Blast", "damage": "3d3 * 2" }
+    ]
+  },
+  {
+    "type": "monster",
+    "id": "imp",
+    "name": "Hellion Imp",
+    "xp": 120,
+    "stats": { "grit": 12, "reflex": 12, "tech": 6, "nerve": 10 },
+    "tracks": { "hp": "60", "armor": "0", "ammo_bullets": "0", "ammo_shells": "0" },
+    "actions": [
+      { "action": "melee_punch", "name": "Demon Claw", "damage": "1d8 * 3" },
+      { "action": "imp_flame", "name": "Hellfire Bolt", "damage": "1d8 * 3" }
+    ]
+  },
+  {
+    "type": "monster",
+    "id": "explosive_barrel",
+    "name": "Hazard Drum",
+    "xp": 0,
+    "stats": { "grit": 4, "reflex": 1, "tech": 1, "nerve": 1 },
+    "tracks": { "hp": "20", "armor": "0", "ammo_bullets": "0", "ammo_shells": "0" },
+    "actions": []
+  }
+]

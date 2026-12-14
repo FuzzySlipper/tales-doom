@@ -1,0 +1,242 @@
+seed 1
+  The party is in E1M1: Hangar at [57, 49], facing north.
+  PHOBOS ANOMALY — E1M1: HANGAR. Your dropship is silent behind you. Security klaxons thrum behind the cobalt arrival floor. Armed with a standard 9mm pistol and 50 rounds, clear the Hangar and reach the exit airlock.
+> pose
+  Pose [57.00, 49.00, 4.25] yaw 0.0° pitch 0.0°, airborne.
+> tallies
+  E1M1: Hangar — Kills: 0/29 (0%) | Items: 0 | Secrets: 0/3 (0%) | Barrels Detonated: 0 | Armor Tier: none
+> move forward 1.5
+  Pose [57.00, 36.54, 3.77] yaw 0.0° pitch 0.0°.
+> turn 25
+  Pose [57.00, 36.54, 3.77] yaw 25.0° pitch 0.0°.
+> pitch -5
+  Pose [57.00, 36.54, 3.77] yaw 25.0° pitch -5.0°.
+> jump
+  Pose [57.00, 36.37, 4.09] yaw 25.0° pitch -5.0°, airborne.
+> wait 400ms
+  Pose [57.00, 36.21, 4.37] yaw 25.0° pitch -5.0°, airborne.
+  Pose [57.00, 36.04, 4.59] yaw 25.0° pitch -5.0°, airborne.
+  Pose [57.00, 35.87, 4.77] yaw 25.0° pitch -5.0°, airborne.
+  Pose [57.00, 35.71, 4.89] yaw 25.0° pitch -5.0°, airborne.
+  Pose [57.00, 35.54, 4.97] yaw 25.0° pitch -5.0°, airborne.
+  Pose [57.00, 35.38, 4.99] yaw 25.0° pitch -5.0°, airborne.
+  Pose [57.00, 35.21, 4.97] yaw 25.0° pitch -5.0°, airborne.
+  Pose [57.00, 35.04, 4.89] yaw 25.0° pitch -5.0°, airborne.
+> goto 17.5 37
+  Pose [17.35, 37.01, 8.27] yaw 264.5° pitch -5.0°.
+> use pickup_34_2018
+  use Security Armor (Green) (pickup_34_2018): activated.
+  doom-rules: items_collected is now 1.
+  doom-rules: armor_tier is now green (33%).
+  doom-rules: status_line is now E1M1: HANGAR — KILLS 0/29 | ITEMS 1 | SECRETS 0/3 | ARMOR: GREEN (33%).
+  Picked up Security Armor (Green, 33% absorption).
+  Marine regains 100 armor (100).
+  Marine is Security Armor (33%).
+> goto 57 36
+  Pose [56.85, 36.00, 3.77] yaw 88.4° pitch -5.0°.
+> goto 66 19
+  Pose [66.07, 18.85, 4.27] yaw 26.4° pitch -5.0°.
+> goto 70.5 14
+  Pose [70.60, 13.93, 4.27] yaw 68.6° pitch -5.0°.
+> use use_door_sec4
+  Door 'door_sec4' opens (0%).
+  use Blast Door (use_door_sec4): door toggle.
+> wait 1s
+  Former Breacher #7 goes from idle to engage at 700 ms, after UAC Marine.
+  Former Breacher #8 goes from idle to engage at 700 ms, after UAC Marine.
+  Former Breacher #1 goes from idle to engage at 1050 ms, after UAC Marine.
+  Former Trooper #8 goes from idle to engage at 1050 ms, after UAC Marine.
+  Former Trooper #9 goes from idle to engage at 1050 ms, after UAC Marine.
+> goto 76 14
+  Pose [76.10, 14.01, 4.27] yaw 97.4° pitch -5.0°.
+> goto 82 19
+  Pose [81.91, 18.91, 4.27] yaw 134.3° pitch -5.0°.
+> goto 106 19.5
+  Pose [106.07, 19.50, 4.02] yaw 90.2° pitch -5.0°.
+> goto 114.5 25
+  Pose [114.57, 25.05, 3.52] yaw 126.1° pitch -5.0°.
+> goto 114.5 29
+  Door 'lift_sec70' opens (0%).
+  The eastern gallery lift descends with a metallic hiss.
+  Pose [114.56, 29.20, 3.52] yaw 163.8° pitch -5.0°.
+> goto 118.5 38
+  Pose [118.51, 38.03, 3.52] yaw 152.1° pitch -5.0°.
+> goto 116 48
+  Corrosive green nukage sears your boots!
+  Marine loses 3 health (nukage, 97 left).
+  Corrosive green nukage sears your boots!
+  Marine loses 3 health (nukage, 94 left).
+  Pose [115.96, 48.11, 3.52] yaw 192.9° pitch -5.0°.
+> goto 116.5 56
+  Pose [116.50, 56.08, 3.52] yaw 187.0° pitch -5.0°.
+> use use_door_sec68
+  Door 'door_sec68' opens (0%).
+  use Hidden Service Door (use_door_sec68): door toggle.
+> wait 1s
+  Former Breacher #10 goes from idle to engage at 1400 ms, after UAC Marine.
+  Former Breacher's Scattergun Blast: windup (1400-1780 ms).
+  Former Breacher's Scattergun Blast aims at UAC Marine.
+  Former Breacher #13 goes from idle to engage at 1400 ms, after UAC Marine.
+  Former Breacher #15 goes from idle to engage at 1400 ms, after UAC Marine.
+  Former Breacher #3 goes from idle to engage at 1400 ms, after UAC Marine.
+  Former Trooper #2 goes from idle to engage at 1400 ms, after UAC Marine.
+  Former Trooper's Rifle Burst: windup (1400-1720 ms).
+  Former Trooper's Rifle Burst aims at UAC Marine.
+  Former Trooper #3 goes from idle to engage at 1400 ms, after UAC Marine.
+  Former Trooper's Rifle Burst: windup (1400-1720 ms).
+  Former Trooper's Rifle Burst aims at UAC Marine.
+  Former Trooper #4 goes from idle to engage at 1400 ms, after UAC Marine.
+  Former Trooper #5 goes from idle to engage at 1400 ms, after UAC Marine.
+  Former Trooper #6 goes from idle to engage at 1400 ms, after UAC Marine.
+  Former Trooper #7 goes from idle to engage at 1400 ms, after UAC Marine.
+  Hellion Imp #1 goes from idle to fireball at 1500 ms, after UAC Marine.
+  Hellion Imp #2 goes from idle to fireball at 1500 ms, after UAC Marine.
+  Hellion Imp #3 goes from idle to fireball at 1500 ms, after UAC Marine.
+  Former Trooper's Rifle Burst: commit (1720-1720 ms).
+  Former Trooper's Rifle Burst: effect (1720-1770 ms).
+  Former Trooper strikes Marine of UAC Marine at [116, 56] at 1720 ms.
+  Marine loses 2 health (ballistic, 92 left).  [1d3: 1 = 1]
+  Former Trooper's Rifle Burst: commit (1720-1720 ms).
+  Former Trooper's Rifle Burst: effect (1720-1770 ms).
+  Former Trooper strikes Marine of UAC Marine at [116, 56] at 1720 ms.
+  Marine loses 4 health (ballistic, 88 left).  [1d3: 2 = 2]
+  Former Trooper's Rifle Burst: recovery (1770-2520 ms).
+  Former Trooper's Rifle Burst: recovery (1770-2520 ms).
+  Former Breacher's Scattergun Blast: commit (1780-1780 ms).
+  Former Breacher's Scattergun Blast: effect (1780-1840 ms).
+  Former Breacher strikes Marine of UAC Marine at [116, 56] at 1780 ms.
+  Marine loses 8 health (ballistic, 80 left).  [2d3: 2+2 = 4]
+  Former Breacher's Scattergun Blast: recovery (1840-2760 ms).
+> goto 115.5 56
+  doom-rules: secret_1 is now true.
+  doom-rules: secrets_found is now 1.
+  doom-rules: status_line is now E1M1: HANGAR — KILLS 0/29 | ITEMS 1 | SECRETS 1/3 | ARMOR: GREEN (33%).
+  secret_1 is now true.
+  A secret is revealed! (Hidden Service Door — 1/3)
+  Pose [115.25, 55.93, 3.52] yaw 285.3° pitch -5.0°.
+> goto 118 59.5
+  Pose [118.07, 59.50, 3.52] yaw 156.1° pitch -5.0°.
+> use use_door_sec76
+  Door 'door_sec76' opens (0%).
+  use Blast Door (use_door_sec76): door toggle.
+> wait 1s
+  Former Trooper finishes Rifle Burst at 2520 ms.
+  Former Trooper finishes Rifle Burst at 2520 ms.
+  Former Breacher finishes Scattergun Blast at 2760 ms.
+  Former Breacher's Scattergun Blast: windup (2800-3180 ms).
+  Former Breacher's Scattergun Blast aims at UAC Marine.
+  Former Trooper's Rifle Burst: windup (2800-3120 ms).
+  Former Trooper's Rifle Burst aims at UAC Marine.
+  Hellion Imp's Hellfire Bolt: windup (3000-3340 ms).
+  Hellion Imp's Hellfire Bolt aims at UAC Marine.
+  Former Trooper's Rifle Burst: commit (3120-3120 ms).
+  Former Trooper's Rifle Burst: effect (3120-3170 ms).
+  Former Trooper strikes Marine of UAC Marine at [118, 59] at 3120 ms.
+  Marine loses 6 health (ballistic, 74 left).  [1d3: 3 = 3]
+  Former Breacher's Scattergun Blast: windup (3150-3530 ms).
+  Former Breacher's Scattergun Blast aims at UAC Marine.
+  Former Trooper's Rifle Burst: recovery (3170-3920 ms).
+  Former Breacher's Scattergun Blast: commit (3180-3180 ms).
+  Former Breacher's Scattergun Blast: effect (3180-3240 ms).
+  Former Breacher strikes Marine of UAC Marine at [118, 59] at 3180 ms.
+  Marine loses 10 health (ballistic, 64 left).  [2d3: 3+2 = 5]
+  Former Breacher's Scattergun Blast: recovery (3240-4160 ms).
+  Hellion Imp's Hellfire Bolt: commit (3340-3340 ms).
+  Hellion Imp's Hellfire Bolt: effect (3340-3400 ms).
+  Shot 1 flies from [117, 68] toward [119, 26] (3340-7159 ms).
+  Hellion Imp's Hellfire Bolt: recovery (3400-4180 ms).
+> goto 118 66
+  Door 'floor_sec59' opens (0%).
+  floor_59_lowered is now true.
+  Heavy hydraulics groan nearby — a raised overlook platform lowers into the nukage hall!
+  Pose [118.01, 65.85, 3.52] yaw 4.2° pitch -5.0°.
+> goto 118 79.5
+  Pose [118.00, 79.45, 3.52] yaw 180.3° pitch -5.0°.
+> use use_door_sec81
+  Door 'door_sec81' opens (0%).
+  use Exit Airlock Door (use_door_sec81): door toggle.
+> wait 1s
+  Former Trooper's Rifle Burst: windup (3500-3820 ms).
+  Former Trooper's Rifle Burst aims at UAC Marine.
+  Former Trooper's Rifle Burst: windup (3500-3820 ms).
+  Former Trooper's Rifle Burst aims at UAC Marine.
+  Former Trooper's Rifle Burst: windup (3500-3820 ms).
+  Former Trooper's Rifle Burst aims at UAC Marine.
+  Former Trooper's Rifle Burst: windup (3500-3820 ms).
+  Former Trooper's Rifle Burst aims at UAC Marine.
+  Former Breacher's Scattergun Blast: commit (3530-3530 ms).
+  Former Breacher's Scattergun Blast: effect (3530-3590 ms).
+  Former Breacher's Scattergun Blast has nothing in reach.
+  Former Breacher's Scattergun Blast: recovery (3590-4510 ms).
+  Hellion Imp #4 goes from idle to fireball at 3600 ms, after UAC Marine.
+  Former Trooper's Rifle Burst: commit (3820-3820 ms).
+  Former Trooper's Rifle Burst: effect (3820-3870 ms).
+  Former Trooper strikes Marine of UAC Marine at [118, 79] at 3820 ms.
+  Marine loses 2 health (ballistic, 62 left).  [1d3: 1 = 1]
+  Former Trooper's Rifle Burst: commit (3820-3820 ms).
+  Former Trooper's Rifle Burst: effect (3820-3870 ms).
+  Former Trooper strikes Marine of UAC Marine at [118, 79] at 3820 ms.
+  Marine loses 2 health (ballistic, 60 left).  [1d3: 1 = 1]
+  Former Trooper's Rifle Burst: commit (3820-3820 ms).
+  Former Trooper's Rifle Burst: effect (3820-3870 ms).
+  Former Trooper strikes Marine of UAC Marine at [118, 79] at 3820 ms.
+  Marine loses 6 health (ballistic, 54 left).  [1d3: 3 = 3]
+  Former Trooper's Rifle Burst: commit (3820-3820 ms).
+  Former Trooper's Rifle Burst: effect (3820-3870 ms).
+  Former Trooper strikes Marine of UAC Marine at [118, 79] at 3820 ms.
+  Marine loses 6 health (ballistic, 48 left).  [1d3: 3 = 3]
+  Former Trooper's Rifle Burst: recovery (3870-4620 ms).
+  Former Trooper's Rifle Burst: recovery (3870-4620 ms).
+  Former Trooper's Rifle Burst: recovery (3870-4620 ms).
+  Former Trooper's Rifle Burst: recovery (3870-4620 ms).
+  Hellion Imp's Hellfire Bolt: windup (3900-4240 ms).
+  Hellion Imp's Hellfire Bolt aims at UAC Marine.
+  Former Trooper finishes Rifle Burst at 3920 ms.
+  Former Breacher finishes Scattergun Blast at 4160 ms.
+  Hellion Imp finishes Hellfire Bolt at 4180 ms.
+  Hellion Imp's Hellfire Bolt: windup (4200-4540 ms).
+  Hellion Imp's Hellfire Bolt aims at UAC Marine.
+  Hellion Imp's Hellfire Bolt: commit (4240-4240 ms).
+  Hellion Imp's Hellfire Bolt: effect (4240-4300 ms).
+  Shot 2 flies from [118, 85] toward [117, 43] (4240-8059 ms).
+  Hellion Imp's Hellfire Bolt: recovery (4300-5080 ms).
+> goto 118 83
+  Pose [118.00, 82.86, 3.52] yaw 359.9° pitch -5.0°.
+> act fire_pistol
+  Marine's Fire Pistol: windup (4400-4480 ms).
+  Marine's Fire Pistol aims at Hazard Drum #4.
+> wait 500ms
+  Shot 2 (Hellion Imp) strikes Marine of UAC Marine at [118, 82] at 4450 ms.
+  Marine loses 4 health (fire, 44 left).  [1d8: 2 = 2]
+  Marine's Fire Pistol: commit (4480-4480 ms).
+  Marine loses 1 bullets (49 left).
+  Marine's Fire Pistol: effect (4480-4520 ms).
+  Marine strikes Hazard Drum #4 at [116, 71] at 4480 ms.
+  Hazard Drum #5 (hazards) is provoked against party!
+  Hazard Drum #6 (hazards) is provoked against party!
+  Hazard Drum loses 15 health (ballistic, 5 left).  [1d3: 3 = 3]
+  Hellion Imp #4 goes from fireball to claw at 4500 ms, after UAC Marine.
+  Former Breacher finishes Scattergun Blast at 4510 ms.
+  Marine's Fire Pistol: recovery (4520-4800 ms).
+  Hellion Imp's Hellfire Bolt: commit (4540-4540 ms).
+  Hellion Imp's Hellfire Bolt: effect (4540-4600 ms).
+  Shot 3 flies from [117, 68] toward [118, 110] (4540-8359 ms).
+  Hellion Imp's Hellfire Bolt: recovery (4600-5380 ms).
+  Former Trooper finishes Rifle Burst at 4620 ms.
+  Former Trooper finishes Rifle Burst at 4620 ms.
+  Former Trooper finishes Rifle Burst at 4620 ms.
+  Former Trooper finishes Rifle Burst at 4620 ms.
+  Marine finishes Fire Pistol at 4800 ms.
+> goto 116.5 84.5
+  Pose [116.27, 84.45, 3.52] yaw 282.5° pitch -5.0°.
+> use exit_switch
+  use Hangar Exit Switch (exit_switch): activated.
+  doom-rules: e1m1_completed is now true.
+  doom-rules: status_line is now E1M1: HANGAR [CLEARED] — KILLS 0/29 | ITEMS 1 | SECRETS 1/3 | ARMOR: GREEN (33%).
+  === E1M1: HANGAR FINISHED === Kills 0% (0/29) | Items 1 | Secrets 33% (1/3)
+  e1m1_complete is now true.
+  The heavy exit switch slams down! E1M1: Hangar Complete — Entering E1M2: Nuclear Plant (coming soon).
+> tallies
+  E1M1: Hangar — Kills: 0/29 (0%) | Items: 1 | Secrets: 1/3 (33%) | Barrels Detonated: 0 | Armor Tier: green (33%)
+> status
+  Marine (health 44/200, armor 100/200, bullets 49/200, shells 0/50, 0 xp) | uac credits 0 | carrying Armored Fists

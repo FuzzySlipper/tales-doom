@@ -35,9 +35,9 @@ Every shipped original asset family under `modules/doom-art/` records its author
 | Asset Family | Runtime Path | Source Workspace | Generation Method / Provenance | Status |
 | --- | --- | --- | --- | --- |
 | Style Profile | — | `modules/doom-art/source/style.json` | Phobos Industrial VGA 256-color palette & prompt spec | Authored |
-| Wall & Flat Textures | `modules/doom-art/textures/` | `modules/doom-art/source/textures/` | Original VGA pixel-art textures via ComfyUI / VGA LoRA + nearest-neighbor tiling | Planned |
-| Enemy, Barrel & Pickup Sprites | `modules/doom-art/sprites/` | `modules/doom-art/source/sprites/` | Original 8-angle directional sprites via Asset Studio sprite pipeline | Planned |
+| Wall & Flat Textures | `modules/doom-art/textures/` | `modules/doom-art/source/textures/` | 19 original procedural 64×64 VGA starter textures (M1); M2 upgrades via ComfyUI / VGA LoRA | Starter Shipped |
+| Enemy, Barrel & Pickup Sprites | `modules/doom-art/sprites/` | `modules/doom-art/source/sprites/` | 9 original procedural VGA starter sheets/icons (M1); M2 upgrades to 8-angle animated sheets | Starter Shipped |
 | First-Person Weapon Viewmodels | `modules/doom-art/viewmodels/` | `modules/doom-art/source/viewmodels/` | Original fist/pistol/shotgun VGA viewmodel frames + muzzle flashes | Planned |
-| Phobos Sky Panorama | `modules/doom-art/skies/` | `modules/doom-art/source/skies/` | Original overcast mountain skyline equirectangular panorama | Planned |
-| HUD Marine Portraits | `modules/doom-art/portraits/` | `modules/doom-art/source/portraits/` | Original damage-reactive Marine HUD face states via `studio portrait` | Planned |
+| Phobos Sky Panorama | `modules/doom-art/skies/` | `modules/doom-art/source/skies/` | Original procedural 512×256 seamless Phobos mountain sky (M1); M2 upgrades via VGA LoRA | Starter Shipped |
+| HUD Marine Portraits | `modules/doom-art/portraits/` | `modules/doom-art/source/portraits/` | Original procedural VGA Marine starter portrait (M1); M2 upgrades via `studio portrait` | Starter Shipped |
 | SFX & Synth Metal Music | `modules/doom-art/audio/` | `modules/doom-art/source/audio/` | Original retro weapon/door/lift/explosion/pain SFX & E1M1-inspired rock track | Planned |

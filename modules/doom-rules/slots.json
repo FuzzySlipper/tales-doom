@@ -1,0 +1,4 @@
+[
+  { "type": "slot", "id": "weapon", "name": "Active Weapon", "kinds": ["weapon"] },
+  { "type": "slot", "id": "armor", "name": "Body Armor", "kinds": ["armor"] }
+]

@@ -1,0 +1,10 @@
+[
+  { "type": "figure", "id": "zombieman_fig", "body": "doom-rules:zombieman_body", "sprite": "doom-art:sprite_zombieman" },
+  { "type": "figure", "id": "shotgun_guy_fig", "body": "doom-rules:shotgun_guy_body", "sprite": "doom-art:sprite_shotgun_guy" },
+  { "type": "figure", "id": "imp_fig", "body": "doom-rules:imp_body", "sprite": "doom-art:sprite_imp" },
+  { "type": "figure", "id": "barrel_fig", "body": "doom-rules:barrel_body", "sprite": "doom-art:sprite_barrel" },
+  { "type": "figure", "id": "hp_track_fig", "track": "doom-rules:hp", "icon": "doom-art:icon_health" },
+  { "type": "figure", "id": "armor_track_fig", "track": "doom-rules:armor", "icon": "doom-art:icon_armor_green" },
+  { "type": "figure", "id": "bullets_track_fig", "track": "doom-rules:ammo_bullets", "icon": "doom-art:icon_ammo" },
+  { "type": "figure", "id": "shells_track_fig", "track": "doom-rules:ammo_shells", "icon": "doom-art:icon_ammo" }
+]

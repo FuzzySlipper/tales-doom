@@ -1,0 +1,38 @@
+[
+  {
+    "type": "condition",
+    "id": "armor_green",
+    "name": "Security Armor (33%)",
+    "description": "Standard green composite vest reducing incoming damage (full track-backed 33% armor split arrives with rusty-tales #11702).",
+    "modifiers": [
+      { "damage_type": "all", "multiplier": "0.67" }
+    ]
+  },
+  {
+    "type": "condition",
+    "id": "armor_blue",
+    "name": "Combat MegaArmor (50%)",
+    "description": "Heavy blue tactical vest reducing incoming damage (full track-backed 50% armor split arrives with rusty-tales #11702).",
+    "modifiers": [
+      { "damage_type": "all", "multiplier": "0.5" }
+    ]
+  },
+  {
+    "type": "condition",
+    "id": "pained",
+    "name": "Staggered",
+    "description": "Briefly flinching from impact.",
+    "modifiers": [
+      { "stat": "reflex", "value": "-2" }
+    ]
+  },
+  {
+    "type": "condition",
+    "id": "nukage_exposed",
+    "name": "Nukage Exposure",
+    "description": "Standing in corrosive radioactive coolant.",
+    "modifiers": [
+      { "damage_type": "nukage", "multiplier": "1.0" }
+    ]
+  }
+]

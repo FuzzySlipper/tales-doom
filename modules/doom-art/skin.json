@@ -1,0 +1,19 @@
+{
+  "type": "skin",
+  "id": "uac_steel",
+  "name": "Phobos UAC Steel",
+  "colors": {
+    "background": "#16181ced",
+    "text": "#e4e7ec",
+    "muted": "#9aa3ad",
+    "accent": "#d93b32",
+    "border": "#4a525c",
+    "inset": "#0c0e11c0",
+    "button": "#2a3038f0",
+    "button_text": "#f0f3f7"
+  },
+  "layout": {
+    "log_share": 0.34,
+    "text_scale": 1.0
+  }
+}

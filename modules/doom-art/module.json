@@ -1,0 +1,9 @@
+{
+  "format": 1,
+  "id": "doom-art",
+  "kind": "assets",
+  "version": "0.1.0",
+  "title": "Tales Doom — Original 1993 VGA Art & Audio",
+  "requires": [],
+  "provenance": "100% original 1993 VGA pixel-art & audio cover inspired by classic Doom E1M1 (id Software). Zero original id Software textures, sprites, sounds, or WAD bytes are shipped. See PROVENANCE.md."
+}

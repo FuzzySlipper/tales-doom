@@ -4,7 +4,11 @@
     "../rusty-tales/modules"
   ],
   "authoring": {
-    "modules": [],
+    "modules": [
+      "modules/doom-rules",
+      "modules/doom-art",
+      "modules/doom-e1m1"
+    ],
     "staging": ".tales/staged",
     "exports": "exports"
   }

@@ -1,0 +1,236 @@
+[
+  {
+    "type": "asset",
+    "id": "tex_tech_tan",
+    "media": "image",
+    "file": "textures/tex_tech_tan.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "tex_steel_wall",
+    "media": "image",
+    "file": "textures/tex_steel_wall.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "tex_brown_wall",
+    "media": "image",
+    "file": "textures/tex_brown_wall.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "tex_green_tech",
+    "media": "image",
+    "file": "textures/tex_green_tech.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "tex_comp_bank",
+    "media": "image",
+    "file": "textures/tex_comp_bank.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "tex_door_blast",
+    "media": "image",
+    "file": "textures/tex_door_blast.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "tex_door_exit",
+    "media": "image",
+    "file": "textures/tex_door_exit.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "tex_door_track",
+    "media": "image",
+    "file": "textures/tex_door_track.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "tex_exit_sign",
+    "media": "image",
+    "file": "textures/tex_exit_sign.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "tex_light_strip",
+    "media": "image",
+    "file": "textures/tex_light_strip.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "tex_switch_wall",
+    "media": "image",
+    "file": "textures/tex_switch_wall.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "tex_step_trim",
+    "media": "image",
+    "file": "textures/tex_step_trim.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "tex_support_strut",
+    "media": "image",
+    "file": "textures/tex_support_strut.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "tex_floor_steel",
+    "media": "image",
+    "file": "textures/tex_floor_steel.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "tex_floor_cobalt",
+    "media": "image",
+    "file": "textures/tex_floor_cobalt.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "tex_floor_slate",
+    "media": "image",
+    "file": "textures/tex_floor_slate.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "tex_ceil_dark",
+    "media": "image",
+    "file": "textures/tex_ceil_dark.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "tex_ceil_light",
+    "media": "image",
+    "file": "textures/tex_ceil_light.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "tex_nukage_slime",
+    "media": "image",
+    "file": "textures/tex_nukage_slime.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "phobos_sky",
+    "media": "image",
+    "file": "skies/phobos_sky.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "sprite_zombieman",
+    "media": "sheet",
+    "file": "sprites/sprite_zombieman.png",
+    "sampling": "nearest",
+    "frame_size": [
+      64,
+      64
+    ],
+    "faces": "right",
+    "height": 1.75
+  },
+  {
+    "type": "asset",
+    "id": "sprite_shotgun_guy",
+    "media": "sheet",
+    "file": "sprites/sprite_shotgun_guy.png",
+    "sampling": "nearest",
+    "frame_size": [
+      64,
+      64
+    ],
+    "faces": "right",
+    "height": 1.75
+  },
+  {
+    "type": "asset",
+    "id": "sprite_imp",
+    "media": "sheet",
+    "file": "sprites/sprite_imp.png",
+    "sampling": "nearest",
+    "frame_size": [
+      64,
+      64
+    ],
+    "faces": "right",
+    "height": 1.75
+  },
+  {
+    "type": "asset",
+    "id": "sprite_barrel",
+    "media": "sheet",
+    "file": "sprites/sprite_barrel.png",
+    "sampling": "nearest",
+    "frame_size": [
+      64,
+      64
+    ],
+    "faces": "right",
+    "height": 1.35
+  },
+  {
+    "type": "asset",
+    "id": "portrait_marine",
+    "media": "image",
+    "file": "portraits/portrait_marine.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "icon_health",
+    "media": "image",
+    "file": "sprites/icon_health.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "icon_armor_green",
+    "media": "image",
+    "file": "sprites/icon_armor_green.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "icon_armor_blue",
+    "media": "image",
+    "file": "sprites/icon_armor_blue.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "icon_ammo",
+    "media": "image",
+    "file": "sprites/icon_ammo.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "icon_weapon",
+    "media": "image",
+    "file": "sprites/icon_weapon.png",
+    "sampling": "nearest"
+  }
+]

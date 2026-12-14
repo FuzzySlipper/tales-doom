@@ -1,0 +1,7 @@
+[
+  { "type": "skill", "id": "unarmed", "name": "Unarmed Combat", "category": "weapon", "max_level": 10, "description": "Close-quarters brawling with armored gauntlets and melee weapons." },
+  { "type": "skill", "id": "sidearms", "name": "Sidearms", "category": "weapon", "max_level": 10, "description": "Standard-issue UAC pistols and rapid ballistic weapons." },
+  { "type": "skill", "id": "scatterguns", "name": "Scatterguns", "category": "weapon", "max_level": 10, "description": "Pump-action shotguns and tight-choke buckshot discipline." },
+  { "type": "skill", "id": "demolitions", "name": "Demolitions", "category": "utility", "max_level": 10, "description": "Handling volatile drums, blast radius estimation, and ordnance." },
+  { "type": "skill", "id": "fieldcraft", "name": "Field Craft", "category": "utility", "max_level": 10, "description": "Spotting hidden service panels, secret alcoves, and navigating toxic spills." }
+]

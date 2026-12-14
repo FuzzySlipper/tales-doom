@@ -1,0 +1,26 @@
+[
+  {
+    "type": "panel",
+    "id": "doom_hud",
+    "title": "UAC Tactical HUD",
+    "source": "scripts",
+    "placement": "hud",
+    "dock": "beside_log",
+    "body": [
+      { "kind": "text", "style": "mono", "text": "{status_line}" },
+      {
+        "kind": "actions",
+        "actions": [
+          { "label": "Fire Pistol", "command": "act fire_pistol" },
+          { "label": "Fire Shotgun", "command": "act fire_shotgun" },
+          { "label": "Punch", "command": "act punch" },
+          { "label": "Use / Open", "command": "use" },
+          { "label": "Targets", "command": "targets" },
+          { "label": "Automap", "command": "map" },
+          { "label": "RT / Turn Toggle", "command": "pacing toggle", "key": "Enter" },
+          { "label": "E1M1 Tallies", "command": "tallies" }
+        ]
+      }
+    ]
+  }
+]

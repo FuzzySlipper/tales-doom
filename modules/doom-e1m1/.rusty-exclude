@@ -1,0 +1,5 @@
+source/**
+scripts/out/*.d.ts
+scripts/out/tsconfig.json
+scripts/out/checked
+**/Thumbs.db

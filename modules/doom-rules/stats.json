@@ -1,0 +1,23 @@
+[
+  { "type": "attribute", "id": "grit", "name": "Grit", "min": 1, "max": 30, "default": 10 },
+  { "type": "attribute", "id": "reflex", "name": "Reflex", "min": 1, "max": 30, "default": 10 },
+  { "type": "attribute", "id": "tech", "name": "Tech", "min": 1, "max": 30, "default": 10 },
+  { "type": "attribute", "id": "nerve", "name": "Nerve", "min": 1, "max": 30, "default": 10 },
+
+  { "type": "derived", "id": "grit_mod", "name": "Grit Modifier", "value": "floor((self.grit - 10) / 2)" },
+  { "type": "derived", "id": "reflex_mod", "name": "Reflex Modifier", "value": "floor((self.reflex - 10) / 2)" },
+  { "type": "derived", "id": "tech_mod", "name": "Tech Modifier", "value": "floor((self.tech - 10) / 2)" },
+  { "type": "derived", "id": "nerve_mod", "name": "Nerve Modifier", "value": "floor((self.nerve - 10) / 2)" },
+
+  { "type": "derived", "id": "evasion", "name": "Evasion", "value": "10 + self.reflex_mod", "show_on_sheet": true },
+  { "type": "derived", "id": "marksmanship", "name": "Marksmanship", "value": "self.reflex_mod + max(skill_level('sidearms'), skill_level('scatterguns'))", "show_on_sheet": true },
+  { "type": "derived", "id": "brawl_bonus", "name": "Melee Bonus", "value": "self.grit_mod + skill_level('unarmed')", "show_on_sheet": true },
+  { "type": "derived", "id": "perception", "name": "Field Perception", "value": "self.nerve_mod + skill_level('fieldcraft')", "show_on_sheet": true },
+
+  { "type": "track", "id": "hp", "name": "Health", "min": "0", "from_levels": true },
+  { "type": "track", "id": "armor", "name": "Armor", "min": "0", "max": "200" },
+  { "type": "track", "id": "ammo_bullets", "name": "Bullets", "min": "0", "max": "200" },
+  { "type": "track", "id": "ammo_shells", "name": "Shells", "min": "0", "max": "50" },
+
+  { "type": "currency", "id": "credits", "name": "UAC Credits" }
+]

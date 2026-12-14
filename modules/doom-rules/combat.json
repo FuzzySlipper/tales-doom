@@ -1,0 +1,90 @@
+[
+  {
+    "type": "check",
+    "id": "attack_melee",
+    "name": "Melee Strike Check",
+    "roll": "1d20",
+    "bonus": "self.brawl_bonus + 4",
+    "target": "target.evasion",
+    "succeeds": "at-least"
+  },
+  {
+    "type": "check",
+    "id": "attack_ranged",
+    "name": "Marksmanship Check",
+    "roll": "1d20",
+    "bonus": "self.marksmanship + 6",
+    "target": "target.evasion",
+    "succeeds": "at-least"
+  },
+  {
+    "type": "check",
+    "id": "pain_save",
+    "name": "Pain Composure Check",
+    "roll": "1d20",
+    "bonus": "self.grit_mod",
+    "target": "12",
+    "succeeds": "at-least"
+  },
+  {
+    "type": "check",
+    "id": "secret_search",
+    "name": "Secret Alcove Search",
+    "roll": "1d20",
+    "bonus": "self.perception",
+    "target": "8",
+    "succeeds": "at-least"
+  },
+  {
+    "type": "action",
+    "id": "melee_punch",
+    "name": "Armored Punch",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "parameters": ["damage"],
+    "check": "attack_melee",
+    "outcomes": {
+      "success": [ { "op": "damage", "track": "hp", "amount": "use.damage", "damage_type": "bludgeoning" } ]
+    }
+  },
+  {
+    "type": "action",
+    "id": "ballistic_shot",
+    "name": "Ballistic Shot",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "parameters": ["damage"],
+    "check": "attack_ranged",
+    "outcomes": {
+      "success": [ { "op": "damage", "track": "hp", "amount": "use.damage", "damage_type": "ballistic" } ]
+    }
+  },
+  {
+    "type": "action",
+    "id": "imp_flame",
+    "name": "Hellfire Bolt",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "parameters": ["damage"],
+    "check": "attack_ranged",
+    "outcomes": {
+      "success": [ { "op": "damage", "track": "hp", "amount": "use.damage", "damage_type": "fire" } ]
+    }
+  },
+  {
+    "type": "combat",
+    "id": "doom_combat",
+    "name": "Phobos Tactical Combat",
+    "round_seconds": 6,
+    "track": "hp",
+    "defeated": "self.hp <= 0",
+    "initiative": "1d20 + self.reflex_mod",
+    "initiative_by": "creature",
+    "initiative_order": "highest-first",
+    "initiative_each": "combat",
+    "budget": [
+      { "id": "action", "per_turn": 1 }
+    ],
+    "field": { "width": 12, "height": 12 }
+  }
+]

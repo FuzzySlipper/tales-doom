@@ -1,0 +1,39 @@
+pose
+tallies
+move forward 1.5
+turn 25
+pitch -5
+jump
+wait 400ms
+goto 17.5 37
+use pickup_34_2018
+goto 57 36
+goto 66 19
+goto 70.5 14
+use use_door_sec4
+wait 1s
+goto 76 14
+goto 82 19
+goto 106 19.5
+goto 114.5 25
+goto 114.5 29
+goto 118.5 38
+goto 116 48
+goto 116.5 56
+use use_door_sec68
+wait 1s
+goto 115.5 56
+goto 118 59.5
+use use_door_sec76
+wait 1s
+goto 118 66
+goto 118 79.5
+use use_door_sec81
+wait 1s
+goto 118 83
+act fire_pistol
+wait 500ms
+goto 116.5 84.5
+use exit_switch
+tallies
+status

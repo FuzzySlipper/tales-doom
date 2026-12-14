@@ -1,0 +1,135 @@
+[
+  {
+    "type": "item",
+    "id": "weapon_fist",
+    "name": "Armored Fists",
+    "kind": "weapon",
+    "tags": ["fist", "melee"],
+    "cost": 0,
+    "currency": "credits",
+    "weight": 0,
+    "parameters": {
+      "damage": "1d10 * 2"
+    }
+  },
+  {
+    "type": "item",
+    "id": "weapon_pistol",
+    "name": "UAC 9mm Pistol",
+    "kind": "weapon",
+    "tags": ["pistol", "ranged", "ballistic"],
+    "cost": 50,
+    "currency": "credits",
+    "weight": 2,
+    "parameters": {
+      "damage": "1d3 * 5"
+    }
+  },
+  {
+    "type": "item",
+    "id": "weapon_shotgun",
+    "name": "Pump Scattergun",
+    "kind": "weapon",
+    "tags": ["shotgun", "ranged", "ballistic"],
+    "cost": 150,
+    "currency": "credits",
+    "weight": 6,
+    "parameters": {
+      "damage": "7d3 * 5"
+    }
+  },
+  {
+    "type": "item",
+    "id": "green_armor",
+    "name": "Security Armor (Green)",
+    "kind": "armor",
+    "tags": ["armor", "green_armor"],
+    "cost": 100,
+    "currency": "credits",
+    "weight": 8,
+    "modifiers": [
+      { "damage_type": "all", "multiplier": "0.67" }
+    ]
+  },
+  {
+    "type": "item",
+    "id": "blue_armor",
+    "name": "Combat MegaArmor (Blue)",
+    "kind": "armor",
+    "tags": ["armor", "blue_armor"],
+    "cost": 250,
+    "currency": "credits",
+    "weight": 12,
+    "modifiers": [
+      { "damage_type": "all", "multiplier": "0.5" }
+    ]
+  },
+  {
+    "type": "item",
+    "id": "ammo_clip",
+    "name": "9mm Bullet Clip",
+    "kind": "consumable",
+    "tags": ["ammo", "bullets"],
+    "cost": 10,
+    "currency": "credits",
+    "weight": 1,
+    "charges": 1,
+    "use": {
+      "operations": [
+        { "op": "heal", "track": "ammo_bullets", "amount": "10" }
+      ],
+      "text": "Loaded +10 9mm rounds."
+    }
+  },
+  {
+    "type": "item",
+    "id": "ammo_shells_pack",
+    "name": "Shotgun Shells",
+    "kind": "consumable",
+    "tags": ["ammo", "shells"],
+    "cost": 15,
+    "currency": "credits",
+    "weight": 1,
+    "charges": 1,
+    "use": {
+      "operations": [
+        { "op": "heal", "track": "ammo_shells", "amount": "4" }
+      ],
+      "text": "Loaded +4 shotgun shells."
+    }
+  },
+  {
+    "type": "item",
+    "id": "stimpack",
+    "name": "Stimpack",
+    "kind": "consumable",
+    "tags": ["medical"],
+    "cost": 25,
+    "currency": "credits",
+    "weight": 1,
+    "charges": 1,
+    "use": {
+      "operations": [
+        { "op": "heal", "track": "hp", "amount": "10" }
+      ],
+      "text": "Injected a Stimpack (+10 HP)."
+    }
+  },
+  {
+    "type": "item",
+    "id": "medikit",
+    "name": "Medikit",
+    "kind": "consumable",
+    "tags": ["medical"],
+    "cost": 60,
+    "currency": "credits",
+    "weight": 2,
+    "charges": 1,
+    "use": {
+      "operations": [
+        { "op": "heal", "track": "hp", "amount": "25" }
+      ],
+      "text": "Applied a Medikit (+25 HP)."
+    }
+  }
+]

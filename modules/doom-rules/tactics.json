@@ -1,0 +1,296 @@
+[
+  {
+    "type": "timed_action",
+    "id": "punch",
+    "name": "Punch",
+    "uses": "fist",
+    "windup_ms": "120",
+    "commit_ms": "0",
+    "effect_ms": "60",
+    "recovery_ms": "450",
+    "target": {
+      "shape": "cone",
+      "range": 2.6,
+      "cone_angle": 45,
+      "elevation_tolerance": 55,
+      "hits": "any"
+    },
+    "hit": [
+      { "op": "damage", "track": "hp", "amount": "1d10 * 2", "damage_type": "bludgeoning" }
+    ]
+  },
+  {
+    "type": "timed_action",
+    "id": "fire_pistol",
+    "name": "Fire Pistol",
+    "uses": "pistol",
+    "requires": "self.ammo_bullets >= 1",
+    "unready": "out of 9mm bullets",
+    "windup_ms": "80",
+    "commit_ms": "0",
+    "effect_ms": "40",
+    "recovery_ms": "280",
+    "noise": "22",
+    "commit": [
+      { "op": "damage", "track": "ammo_bullets", "amount": "1" }
+    ],
+    "target": {
+      "shape": "cone",
+      "range": 64.0,
+      "cone_angle": 24,
+      "elevation_tolerance": 55,
+      "hits": "any"
+    },
+    "hit": [
+      { "op": "damage", "track": "hp", "amount": "1d3 * 5", "damage_type": "ballistic" }
+    ]
+  },
+  {
+    "type": "timed_action",
+    "id": "fire_shotgun",
+    "name": "Fire Shotgun",
+    "uses": "shotgun",
+    "requires": "self.ammo_shells >= 1",
+    "unready": "out of shotgun shells",
+    "windup_ms": "100",
+    "commit_ms": "0",
+    "effect_ms": "60",
+    "recovery_ms": "890",
+    "noise": "28",
+    "commit": [
+      { "op": "damage", "track": "ammo_shells", "amount": "1" }
+    ],
+    "target": {
+      "shape": "cone",
+      "range": 48.0,
+      "cone_angle": 28,
+      "elevation_tolerance": 55,
+      "hits": "any"
+    },
+    "hit": [
+      { "op": "damage", "track": "hp", "amount": "5d3 * 3", "damage_type": "ballistic" }
+    ]
+  },
+  {
+    "type": "timed_action",
+    "id": "trooper_shot",
+    "name": "Rifle Burst",
+    "windup_ms": "320",
+    "commit_ms": "0",
+    "effect_ms": "50",
+    "recovery_ms": "750",
+    "noise": "18",
+    "target": {
+      "shape": "cone",
+      "range": 38.0,
+      "cone_angle": 40,
+      "elevation_tolerance": 55,
+      "hits": "foes"
+    },
+    "hit": [
+      { "op": "damage", "track": "hp", "amount": "1d3 * 3", "damage_type": "ballistic" }
+    ]
+  },
+  {
+    "type": "timed_action",
+    "id": "breacher_blast",
+    "name": "Scattergun Blast",
+    "windup_ms": "380",
+    "commit_ms": "0",
+    "effect_ms": "60",
+    "recovery_ms": "920",
+    "noise": "22",
+    "target": {
+      "shape": "cone",
+      "range": 32.0,
+      "cone_angle": 45,
+      "elevation_tolerance": 55,
+      "hits": "foes"
+    },
+    "hit": [
+      { "op": "damage", "track": "hp", "amount": "2d3 * 3", "damage_type": "ballistic" }
+    ]
+  },
+  {
+    "type": "timed_action",
+    "id": "imp_claw",
+    "name": "Demon Claw",
+    "windup_ms": "240",
+    "commit_ms": "0",
+    "effect_ms": "60",
+    "recovery_ms": "580",
+    "target": {
+      "shape": "cone",
+      "range": 2.8,
+      "cone_angle": 60,
+      "elevation_tolerance": 55,
+      "hits": "foes"
+    },
+    "hit": [
+      { "op": "damage", "track": "hp", "amount": "1d8 * 2", "damage_type": "bludgeoning" }
+    ]
+  },
+  {
+    "type": "timed_action",
+    "id": "imp_fireball",
+    "name": "Hellfire Bolt",
+    "windup_ms": "340",
+    "commit_ms": "0",
+    "effect_ms": "60",
+    "recovery_ms": "780",
+    "target": {
+      "shape": "cone",
+      "range": 42.0,
+      "cone_angle": 50,
+      "elevation_tolerance": 55,
+      "units_per_sec": 11.0,
+      "hits": "foes"
+    },
+    "hit": [
+      { "op": "damage", "track": "hp", "amount": "1d8 * 3", "damage_type": "fire" }
+    ]
+  },
+  {
+    "type": "body",
+    "id": "marine_body",
+    "name": "UAC Marine",
+    "faction": "marine",
+    "step_ms": 150,
+    "move_speed": 8.5,
+    "radius": 0.42,
+    "height": 1.75,
+    "actions": ["punch", "fire_pistol", "fire_shotgun"]
+  },
+  {
+    "type": "body",
+    "id": "zombieman_body",
+    "name": "Former Trooper",
+    "faction": "demons",
+    "step_ms": 380,
+    "move_speed": 3.4,
+    "radius": 0.5,
+    "height": 1.75,
+    "aggro_radius": 10.0,
+    "actions": ["trooper_shot"]
+  },
+  {
+    "type": "body",
+    "id": "shotgun_guy_body",
+    "name": "Former Breacher",
+    "faction": "demons",
+    "step_ms": 380,
+    "move_speed": 3.4,
+    "radius": 0.5,
+    "height": 1.75,
+    "aggro_radius": 10.0,
+    "actions": ["breacher_blast"]
+  },
+  {
+    "type": "body",
+    "id": "imp_body",
+    "name": "Hellion Imp",
+    "faction": "demons",
+    "step_ms": 340,
+    "move_speed": 3.8,
+    "radius": 0.5,
+    "height": 1.75,
+    "aggro_radius": 12.0,
+    "actions": ["imp_claw", "imp_fireball"]
+  },
+  {
+    "type": "body",
+    "id": "barrel_body",
+    "name": "Hazard Drum",
+    "faction": "hazards",
+    "step_ms": 1000,
+    "move_speed": 0.1,
+    "radius": 0.35,
+    "height": 1.35,
+    "blocks": ["shots"],
+    "actions": []
+  },
+  {
+    "type": "tactical_behavior",
+    "id": "trooper_ai",
+    "name": "Former Trooper AI",
+    "think_ms": 320,
+    "sight": 28,
+    "hearing": 18,
+    "start": "idle",
+    "states": {
+      "idle": {
+        "do": "alert",
+        "to": [
+          { "state": "engage", "when": "behavior.foes_seen > 0 or behavior.heard > 0", "score": "10" }
+        ]
+      },
+      "engage": {
+        "do": "hold_range",
+        "min": 5,
+        "max": 18,
+        "act": "trooper_shot",
+        "to": [
+          { "state": "idle", "when": "behavior.foes_seen == 0 and behavior.since_seen_ms > 8000", "score": "4" }
+        ]
+      }
+    }
+  },
+  {
+    "type": "tactical_behavior",
+    "id": "breacher_ai",
+    "name": "Former Breacher AI",
+    "think_ms": 320,
+    "sight": 28,
+    "hearing": 18,
+    "start": "idle",
+    "states": {
+      "idle": {
+        "do": "alert",
+        "to": [
+          { "state": "engage", "when": "behavior.foes_seen > 0 or behavior.heard > 0", "score": "10" }
+        ]
+      },
+      "engage": {
+        "do": "hold_range",
+        "min": 4,
+        "max": 14,
+        "act": "breacher_blast",
+        "to": [
+          { "state": "idle", "when": "behavior.foes_seen == 0 and behavior.since_seen_ms > 8000", "score": "4" }
+        ]
+      }
+    }
+  },
+  {
+    "type": "tactical_behavior",
+    "id": "imp_ai",
+    "name": "Hellion Imp AI",
+    "think_ms": 300,
+    "sight": 30,
+    "hearing": 20,
+    "start": "idle",
+    "states": {
+      "idle": {
+        "do": "alert",
+        "to": [
+          { "state": "fireball", "when": "behavior.foes_seen > 0 or behavior.heard > 0", "score": "10" }
+        ]
+      },
+      "fireball": {
+        "do": "chase",
+        "act": "imp_fireball",
+        "to": [
+          { "state": "claw", "when": "behavior.foes_seen > 0 and behavior.distance <= 3", "score": "15" },
+          { "state": "idle", "when": "behavior.foes_seen == 0 and behavior.since_seen_ms > 9000", "score": "4" }
+        ]
+      },
+      "claw": {
+        "do": "chase",
+        "act": "imp_claw",
+        "to": [
+          { "state": "fireball", "when": "behavior.distance > 3", "score": "12" }
+        ]
+      }
+    }
+  }
+]

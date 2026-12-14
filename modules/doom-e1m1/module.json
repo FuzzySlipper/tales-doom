@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "id": "doom-e1m1",
+  "kind": "campaign",
+  "version": "0.1.0",
+  "title": "Tales Doom — E1M1: Hangar",
+  "requires": [
+    { "id": "doom-rules", "version": "^0.1.0" },
+    { "id": "doom-art", "version": "^0.1.0" }
+  ],
+  "provenance": "Respectful cover of classic Doom E1M1: Hangar (id Software, 1993) over Rusty Tales continuous 3D place_mesh and full RPG Core rules. See PROVENANCE.md."
+}

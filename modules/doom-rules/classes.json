@@ -1,0 +1,67 @@
+[
+  {
+    "type": "table",
+    "id": "marine_point_buy_cost",
+    "name": "Marine Enlistment Point Cost",
+    "keys": [ { "name": "score", "type": "number" } ],
+    "value": "number",
+    "rows": [
+      [8, 0], [9, 1], [10, 2], [11, 3], [12, 4], [13, 5], [14, 6], [15, 7], [16, 8], [17, 9], [18, 10]
+    ]
+  },
+  {
+    "type": "class",
+    "id": "marine",
+    "name": "UAC Marine",
+    "prime_requisites": ["grit", "reflex"],
+    "starting_skills": ["unarmed", "sidearms", "scatterguns", "fieldcraft"],
+    "levels": [
+      { "hp": "100" },
+      { "hp": "10" },
+      { "hp": "10" },
+      { "hp": "10" },
+      { "hp": "10" }
+    ],
+    "actions": [
+      { "action": "ballistic_shot", "from_item": "weapon" },
+      { "action": "melee_punch", "name": "Armored Punch", "damage": "1d10 * 2" }
+    ],
+    "skill_caps": {
+      "unarmed": { "max_tier": "grandmaster" },
+      "sidearms": { "max_tier": "grandmaster" },
+      "scatterguns": { "max_tier": "grandmaster" },
+      "demolitions": { "max_tier": "master" },
+      "fieldcraft": { "max_tier": "master" }
+    }
+  },
+  {
+    "type": "character-creation",
+    "id": "marine_enlistment",
+    "name": "UAC Marine Enlistment",
+    "default": true,
+    "attributes": ["grit", "reflex", "tech", "nerve"],
+    "method": "point-buy",
+    "base": 8,
+    "budget": 14,
+    "costs": "marine_point_buy_cost"
+  },
+  {
+    "type": "advancement",
+    "id": "marine_advancement",
+    "name": "Combat Field Promotion",
+    "kind": "experience",
+    "experience": "character",
+    "levels": [0, 500, 1500, 3500, 7000],
+    "skills": {
+      "points_per_level": "2",
+      "raise_cost": "skill.level + 1",
+      "tiers": [
+        { "id": "normal", "name": "Basic", "rank": 1, "min_level": 1 },
+        { "id": "expert", "name": "Expert", "rank": 2, "min_level": 3 },
+        { "id": "master", "name": "Master", "rank": 3, "min_level": 5 },
+        { "id": "grandmaster", "name": "Grandmaster", "rank": 4, "min_level": 8 }
+      ]
+    },
+    "experience_to": "survivors"
+  }
+]
