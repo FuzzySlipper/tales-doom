@@ -227,7 +227,15 @@
     "id": "portrait_marine",
     "media": "image",
     "file": "portraits/portrait_marine.png",
-    "sampling": "nearest"
+    "sampling": "nearest",
+    "tags": ["portrait"],
+    "portrait_states": {
+      "hurt": "portrait_marine_bruised",
+      "critical": "portrait_marine_critical",
+      "dead": "portrait_marine_critical",
+      "pained": "portrait_marine_bloodied",
+      "acting": "portrait_marine_grin"
+    }
   },
   {
     "type": "asset",

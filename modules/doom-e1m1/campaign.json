@@ -11,6 +11,9 @@
   "starting_party": ["marine_solo"],
   "intro": "intro_hangar",
   "skin": "doom-art:uac_steel",
+  "hud": [
+    { "id": "hud_kills", "label": "KILLS", "value": "campaign.var.kills", "slot": "top" }
+  ],
   "codex": [
     {
       "id": "mission_hangar",

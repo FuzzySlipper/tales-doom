@@ -32,7 +32,7 @@
     "id": "enemy_ranged",
     "name": "Hostile Fire Check",
     "roll": "1d20",
-    "bonus": "self.reflex_mod + 3",
+    "bonus": "self.reflex_mod + 5",
     "target": "target.evasion",
     "succeeds": "at-least",
     "tiers": [

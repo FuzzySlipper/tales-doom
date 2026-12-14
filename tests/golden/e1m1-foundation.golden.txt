@@ -115,7 +115,7 @@ seed 1
   Former Trooper's Rifle Burst: commit (1720-1720 ms).
   Former Trooper's Rifle Burst: effect (1720-1770 ms).
   Former Trooper strikes Marine of UAC Marine at [116, 56] at 1720 ms.
-  Former Trooper rolls Hostile Fire Check (member 0): 2 + 3 + 0 = 5, needs 11: miss.  [1d20: 2 = 2]
+  Former Trooper rolls Hostile Fire Check (member 0): 2 + 5 + 0 = 7, needs 11: miss.  [1d20: 2 = 2]
   Former Trooper's Rifle Burst: commit (1720-1720 ms).
   Former Trooper's Rifle Burst: effect (1720-1770 ms).
   Former Trooper's Rifle Burst strikes the wall.
@@ -124,9 +124,8 @@ seed 1
   Former Breacher's Scattergun Blast: commit (1780-1780 ms).
   Former Breacher's Scattergun Blast: effect (1780-1840 ms).
   Former Breacher strikes Marine of UAC Marine at [116, 56] at 1780 ms.
-  Former Breacher rolls Hostile Fire Check (member 0): 14 + 3 + 0 = 17, needs 11: hit.  [1d20: 14 = 14]
-  Marine loses 2 armor (ballistic, 100 left).
-  Marine loses 7 health (ballistic, 93 left).  [1d3: 3 = 3]
+  Former Breacher rolls Hostile Fire Check (member 0): 14 + 5 + 0 = 19, needs 11: hit.  [1d20: 14 = 14]
+  Marine loses 3 health (ballistic, 97 left).  [1d3: 1 = 1]
   Former Breacher's Scattergun Blast: recovery (1840-2760 ms).
 > goto 115.5 56
   doom-e1m1: secret_1 is now true.
@@ -159,15 +158,17 @@ seed 1
   Former Trooper's Rifle Burst: commit (3120-3120 ms).
   Former Trooper's Rifle Burst: effect (3120-3170 ms).
   Former Trooper strikes Marine of UAC Marine at [118, 59] at 3120 ms.
-  Former Trooper rolls Hostile Fire Check (member 0): 8 + 3 + 0 = 11, needs 11: hit.  [1d20: 8 = 8]
-  Marine loses 2 armor (ballistic, 98 left).
-  Marine loses 7 health (ballistic, 86 left).  [1d3: 3 = 3]
+  Former Trooper rolls Hostile Fire Check (member 0): 8 + 5 + 0 = 13, needs 11: hit.  [1d20: 8 = 8]
+  Marine loses 2 armor (ballistic, 100 left).
+  Marine loses 7 health (ballistic, 90 left).  [1d3: 3 = 3]
   Former Breacher's Scattergun Blast: windup (3150-3530 ms).
   Former Breacher's Scattergun Blast aims at UAC Marine.
   Former Trooper's Rifle Burst: recovery (3170-3920 ms).
   Former Breacher's Scattergun Blast: commit (3180-3180 ms).
   Former Breacher's Scattergun Blast: effect (3180-3240 ms).
-  Former Breacher's Scattergun Blast strikes the wall.
+  Former Breacher strikes Marine of UAC Marine at [118, 59] at 3180 ms.
+  Former Breacher rolls Hostile Fire Check (member 0): 7 + 5 + 0 = 12, needs 11: hit.  [1d20: 7 = 7]
+  Marine loses 3 health (ballistic, 87 left).  [1d3: 1 = 1]
   Former Breacher's Scattergun Blast: recovery (3240-4160 ms).
   Hellion Imp's Hellfire Bolt: commit (3340-3340 ms).
   Hellion Imp's Hellfire Bolt: effect (3340-3400 ms).
@@ -194,7 +195,9 @@ seed 1
   Former Trooper's Rifle Burst aims at UAC Marine.
   Former Breacher's Scattergun Blast: commit (3530-3530 ms).
   Former Breacher's Scattergun Blast: effect (3530-3590 ms).
-  Former Breacher's Scattergun Blast strikes the wall.
+  Former Breacher strikes Marine of UAC Marine at [118, 79] at 3530 ms.
+  Former Breacher rolls Hostile Fire Check (member 0): 7 + 5 + 0 = 12, needs 11: hit.  [1d20: 7 = 7]
+  Marine loses 3 health (ballistic, 84 left).  [1d3: 1 = 1]
   Former Breacher's Scattergun Blast: recovery (3590-4510 ms).
   Hellion Imp #4 goes from idle to fireball at 3600 ms, after UAC Marine.
   Former Trooper's Rifle Burst: commit (3820-3820 ms).
@@ -203,16 +206,17 @@ seed 1
   Former Trooper's Rifle Burst: commit (3820-3820 ms).
   Former Trooper's Rifle Burst: effect (3820-3870 ms).
   Former Trooper strikes Marine of UAC Marine at [118, 79] at 3820 ms.
-  Former Trooper rolls Hostile Fire Check (member 0): 14 + 3 + 0 = 17, needs 11: hit.  [1d20: 14 = 14]
-  Marine loses 2 armor (ballistic, 96 left).
-  Marine loses 7 health (ballistic, 79 left).  [1d3: 3 = 3]
+  Former Trooper rolls Hostile Fire Check (member 0): 14 + 5 + 0 = 19, needs 11: hit.  [1d20: 14 = 14]
+  Marine loses 2 armor (ballistic, 98 left).
+  Marine loses 7 health (ballistic, 77 left).  [1d3: 3 = 3]
   Former Trooper's Rifle Burst: commit (3820-3820 ms).
   Former Trooper's Rifle Burst: effect (3820-3870 ms).
   Former Trooper's Rifle Burst strikes the wall.
   Former Trooper's Rifle Burst: commit (3820-3820 ms).
   Former Trooper's Rifle Burst: effect (3820-3870 ms).
   Former Trooper strikes Marine of UAC Marine at [118, 79] at 3820 ms.
-  Former Trooper rolls Hostile Fire Check (member 0): 6 + 3 + 0 = 9, needs 11: miss.  [1d20: 6 = 6]
+  Former Trooper rolls Hostile Fire Check (member 0): 6 + 5 + 0 = 11, needs 11: hit.  [1d20: 6 = 6]
+  Marine loses 3 health (ballistic, 74 left).  [1d3: 1 = 1]
   Former Trooper's Rifle Burst: recovery (3870-4620 ms).
   Former Trooper's Rifle Burst: recovery (3870-4620 ms).
   Former Trooper's Rifle Burst: recovery (3870-4620 ms).
@@ -235,7 +239,9 @@ seed 1
   Marine's Fire Pistol aims at Hellion Imp #3.
 > wait 500ms
   Shot 2 (Hellion Imp) strikes Marine of UAC Marine at [118, 82] at 4450 ms.
-  Hellion Imp rolls Hostile Fire Check (member 0): 6 + 4 + 0 = 10, needs 11: miss.  [1d20: 6 = 6]
+  Hellion Imp rolls Hostile Fire Check (member 0): 6 + 6 + 0 = 12, needs 11: hit.  [1d20: 6 = 6]
+  Marine loses 7 armor (fire, 91 left).
+  Marine loses 17 health (fire, 57 left).  [1d8: 8 = 8]
   Marine's Fire Pistol: commit (4480-4480 ms).
   Marine loses 1 bullets (49 left).
   Marine's Fire Pistol: effect (4480-4520 ms).
@@ -269,7 +275,7 @@ seed 1
   doom-e1m1: armor_tier is now green (33%).
   doom-e1m1: status_line is now E1M1: HANGAR — KILLS 0/29 | ITEMS 5 | SECRETS 1/3 | ARMOR: GREEN (33%).
   Picked up an Armor Bonus (+1 Armor).
-  Marine regains 1 armor (97).
+  Marine regains 1 armor (92).
   Pose [116.27, 84.45, 3.52] yaw 282.5° pitch -5.0°.
 > use exit_switch
   use Hangar Exit Switch (exit_switch): activated.
@@ -281,4 +287,4 @@ seed 1
 > tallies
   E1M1: Hangar — Kills: 0/29 (0%) | Items: 5 | Secrets: 1/3 (33%) | Barrels Detonated: 0 | Armor Tier: green (33%)
 > status
-  Marine (health 79/200, armor 97/200, bullets 49/200, shells 4/50, 0 xp) | uac credits 0 | carrying Armored Fists
+  Marine (health 57/100, armor 92/200, bullets 49/200, shells 4/50, 0 xp) | uac credits 0 | carrying Armored Fists

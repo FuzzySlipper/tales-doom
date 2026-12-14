@@ -13,7 +13,7 @@
       "aim": "crosshair",
       "require_target": false,
       "vertical_assist_deg": 18,
-      "range": 2.6,
+      "range": 3.0,
       "hits": "any"
     },
     "combat_action": "melee_punch"
@@ -40,7 +40,7 @@
       "vertical_assist_deg": 20,
       "range": 64.0,
       "pellets": 1,
-      "spread_deg": 2.5,
+      "spread_deg": 0.6,
       "hits": "any"
     },
     "combat_action": "ballistic_shot"
@@ -67,7 +67,7 @@
       "vertical_assist_deg": 20,
       "range": 48.0,
       "pellets": 7,
-      "spread_deg": 11.2,
+      "spread_deg": 9.0,
       "hits": "any"
     },
     "combat_action": "ballistic_shot"
@@ -84,12 +84,12 @@
     "noise": "18",
     "target": {
       "shape": "line",
-      "aim": "crosshair",
+      "aim": "auto",
       "require_target": false,
       "vertical_assist_deg": 25,
       "range": 38.0,
       "pellets": 1,
-      "spread_deg": 6.0,
+      "spread_deg": 4.5,
       "hits": "foes"
     },
     "combat_action": "trooper_rifle"
@@ -106,12 +106,12 @@
     "noise": "22",
     "target": {
       "shape": "line",
-      "aim": "crosshair",
+      "aim": "auto",
       "require_target": false,
       "vertical_assist_deg": 25,
       "range": 32.0,
       "pellets": 3,
-      "spread_deg": 11.2,
+      "spread_deg": 8.5,
       "hits": "foes"
     },
     "combat_action": "breacher_pellet"
@@ -171,7 +171,7 @@
     "faction": "demons",
     "step_ms": 380,
     "move_speed": 3.4,
-    "radius": 0.5,
+    "radius": 0.72,
     "height": 1.75,
     "aggro_radius": 10.0,
     "actions": ["trooper_shot"],
@@ -189,7 +189,7 @@
     "faction": "demons",
     "step_ms": 380,
     "move_speed": 3.4,
-    "radius": 0.5,
+    "radius": 0.72,
     "height": 1.75,
     "aggro_radius": 10.0,
     "actions": ["breacher_blast"],
@@ -207,7 +207,7 @@
     "faction": "demons",
     "step_ms": 340,
     "move_speed": 3.8,
-    "radius": 0.5,
+    "radius": 0.72,
     "height": 1.75,
     "aggro_radius": 12.0,
     "actions": ["imp_claw", "imp_fireball"],
@@ -225,7 +225,7 @@
     "faction": "hazards",
     "step_ms": 1000,
     "move_speed": 0.1,
-    "radius": 0.35,
+    "radius": 0.5,
     "height": 1.35,
     "blocks": ["shots"],
     "actions": []

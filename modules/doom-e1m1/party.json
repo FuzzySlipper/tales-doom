@@ -18,7 +18,7 @@
         "fieldcraft": { "level": 1, "tier": 1 }
       },
       "tracks": {
-        "hp": { "current": 100, "max": 200 },
+        "hp": { "current": 100, "max": 100 },
         "armor": { "current": 0, "max": 200 },
         "ammo_bullets": { "current": 50, "max": 200 },
         "ammo_shells": { "current": 0, "max": 50 }

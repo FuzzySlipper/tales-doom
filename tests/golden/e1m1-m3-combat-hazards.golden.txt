@@ -60,6 +60,6 @@ seed 7
   Marine loses 2 armor (nukage, 194 left).
   Marine loses 3 health (nukage, 27 left).
 > status
-  Marine (health 27/200, armor 194/200, bullets 48/200, shells 0/50, 0 xp) | uac credits 0 | carrying Armored Fists
+  Marine (health 27/100, armor 194/200, bullets 48/200, shells 0/50, 0 xp) | uac credits 0 | carrying Armored Fists
 > tallies
   E1M1: Hangar — Kills: 0/29 (0%) | Items: 1 | Secrets: 0/3 (0%) | Barrels Detonated: 1 | Armor Tier: blue (50%)
