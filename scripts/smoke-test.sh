@@ -2,7 +2,12 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-TALES_CLI="$ROOT_DIR/../rusty-tales/src/RustyTales.Cli"
+if [[ -d "$ROOT_DIR/.tales/rusty-tales/src/RustyTales.Cli" ]]; then
+  TALES_ROOT="$ROOT_DIR/.tales/rusty-tales"
+else
+  TALES_ROOT="$ROOT_DIR/../rusty-tales"
+fi
+TALES_CLI="$TALES_ROOT/src/RustyTales.Cli"
 GOLDEN_MAIN="$ROOT_DIR/tests/golden/e1m1-foundation.golden.txt"
 GOLDEN_M3="$ROOT_DIR/tests/golden/e1m1-m3-combat-hazards.golden.txt"
 SAVE_FILE="$(mktemp --suffix=.save.json)"

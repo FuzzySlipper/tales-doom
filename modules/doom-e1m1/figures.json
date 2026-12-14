@@ -6,5 +6,40 @@
   { "type": "figure", "id": "hp_track_fig", "track": "doom-rules:hp", "icon": "doom-art:icon_health" },
   { "type": "figure", "id": "armor_track_fig", "track": "doom-rules:armor", "icon": "doom-art:icon_armor_green" },
   { "type": "figure", "id": "bullets_track_fig", "track": "doom-rules:ammo_bullets", "icon": "doom-art:icon_ammo" },
-  { "type": "figure", "id": "shells_track_fig", "track": "doom-rules:ammo_shells", "icon": "doom-art:icon_ammo" }
+  { "type": "figure", "id": "shells_track_fig", "track": "doom-rules:ammo_shells", "icon": "doom-art:icon_ammo" },
+  {
+    "type": "figure",
+    "id": "vm_fist_fig",
+    "item": "doom-rules:weapon_fist",
+    "viewmodel": {
+      "sheet": "doom-art:vm_fist",
+      "clips": { "idle": "idle", "windup": "idle", "effect": "fire", "recovery": "recovery" },
+      "scale": 1.0,
+      "bob_amplitude": 0.9
+    }
+  },
+  {
+    "type": "figure",
+    "id": "vm_pistol_fig",
+    "item": "doom-rules:weapon_pistol",
+    "viewmodel": {
+      "sheet": "doom-art:vm_pistol",
+      "muzzle_flash": "doom-art:vm_muzzle_flash",
+      "clips": { "idle": "idle", "effect": "fire", "recovery": "recovery" },
+      "scale": 1.05,
+      "bob_amplitude": 1.0
+    }
+  },
+  {
+    "type": "figure",
+    "id": "vm_shotgun_fig",
+    "item": "doom-rules:weapon_shotgun",
+    "viewmodel": {
+      "sheet": "doom-art:vm_shotgun",
+      "muzzle_flash": "doom-art:vm_muzzle_flash",
+      "clips": { "idle": "idle", "effect": "fire", "recovery": "recovery" },
+      "scale": 1.15,
+      "bob_amplitude": 0.9
+    }
+  }
 ]

@@ -19,6 +19,7 @@
           { "label": "Punch", "command": "act punch" },
           { "label": "Use / Open", "command": "use" },
           { "label": "RT / Turn", "command": "pacing toggle", "key": "Enter" },
+          { "label": "Superhot", "command": "superhot toggle" },
           { "label": "Automap", "command": "map" },
           { "label": "E1M1 Tallies", "command": "tallies" }
         ]

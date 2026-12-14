@@ -10,12 +10,6 @@
     "weight": 0,
     "parameters": {
       "damage": "1d10 * 2"
-    },
-    "viewmodel": {
-      "sheet": "doom-art:vm_fist",
-      "clips": { "idle": "idle", "windup": "idle", "effect": "fire", "recovery": "recovery" },
-      "scale": 1.0,
-      "bob_amplitude": 0.9
     }
   },
   {
@@ -29,13 +23,6 @@
     "weight": 2,
     "parameters": {
       "damage": "1d3 * 5"
-    },
-    "viewmodel": {
-      "sheet": "doom-art:vm_pistol",
-      "muzzle_flash": "doom-art:vm_muzzle_flash",
-      "clips": { "idle": "idle", "effect": "fire", "recovery": "recovery" },
-      "scale": 1.05,
-      "bob_amplitude": 1.0
     }
   },
   {
@@ -49,13 +36,6 @@
     "weight": 6,
     "parameters": {
       "damage": "1d3 * 5"
-    },
-    "viewmodel": {
-      "sheet": "doom-art:vm_shotgun",
-      "muzzle_flash": "doom-art:vm_muzzle_flash",
-      "clips": { "idle": "idle", "effect": "fire", "recovery": "recovery" },
-      "scale": 1.15,
-      "bob_amplitude": 0.9
     }
   },
   {
