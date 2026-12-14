@@ -1,0 +1,167 @@
+{
+  "schema": "asset-studio/1",
+  "project": "tales-doom",
+  "title": "Tales Doom (E1M1 Hangar Cover)",
+  "projectManagement": {
+    "meta": {
+      "description": "A faithful, full-RPG-under-the-hood Rusty Tales cover of classic Doom E1M1 (Hangar), with original VGA pixel art & audio and Asset Studio Hub project management.",
+      "status": "active",
+      "tags": ["rusty-tales", "doom-cover", "fps-rpg", "vga-pixel-art", "public-demo"]
+    },
+    "docs": {
+      "enabled": true,
+      "roots": ["docs"],
+      "includeRootMarkdown": true,
+      "writable": true,
+      "templatesDir": "docs/_templates"
+    },
+    "tasks": {
+      "enabled": true,
+      "defaultReviewStatus": true
+    },
+    "crew": {
+      "enabled": false,
+      "scope": "tales-doom",
+      "sender": "tales-doom.studio",
+      "defaultPolicy": "next_turn"
+    }
+  },
+  "mounts": {
+    "runtime": { "path": "modules/doom-art" },
+    "source": { "path": "modules/doom-art/source" },
+    "rules": { "path": "modules/doom-rules", "readonly": true },
+    "campaign": { "path": "modules/doom-e1m1", "readonly": true }
+  },
+  "stores": {
+    "sqlite": ".asset-studio/studio.sqlite3",
+    "conceptImages": ".asset-studio/concept-images"
+  },
+  "style": "modules/doom-art/source/style.json",
+  "pipelines": {
+    "workspace": "modules/doom-art/source/sprites"
+  },
+  "feed": {
+    "url": "http://192.168.1.10:8960/feed"
+  },
+  "imggen": {
+    "dir": "modules/doom-art/source/imggen",
+    "examplesDir": ".asset-studio/imggen-examples",
+    "hosts": [
+      {
+        "id": "den-nimo",
+        "label": "den-nimo (ROCm Krea 2)",
+        "url": "http://192.168.1.23:8188",
+        "role": "both"
+      }
+    ]
+  },
+  "catalog": {
+    "enforceFullCoverage": false,
+    "ignore": [
+      ".asset-studio",
+      ".tales",
+      ".runtime",
+      "exports",
+      "local",
+      "scripts/out"
+    ],
+    "categories": [
+      { "id": "concepts", "label": "VGA Concept & LoRA Studies", "runtime": "modules/doom-art/source/concepts" },
+      { "id": "textures", "label": "Wall & Flat Textures", "runtime": "modules/doom-art/textures", "authoring": "modules/doom-art/source/textures" },
+      { "id": "sprites", "label": "8-View Monster, Prop & Pickup Sprites", "runtime": "modules/doom-art/sprites", "authoring": "modules/doom-art/source/sprites" },
+      { "id": "viewmodels", "label": "First-Person Weapon Viewmodels", "runtime": "modules/doom-art/viewmodels", "authoring": "modules/doom-art/source/viewmodels" },
+      { "id": "skies", "label": "Phobos Sky Panorama", "runtime": "modules/doom-art/skies", "authoring": "modules/doom-art/source/skies" },
+      { "id": "portraits", "label": "HUD Marine Portraits", "runtime": "modules/doom-art/portraits", "authoring": "modules/doom-art/source/portraits" },
+      { "id": "audio", "label": "Retro SFX & Synth Metal Music", "runtime": "modules/doom-art/audio", "authoring": "modules/doom-art/source/audio" },
+      { "id": "rules", "label": "Ruleset (doom-rules)", "runtime": "modules/doom-rules", "extensions": [".json", ".ts"] },
+      { "id": "campaign", "label": "Campaign (doom-e1m1)", "runtime": "modules/doom-e1m1", "extensions": [".json", ".ts"] }
+    ]
+  },
+  "services": {
+    "tales-workbench": {
+      "label": "Rusty Tales Workbench (doom-e1m1)",
+      "command": [
+        "dotnet", "run", "--no-build",
+        "--project", "../rusty-tales/src/RustyTales.Cli", "--",
+        "workbench", "modules/doom-e1m1",
+        "--no-open",
+        "--modules", "modules",
+        "--modules", "../rusty-tales/modules",
+        "--game-project", "../rusty-tales/src/RustyTales.Game/RustyTales.Game.csproj",
+        "--host", "127.0.0.1",
+        "--port", "{port}"
+      ],
+      "healthPath": "/api/modules",
+      "restartNote": "Restarting reloads module JSON/TS definitions and resets any active playtest stream."
+    }
+  },
+  "dataCollections": [
+    {
+      "id": "items",
+      "label": "Weapons, Armor & Pickups",
+      "description": "Full RPG item definitions (fist, pistol, shotgun, bullets, shells, green/blue armor, stimpacks, medikits, bonuses) in doom-rules.",
+      "icon": "🔫",
+      "group": "Doom Rules",
+      "sidebar": true,
+      "source": { "kind": "pack", "path": "modules/doom-rules/items.json" },
+      "idField": "id",
+      "titleField": "name",
+      "listColumns": ["type", "kind"],
+      "writable": true
+    },
+    {
+      "id": "tactics",
+      "label": "Monsters, Bodies & Timed Actions",
+      "description": "E1M1 monsters (Zombieman, Shotgun Guy, Imp, Explosive Barrel), tactical bodies, AI behaviors, and weapon timed_actions in doom-rules.",
+      "icon": "👹",
+      "group": "Doom Rules",
+      "sidebar": true,
+      "source": { "kind": "pack", "path": "modules/doom-rules/tactics.json" },
+      "idField": "id",
+      "titleField": "name",
+      "listColumns": ["type", "faction"],
+      "writable": true
+    },
+    {
+      "id": "areas",
+      "label": "Hangar Area & Movers",
+      "description": "E1M1 continuous place_mesh area, doors, lowering floor, cycling lift, nukage surfaces, and trigger volumes in doom-e1m1.",
+      "icon": "🏭",
+      "group": "E1M1 Hangar",
+      "sidebar": true,
+      "source": { "kind": "pack", "path": "modules/doom-e1m1/areas.json" },
+      "idField": "id",
+      "titleField": "name",
+      "listColumns": ["type", "renderer"],
+      "writable": true
+    },
+    {
+      "id": "events",
+      "label": "Secrets, Traps & Exit Events",
+      "description": "Hangar doors, lift/floor switches, nukage hazard ticks, barrel blasts, secret discoveries, and E1M1 completion intermission.",
+      "icon": "📜",
+      "group": "E1M1 Hangar",
+      "sidebar": false,
+      "source": { "kind": "pack", "path": "modules/doom-e1m1/events.json" },
+      "idField": "id",
+      "titleField": "id",
+      "listColumns": ["kind"],
+      "writable": true
+    }
+  ],
+  "plugins": [
+    {
+      "id": "rusty-tales",
+      "label": "Rusty Tales Workbench Bridge",
+      "tabLabel": "Playtest",
+      "icon": "🎮",
+      "group": "E1M1 Hangar",
+      "uiModule": "plugin/playtest.mjs",
+      "slots": ["inspector", "tab", "playtest"],
+      "apiProxy": {
+        "prefix": "/ext/rusty-tales",
+        "service": "tales-workbench"
+      }
+    }
+  ]
+}

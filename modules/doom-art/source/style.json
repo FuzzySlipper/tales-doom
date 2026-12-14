@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "id": "phobos-vga",
+  "title": "Phobos Industrial VGA (1993 Cover)",
+  "sampling": "nearest",
+  "texel_density": {
+    "wall_px": 128,
+    "figure_px": 64,
+    "portrait_px": 48,
+    "icon_px": 32,
+    "fx_px": 64
+  },
+  "pixelation": {
+    "pixel_art": true,
+    "dither": "ordered",
+    "outline": "pixel-dark",
+    "snap_fx_texels": true
+  },
+  "description": "Crisp, richly dithered 256-color 1993 MS-DOS VGA pixel art for a gritty industrial sci-fi moonbase: brushed gunmetal, olive-tan riveted plating, industrial hazard stripes, glowing toxic green slime, rusted iron, crimson accents, and moody overcast mountain skylines. Inspired by classic 1993 shooters, created 100% from original art.",
+  "palette": {
+    "colors": {
+      "void_black": "#0e0f12",
+      "gunmetal_dark": "#2c3138",
+      "steel_mid": "#626a73",
+      "steel_bright": "#9ea7b0",
+      "techbase_tan": "#9e8660",
+      "rust_brown": "#633d28",
+      "olive_drab": "#546144",
+      "nukage_glow": "#48d63e",
+      "nukage_deep": "#1b5e1c",
+      "crimson_alert": "#b52626",
+      "cobalt_floor": "#2b467a",
+      "amber_light": "#e6a838"
+    }
+  },
+  "generation": {
+    "unet": "krea2_turbo_fp8_scaled.safetensors",
+    "clip": "qwen3vl_4b_fp8_scaled.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "steps": 8,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "prefix": "1993 MS-DOS 256-color VGA pixel art, gritty industrial sci-fi moonbase aesthetic, crisp pixel clusters, ordered dithering, weathered riveted metal and concrete, stark overhead industrial lighting, limited cohesive VGA palette of gunmetal steel, olive tan, rust brown, cobalt blue, toxic green slime and alert crimson, authentic retro FPS art direction, sharp nearest-neighbor pixels, no anti-aliasing blur, no modern glossy 3D sheen, no watermarks."
+  },
+  "notes": [
+    "All textures, sprites, viewmodels, portraits, sky panoramas, and audio in modules/doom-art/ are original creations inspired by the 1993 VGA aesthetic — never copied from id Software WAD assets.",
+    "Experiment with dedicated VGA pixel-art LoRAs via `studio imggen` on den-nimo to dial in cohesive tileable wall/flat textures and 8-direction monster sprite sheets.",
+    "Downsample/quantize outputs to crisp pixel grids with nearest-neighbor sampling and tight alpha cutouts before exporting into modules/doom-art/."
+  ]
+}

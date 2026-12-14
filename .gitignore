@@ -1,0 +1,32 @@
+# Local-only transitory reference material (never required to build or play)
+local/
+
+# Runtime, staging & build outputs
+.tales/
+.runtime/
+.asset-studio/
+exports/
+modules/*/scripts/out/
+*.rpak
+*.save.json
+
+# .NET build artifacts (tools/doom-import)
+**/bin/
+**/obj/
+
+# Heavy local authoring caches & experiment scratch outputs
+# (Final shipped original art & audio under modules/doom-art/ ARE tracked in git)
+modules/*/source/experiments/
+modules/*/source/imggen/*/runs/
+modules/*/source/audio/raw/
+modules/*/source/audio/takes/
+modules/*/source/audio/listening_room.json
+modules/*/source/sprites/*/runs/
+modules/*/source/sprites/*/drafts/
+modules/*/source/concepts/drafts/
+
+# Python / OS noise
+__pycache__/
+*.pyc
+Thumbs.db
+.DS_Store

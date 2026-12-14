@@ -1,0 +1,11 @@
+{
+  "modules": [
+    "modules",
+    "../rusty-tales/modules"
+  ],
+  "authoring": {
+    "modules": [],
+    "staging": ".tales/staged",
+    "exports": "exports"
+  }
+}
