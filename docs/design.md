@@ -96,9 +96,9 @@ An offline pure-.NET tool (`tools/doom-import/`) converts pure geometric & entit
 | **`#11717`** | P1 | **Integrated (`28506af9`)** | Fixed `AutomapDomain.cs:464,577` missing `self` creature when evaluating `interactables[].when`; `doom-e1m1` opens live in `RustyTales.Game` cleanly. |
 | **`#11718`** | P2 | **Integrated (`28506af9`)** | Item `figure.viewmodel` binding in `doom-e1m1/figures.json` (`doom-rules` is now 100% art-free again!), dynamic equipped-weapon `primaryAction` (`hotbar 1/2/3`), and `superhot` verb in `panels.json`. |
 | **`#11723`** | P2 | **Landed (`3c313361` / `66a23062`)** | Diagnosed 3D horizontal aspect-ratio pulsing (`sx=1.225`) caused by `rusty dev --headless` internal `800×600` Chromium fighting Playwright (`1280×720`) over the shared server-side camera viewport/surface anchor. Tales rounded continuous-3D coordinates in `status.js` (`3c313361`) and updated Engine pin (`66a23062` / `#11724`). |
-| **`#11732`** | P1 | **Planned (`rusty-goldbox`)** | Fix FPS mouselook & pointer lock (`src/ui/main.js:124` `viewSurface` missing `data-rusty-ui-interactive`, coordinate with `context.ui.setCursorMode('locked')`, rAF delta batching, Esc/M unlock & subtle HUD hint). |
-| **`#11733`** | P1 | **Planned (`rusty-goldbox`)** | Fix 180° flipped facing on continuous-3D `directional_stills` bodies (`TacticalFigures.cs:185` missing `MathF.PI -` in `shown.Yaw`, rendering enemies facing directly away while firing). |
-| **`#11734`** | P2 | **Planned (`rusty-goldbox`)** | Classic FPS bottom status bar preset (`fps_bar`: centered reactive leader portrait, big HP/Armor/Ammo counters, `hotbar_items` arms strip, and hit-damage flash; plus solo-party portrait width cap in `widescreen_bar`). |
+| **`#11732`** | P1 | **Integrated (`0ce4f720`)** | Fixed FPS mouselook & pointer lock (`data-rusty-ui-interactive` on `viewSurface`, desktop `setCursorMode('locked')`, rAF delta batching, Esc/M/HUD toggle, unlocked hint pill). |
+| **`#11733`** | P1 | **Integrated (`0ce4f720`)** | Fixed 180° flipped facing on continuous-3D `directional_stills` bodies (`TacticalFigures.WorldYaw`: enemies now face straight toward the player when advancing and firing). |
+| **`#11734`** | P2 | **Integrated (`0ce4f720`)** | Adopted `"layout": { "preset": "fps_bar" }` retro Doom bottom status bar (centered reactive hurt Marine portrait, vital/armor/ammo counters, `hotbar_items` arms strip, and red viewport hit-damage flash). |
 
 ---
 

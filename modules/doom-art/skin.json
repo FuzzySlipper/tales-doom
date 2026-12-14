@@ -13,8 +13,7 @@
     "button_text": "#f0f3f7"
   },
   "layout": {
-    "preset": "widescreen_bar",
-    "portrait_scale": 1.35,
-    "text_scale": 0.95
+    "preset": "fps_bar",
+    "text_scale": 1.0
   }
 }
