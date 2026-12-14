@@ -95,6 +95,7 @@ An offline pure-.NET tool (`tools/doom-import/`) converts pure geometric & entit
 | **`#11706`** | P2 | **Integrated (`44e30225`)** | Mirrored 8-angle `directional_stills` sheets + non-directional `pain`/`death` clips, first-person `viewmodel` sheets, and `full_viewport` FPS HUD skin. |
 | **`#11717`** | P1 | **Integrated (`28506af9`)** | Fixed `AutomapDomain.cs:464,577` missing `self` creature when evaluating `interactables[].when`; `doom-e1m1` opens live in `RustyTales.Game` cleanly. |
 | **`#11718`** | P2 | **Integrated (`28506af9`)** | Item `figure.viewmodel` binding in `doom-e1m1/figures.json` (`doom-rules` is now 100% art-free again!), dynamic equipped-weapon `primaryAction` (`hotbar 1/2/3`), and `superhot` verb in `panels.json`. |
+| **`#11723`** | P2 | **Landed (`3c313361`) / Engine `#11724`** | Diagnosed 3D horizontal aspect-ratio pulsing (`sx=1.225`) caused by `rusty dev --headless` internal `800×600` Chromium fighting Playwright (`1280×720`) over the shared server-side camera viewport/surface anchor. Tales rounded continuous-3D coordinates in `status.js` + updated capture docs (`3c313361`) and filed upstream `rusty-engine` **`#11724`** for multi-client anchor scoping. |
 
 ---
 
