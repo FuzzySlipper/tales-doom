@@ -31,6 +31,9 @@ pinned: true
    - Do not modify `../rusty-tales` directly unless Patch explicitly asks for cross-repo work in the same session.
 5. **No mouse-only play actions.**
    - Even with FPS mouse-look and click-to-fire, every gameplay action (`move`, `turn`, `pitch`, `jump`, `act`, `use`, `equip`) MUST remain reachable via CLI/console commands so `tales play`, `tales live`, and golden transcripts remain 100% deterministic.
+6. **Strict Ruleset vs. Campaign boundary (`doom-rules` MUST stay campaign-agnostic).**
+   - `modules/doom-rules/` owns ONLY reusable Doom-style RPG mechanics (`attribute`, `skill`, `track`, `slot`, `race`, `class`, `condition`, `combat`, `item`, `monster`, `timed_action`, `body`, `tactical_behavior`).
+   - NEVER place campaign-specific state keys, area names (`E1M1: Hangar`), party member names, secret IDs (`secret_1`), pickup event IDs, or mission tally panels inside `modules/doom-rules/`. All mission-specific state, scripts (`scripts/e1m1_hangar.ts`), and mission HUD panels (`panels.json`) live strictly in the campaign module (`modules/doom-e1m1/`).
 
 ## Project Management & Asset Studio Hub
 

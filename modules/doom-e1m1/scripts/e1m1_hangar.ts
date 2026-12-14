@@ -1,6 +1,7 @@
-// Tales Doom — Bounded TypeScript E1M1 Ruleset Layer (Milestone M1)
-// Tracks classic Doom E1M1 mission tallies (Kills, Items, Secrets, Barrels, Armor Tier)
-// and exposes deterministic CLI/HUD commands (`tallies`, `intermission`).
+// Tales Doom — E1M1: Hangar Campaign Script
+// Owns E1M1-specific mission tallies (Kills, Items, Secrets, Barrels, Armor Tier)
+// and deterministic CLI/HUD commands (`tallies`). Kept strictly inside doom-e1m1
+// so modules/doom-rules remains 100% campaign-agnostic.
 
 function refreshStatus(
     kills: number,

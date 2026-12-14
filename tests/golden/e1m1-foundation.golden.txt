@@ -27,9 +27,9 @@ seed 1
   Pose [17.35, 37.01, 8.27] yaw 264.5° pitch -5.0°.
 > use pickup_34_2018
   use Security Armor (Green) (pickup_34_2018): activated.
-  doom-rules: items_collected is now 1.
-  doom-rules: armor_tier is now green (33%).
-  doom-rules: status_line is now E1M1: HANGAR — KILLS 0/29 | ITEMS 1 | SECRETS 0/3 | ARMOR: GREEN (33%).
+  doom-e1m1: items_collected is now 1.
+  doom-e1m1: armor_tier is now green (33%).
+  doom-e1m1: status_line is now E1M1: HANGAR — KILLS 0/29 | ITEMS 1 | SECRETS 0/3 | ARMOR: GREEN (33%).
   Picked up Security Armor (Green, 33% absorption).
   Marine regains 100 armor (100).
   Marine is Security Armor (33%).
@@ -109,9 +109,9 @@ seed 1
   Marine loses 8 health (ballistic, 80 left).  [2d3: 2+2 = 4]
   Former Breacher's Scattergun Blast: recovery (1840-2760 ms).
 > goto 115.5 56
-  doom-rules: secret_1 is now true.
-  doom-rules: secrets_found is now 1.
-  doom-rules: status_line is now E1M1: HANGAR — KILLS 0/29 | ITEMS 1 | SECRETS 1/3 | ARMOR: GREEN (33%).
+  doom-e1m1: secret_1 is now true.
+  doom-e1m1: secrets_found is now 1.
+  doom-e1m1: status_line is now E1M1: HANGAR — KILLS 0/29 | ITEMS 1 | SECRETS 1/3 | ARMOR: GREEN (33%).
   secret_1 is now true.
   A secret is revealed! (Hidden Service Door — 1/3)
   Pose [115.25, 55.93, 3.52] yaw 285.3° pitch -5.0°.
@@ -232,8 +232,8 @@ seed 1
   Pose [116.27, 84.45, 3.52] yaw 282.5° pitch -5.0°.
 > use exit_switch
   use Hangar Exit Switch (exit_switch): activated.
-  doom-rules: e1m1_completed is now true.
-  doom-rules: status_line is now E1M1: HANGAR [CLEARED] — KILLS 0/29 | ITEMS 1 | SECRETS 1/3 | ARMOR: GREEN (33%).
+  doom-e1m1: e1m1_completed is now true.
+  doom-e1m1: status_line is now E1M1: HANGAR [CLEARED] — KILLS 0/29 | ITEMS 1 | SECRETS 1/3 | ARMOR: GREEN (33%).
   === E1M1: HANGAR FINISHED === Kills 0% (0/29) | Items 1 | Secrets 33% (1/3)
   e1m1_complete is now true.
   The heavy exit switch slams down! E1M1: Hangar Complete — Entering E1M2: Nuclear Plant (coming soon).

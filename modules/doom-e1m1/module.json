@@ -8,5 +8,22 @@
     { "id": "doom-rules", "version": "^0.1.0" },
     { "id": "doom-art", "version": "^0.1.0" }
   ],
+  "scripts": {
+    "files": ["scripts/e1m1_hangar.ts"],
+    "state": {
+      "kills": 0,
+      "total_enemies": 29,
+      "items_collected": 0,
+      "secrets_found": 0,
+      "total_secrets": 3,
+      "secret_1": false,
+      "secret_2": false,
+      "secret_3": false,
+      "armor_tier": "none",
+      "barrels_exploded": 0,
+      "e1m1_completed": false,
+      "status_line": "E1M1: HANGAR — KILLS 0/29 | ITEMS 0 | SECRETS 0/3 | ARMOR: NONE"
+    }
+  },
   "provenance": "Respectful cover of classic Doom E1M1: Hangar (id Software, 1993) over Rusty Tales continuous 3D place_mesh and full RPG Core rules. See PROVENANCE.md."
 }

@@ -1,7 +1,7 @@
 [
   {
     "type": "panel",
-    "id": "doom_hud",
+    "id": "e1m1_hud",
     "title": "UAC Tactical HUD",
     "source": "scripts",
     "placement": "hud",

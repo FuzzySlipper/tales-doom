@@ -3,24 +3,7 @@
   "id": "doom-rules",
   "kind": "ruleset",
   "version": "0.1.0",
-  "title": "Tales Doom — Full-RPG E1M1 Ruleset",
+  "title": "Tales Doom — Full-RPG Ruleset",
   "requires": [],
-  "scripts": {
-    "files": ["scripts/doom_rules.ts"],
-    "state": {
-      "kills": 0,
-      "total_enemies": 29,
-      "items_collected": 0,
-      "secrets_found": 0,
-      "total_secrets": 3,
-      "secret_1": false,
-      "secret_2": false,
-      "secret_3": false,
-      "armor_tier": "none",
-      "barrels_exploded": 0,
-      "e1m1_completed": false,
-      "status_line": "E1M1: HANGAR — KILLS 0/29 | ITEMS 0 | SECRETS 0/3 | ARMOR: NONE"
-    }
-  },
-  "provenance": "Full-RPG ruleset recreating classic Doom E1M1 mechanics through Rusty Tales Core primitives. Respectful cover inspired by id Software's Doom (1993); see PROVENANCE.md."
+  "provenance": "Campaign-agnostic full-RPG ruleset modeling classic Doom weapons, armor, monsters, hazards, and tactical actions through Rusty Tales Core primitives. Respectful cover inspired by id Software's Doom (1993); see PROVENANCE.md."
 }
