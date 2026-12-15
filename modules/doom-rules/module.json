@@ -4,6 +4,7 @@
   "kind": "ruleset",
   "version": "0.1.0",
   "title": "Tales Doom — Full-RPG Ruleset",
+  "releases": "github:FuzzySlipper/tales-doom",
   "requires": [],
   "provenance": "100% campaign-agnostic, art-free full-RPG ruleset modeling classic Doom weapons, armor, monsters, hazards, and tactical actions through Rusty Tales Core primitives. Respectful cover inspired by id Software's Doom (1993); see PROVENANCE.md."
 }

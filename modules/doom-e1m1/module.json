@@ -4,6 +4,7 @@
   "kind": "campaign",
   "version": "0.1.0",
   "title": "Tales Doom — E1M1: Hangar",
+  "releases": "github:FuzzySlipper/tales-doom",
   "requires": [
     { "id": "doom-rules", "version": "^0.1.0" },
     { "id": "doom-art", "version": "^0.1.0" }
