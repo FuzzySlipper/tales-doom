@@ -246,9 +246,7 @@
         ]
       },
       "engage": {
-        "do": "hold_range",
-        "min": 5,
-        "max": 18,
+        "do": "chase",
         "act": "trooper_shot",
         "to": [
           { "state": "idle", "when": "behavior.foes_seen == 0 and behavior.since_seen_ms > 8000", "score": "4" }
@@ -272,9 +270,7 @@
         ]
       },
       "engage": {
-        "do": "hold_range",
-        "min": 4,
-        "max": 14,
+        "do": "chase",
         "act": "breacher_blast",
         "to": [
           { "state": "idle", "when": "behavior.foes_seen == 0 and behavior.since_seen_ms > 8000", "score": "4" }

@@ -36,7 +36,7 @@
         "body": "doom-rules:imp_body",
         "name": "Hellion Imp #1",
         "pos": [
-          131.5,
+          131,
           44.5,
           7.25
         ],
@@ -408,7 +408,7 @@
         "body": "doom-rules:shotgun_guy_body",
         "name": "Former Breacher #3",
         "pos": [
-          124.5,
+          124.85,
           57.5,
           2.75
         ],
@@ -444,7 +444,7 @@
         "body": "doom-rules:shotgun_guy_body",
         "name": "Former Breacher #5",
         "pos": [
-          31.5,
+          31.1,
           41.5,
           4
         ],
@@ -462,7 +462,7 @@
         "body": "doom-rules:shotgun_guy_body",
         "name": "Former Breacher #6",
         "pos": [
-          31.5,
+          31.1,
           32.5,
           4
         ],
