@@ -99,7 +99,7 @@ An offline pure-.NET tool (`tools/doom-import/`) converts pure geometric & entit
 | **`#11732`** | P1 | **Integrated (`c4b6579a`)** | Fixed FPS mouselook & pointer lock (`data-rusty-ui-interactive` on `viewSurface`, desktop `setCursorMode('locked')`, rAF delta batching, Esc/M/HUD toggle, unlocked hint pill). |
 | **`#11733`** | P1 | **Integrated (`c4b6579a`)** | Fixed 180° flipped facing on continuous-3D `directional_stills` bodies (`TacticalFigures.WorldYaw`: enemies now face straight toward the player when advancing and firing). |
 | **`#11734`** | P2 | **Integrated (`c4b6579a`)** | Adopted `"layout": { "preset": "fps_bar" }` retro Doom bottom status bar (centered reactive hurt Marine portrait, vital/armor/ammo counters, `hotbar_items` arms strip, and red viewport hit-damage flash). |
-| **`#11773`** | P1 | **Filed (Pending)** | Fix `TacticalFigures.cs` missing `!drawn.Dead` guards in `CancelAction`/`FinishAction`/`StartPhase` (defeated bodies killed mid-action snapped back to standing `"idle"` forever) + optional `"corpse": false` on `body` definitions so destructible hazards retire cleanly after their `"death"` clip finishes. |
+| **`#11773`** | P1 | **Integrated (`af37e74a`)** | Fixed `TacticalFigures.cs` missing `!drawn.Dead` guards in `StartPhase`/`CancelAction`/`FinishAction`/`BodyMotionFact`/`BodyCancelledFact`/`Drawn.Stand` (defeated bodies killed mid-action now stay on their `"death"` corpse frame instead of snapping back to `"idle"`), added `"corpse": false` on `barrel_body` so exploded barrels retire cleanly after their death clip finishes, and picked up `#11764` continuous-3D sprite motion refresh. |
 
 ---
 

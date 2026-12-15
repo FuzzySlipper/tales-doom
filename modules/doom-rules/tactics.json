@@ -227,6 +227,7 @@
     "move_speed": 0.1,
     "radius": 0.5,
     "height": 1.35,
+    "corpse": false,
     "blocks": ["shots"],
     "actions": []
   },
