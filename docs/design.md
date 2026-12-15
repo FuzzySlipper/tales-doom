@@ -100,6 +100,7 @@ An offline pure-.NET tool (`tools/doom-import/`) converts pure geometric & entit
 | **`#11733`** | P1 | **Integrated (`c4b6579a`)** | Fixed 180° flipped facing on continuous-3D `directional_stills` bodies (`TacticalFigures.WorldYaw`: enemies now face straight toward the player when advancing and firing). |
 | **`#11734`** | P2 | **Integrated (`c4b6579a`)** | Adopted `"layout": { "preset": "fps_bar" }` retro Doom bottom status bar (centered reactive hurt Marine portrait, vital/armor/ammo counters, `hotbar_items` arms strip, and red viewport hit-damage flash). |
 | **`#11773`** | P1 | **Integrated (`af37e74a`)** | Fixed `TacticalFigures.cs` missing `!drawn.Dead` guards in `StartPhase`/`CancelAction`/`FinishAction`/`BodyMotionFact`/`BodyCancelledFact`/`Drawn.Stand` (defeated bodies killed mid-action now stay on their `"death"` corpse frame instead of snapping back to `"idle"`), added `"corpse": false` on `barrel_body` so exploded barrels retire cleanly after their death clip finishes, and picked up `#11764` continuous-3D sprite motion refresh. |
+| **`#11780`** | P1 | **Filed (Pending)** | Reproduced on `den-win11` Windows 11 + Servo desktop (`--output window`): (1) weapon `.gb-viewmodel-sprite` collapses to `width: 0px` in Servo flex layout (`aspect-ratio` + `width: auto`), (2) `main.js` calls `setCursorMode('locked')` instead of `'pointer-lock'` throwing `BROWSER_PAGE_ERROR`, (3) `fps_bar` hides Game-Over overlay on `0% HEALTH`, and (4) `CSHARP_SPRITE_PLAYBACK_APPEARANCE_IN_USE` teardown order warnings on Quit to Title. |
 
 ---
 
