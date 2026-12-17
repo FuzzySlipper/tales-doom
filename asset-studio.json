@@ -30,7 +30,8 @@
     "runtime": { "path": "modules/doom-art" },
     "source": { "path": "modules/doom-art/source" },
     "rules": { "path": "modules/doom-rules", "readonly": true },
-    "campaign": { "path": "modules/doom-e1m1", "readonly": true }
+    "campaign": { "path": "modules/doom-e1m1", "readonly": true },
+    "fireteam": { "path": "modules/doom-fireteam", "readonly": true }
   },
   "stores": {
     "sqlite": ".asset-studio/studio.sqlite3",
@@ -86,16 +87,17 @@
       { "id": "portraits", "label": "HUD Marine Portraits", "runtime": "modules/doom-art/portraits", "authoring": "modules/doom-art/source/portraits" },
       { "id": "audio", "label": "Retro SFX & Synth Metal Music", "runtime": "modules/doom-art/audio", "authoring": "modules/doom-art/source/audio" },
       { "id": "rules", "label": "Ruleset (doom-rules)", "runtime": "modules/doom-rules", "extensions": [".json", ".ts"] },
-      { "id": "campaign", "label": "Campaign (doom-e1m1)", "runtime": "modules/doom-e1m1", "extensions": [".json", ".ts"] }
+      { "id": "campaign", "label": "Campaign (doom-e1m1)", "runtime": "modules/doom-e1m1", "extensions": [".json", ".ts"] },
+      { "id": "fireteam", "label": "Fireteam Roguelike (doom-fireteam)", "runtime": "modules/doom-fireteam", "extensions": [".json", ".ts", ".png"] }
     ]
   },
   "services": {
     "tales-workbench": {
-      "label": "Rusty Tales Workbench (doom-e1m1)",
+      "label": "Rusty Tales Workbench (doom-fireteam)",
       "command": [
         "dotnet", "run", "--no-build",
         "--project", "../rusty-tales/src/RustyTales.Cli", "--",
-        "workbench", "modules/doom-e1m1",
+        "workbench", "modules/doom-fireteam",
         "--no-open",
         "--modules", "modules",
         "--modules", "../rusty-tales/modules",
@@ -108,6 +110,59 @@
     }
   },
   "dataCollections": [
+    {
+      "id": "generators",
+      "label": "Sector Generators",
+      "description": "Procedural Phobos techbase sector generators (multi-height voxel rooms, blast doors, explosive barrels, 3D pickups, and escalating hostile waves) in doom-fireteam.",
+      "icon": "🗺️",
+      "group": "Procgen",
+      "sidebar": true,
+      "source": { "kind": "pack", "path": "modules/doom-fireteam/generators.json" },
+      "idField": "id",
+      "titleField": "name",
+      "listColumns": ["size", "attempts"],
+      "writable": true,
+      "saveWarning": "Changing generator layers or enemy formulas shifts seeded sectors; verify in Procgen Lab Batch Gallery and tests/fireteam-smoke.txt.",
+      "editorPlugin": "doom-procgen",
+      "fields": [
+        { "path": "type", "label": "Definition Type", "readOnly": true },
+        { "path": "id", "label": "Generator ID", "readOnly": true },
+        { "path": "name", "label": "Sector Title" },
+        { "path": "size", "label": "Canvas Size [W, H]", "help": "Grid width and height in voxel cells." },
+        { "path": "attempts", "label": "Max Attempts", "widget": "number", "min": 1, "max": 128, "step": 1, "help": "Maximum retry attempts per seed when require checks reject a roll." },
+        { "path": "terrain", "label": "Terrain Vocabulary", "widget": "json" },
+        { "path": "params", "label": "Generator Params", "widget": "json" },
+        { "path": "layers", "label": "Generation Layers", "widget": "json", "help": "Ordered pipeline steps (noise, rooms, connect, place)." },
+        { "path": "require", "label": "Reachability & Invariants", "widget": "json" },
+        { "path": "emit", "label": "Emitted Voxels, Pickups & Tactics", "widget": "json" }
+      ]
+    },
+    {
+      "id": "fireteam-behaviors",
+      "label": "Fireteam Bodies & AI",
+      "description": "Fireteam tactical movement speeds, voxel-sized enemy/barrel bodies, and stance-aware follow_party AI in doom-fireteam.",
+      "icon": "🪖",
+      "group": "Procgen",
+      "sidebar": true,
+      "source": { "kind": "pack", "path": "modules/doom-fireteam/behaviors.json" },
+      "idField": "id",
+      "titleField": "name",
+      "listColumns": ["type", "faction"],
+      "writable": true
+    },
+    {
+      "id": "fireteam-roster",
+      "label": "Fireteam Roster (Alpha)",
+      "description": "4-Marine UAC Fireteam characters (Vance, Kowalski, Chen, Reyes) with starting gear, ammo, armor, and skills.",
+      "icon": "👥",
+      "group": "Procgen",
+      "sidebar": false,
+      "source": { "kind": "pack", "path": "modules/doom-fireteam/party.json" },
+      "idField": "id",
+      "titleField": "id",
+      "listColumns": ["type"],
+      "writable": true
+    },
     {
       "id": "items",
       "label": "Weapons, Armor & Pickups",
@@ -163,11 +218,25 @@
   ],
   "plugins": [
     {
+      "id": "doom-procgen",
+      "label": "Phobos Procgen Lab",
+      "tabLabel": "Procgen",
+      "icon": "🗺️",
+      "group": "Procgen",
+      "preload": true,
+      "uiModule": "studio-plugins/procgen.mjs",
+      "slots": ["tab"],
+      "apiProxy": {
+        "prefix": "/ext/doom-procgen",
+        "service": "tales-workbench"
+      }
+    },
+    {
       "id": "rusty-tales",
       "label": "Rusty Tales Workbench Bridge",
       "tabLabel": "Playtest",
       "icon": "🎮",
-      "group": "E1M1 Hangar",
+      "group": "Procgen",
       "uiModule": "plugin/playtest.mjs",
       "slots": ["inspector", "tab", "playtest"],
       "apiProxy": {

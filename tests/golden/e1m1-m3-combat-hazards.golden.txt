@@ -5,25 +5,16 @@ seed 7
 > pose
   Pose [57.00, 49.00, 4.25] yaw 0.0° pitch 0.0°, airborne.
 > goto 51.5 42
-  Pose [51.56, 41.88, 4.26] yaw 29.7° pitch 0.0°.
+  Pose [51.56, 41.87, 4.26] yaw 97.2° pitch 0.0°.
 > turn left 46
-  Pose [51.56, 41.88, 4.26] yaw 343.7° pitch 0.0°.
+  Pose [51.56, 41.87, 4.26] yaw 51.2° pitch 0.0°.
 > act fire_pistol
   Marine's Fire Pistol: windup (0-80 ms).
-  Marine's Fire Pistol aims at Hazard Drum #3.
 > wait 450ms
   Marine's Fire Pistol: commit (80-80 ms).
   Marine loses 1 bullets (49 left).
   Marine's Fire Pistol: effect (80-120 ms).
-  Marine strikes Hazard Drum #3 at [51, 40] at 80 ms.
-  Marine rolls Marksmanship Check (member 1): 14 + 8 + 0 = 22, needs 5: crit.  [1d20: 14 = 14]
-  Hazard Drum loses 20 health (ballistic, 0 left).  [1d3: 3 = 3]
-  Hazard Drum of Hazard Drum #3 is down at 80 ms.
-  Hazard Drum #3 is defeated at [51, 40] at 80 ms.
-  doom-e1m1: barrels_exploded is now 1.
-  Blast at [51.0, 40.0, 4.9] (r=4.0) strikes party.
-  Marine loses 64 health (explosive, 36 left).
-  BOOM! The pressurized hazard drum ruptures in a fiery blast!
+  Marine's Fire Pistol strikes the wall.
   Marine's Fire Pistol: recovery (120-400 ms).
   Former Breacher #5 goes from idle to engage at 350 ms, after UAC Marine.
   Marine finishes Fire Pistol at 400 ms.
@@ -37,9 +28,9 @@ seed 7
   Marine's Fire Pistol: recovery (570-850 ms).
   Marine finishes Fire Pistol at 850 ms.
 > tallies
-  E1M1: Hangar — Kills: 0/29 (0%) | Items: 0 | Secrets: 0/3 (0%) | Barrels Detonated: 1 | Armor Tier: none
+  E1M1: Hangar — Kills: 0/29 (0%) | Items: 0 | Secrets: 0/3 (0%) | Barrels Detonated: 0 | Armor Tier: none
 > goto 54 44
-  Pose [53.95, 44.05, 4.26] yaw 102.7° pitch 0.0°.
+  Pose [53.92, 44.01, 4.26] yaw 110.2° pitch 0.0°.
 > goto 82 38
   collect Combat Armor (Blue) (pickup_0_2019): Collected Combat Armor (Blue)..
   doom-e1m1: items_collected is now 1.
@@ -50,16 +41,17 @@ seed 7
   Marine is Combat MegaArmor (50%).
   Corrosive green nukage sears your boots!
   Marine loses 2 armor (nukage, 198 left).
-  Marine loses 3 health (nukage, 33 left).
-  Pose [81.89, 38.01, 1.77] yaw 84.9° pitch 0.0°, on nukage_sec13.
+  Marine loses 3 health (nukage, 97 left).
+  Pose [81.92, 38.01, 1.77] yaw 81.7° pitch 0.0°, on nukage_sec13.
 > wait 2000ms
+  Pose [81.92, 38.01, 1.77] yaw 81.7° pitch 0.0°, on nukage_sec13.
   Corrosive green nukage sears your boots!
   Marine loses 2 armor (nukage, 196 left).
-  Marine loses 3 health (nukage, 30 left).
+  Marine loses 3 health (nukage, 94 left).
   Corrosive green nukage sears your boots!
   Marine loses 2 armor (nukage, 194 left).
-  Marine loses 3 health (nukage, 27 left).
+  Marine loses 3 health (nukage, 91 left).
 > status
-  Marine (health 27/100, armor 194/200, bullets 48/200, shells 0/50, 0 xp) | uac credits 0 | carrying Armored Fists
+  Marine (health 91/100, armor 194/200, bullets 48/200, shells 0/50, 0 xp) | uac credits 0 | carrying Armored Fists
 > tallies
-  E1M1: Hangar — Kills: 0/29 (0%) | Items: 1 | Secrets: 0/3 (0%) | Barrels Detonated: 1 | Armor Tier: blue (50%)
+  E1M1: Hangar — Kills: 0/29 (0%) | Items: 1 | Secrets: 0/3 (0%) | Barrels Detonated: 0 | Armor Tier: blue (50%)
