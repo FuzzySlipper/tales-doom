@@ -104,6 +104,9 @@ An offline pure-.NET tool (`tools/doom-import/`) converts pure geometric & entit
 | **`#11858`** | P1 | **Integrated (`69f64301`)** | Fixed FPS pointer-lock `<button>` focus trap blocking `WASD`/`E` in `src/ui/main.js`, added `[E]` reticle interaction prompt from `world_interaction.focused`, and added live mode-aware rebindable Controls menu (`src/ui/controlsRegistry.js`, `src/ui/panels/overlays.js`). |
 | **`#11859`** | P1 | **Integrated (`c7d095f0`)** | Fixed duplicate `KeyE` `use` dispatch caused by `modulePanels.js` consuming `e1m1_hud` hotkeys without `stopImmediatePropagation()`; also removed redundant `E`/`P`/`1`–`3` hotkeys from `doom-e1m1/panels.json` so Options → Controls rebinds own them cleanly. |
 | **`#11860`** | P2 | **Integrated (`5de96fd5`)** | Added 3D billboard `sprite`/`height`/`scale` support on continuous-3D `area.interactables` and suppressed `[E]` prompts on `auto_collect: true` pickups; wired VGA pickup sprites onto all 53 E1M1 floor pickups in `modules/doom-e1m1/areas.json`. |
+| **`#11866`** | P2 | **Filed (M4)** | Add `follow_party` loose fireteam formation state (`slot_offset`, `separation`, `catchup_dist`, `max_leash`, hysteresis) and `dist_to_leader` guard in `TacticsBehaviors`. |
+| **`#11867`** | P2 | **Filed (M4)** | Support party-member-backed 3D companion bodies (`party[1..N]` bound to real `Character` state) and `lead <1..N>` pointman swap in continuous-3D areas. |
+| **`#11868`** | P3 | **Filed (M4)** | Add compact squad roster strip to `fps_bar` HUD (`party.length > 1`) and ruleset-agnostic `squad follow \| hold \| engage \| focus` stance/order commands. |
 
 ---
 
