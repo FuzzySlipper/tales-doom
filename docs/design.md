@@ -107,6 +107,7 @@ An offline pure-.NET tool (`tools/doom-import/`) converts pure geometric & entit
 | **`#11866`** | P2 | **Integrated (`970e66c0`)** | Added `follow_party` loose fireteam formation state (`slot_offset`, `separation`, `catchup_dist`, `max_leash`, `0.45u` hysteresis) and `dist_to_leader` / `squad_stance` guards in `TacticsBehaviors`. |
 | **`#11867`** | P2 | **Integrated (`970e66c0`)** | Added party-member-backed 3D companion bodies (`tactics.companions`) and `lead <1..N>` pointman swap in continuous-3D areas. |
 | **`#11868`** | P3 | **Integrated (`970e66c0`)** | Added compact `F1`–`F4` squad roster strip + `FLW/HLD/ENG/FOC` stance controls (`Z`/`X`/`C`/`V`) in `fps_bar` when `party.length > 1`. |
+| **`#11878`** | P2 | **Filed (M4)** | Clamp `follow_party` arrival step distance to remaining `distToGoal` and add stop/resume hysteresis in `TacticalWorld.Continuous.cs` to stop companion slot jitter. |
 
 ---
 

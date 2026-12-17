@@ -12,7 +12,8 @@
   "intro": "intro_hangar",
   "skin": "doom-art:uac_steel",
   "hud": [
-    { "id": "hud_kills", "label": "KILLS", "value": "campaign.var.kills", "slot": "top" }
+    { "id": "hud_kills", "label": "KILLS", "value": "campaign.var.kills", "slot": "top" },
+    { "id": "hud_sector", "label": "SECTOR", "value": "campaign.var.sector_depth", "slot": "context" }
   ],
   "codex": [
     {

@@ -28,7 +28,7 @@
     "bodies": [
       {
         "id": "party",
-        "body": "doom-rules:marine_body",
+        "body": "fireteam_marine_body",
         "party": true
       },
       {
@@ -659,19 +659,19 @@
     "companions": {
       "enabled": true,
       "default_behavior": "fireteam_ai",
-      "body": "doom-rules:marine_body",
+      "body": "fireteam_marine_body",
       "slots": [
         [
-          -1.15,
-          1.5
+          -0.85,
+          1.35
         ],
         [
-          1.15,
-          1.5
+          0.85,
+          1.35
         ],
         [
           0.0,
-          2.4
+          2.2
         ]
       ]
     }

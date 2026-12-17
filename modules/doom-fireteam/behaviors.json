@@ -1,9 +1,72 @@
 [
   {
+    "type": "body",
+    "id": "fireteam_marine_body",
+    "name": "UAC Fireteam Marine",
+    "faction": "marine",
+    "step_ms": 220,
+    "move_speed": 5.4,
+    "radius": 0.32,
+    "height": 1.65,
+    "actions": ["doom-rules:fire_pistol", "doom-rules:fire_shotgun", "doom-rules:punch"]
+  },
+  {
+    "type": "body",
+    "id": "voxel_trooper_body",
+    "name": "Former Trooper",
+    "faction": "demons",
+    "step_ms": 380,
+    "move_speed": 3.2,
+    "radius": 0.34,
+    "height": 1.65,
+    "aggro_radius": 10.0,
+    "actions": ["doom-rules:trooper_shot"],
+    "pain": { "chance": 0.78, "interrupt": true, "condition": "doom-rules:pained", "duration_ms": 260 }
+  },
+  {
+    "type": "body",
+    "id": "voxel_breacher_body",
+    "name": "Former Breacher",
+    "faction": "demons",
+    "step_ms": 380,
+    "move_speed": 3.2,
+    "radius": 0.34,
+    "height": 1.65,
+    "aggro_radius": 10.0,
+    "actions": ["doom-rules:breacher_blast"],
+    "pain": { "chance": 0.66, "interrupt": true, "condition": "doom-rules:pained", "duration_ms": 260 }
+  },
+  {
+    "type": "body",
+    "id": "voxel_imp_body",
+    "name": "Hellion Imp",
+    "faction": "demons",
+    "step_ms": 340,
+    "move_speed": 3.5,
+    "radius": 0.34,
+    "height": 1.65,
+    "aggro_radius": 12.0,
+    "actions": ["doom-rules:imp_claw", "doom-rules:imp_fireball"],
+    "pain": { "chance": 0.78, "interrupt": true, "condition": "doom-rules:pained", "duration_ms": 260 }
+  },
+  {
+    "type": "body",
+    "id": "voxel_barrel_body",
+    "name": "Hazard Drum",
+    "faction": "neutral",
+    "step_ms": 1000,
+    "move_speed": 0.1,
+    "radius": 0.32,
+    "height": 1.25,
+    "corpse": false,
+    "blocks": ["shots"],
+    "actions": []
+  },
+  {
     "type": "tactical_behavior",
     "id": "fireteam_ai",
     "name": "UAC Fireteam AI",
-    "think_ms": 250,
+    "think_ms": 220,
     "sight": 26,
     "hearing": 18,
     "view": "around",
@@ -14,7 +77,7 @@
         "follow_min": 0.65,
         "catchup_dist": 3.4,
         "max_leash": 14.0,
-        "separation": 0.85,
+        "separation": 0.72,
         "to": [
           { "state": "hold", "when": "behavior.squad_stance == 'hold'", "score": "25" },
           { "state": "engage", "when": "(behavior.squad_stance == 'engage' or behavior.squad_stance == 'focus') and behavior.foes_seen > 0 and behavior.dist_to_leader <= 10", "score": "15" }

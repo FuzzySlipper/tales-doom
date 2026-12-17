@@ -1,13 +1,6 @@
 [
   {
     "type": "event",
-    "id": "intro_hangar",
-    "kind": "text",
-    "music": "doom-art:music_e1m1_cover",
-    "text": "PHOBOS ANOMALY \u2014 E1M1: FIRETEAM ALPHA. Your 4-Marine UAC squad (Vance, Kowalski, Chen, Reyes) deploys onto the cobalt arrival floor. Turn around to check your fireteam behind you, press F1\u2013F4 to swap pointman, and use Z/X/C/V (Follow / Hold / Engage / Focus) to direct the squad."
-  },
-  {
-    "type": "event",
     "id": "activate_floor_59",
     "kind": "place_door",
     "door": "floor_sec59",
@@ -376,5 +369,173 @@
     "id": "exit_e1m1_msg",
     "kind": "text",
     "text": "The heavy exit switch slams down! E1M1: Hangar Complete \u2014 Entering E1M2: Nuclear Plant (coming soon)."
+  },
+  {
+    "type": "event",
+    "id": "intro_hangar",
+    "kind": "menu",
+    "text": "PHOBOS ANOMALY \u2014 UAC FIRETEAM ALPHA (Vance, Kowalski, Chen, Reyes). Choose your deployment: F1\u2013F4 swaps pointman, Z/X/C/V directs the squad (Follow / Hold / Engage / Focus).",
+    "options": [
+      {
+        "label": "Deploy to Procedural Phobos Sector 1 (Roguelike Fireteam Descent \u2014 3 Escalating Sectors)",
+        "next": "deploy_sector_1"
+      },
+      {
+        "label": "Deploy to Classic E1M1: Hangar (Fireteam)",
+        "next": "deploy_classic"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "id": "deploy_classic",
+    "kind": "text",
+    "text": "Deploying Fireteam Alpha onto the E1M1 Hangar arrival pad. Watch your corners \u2014 turn around to check your squad behind you."
+  },
+  {
+    "type": "event",
+    "id": "deploy_sector_1",
+    "kind": "set",
+    "variable": "sector_depth",
+    "value": "1",
+    "next": "deploy_sector_1_tp"
+  },
+  {
+    "type": "event",
+    "id": "deploy_sector_1_tp",
+    "kind": "teleport",
+    "generator": "phobos_sector_gen",
+    "instance": "'sector_1'",
+    "entry": "entry",
+    "params": {
+      "depth": 1
+    },
+    "next": "deploy_sector_1_msg"
+  },
+  {
+    "type": "event",
+    "id": "deploy_sector_1_msg",
+    "kind": "text",
+    "text": "SECTOR 1 \u2014 OUTER TECHBASE. Heavy hostile signatures ahead (24+ contacts). Clear rooms as a fireteam, level up your squad, and reach the Sector Exit Airlock."
+  },
+  {
+    "type": "event",
+    "id": "descend_sector",
+    "kind": "branch",
+    "branches": [
+      {
+        "when": "campaign.var.sector_depth == 1",
+        "next": "deploy_sector_2"
+      },
+      {
+        "when": "campaign.var.sector_depth == 2",
+        "next": "deploy_sector_3"
+      }
+    ],
+    "otherwise": "fireteam_victory"
+  },
+  {
+    "type": "event",
+    "id": "deploy_sector_2",
+    "kind": "set",
+    "variable": "sector_depth",
+    "value": "2",
+    "next": "deploy_sector_2_resupply"
+  },
+  {
+    "type": "event",
+    "id": "deploy_sector_2_resupply",
+    "kind": "effect",
+    "operations": [
+      {
+        "op": "heal",
+        "track": "doom-rules:hp",
+        "amount": "25"
+      },
+      {
+        "op": "heal",
+        "track": "doom-rules:ammo_bullets",
+        "amount": "25"
+      },
+      {
+        "op": "heal",
+        "track": "doom-rules:ammo_shells",
+        "amount": "4"
+      }
+    ],
+    "next": "deploy_sector_2_tp"
+  },
+  {
+    "type": "event",
+    "id": "deploy_sector_2_tp",
+    "kind": "teleport",
+    "generator": "phobos_sector_gen",
+    "instance": "'sector_2'",
+    "entry": "entry",
+    "params": {
+      "depth": 2
+    },
+    "next": "deploy_sector_2_msg"
+  },
+  {
+    "type": "event",
+    "id": "deploy_sector_2_msg",
+    "kind": "text",
+    "text": "SECTOR 2 \u2014 REACTOR CORRIDORS (Field Resupply: +25 HP, +25 Bullets, +4 Shells). Hostile density surging \u2014 Imps and Breachers entrenched ahead."
+  },
+  {
+    "type": "event",
+    "id": "deploy_sector_3",
+    "kind": "set",
+    "variable": "sector_depth",
+    "value": "3",
+    "next": "deploy_sector_3_resupply"
+  },
+  {
+    "type": "event",
+    "id": "deploy_sector_3_resupply",
+    "kind": "effect",
+    "operations": [
+      {
+        "op": "heal",
+        "track": "doom-rules:hp",
+        "amount": "35"
+      },
+      {
+        "op": "heal",
+        "track": "doom-rules:ammo_bullets",
+        "amount": "35"
+      },
+      {
+        "op": "heal",
+        "track": "doom-rules:ammo_shells",
+        "amount": "6"
+      }
+    ],
+    "next": "deploy_sector_3_tp"
+  },
+  {
+    "type": "event",
+    "id": "deploy_sector_3_tp",
+    "kind": "teleport",
+    "generator": "phobos_sector_gen",
+    "instance": "'sector_3'",
+    "entry": "entry",
+    "params": {
+      "depth": 3
+    },
+    "next": "deploy_sector_3_msg"
+  },
+  {
+    "type": "event",
+    "id": "deploy_sector_3_msg",
+    "kind": "text",
+    "text": "SECTOR 3 \u2014 PHOBOS CORE (Final Assault \u2014 Field Resupply applied). Maximum demonic presence detected. Breach the core airlock to extract Fireteam Alpha!"
+  },
+  {
+    "type": "event",
+    "id": "fireteam_victory",
+    "kind": "end",
+    "text": "FIRETEAM ALPHA EXTRACTED! All three procedural Phobos sectors breached and cleared. Outstanding squad leadership, Commander."
   }
 ]

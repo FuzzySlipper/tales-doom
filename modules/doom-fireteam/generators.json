@@ -1,0 +1,218 @@
+[
+  {
+    "type": "generator",
+    "id": "phobos_sector_gen",
+    "name": "UAC Phobos Sector",
+    "size": [22, 18],
+    "terrain": {
+      "wall": { "glyph": "#", "solid": true },
+      "floor": { "glyph": "." }
+    },
+    "params": { "depth": 1 },
+    "attempts": 25,
+    "layers": [
+      { "id": "elev", "step": "noise", "channel": "elev", "noise": { "kind": "value", "scale": 5 } },
+      { "id": "rooms", "step": "rooms", "count": "1d3 + 6", "width": [4, 7], "height": [4, 7], "terrain": "floor", "feature": "room" },
+      { "id": "halls", "step": "connect", "terrain": "floor", "loops": 0.25, "doors": 0.65 },
+      { "id": "entry", "step": "place", "feature": "entry", "where": "cell.is.floor" },
+      { "id": "exit", "step": "place", "feature": "exit", "pick": "best", "weight": "cell.distance.entry", "where": "cell.is.floor" },
+      { "id": "lights", "step": "place", "feature": "light", "count": "10", "where": "cell.is.floor" },
+      { "id": "troopers", "step": "place", "feature": "trooper", "count": "8 + gen.param.depth * 4", "where": "cell.is.floor and cell.distance.entry >= 4" },
+      { "id": "breachers", "step": "place", "feature": "breacher", "count": "4 + gen.param.depth * 3", "where": "cell.is.floor and cell.distance.entry >= 5" },
+      { "id": "imps", "step": "place", "feature": "imp", "count": "2 + gen.param.depth * 3", "where": "cell.is.floor and cell.distance.entry >= 6" },
+      { "id": "barrels", "step": "place", "feature": "barrel", "count": "5 + gen.param.depth * 2", "where": "cell.is.floor and cell.distance.entry >= 3" },
+      { "id": "stimpacks", "step": "place", "feature": "stimpack", "count": "4 + gen.param.depth", "where": "cell.is.floor and cell.distance.entry >= 2" },
+      { "id": "medikits", "step": "place", "feature": "medikit", "count": "2 + gen.param.depth", "where": "cell.is.floor and cell.distance.entry >= 4" },
+      { "id": "clips", "step": "place", "feature": "ammo_clip", "count": "5 + gen.param.depth", "where": "cell.is.floor and cell.distance.entry >= 2" },
+      { "id": "shells", "step": "place", "feature": "shell_pack", "count": "4 + gen.param.depth", "where": "cell.is.floor and cell.distance.entry >= 2" },
+      { "id": "armors", "step": "place", "feature": "armor_green", "count": "2", "where": "cell.is.floor and cell.distance.entry >= 3" }
+    ],
+    "require": [
+      { "connected": ["entry", "exit"] },
+      { "holds": "gen.count.room >= 5", "message": "too few techbase rooms" }
+    ],
+    "emit": {
+      "view": "first_person",
+      "area": {
+        "name": "Phobos Techbase Sector",
+        "renderer": "voxels",
+        "clock": { "mode": "real_time" },
+        "lighting": { "ambient": "0.58" },
+        "voxels": {
+          "surfaces": "uac_surfaces",
+          "walls": "green_tech",
+          "floors": "steel_floor",
+          "ceilings": "ceil_dark",
+          "doors": "blast_door",
+          "resolution": 8,
+          "ceiling": 20
+        },
+        "continuous": {
+          "controls": "fps",
+          "fov": 90,
+          "eye_height": 1.32,
+          "body_radius": 0.34,
+          "body_height": 1.65,
+          "walk_speed": 5.2,
+          "strafe_speed": 4.8,
+          "sprint_scale": 1.45,
+          "turn_speed": 135,
+          "pitch_speed": 95,
+          "pitch_min": -65,
+          "pitch_max": 65,
+          "step_height": 0.65,
+          "jump_speed": 5.8,
+          "gravity": 20,
+          "air_control": 0.4,
+          "indoor": true,
+          "primary_action": "doom-rules:fire_shotgun",
+          "hotbar_items": [
+            "doom-rules:weapon_fist",
+            "doom-rules:weapon_pistol",
+            "doom-rules:weapon_shotgun"
+          ],
+          "reticle": {
+            "reach": 3.5,
+            "cone_angle": 55,
+            "elevation_tolerance": 55,
+            "scan_radius": 16
+          },
+          "companions": {
+            "enabled": true,
+            "default_behavior": "fireteam_ai",
+            "body": "fireteam_marine_body",
+            "slots": [[-0.85, 1.35], [0.85, 1.35], [0.0, 2.2]]
+          }
+        }
+      },
+      "voxels": {
+        "floor_channel": "elev",
+        "floor_scale": 2
+      },
+      "entries": { "entry": "entry" },
+      "interactables": {
+        "exit": {
+          "name": "Sector Exit Airlock",
+          "kind": "lever",
+          "radius": 1.2,
+          "reach": 3.5,
+          "sight": false,
+          "once": true,
+          "height": 0.8,
+          "label": "Descend to Next Sector",
+          "event": "descend_sector"
+        },
+        "stimpack": {
+          "name": "Stimpack (+10 HP)",
+          "kind": "pickup",
+          "radius": 0.65,
+          "reach": 2.0,
+          "sight": false,
+          "once": true,
+          "height": 0.05,
+          "sprite": "doom-art:sprite_stimpack",
+          "scale": 0.85,
+          "auto_collect": true,
+          "collect_radius": 1.1,
+          "when": "self.hp < 125",
+          "event": "pickup_stimpack"
+        },
+        "medikit": {
+          "name": "Medikit (+25 HP)",
+          "kind": "pickup",
+          "radius": 0.65,
+          "reach": 2.0,
+          "sight": false,
+          "once": true,
+          "height": 0.05,
+          "sprite": "doom-art:icon_health",
+          "scale": 0.95,
+          "auto_collect": true,
+          "collect_radius": 1.1,
+          "when": "self.hp < 125",
+          "event": "pickup_medikit"
+        },
+        "ammo_clip": {
+          "name": "9mm Bullet Clip (+10)",
+          "kind": "pickup",
+          "radius": 0.65,
+          "reach": 2.0,
+          "sight": false,
+          "once": true,
+          "height": 0.05,
+          "sprite": "doom-art:icon_ammo",
+          "scale": 0.75,
+          "auto_collect": true,
+          "collect_radius": 1.1,
+          "when": "self.ammo_bullets < 200",
+          "event": "pickup_bullet_clip"
+        },
+        "shell_pack": {
+          "name": "4 Shotgun Shells",
+          "kind": "pickup",
+          "radius": 0.65,
+          "reach": 2.0,
+          "sight": false,
+          "once": true,
+          "height": 0.05,
+          "sprite": "doom-art:sprite_ammo_shells",
+          "scale": 0.8,
+          "auto_collect": true,
+          "collect_radius": 1.1,
+          "when": "self.ammo_shells < 50",
+          "event": "pickup_shell_pack"
+        },
+        "armor_green": {
+          "name": "Security Armor (Green)",
+          "kind": "pickup",
+          "radius": 0.7,
+          "reach": 2.0,
+          "sight": false,
+          "once": true,
+          "height": 0.05,
+          "sprite": "doom-art:icon_armor_green",
+          "scale": 1.1,
+          "auto_collect": true,
+          "collect_radius": 1.1,
+          "when": "self.armor < 100",
+          "event": "pickup_green_armor"
+        }
+      },
+      "lights": {
+        "light": { "color": "#dce6e0", "intensity": 2.1, "range": 10.0, "height": 1.9 }
+      },
+      "tactics": {
+        "party": { "body": "fireteam_marine_body" },
+        "bodies": {
+          "trooper": {
+            "body": "voxel_trooper_body",
+            "name": "Former Trooper",
+            "behavior": "doom-rules:trooper_ai",
+            "on_defeat": "on_enemy_defeated",
+            "members": [{ "monster": "doom-rules:zombieman" }]
+          },
+          "breacher": {
+            "body": "voxel_breacher_body",
+            "name": "Former Breacher",
+            "behavior": "doom-rules:breacher_ai",
+            "on_defeat": "on_enemy_defeated",
+            "members": [{ "monster": "doom-rules:shotgun_guy" }]
+          },
+          "imp": {
+            "body": "voxel_imp_body",
+            "name": "Hellion Imp",
+            "behavior": "doom-rules:imp_ai",
+            "on_defeat": "on_enemy_defeated",
+            "members": [{ "monster": "doom-rules:imp" }]
+          },
+          "barrel": {
+            "body": "voxel_barrel_body",
+            "name": "Hazard Drum",
+            "on_defeat": "on_barrel_exploded",
+            "members": [{ "monster": "doom-rules:explosive_barrel" }]
+          }
+        }
+      }
+    }
+  }
+]

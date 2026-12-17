@@ -37,10 +37,10 @@
         ]
       },
       "eye_height": 1.32,
-      "body_radius": 0.42,
+      "body_radius": 0.34,
       "body_height": 1.65,
-      "walk_speed": 8.5,
-      "strafe_speed": 8,
+      "walk_speed": 5.2,
+      "strafe_speed": 4.8,
       "turn_speed": 140,
       "pitch_speed": 100,
       "pitch_min": -65,
@@ -133,7 +133,7 @@
       ],
       "controls": "fps",
       "fov": 90,
-      "sprint_scale": 1.75,
+      "sprint_scale": 1.45,
       "primary_action": "fire_pistol",
       "hotbar_items": [
         "weapon_fist",

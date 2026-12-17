@@ -111,5 +111,18 @@
     "media": "image",
     "file": "portraits/portrait_tech.png",
     "sampling": "nearest"
+  },
+  {
+    "type": "surface_set",
+    "id": "uac_surfaces",
+    "surfaces": {
+      "green_tech": { "texture": "doom-art:tex_green_tech" },
+      "steel_wall": { "texture": "doom-art:tex_steel_wall" },
+      "steel_floor": { "texture": "doom-art:tex_floor_steel" },
+      "cobalt_floor": { "texture": "doom-art:tex_floor_cobalt" },
+      "ceil_dark": { "texture": "doom-art:tex_ceil_dark" },
+      "blast_door": { "texture": "doom-art:tex_door_blast" },
+      "nukage": { "texture": "doom-art:tex_nukage_slime" }
+    }
   }
 ]
