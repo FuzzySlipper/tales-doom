@@ -52,8 +52,8 @@
       "air_control": 0.4,
       "indoor": true,
       "reticle": {
-        "reach": 3.5,
-        "cone_angle": 45,
+        "reach": 4,
+        "cone_angle": 55,
         "elevation_tolerance": 55,
         "scan_radius": 16
       },
@@ -1210,8 +1210,8 @@
           14,
           5.35
         ],
-        "radius": 1.4,
-        "reach": 3.2,
+        "radius": 1.8,
+        "reach": 4,
         "sight": false,
         "door": "door_sec4",
         "label": "Open Door"
@@ -1225,8 +1225,8 @@
           56,
           4.6
         ],
-        "radius": 1.4,
-        "reach": 3.2,
+        "radius": 1.8,
+        "reach": 4,
         "sight": false,
         "door": "door_sec68",
         "label": "Open Door"
@@ -1240,8 +1240,8 @@
           61.75,
           4.6
         ],
-        "radius": 1.4,
-        "reach": 3.2,
+        "radius": 1.8,
+        "reach": 4,
         "sight": false,
         "door": "door_sec76",
         "label": "Open Door"
@@ -1255,8 +1255,8 @@
           81,
           4.6
         ],
-        "radius": 1.4,
-        "reach": 3.2,
+        "radius": 1.8,
+        "reach": 4,
         "sight": false,
         "door": "door_sec81",
         "label": "Open Door"
@@ -1285,8 +1285,8 @@
           85,
           4.5
         ],
-        "radius": 1.2,
-        "reach": 3.2,
+        "radius": 1.6,
+        "reach": 3.8,
         "sight": false,
         "once": true,
         "label": "Complete E1M1: Hangar",
