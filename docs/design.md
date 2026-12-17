@@ -102,6 +102,8 @@ An offline pure-.NET tool (`tools/doom-import/`) converts pure geometric & entit
 | **`#11773`** | P1 | **Integrated (`af37e74a`)** | Fixed `TacticalFigures.cs` missing `!drawn.Dead` guards in `StartPhase`/`CancelAction`/`FinishAction`/`BodyMotionFact`/`BodyCancelledFact`/`Drawn.Stand` (defeated bodies killed mid-action now stay on their `"death"` corpse frame instead of snapping back to `"idle"`), added `"corpse": false` on `barrel_body` so exploded barrels retire cleanly after their death clip finishes, and picked up `#11764` continuous-3D sprite motion refresh. |
 | **`#11780`** | P1 | **Integrated (`e9f96c09`)** | Verified live on `den-win11` Windows 11 + Servo desktop (`--output window`): fixed `.gb-viewmodel-sprite` 0px Servo width collapse, fixed `setCursorMode('pointer-lock')` (`0` `BROWSER_PAGE_ERROR`), added `fps_bar` Game-Over overlay on `0% HEALTH`, and fixed `CSHARP_SPRITE_PLAYBACK_APPEARANCE_IN_USE` teardown order. |
 | **`#11858`** | P1 | **Integrated (`69f64301`)** | Fixed FPS pointer-lock `<button>` focus trap blocking `WASD`/`E` in `src/ui/main.js`, added `[E]` reticle interaction prompt from `world_interaction.focused`, and added live mode-aware rebindable Controls menu (`src/ui/controlsRegistry.js`, `src/ui/panels/overlays.js`). |
+| **`#11859`** | P1 | **Filed** | Single `KeyE` press in stream mode executes `{"action":"play","command":"use"}` twice on the same simulation step (~2.2 ms apart), immediately opening (`0%`) and closing (`0%`) `place_mesh` doors. |
+| **`#11860`** | P2 | **Filed** | Support optional 3D billboard `sprite`/`height` on continuous-3D `area.interactables` (so floor pickups are visible in 3D and hide on collection) and suppress `[E]` prompts on `auto_collect: true` pickups. |
 
 ---
 
