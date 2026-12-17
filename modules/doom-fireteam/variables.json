@@ -1,0 +1,8 @@
+[
+  { "type": "variable", "id": "e1m1_complete", "value_type": "boolean", "initial": false },
+  { "type": "variable", "id": "secret_1", "value_type": "boolean", "initial": false },
+  { "type": "variable", "id": "secret_2", "value_type": "boolean", "initial": false },
+  { "type": "variable", "id": "secret_3", "value_type": "boolean", "initial": false },
+  { "type": "variable", "id": "floor_59_lowered", "value_type": "boolean", "initial": false },
+  { "type": "variable", "id": "kills", "value_type": "number", "initial": 0 }
+]

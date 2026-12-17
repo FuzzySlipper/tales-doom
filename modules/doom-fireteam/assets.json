@@ -1,0 +1,115 @@
+[
+  {
+    "type": "asset",
+    "id": "sprite_pointman",
+    "media": "sheet",
+    "file": "sprites/sprite_pointman.png",
+    "sampling": "nearest",
+    "frame_size": [96, 96],
+    "faces": "right",
+    "height": 1.75,
+    "figure": {
+      "kind": "directional_stills",
+      "views": 8,
+      "view_frames": 5,
+      "mirror": { "5": 3, "6": 2, "7": 1 }
+    },
+    "animations": {
+      "idle": { "frames": [0], "fps": 2, "loop": true },
+      "walk": { "frames": [0, 1], "fps": 6, "loop": true },
+      "attack": { "frames": [2], "fps": 6, "loop": false },
+      "pain": { "frames": [15], "fps": 6, "loop": false, "directional": false },
+      "death": { "frames": [15, 16, 17], "fps": 6, "loop": false, "directional": false }
+    }
+  },
+  {
+    "type": "asset",
+    "id": "sprite_heavy",
+    "media": "sheet",
+    "file": "sprites/sprite_heavy.png",
+    "sampling": "nearest",
+    "frame_size": [96, 96],
+    "faces": "right",
+    "height": 1.82,
+    "figure": {
+      "kind": "directional_stills",
+      "views": 8,
+      "view_frames": 5,
+      "mirror": { "5": 3, "6": 2, "7": 1 }
+    },
+    "animations": {
+      "idle": { "frames": [0], "fps": 2, "loop": true },
+      "walk": { "frames": [0, 1], "fps": 6, "loop": true },
+      "attack": { "frames": [2], "fps": 6, "loop": false },
+      "pain": { "frames": [15], "fps": 6, "loop": false, "directional": false },
+      "death": { "frames": [15, 16, 17], "fps": 6, "loop": false, "directional": false }
+    }
+  },
+  {
+    "type": "asset",
+    "id": "sprite_medic",
+    "media": "sheet",
+    "file": "sprites/sprite_medic.png",
+    "sampling": "nearest",
+    "frame_size": [96, 96],
+    "faces": "right",
+    "height": 1.72,
+    "figure": {
+      "kind": "directional_stills",
+      "views": 8,
+      "view_frames": 5,
+      "mirror": { "5": 3, "6": 2, "7": 1 }
+    },
+    "animations": {
+      "idle": { "frames": [0], "fps": 2, "loop": true },
+      "walk": { "frames": [0, 1], "fps": 6, "loop": true },
+      "attack": { "frames": [2], "fps": 6, "loop": false },
+      "pain": { "frames": [15], "fps": 6, "loop": false, "directional": false },
+      "death": { "frames": [15, 16, 17], "fps": 6, "loop": false, "directional": false }
+    }
+  },
+  {
+    "type": "asset",
+    "id": "sprite_tech",
+    "media": "sheet",
+    "file": "sprites/sprite_tech.png",
+    "sampling": "nearest",
+    "frame_size": [96, 96],
+    "faces": "right",
+    "height": 1.72,
+    "figure": {
+      "kind": "directional_stills",
+      "views": 8,
+      "view_frames": 5,
+      "mirror": { "5": 3, "6": 2, "7": 1 }
+    },
+    "animations": {
+      "idle": { "frames": [0], "fps": 2, "loop": true },
+      "walk": { "frames": [0, 1], "fps": 6, "loop": true },
+      "attack": { "frames": [2], "fps": 6, "loop": false },
+      "pain": { "frames": [15], "fps": 6, "loop": false, "directional": false },
+      "death": { "frames": [15, 16, 17], "fps": 6, "loop": false, "directional": false }
+    }
+  },
+  {
+    "type": "asset",
+    "id": "portrait_heavy",
+    "media": "image",
+    "file": "portraits/portrait_heavy.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "portrait_medic",
+    "media": "image",
+    "file": "portraits/portrait_medic.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "portrait_tech",
+    "media": "image",
+    "file": "portraits/portrait_tech.png",
+    "sampling": "nearest"
+  }
+]

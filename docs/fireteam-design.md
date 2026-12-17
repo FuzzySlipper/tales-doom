@@ -1,7 +1,7 @@
 ---
 title: Tales Doom — M4 Fireteam Extension Design (doom-fireteam)
 type: design
-status: draft
+status: active
 tags: [m4, fireteam, squad, rpg, extension, doom-fireteam, upstream]
 summary: Extension module design for a 4-Marine physical 3D RPG fireteam moving organically behind the pointman on top of doom-rules + doom-e1m1.
 pinned: false

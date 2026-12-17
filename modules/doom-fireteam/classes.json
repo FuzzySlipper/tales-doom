@@ -1,0 +1,102 @@
+[
+  {
+    "type": "class",
+    "id": "uac_pointman",
+    "name": "UAC Pointman",
+    "prime_requisites": ["grit", "reflex"],
+    "starting_skills": ["doom-rules:unarmed", "doom-rules:sidearms", "doom-rules:scatterguns", "doom-rules:fieldcraft"],
+    "levels": [
+      { "hp": "110" },
+      { "hp": "12" },
+      { "hp": "12" },
+      { "hp": "12" },
+      { "hp": "12" }
+    ],
+    "actions": [
+      { "action": "doom-rules:ballistic_shot", "from_item": "weapon" },
+      { "action": "doom-rules:melee_punch", "name": "Breach Strike", "damage": "1d10 * 2" }
+    ],
+    "skill_caps": {
+      "doom-rules:unarmed": { "max_tier": "grandmaster" },
+      "doom-rules:sidearms": { "max_tier": "grandmaster" },
+      "doom-rules:scatterguns": { "max_tier": "grandmaster" },
+      "doom-rules:demolitions": { "max_tier": "master" },
+      "doom-rules:fieldcraft": { "max_tier": "master" }
+    }
+  },
+  {
+    "type": "class",
+    "id": "uac_heavy",
+    "name": "UAC Heavy Gunner",
+    "prime_requisites": ["grit", "nerve"],
+    "starting_skills": ["doom-rules:unarmed", "doom-rules:sidearms", "doom-rules:demolitions"],
+    "levels": [
+      { "hp": "125" },
+      { "hp": "15" },
+      { "hp": "15" },
+      { "hp": "15" },
+      { "hp": "15" }
+    ],
+    "actions": [
+      { "action": "doom-rules:ballistic_shot", "from_item": "weapon" },
+      { "action": "doom-rules:melee_punch", "name": "Heavy Bash", "damage": "1d12 * 2" }
+    ],
+    "skill_caps": {
+      "doom-rules:unarmed": { "max_tier": "master" },
+      "doom-rules:sidearms": { "max_tier": "grandmaster" },
+      "doom-rules:scatterguns": { "max_tier": "master" },
+      "doom-rules:demolitions": { "max_tier": "grandmaster" },
+      "doom-rules:fieldcraft": { "max_tier": "expert" }
+    }
+  },
+  {
+    "type": "class",
+    "id": "uac_medic",
+    "name": "UAC Combat Medic",
+    "prime_requisites": ["nerve", "tech"],
+    "starting_skills": ["doom-rules:sidearms", "doom-rules:fieldcraft"],
+    "levels": [
+      { "hp": "95" },
+      { "hp": "10" },
+      { "hp": "10" },
+      { "hp": "10" },
+      { "hp": "10" }
+    ],
+    "actions": [
+      { "action": "doom-rules:ballistic_shot", "from_item": "weapon" },
+      { "action": "doom-rules:melee_punch", "name": "Pistol Whip", "damage": "1d8 * 2" }
+    ],
+    "skill_caps": {
+      "doom-rules:unarmed": { "max_tier": "expert" },
+      "doom-rules:sidearms": { "max_tier": "master" },
+      "doom-rules:scatterguns": { "max_tier": "expert" },
+      "doom-rules:demolitions": { "max_tier": "expert" },
+      "doom-rules:fieldcraft": { "max_tier": "grandmaster" }
+    }
+  },
+  {
+    "type": "class",
+    "id": "uac_tech",
+    "name": "UAC Field Tech",
+    "prime_requisites": ["tech", "reflex"],
+    "starting_skills": ["doom-rules:sidearms", "doom-rules:scatterguns", "doom-rules:demolitions", "doom-rules:fieldcraft"],
+    "levels": [
+      { "hp": "100" },
+      { "hp": "11" },
+      { "hp": "11" },
+      { "hp": "11" },
+      { "hp": "11" }
+    ],
+    "actions": [
+      { "action": "doom-rules:ballistic_shot", "from_item": "weapon" },
+      { "action": "doom-rules:melee_punch", "name": "Wrench Strike", "damage": "1d8 * 2" }
+    ],
+    "skill_caps": {
+      "doom-rules:unarmed": { "max_tier": "expert" },
+      "doom-rules:sidearms": { "max_tier": "master" },
+      "doom-rules:scatterguns": { "max_tier": "grandmaster" },
+      "doom-rules:demolitions": { "max_tier": "grandmaster" },
+      "doom-rules:fieldcraft": { "max_tier": "grandmaster" }
+    }
+  }
+]

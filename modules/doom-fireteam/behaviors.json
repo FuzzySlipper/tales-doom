@@ -1,0 +1,41 @@
+[
+  {
+    "type": "tactical_behavior",
+    "id": "fireteam_ai",
+    "name": "UAC Fireteam AI",
+    "think_ms": 250,
+    "sight": 26,
+    "hearing": 18,
+    "view": "around",
+    "start": "follow",
+    "states": {
+      "follow": {
+        "do": "follow_party",
+        "follow_min": 0.65,
+        "catchup_dist": 3.4,
+        "max_leash": 14.0,
+        "separation": 0.85,
+        "to": [
+          { "state": "hold", "when": "behavior.squad_stance == 'hold'", "score": "25" },
+          { "state": "engage", "when": "(behavior.squad_stance == 'engage' or behavior.squad_stance == 'focus') and behavior.foes_seen > 0 and behavior.dist_to_leader <= 10", "score": "15" }
+        ]
+      },
+      "hold": {
+        "do": "hold_range",
+        "min": 1,
+        "max": 24,
+        "to": [
+          { "state": "follow", "when": "behavior.squad_stance == 'follow'", "score": "25" },
+          { "state": "engage", "when": "(behavior.squad_stance == 'engage' or behavior.squad_stance == 'focus') and behavior.foes_seen > 0", "score": "20" }
+        ]
+      },
+      "engage": {
+        "do": "chase",
+        "to": [
+          { "state": "hold", "when": "behavior.squad_stance == 'hold'", "score": "25" },
+          { "state": "follow", "when": "behavior.squad_stance == 'follow' or behavior.dist_to_leader > 11 or (behavior.foes_seen == 0 and behavior.since_seen_ms > 4000)", "score": "18" }
+        ]
+      }
+    }
+  }
+]

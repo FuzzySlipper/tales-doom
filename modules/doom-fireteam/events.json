@@ -1,0 +1,380 @@
+[
+  {
+    "type": "event",
+    "id": "intro_hangar",
+    "kind": "text",
+    "music": "doom-art:music_e1m1_cover",
+    "text": "PHOBOS ANOMALY \u2014 E1M1: FIRETEAM ALPHA. Your 4-Marine UAC squad (Vance, Kowalski, Chen, Reyes) deploys onto the cobalt arrival floor. Turn around to check your fireteam behind you, press F1\u2013F4 to swap pointman, and use Z/X/C/V (Follow / Hold / Engage / Focus) to direct the squad."
+  },
+  {
+    "type": "event",
+    "id": "activate_floor_59",
+    "kind": "place_door",
+    "door": "floor_sec59",
+    "action": "open",
+    "next": "set_floor_59"
+  },
+  {
+    "type": "event",
+    "id": "set_floor_59",
+    "kind": "set",
+    "variable": "floor_59_lowered",
+    "value": "true",
+    "next": "note_floor_59"
+  },
+  {
+    "type": "event",
+    "id": "note_floor_59",
+    "kind": "text",
+    "text": "Heavy hydraulics groan nearby \u2014 a raised overlook platform lowers into the nukage hall!"
+  },
+  {
+    "type": "event",
+    "id": "activate_lift_70",
+    "kind": "place_door",
+    "door": "lift_sec70",
+    "action": "open",
+    "next": "note_lift_70"
+  },
+  {
+    "type": "event",
+    "id": "note_lift_70",
+    "kind": "text",
+    "text": "The eastern gallery lift descends with a metallic hiss."
+  },
+  {
+    "type": "event",
+    "id": "nukage_burn",
+    "kind": "text",
+    "text": "Corrosive green nukage sears your boots!",
+    "next": "nukage_burn_dmg"
+  },
+  {
+    "type": "event",
+    "id": "nukage_burn_dmg",
+    "kind": "effect",
+    "member": 1,
+    "operations": [
+      {
+        "op": "damage",
+        "track": "doom-rules:hp",
+        "amount": "5",
+        "damage_type": "nukage"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "id": "secret_1_found",
+    "kind": "set",
+    "variable": "secret_1",
+    "value": "true",
+    "next": "secret_1_msg"
+  },
+  {
+    "type": "event",
+    "id": "secret_1_msg",
+    "kind": "text",
+    "text": "A secret is revealed! (Hidden Service Door \u2014 1/3)"
+  },
+  {
+    "type": "event",
+    "id": "secret_2_found",
+    "kind": "set",
+    "variable": "secret_2",
+    "value": "true",
+    "next": "secret_2_msg"
+  },
+  {
+    "type": "event",
+    "id": "secret_2_msg",
+    "kind": "text",
+    "text": "A secret is revealed! (Courtyard Overlook \u2014 2/3)"
+  },
+  {
+    "type": "event",
+    "id": "secret_3_found",
+    "kind": "set",
+    "variable": "secret_3",
+    "value": "true",
+    "next": "secret_3_msg"
+  },
+  {
+    "type": "event",
+    "id": "secret_3_msg",
+    "kind": "text",
+    "text": "A secret is revealed! (Eastern Gallery Lift \u2014 3/3)"
+  },
+  {
+    "type": "event",
+    "id": "on_enemy_defeated",
+    "kind": "set",
+    "variable": "kills",
+    "value": "campaign.var.kills + 1"
+  },
+  {
+    "type": "event",
+    "id": "on_barrel_exploded",
+    "kind": "blast",
+    "radius": 4.0,
+    "damage": "128",
+    "damage_type": "explosive",
+    "falloff": "linear",
+    "sight": true,
+    "hits_self": true,
+    "next": "on_barrel_exploded_msg"
+  },
+  {
+    "type": "event",
+    "id": "on_barrel_exploded_msg",
+    "kind": "text",
+    "text": "BOOM! The pressurized hazard drum ruptures in a fiery blast!"
+  },
+  {
+    "type": "event",
+    "id": "pickup_health_bonus",
+    "kind": "text",
+    "text": "Picked up a Health Bonus (+1 HP).",
+    "next": "pickup_health_bonus_fx"
+  },
+  {
+    "type": "event",
+    "id": "pickup_health_bonus_fx",
+    "kind": "effect",
+    "operations": [
+      {
+        "op": "heal",
+        "track": "doom-rules:hp",
+        "amount": "1"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "id": "pickup_stimpack",
+    "kind": "text",
+    "text": "Picked up a Stimpack (+10 HP).",
+    "next": "pickup_stimpack_fx"
+  },
+  {
+    "type": "event",
+    "id": "pickup_stimpack_fx",
+    "kind": "effect",
+    "operations": [
+      {
+        "op": "heal",
+        "track": "doom-rules:hp",
+        "amount": "10"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "id": "pickup_medikit",
+    "kind": "text",
+    "text": "Picked up a Medikit (+25 HP).",
+    "next": "pickup_medikit_fx"
+  },
+  {
+    "type": "event",
+    "id": "pickup_medikit_fx",
+    "kind": "effect",
+    "operations": [
+      {
+        "op": "heal",
+        "track": "doom-rules:hp",
+        "amount": "25"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "id": "pickup_armor_bonus",
+    "kind": "text",
+    "text": "Picked up an Armor Bonus (+1 Armor).",
+    "next": "pickup_armor_bonus_fx"
+  },
+  {
+    "type": "event",
+    "id": "pickup_armor_bonus_fx",
+    "kind": "effect",
+    "operations": [
+      {
+        "op": "heal",
+        "track": "doom-rules:armor",
+        "amount": "1"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "id": "pickup_green_armor",
+    "kind": "text",
+    "text": "Picked up Security Armor (Green, 33% absorption).",
+    "next": "pickup_green_armor_fx"
+  },
+  {
+    "type": "event",
+    "id": "pickup_green_armor_fx",
+    "kind": "effect",
+    "operations": [
+      {
+        "op": "heal",
+        "track": "doom-rules:armor",
+        "amount": "100"
+      },
+      {
+        "op": "remove_condition",
+        "condition": "doom-rules:armor_blue"
+      },
+      {
+        "op": "apply_condition",
+        "condition": "doom-rules:armor_green"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "id": "pickup_blue_armor",
+    "kind": "text",
+    "text": "Picked up Combat MegaArmor (Blue, 50% absorption)!",
+    "next": "pickup_blue_armor_fx"
+  },
+  {
+    "type": "event",
+    "id": "pickup_blue_armor_fx",
+    "kind": "effect",
+    "operations": [
+      {
+        "op": "heal",
+        "track": "doom-rules:armor",
+        "amount": "200"
+      },
+      {
+        "op": "remove_condition",
+        "condition": "doom-rules:armor_green"
+      },
+      {
+        "op": "apply_condition",
+        "condition": "doom-rules:armor_blue"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "id": "pickup_bullet_clip",
+    "kind": "text",
+    "text": "Picked up a 9mm Clip (+10 Bullets).",
+    "next": "pickup_bullet_clip_fx"
+  },
+  {
+    "type": "event",
+    "id": "pickup_bullet_clip_fx",
+    "kind": "effect",
+    "operations": [
+      {
+        "op": "heal",
+        "track": "doom-rules:ammo_bullets",
+        "amount": "10"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "id": "pickup_bullet_box",
+    "kind": "text",
+    "text": "Picked up a Box of Bullets (+50 Bullets).",
+    "next": "pickup_bullet_box_fx"
+  },
+  {
+    "type": "event",
+    "id": "pickup_bullet_box_fx",
+    "kind": "effect",
+    "operations": [
+      {
+        "op": "heal",
+        "track": "doom-rules:ammo_bullets",
+        "amount": "50"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "id": "pickup_shell_pack",
+    "kind": "text",
+    "text": "Picked up 4 Shotgun Shells.",
+    "next": "pickup_shell_pack_fx"
+  },
+  {
+    "type": "event",
+    "id": "pickup_shell_pack_fx",
+    "kind": "effect",
+    "operations": [
+      {
+        "op": "heal",
+        "track": "doom-rules:ammo_shells",
+        "amount": "4"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "id": "pickup_shell_box",
+    "kind": "text",
+    "text": "Picked up a Box of Shells (+20 Shells).",
+    "next": "pickup_shell_box_fx"
+  },
+  {
+    "type": "event",
+    "id": "pickup_shell_box_fx",
+    "kind": "effect",
+    "operations": [
+      {
+        "op": "heal",
+        "track": "doom-rules:ammo_shells",
+        "amount": "20"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "id": "pickup_shotgun",
+    "kind": "text",
+    "text": "You got the Pump Scattergun!",
+    "next": "pickup_shotgun_give"
+  },
+  {
+    "type": "event",
+    "id": "pickup_shotgun_give",
+    "kind": "give",
+    "item": "doom-rules:weapon_shotgun",
+    "count": 1,
+    "next": "pickup_shotgun_shells"
+  },
+  {
+    "type": "event",
+    "id": "pickup_shotgun_shells",
+    "kind": "effect",
+    "operations": [
+      {
+        "op": "heal",
+        "track": "doom-rules:ammo_shells",
+        "amount": "8"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "id": "exit_e1m1",
+    "kind": "set",
+    "variable": "e1m1_complete",
+    "value": "true",
+    "next": "exit_e1m1_msg"
+  },
+  {
+    "type": "event",
+    "id": "exit_e1m1_msg",
+    "kind": "text",
+    "text": "The heavy exit switch slams down! E1M1: Hangar Complete \u2014 Entering E1M2: Nuclear Plant (coming soon)."
+  }
+]

@@ -7,13 +7,14 @@
     "modules": [
       "modules/doom-rules",
       "modules/doom-art",
-      "modules/doom-e1m1"
+      "modules/doom-e1m1",
+      "modules/doom-fireteam"
     ],
     "staging": ".tales/staged",
     "exports": "exports"
   },
   "tales": {
     "repository": "https://github.com/FuzzySlipper/rusty-tales.git",
-    "commit": "5de96fd54b21cffaff9b53a5af4eefa90ec8d329"
+    "commit": "970e66c0c0d23e478bc3156f01ae6941bd78bf29"
   }
 }

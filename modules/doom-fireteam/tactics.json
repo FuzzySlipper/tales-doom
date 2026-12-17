@@ -1,0 +1,679 @@
+[
+  {
+    "type": "tactics",
+    "id": "hangar_tactics",
+    "area": "hangar",
+    "corpse_ttl_ms": 0,
+    "provocation_radius": 10,
+    "turn_movement_ms": 2000,
+    "factions": {
+      "marine": {
+        "hostile_to": [
+          "demons"
+        ]
+      },
+      "demons": {
+        "hostile_to": [
+          "marine"
+        ],
+        "allies": [
+          "demons"
+        ]
+      },
+      "hazards": {
+        "hostile_to": [],
+        "allies": []
+      }
+    },
+    "bodies": [
+      {
+        "id": "party",
+        "body": "doom-rules:marine_body",
+        "party": true
+      },
+      {
+        "id": "imp_1",
+        "body": "doom-rules:imp_body",
+        "name": "Hellion Imp #1",
+        "pos": [
+          131,
+          44.5,
+          7.25
+        ],
+        "yaw": 315,
+        "behavior": "doom-rules:imp_ai",
+        "on_defeat": "on_enemy_defeated",
+        "members": [
+          {
+            "monster": "doom-rules:imp"
+          }
+        ]
+      },
+      {
+        "id": "imp_2",
+        "body": "doom-rules:imp_body",
+        "name": "Hellion Imp #2",
+        "pos": [
+          129,
+          45.5,
+          7.25
+        ],
+        "yaw": 315,
+        "behavior": "doom-rules:imp_ai",
+        "on_defeat": "on_enemy_defeated",
+        "members": [
+          {
+            "monster": "doom-rules:imp"
+          }
+        ]
+      },
+      {
+        "id": "trooper_1",
+        "body": "doom-rules:zombieman_body",
+        "name": "Former Trooper #1",
+        "pos": [
+          115,
+          24,
+          3.5
+        ],
+        "yaw": 0,
+        "behavior": "doom-rules:trooper_ai",
+        "on_defeat": "on_enemy_defeated",
+        "members": [
+          {
+            "monster": "doom-rules:zombieman"
+          }
+        ]
+      },
+      {
+        "id": "trooper_2",
+        "body": "doom-rules:zombieman_body",
+        "name": "Former Trooper #2",
+        "pos": [
+          119.5,
+          48,
+          3.5
+        ],
+        "yaw": 0,
+        "behavior": "doom-rules:trooper_ai",
+        "on_defeat": "on_enemy_defeated",
+        "members": [
+          {
+            "monster": "doom-rules:zombieman"
+          }
+        ]
+      },
+      {
+        "id": "trooper_3",
+        "body": "doom-rules:zombieman_body",
+        "name": "Former Trooper #3",
+        "pos": [
+          122,
+          42.5,
+          3.5
+        ],
+        "yaw": 0,
+        "behavior": "doom-rules:trooper_ai",
+        "on_defeat": "on_enemy_defeated",
+        "members": [
+          {
+            "monster": "doom-rules:zombieman"
+          }
+        ]
+      },
+      {
+        "id": "trooper_4",
+        "body": "doom-rules:zombieman_body",
+        "name": "Former Trooper #4",
+        "pos": [
+          109.5,
+          69,
+          3.5
+        ],
+        "yaw": 90,
+        "behavior": "doom-rules:trooper_ai",
+        "on_defeat": "on_enemy_defeated",
+        "members": [
+          {
+            "monster": "doom-rules:zombieman"
+          }
+        ]
+      },
+      {
+        "id": "trooper_5",
+        "body": "doom-rules:zombieman_body",
+        "name": "Former Trooper #5",
+        "pos": [
+          126.5,
+          69,
+          3.5
+        ],
+        "yaw": 270,
+        "behavior": "doom-rules:trooper_ai",
+        "on_defeat": "on_enemy_defeated",
+        "members": [
+          {
+            "monster": "doom-rules:zombieman"
+          }
+        ]
+      },
+      {
+        "id": "imp_3",
+        "body": "doom-rules:imp_body",
+        "name": "Hellion Imp #3",
+        "pos": [
+          118,
+          74,
+          3.5
+        ],
+        "yaw": 0,
+        "behavior": "doom-rules:imp_ai",
+        "on_defeat": "on_enemy_defeated",
+        "members": [
+          {
+            "monster": "doom-rules:imp"
+          }
+        ]
+      },
+      {
+        "id": "trooper_6",
+        "body": "doom-rules:zombieman_body",
+        "name": "Former Trooper #6",
+        "pos": [
+          126.5,
+          70.5,
+          3.5
+        ],
+        "yaw": 270,
+        "behavior": "doom-rules:trooper_ai",
+        "on_defeat": "on_enemy_defeated",
+        "members": [
+          {
+            "monster": "doom-rules:zombieman"
+          }
+        ]
+      },
+      {
+        "id": "trooper_7",
+        "body": "doom-rules:zombieman_body",
+        "name": "Former Trooper #7",
+        "pos": [
+          109.5,
+          70.5,
+          3.5
+        ],
+        "yaw": 90,
+        "behavior": "doom-rules:trooper_ai",
+        "on_defeat": "on_enemy_defeated",
+        "members": [
+          {
+            "monster": "doom-rules:zombieman"
+          }
+        ]
+      },
+      {
+        "id": "barrel_1",
+        "body": "doom-rules:barrel_body",
+        "name": "Hazard Drum #1",
+        "pos": [
+          65,
+          38,
+          3.75
+        ],
+        "yaw": 0,
+        "on_defeat": "on_barrel_exploded",
+        "members": [
+          {
+            "monster": "doom-rules:explosive_barrel"
+          }
+        ]
+      },
+      {
+        "id": "barrel_2",
+        "body": "doom-rules:barrel_body",
+        "name": "Hazard Drum #2",
+        "pos": [
+          60,
+          27,
+          4.25
+        ],
+        "yaw": 0,
+        "on_defeat": "on_barrel_exploded",
+        "members": [
+          {
+            "monster": "doom-rules:explosive_barrel"
+          }
+        ]
+      },
+      {
+        "id": "barrel_3",
+        "body": "doom-rules:barrel_body",
+        "name": "Hazard Drum #3",
+        "pos": [
+          51,
+          40,
+          4.25
+        ],
+        "yaw": 0,
+        "on_defeat": "on_barrel_exploded",
+        "members": [
+          {
+            "monster": "doom-rules:explosive_barrel"
+          }
+        ]
+      },
+      {
+        "id": "barrel_4",
+        "body": "doom-rules:barrel_body",
+        "name": "Hazard Drum #4",
+        "pos": [
+          116,
+          71,
+          3.5
+        ],
+        "yaw": 0,
+        "on_defeat": "on_barrel_exploded",
+        "members": [
+          {
+            "monster": "doom-rules:explosive_barrel"
+          }
+        ]
+      },
+      {
+        "id": "barrel_5",
+        "body": "doom-rules:barrel_body",
+        "name": "Hazard Drum #5",
+        "pos": [
+          123.5,
+          68,
+          3.5
+        ],
+        "yaw": 0,
+        "on_defeat": "on_barrel_exploded",
+        "members": [
+          {
+            "monster": "doom-rules:explosive_barrel"
+          }
+        ]
+      },
+      {
+        "id": "barrel_6",
+        "body": "doom-rules:barrel_body",
+        "name": "Hazard Drum #6",
+        "pos": [
+          112.5,
+          68.5,
+          3.5
+        ],
+        "yaw": 0,
+        "on_defeat": "on_barrel_exploded",
+        "members": [
+          {
+            "monster": "doom-rules:explosive_barrel"
+          }
+        ]
+      },
+      {
+        "id": "imp_4",
+        "body": "doom-rules:imp_body",
+        "name": "Hellion Imp #4",
+        "pos": [
+          118,
+          86.5,
+          3.5
+        ],
+        "yaw": 0,
+        "behavior": "doom-rules:imp_ai",
+        "on_defeat": "on_enemy_defeated",
+        "members": [
+          {
+            "monster": "doom-rules:imp"
+          }
+        ]
+      },
+      {
+        "id": "trooper_8",
+        "body": "doom-rules:zombieman_body",
+        "name": "Former Trooper #8",
+        "pos": [
+          95,
+          12,
+          5
+        ],
+        "yaw": 270,
+        "behavior": "doom-rules:trooper_ai",
+        "on_defeat": "on_enemy_defeated",
+        "members": [
+          {
+            "monster": "doom-rules:zombieman"
+          }
+        ]
+      },
+      {
+        "id": "trooper_9",
+        "body": "doom-rules:zombieman_body",
+        "name": "Former Trooper #9",
+        "pos": [
+          95,
+          9.5,
+          5
+        ],
+        "yaw": 270,
+        "behavior": "doom-rules:trooper_ai",
+        "on_defeat": "on_enemy_defeated",
+        "members": [
+          {
+            "monster": "doom-rules:zombieman"
+          }
+        ]
+      },
+      {
+        "id": "breacher_1",
+        "body": "doom-rules:shotgun_guy_body",
+        "name": "Former Breacher #1",
+        "pos": [
+          95,
+          14.5,
+          5
+        ],
+        "yaw": 270,
+        "behavior": "doom-rules:breacher_ai",
+        "on_defeat": "on_enemy_defeated",
+        "members": [
+          {
+            "monster": "doom-rules:shotgun_guy"
+          }
+        ]
+      },
+      {
+        "id": "breacher_2",
+        "body": "doom-rules:shotgun_guy_body",
+        "name": "Former Breacher #2",
+        "pos": [
+          101,
+          12,
+          4.25
+        ],
+        "yaw": 270,
+        "behavior": "doom-rules:breacher_ai",
+        "on_defeat": "on_enemy_defeated",
+        "members": [
+          {
+            "monster": "doom-rules:shotgun_guy"
+          }
+        ]
+      },
+      {
+        "id": "breacher_3",
+        "body": "doom-rules:shotgun_guy_body",
+        "name": "Former Breacher #3",
+        "pos": [
+          124.85,
+          57.5,
+          2.75
+        ],
+        "yaw": 90,
+        "behavior": "doom-rules:breacher_ai",
+        "on_defeat": "on_enemy_defeated",
+        "members": [
+          {
+            "monster": "doom-rules:shotgun_guy"
+          }
+        ]
+      },
+      {
+        "id": "breacher_4",
+        "body": "doom-rules:shotgun_guy_body",
+        "name": "Former Breacher #4",
+        "pos": [
+          19,
+          37,
+          7.5
+        ],
+        "yaw": 90,
+        "behavior": "doom-rules:breacher_ai",
+        "on_defeat": "on_enemy_defeated",
+        "members": [
+          {
+            "monster": "doom-rules:shotgun_guy"
+          }
+        ]
+      },
+      {
+        "id": "breacher_5",
+        "body": "doom-rules:shotgun_guy_body",
+        "name": "Former Breacher #5",
+        "pos": [
+          31.1,
+          41.5,
+          4
+        ],
+        "yaw": 315,
+        "behavior": "doom-rules:breacher_ai",
+        "on_defeat": "on_enemy_defeated",
+        "members": [
+          {
+            "monster": "doom-rules:shotgun_guy"
+          }
+        ]
+      },
+      {
+        "id": "breacher_6",
+        "body": "doom-rules:shotgun_guy_body",
+        "name": "Former Breacher #6",
+        "pos": [
+          31.1,
+          32.5,
+          4
+        ],
+        "yaw": 225,
+        "behavior": "doom-rules:breacher_ai",
+        "on_defeat": "on_enemy_defeated",
+        "members": [
+          {
+            "monster": "doom-rules:shotgun_guy"
+          }
+        ]
+      },
+      {
+        "id": "breacher_7",
+        "body": "doom-rules:shotgun_guy_body",
+        "name": "Former Breacher #7",
+        "pos": [
+          77,
+          20,
+          4.25
+        ],
+        "yaw": 0,
+        "behavior": "doom-rules:breacher_ai",
+        "on_defeat": "on_enemy_defeated",
+        "members": [
+          {
+            "monster": "doom-rules:shotgun_guy"
+          }
+        ]
+      },
+      {
+        "id": "breacher_8",
+        "body": "doom-rules:shotgun_guy_body",
+        "name": "Former Breacher #8",
+        "pos": [
+          84,
+          4,
+          4.25
+        ],
+        "yaw": 180,
+        "behavior": "doom-rules:breacher_ai",
+        "on_defeat": "on_enemy_defeated",
+        "members": [
+          {
+            "monster": "doom-rules:shotgun_guy"
+          }
+        ]
+      },
+      {
+        "id": "breacher_9",
+        "body": "doom-rules:shotgun_guy_body",
+        "name": "Former Breacher #9",
+        "pos": [
+          117,
+          38,
+          3.5
+        ],
+        "yaw": 0,
+        "behavior": "doom-rules:breacher_ai",
+        "on_defeat": "on_enemy_defeated",
+        "members": [
+          {
+            "monster": "doom-rules:shotgun_guy"
+          }
+        ]
+      },
+      {
+        "id": "breacher_10",
+        "body": "doom-rules:shotgun_guy_body",
+        "name": "Former Breacher #10",
+        "pos": [
+          118,
+          46,
+          3.5
+        ],
+        "yaw": 0,
+        "behavior": "doom-rules:breacher_ai",
+        "on_defeat": "on_enemy_defeated",
+        "members": [
+          {
+            "monster": "doom-rules:shotgun_guy"
+          }
+        ]
+      },
+      {
+        "id": "breacher_11",
+        "body": "doom-rules:shotgun_guy_body",
+        "name": "Former Breacher #11",
+        "pos": [
+          118,
+          32,
+          3.5
+        ],
+        "yaw": 0,
+        "behavior": "doom-rules:breacher_ai",
+        "on_defeat": "on_enemy_defeated",
+        "members": [
+          {
+            "monster": "doom-rules:shotgun_guy"
+          }
+        ]
+      },
+      {
+        "id": "breacher_12",
+        "body": "doom-rules:shotgun_guy_body",
+        "name": "Former Breacher #12",
+        "pos": [
+          112,
+          20,
+          3.75
+        ],
+        "yaw": 90,
+        "behavior": "doom-rules:breacher_ai",
+        "on_defeat": "on_enemy_defeated",
+        "members": [
+          {
+            "monster": "doom-rules:shotgun_guy"
+          }
+        ]
+      },
+      {
+        "id": "breacher_13",
+        "body": "doom-rules:shotgun_guy_body",
+        "name": "Former Breacher #13",
+        "pos": [
+          102,
+          60,
+          0
+        ],
+        "yaw": 90,
+        "behavior": "doom-rules:breacher_ai",
+        "on_defeat": "on_enemy_defeated",
+        "members": [
+          {
+            "monster": "doom-rules:shotgun_guy"
+          }
+        ]
+      },
+      {
+        "id": "breacher_14",
+        "body": "doom-rules:shotgun_guy_body",
+        "name": "Former Breacher #14",
+        "pos": [
+          94.5,
+          63,
+          0
+        ],
+        "yaw": 90,
+        "behavior": "doom-rules:breacher_ai",
+        "on_defeat": "on_enemy_defeated",
+        "members": [
+          {
+            "monster": "doom-rules:shotgun_guy"
+          }
+        ]
+      },
+      {
+        "id": "breacher_15",
+        "body": "doom-rules:shotgun_guy_body",
+        "name": "Former Breacher #15",
+        "pos": [
+          120,
+          69,
+          3.5
+        ],
+        "yaw": 0,
+        "behavior": "doom-rules:breacher_ai",
+        "on_defeat": "on_enemy_defeated",
+        "members": [
+          {
+            "monster": "doom-rules:shotgun_guy"
+          }
+        ]
+      },
+      {
+        "id": "breacher_16",
+        "body": "doom-rules:shotgun_guy_body",
+        "name": "Former Breacher #16",
+        "pos": [
+          18,
+          39,
+          7.5
+        ],
+        "yaw": 90,
+        "behavior": "doom-rules:breacher_ai",
+        "on_defeat": "on_enemy_defeated",
+        "members": [
+          {
+            "monster": "doom-rules:shotgun_guy"
+          }
+        ]
+      }
+    ],
+    "companions": {
+      "enabled": true,
+      "default_behavior": "fireteam_ai",
+      "body": "doom-rules:marine_body",
+      "slots": [
+        [
+          -1.15,
+          1.5
+        ],
+        [
+          1.15,
+          1.5
+        ],
+        [
+          0.0,
+          2.4
+        ]
+      ]
+    }
+  }
+]

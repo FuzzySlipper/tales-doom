@@ -1,0 +1,22 @@
+status
+pose
+move forward 3
+wait 1500ms
+squad hold
+wait 500ms
+squad engage
+wait 500ms
+squad follow
+lead 2
+status
+pose
+lead 3
+status
+lead 1
+status
+goto 57 36
+goto 66 19
+goto 70.5 14
+use
+wait 1500ms
+tallies
