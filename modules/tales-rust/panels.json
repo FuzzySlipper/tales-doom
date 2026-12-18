@@ -1,0 +1,49 @@
+[
+  {
+    "type": "panel",
+    "id": "e1m1_hud",
+    "title": "UAC Status Bar",
+    "source": "party",
+    "placement": "hud",
+    "dock": "bottom_hotbar",
+    "body": [
+      {
+        "kind": "text",
+        "style": "mono",
+        "text": "HP {0.tracks.0.current}%  |  ARMOR {0.tracks.1.current}%  |  BULL {0.tracks.2.current}  |  SHEL {0.tracks.3.current}"
+      },
+      {
+        "kind": "actions",
+        "actions": [
+          { "label": "Fist", "icon": "doom-art:icon_weapon", "command": "hotbar 1", "tip": "Equip Armored Fists [1]" },
+          { "label": "Pistol", "icon": "doom-art:icon_ammo", "command": "hotbar 2", "tip": "Equip 9mm Pistol [2]" },
+          { "label": "Shotgun", "icon": "doom-art:sprite_ammo_shells", "command": "hotbar 3", "tip": "Equip Pump Shotgun [3]" },
+          { "label": "Fire", "icon": "doom-art:vm_muzzle_flash", "command": "act fire_pistol", "tip": "Fire Active Weapon (Ctrl)" },
+          { "label": "Use", "icon": "doom-art:icon_armor_green", "command": "use", "tip": "Open Door / Activate Switch [E]" },
+          { "label": "Superhot", "icon": "doom-art:icon_health", "command": "superhot toggle", "tip": "Toggle Superhot Active-Time [P]" },
+          { "label": "RT/Turn", "command": "pacing toggle", "key": "Enter", "tip": "Toggle Real-Time / Turn-Based Pacing [Enter]" },
+          { "label": "Tallies", "command": "tallies", "tip": "Print E1M1 Kills / Items / Secrets" }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "panel",
+    "id": "e1m1_tallies",
+    "title": "E1M1: Hangar — Mission Status",
+    "source": "scripts",
+    "key": "Tab",
+    "placement": "overlay",
+    "pause": false,
+    "body": [
+      { "kind": "text", "style": "mono", "text": "{status_line}" },
+      {
+        "kind": "actions",
+        "actions": [
+          { "label": "Automap", "command": "map" },
+          { "label": "Refresh Tallies", "command": "tallies" }
+        ]
+      }
+    ]
+  }
+]

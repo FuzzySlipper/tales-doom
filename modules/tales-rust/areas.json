@@ -1,0 +1,2462 @@
+[
+  {
+    "type": "area",
+    "id": "hangar",
+    "name": "E1M1: Hangar",
+    "renderer": "place_mesh",
+    "clock": {
+      "mode": "real_time"
+    },
+    "entries": {
+      "spawn": {
+        "at": [
+          57,
+          49
+        ],
+        "facing": "north",
+        "pos": [
+          57,
+          49,
+          4.25
+        ],
+        "yaw": 0,
+        "pitch": 0
+      }
+    },
+    "continuous": {
+      "bounds": {
+        "min": [
+          -2,
+          -2,
+          -2
+        ],
+        "max": [
+          145,
+          90,
+          16.5
+        ]
+      },
+      "eye_height": 1.32,
+      "body_radius": 0.34,
+      "body_height": 1.65,
+      "walk_speed": 5.2,
+      "strafe_speed": 4.8,
+      "turn_speed": 140,
+      "pitch_speed": 100,
+      "pitch_min": -65,
+      "pitch_max": 65,
+      "max_slope": 50,
+      "step_height": 0.78,
+      "jump_speed": 6.5,
+      "gravity": 20,
+      "air_control": 0.4,
+      "indoor": true,
+      "reticle": {
+        "reach": 4,
+        "cone_angle": 55,
+        "elevation_tolerance": 55,
+        "scan_radius": 16
+      },
+      "surfaces": [
+        {
+          "id": "nukage_sec13",
+          "kind": "hazard",
+          "speed_scale": 0.85,
+          "jump_scale": 0.9,
+          "min": [
+            71.5,
+            33,
+            1.35
+          ],
+          "max": [
+            90.5,
+            43.75,
+            2.35
+          ],
+          "on_stay": "nukage_burn",
+          "stay_interval_ms": 915
+        },
+        {
+          "id": "nukage_sec55",
+          "kind": "hazard",
+          "speed_scale": 0.85,
+          "jump_scale": 0.9,
+          "min": [
+            110,
+            41,
+            2.35
+          ],
+          "max": [
+            116,
+            48,
+            3.35
+          ],
+          "on_stay": "nukage_burn",
+          "stay_interval_ms": 915
+        },
+        {
+          "id": "nukage_sec57",
+          "kind": "hazard",
+          "speed_scale": 0.85,
+          "jump_scale": 0.9,
+          "min": [
+            117.25,
+            31,
+            2.35
+          ],
+          "max": [
+            132.5,
+            49,
+            3.35
+          ],
+          "on_stay": "nukage_burn",
+          "stay_interval_ms": 915
+        },
+        {
+          "id": "nukage_sec61",
+          "kind": "hazard",
+          "speed_scale": 0.85,
+          "jump_scale": 0.9,
+          "min": [
+            110,
+            31.25,
+            2.35
+          ],
+          "max": [
+            121.25,
+            46.5,
+            3.35
+          ],
+          "on_stay": "nukage_burn",
+          "stay_interval_ms": 915
+        }
+      ],
+      "controls": "fps",
+      "fov": 90,
+      "sprint_scale": 1.45,
+      "primary_action": "fire_shotgun",
+      "hotbar_slots": [
+        "main_gun",
+        "sidearm",
+        "melee"
+      ]
+    },
+    "sky": {
+      "color": "#626d7a",
+      "horizon": "#8f9aa6",
+      "panorama": "doom-art:phobos_sky",
+      "light": 0.45
+    },
+    "lighting": {
+      "ambient": "0.62",
+      "tint": [
+        {
+          "color": "#dde2e8"
+        }
+      ]
+    },
+    "place_mesh": {
+      "eye_height": 1.35,
+      "mesh": "meshes/hangar.prmesh",
+      "axes": "engine",
+      "materials": [
+        {
+          "id": "m0_floor4_8",
+          "texture": "doom-art:tex_floor_steel",
+          "roughness": 0.85,
+          "double_sided": true
+        },
+        {
+          "id": "m1_ceil3_5",
+          "texture": "doom-art:tex_ceil_dark",
+          "roughness": 0.85,
+          "double_sided": true
+        },
+        {
+          "id": "m2_flat18",
+          "texture": "doom-art:tex_floor_steel",
+          "roughness": 0.85,
+          "double_sided": true
+        },
+        {
+          "id": "m3_ceil5_1",
+          "texture": "doom-art:tex_ceil_dark",
+          "roughness": 0.85,
+          "double_sided": true
+        },
+        {
+          "id": "m4_tlite6_4",
+          "texture": "doom-art:tex_ceil_light",
+          "roughness": 0.35,
+          "double_sided": true,
+          "emissive": true,
+          "emissive_intensity": 0.9
+        },
+        {
+          "id": "m5_flat20",
+          "texture": "doom-art:tex_floor_steel",
+          "roughness": 0.85,
+          "double_sided": true
+        },
+        {
+          "id": "m6_floor7_1",
+          "texture": "doom-art:tex_floor_slate",
+          "roughness": 0.85,
+          "double_sided": true
+        },
+        {
+          "id": "m7_flat14",
+          "texture": "doom-art:tex_floor_cobalt",
+          "roughness": 0.85,
+          "double_sided": true
+        },
+        {
+          "id": "m8_tlite6_5",
+          "texture": "doom-art:tex_ceil_light",
+          "roughness": 0.35,
+          "double_sided": true,
+          "emissive": true,
+          "emissive_intensity": 0.9
+        },
+        {
+          "id": "m9_nukage3",
+          "texture": "doom-art:tex_nukage_slime",
+          "roughness": 0.35,
+          "double_sided": true,
+          "emissive": true,
+          "emissive_intensity": 0.65
+        },
+        {
+          "id": "m10_flat5_5",
+          "texture": "doom-art:tex_floor_slate",
+          "roughness": 0.85,
+          "double_sided": true
+        },
+        {
+          "id": "m11_floor5_1",
+          "texture": "doom-art:tex_floor_steel",
+          "roughness": 0.85,
+          "double_sided": true
+        },
+        {
+          "id": "m12_ceil5_2",
+          "texture": "doom-art:tex_ceil_dark",
+          "roughness": 0.85,
+          "double_sided": true
+        },
+        {
+          "id": "m13_floor7_2",
+          "texture": "doom-art:tex_floor_slate",
+          "roughness": 0.85,
+          "double_sided": true
+        },
+        {
+          "id": "m14_floor1_1",
+          "texture": "doom-art:tex_floor_cobalt",
+          "roughness": 0.85,
+          "double_sided": true
+        },
+        {
+          "id": "m15_step2",
+          "texture": "doom-art:tex_step_trim",
+          "roughness": 0.85,
+          "double_sided": true
+        },
+        {
+          "id": "m16_tlite6_1",
+          "texture": "doom-art:tex_ceil_light",
+          "roughness": 0.35,
+          "double_sided": true,
+          "emissive": true,
+          "emissive_intensity": 0.9
+        },
+        {
+          "id": "m17_floor5_2",
+          "texture": "doom-art:tex_floor_slate",
+          "roughness": 0.85,
+          "double_sided": true
+        },
+        {
+          "id": "m18_floor6_2",
+          "texture": "doom-art:tex_floor_slate",
+          "roughness": 0.85,
+          "double_sided": true
+        },
+        {
+          "id": "m19_tlite6_6",
+          "texture": "doom-art:tex_ceil_light",
+          "roughness": 0.35,
+          "double_sided": true,
+          "emissive": true,
+          "emissive_intensity": 0.9
+        },
+        {
+          "id": "m20_flat23",
+          "texture": "doom-art:tex_floor_steel",
+          "roughness": 0.85,
+          "double_sided": true
+        },
+        {
+          "id": "m21_door3",
+          "texture": "doom-art:tex_door_blast",
+          "roughness": 0.85,
+          "double_sided": true
+        },
+        {
+          "id": "m22_lite3",
+          "texture": "doom-art:tex_light_strip",
+          "roughness": 0.35,
+          "double_sided": true,
+          "emissive": true,
+          "emissive_intensity": 0.9
+        },
+        {
+          "id": "m23_startan3",
+          "texture": "doom-art:tex_tech_tan",
+          "roughness": 0.85,
+          "double_sided": true
+        },
+        {
+          "id": "m24_brown1",
+          "texture": "doom-art:tex_brown_wall",
+          "roughness": 0.85,
+          "double_sided": true
+        },
+        {
+          "id": "m25_doorstop",
+          "texture": "doom-art:tex_door_track",
+          "roughness": 0.85,
+          "double_sided": true
+        },
+        {
+          "id": "m26_compute2",
+          "texture": "doom-art:tex_comp_bank",
+          "roughness": 0.85,
+          "double_sided": true
+        },
+        {
+          "id": "m27_step6",
+          "texture": "doom-art:tex_step_trim",
+          "roughness": 0.85,
+          "double_sided": true
+        },
+        {
+          "id": "m28_brown144",
+          "texture": "doom-art:tex_brown_wall",
+          "roughness": 0.85,
+          "double_sided": true
+        },
+        {
+          "id": "m29_support2",
+          "texture": "doom-art:tex_support_strut",
+          "roughness": 0.85,
+          "double_sided": true
+        },
+        {
+          "id": "m30_starg3",
+          "texture": "doom-art:tex_steel_wall",
+          "roughness": 0.85,
+          "double_sided": true
+        },
+        {
+          "id": "m31_doortrak",
+          "texture": "doom-art:tex_door_track",
+          "roughness": 0.85,
+          "double_sided": true
+        },
+        {
+          "id": "m32_sladwall",
+          "texture": "doom-art:tex_green_tech",
+          "roughness": 0.85,
+          "double_sided": true
+        },
+        {
+          "id": "m33_tekwall4",
+          "texture": "doom-art:tex_comp_bank",
+          "roughness": 0.85,
+          "double_sided": true
+        },
+        {
+          "id": "m34_bigdoor2",
+          "texture": "doom-art:tex_door_blast",
+          "roughness": 0.85,
+          "double_sided": true
+        },
+        {
+          "id": "m35_stargr1",
+          "texture": "doom-art:tex_steel_wall",
+          "roughness": 0.85,
+          "double_sided": true
+        },
+        {
+          "id": "m36_browngrn",
+          "texture": "doom-art:tex_green_tech",
+          "roughness": 0.85,
+          "double_sided": true
+        },
+        {
+          "id": "m37_nuke24",
+          "texture": "doom-art:tex_nukage_slime",
+          "roughness": 0.35,
+          "double_sided": true,
+          "emissive": true,
+          "emissive_intensity": 0.65
+        },
+        {
+          "id": "m38_brown96",
+          "texture": "doom-art:tex_brown_wall",
+          "roughness": 0.85,
+          "double_sided": true
+        },
+        {
+          "id": "m39_brnbigl",
+          "texture": "doom-art:tex_brown_wall",
+          "roughness": 0.85,
+          "double_sided": true
+        },
+        {
+          "id": "m40_brnbigr",
+          "texture": "doom-art:tex_brown_wall",
+          "roughness": 0.85,
+          "double_sided": true
+        },
+        {
+          "id": "m41_brnbigc",
+          "texture": "doom-art:tex_brown_wall",
+          "roughness": 0.85,
+          "double_sided": true
+        },
+        {
+          "id": "m42_startan1",
+          "texture": "doom-art:tex_tech_tan",
+          "roughness": 0.85,
+          "double_sided": true
+        },
+        {
+          "id": "m43_exitdoor",
+          "texture": "doom-art:tex_door_exit",
+          "roughness": 0.85,
+          "double_sided": true
+        },
+        {
+          "id": "m44_sw1strtn",
+          "texture": "doom-art:tex_switch_wall",
+          "roughness": 0.85,
+          "double_sided": true
+        },
+        {
+          "id": "m45_bigdoor4",
+          "texture": "doom-art:tex_door_blast",
+          "roughness": 0.85,
+          "double_sided": true
+        },
+        {
+          "id": "m46_exitsign",
+          "texture": "doom-art:tex_exit_sign",
+          "roughness": 0.35,
+          "double_sided": true,
+          "emissive": true,
+          "emissive_intensity": 0.9
+        },
+        {
+          "id": "m47_tekwall1",
+          "texture": "doom-art:tex_comp_bank",
+          "roughness": 0.85,
+          "double_sided": true
+        },
+        {
+          "id": "m48_comptall",
+          "texture": "doom-art:tex_comp_bank",
+          "roughness": 0.85,
+          "double_sided": true
+        },
+        {
+          "id": "m49_compspan",
+          "texture": "doom-art:tex_comp_bank",
+          "roughness": 0.85,
+          "double_sided": true
+        },
+        {
+          "id": "m50_planet1",
+          "texture": "doom-art:tex_comp_bank",
+          "roughness": 0.85,
+          "double_sided": true
+        },
+        {
+          "id": "m51_comptile",
+          "texture": "doom-art:tex_comp_bank",
+          "roughness": 0.85,
+          "double_sided": true
+        },
+        {
+          "id": "m52_step1",
+          "texture": "doom-art:tex_step_trim",
+          "roughness": 0.85,
+          "double_sided": true
+        }
+      ],
+      "doors": [
+        {
+          "id": "door_sec4",
+          "part_index": 0,
+          "travel": [
+            0,
+            0,
+            2.125
+          ],
+          "duration_ms": 960,
+          "starts_open": false,
+          "rest_state": "closed",
+          "auto_close_ms": 4280
+        },
+        {
+          "id": "door_sec68",
+          "part_index": 1,
+          "travel": [
+            0,
+            0,
+            2.125
+          ],
+          "duration_ms": 960,
+          "starts_open": false,
+          "rest_state": "closed",
+          "auto_close_ms": 4280
+        },
+        {
+          "id": "door_sec76",
+          "part_index": 2,
+          "travel": [
+            0,
+            0,
+            2.125
+          ],
+          "duration_ms": 960,
+          "starts_open": false,
+          "rest_state": "closed",
+          "auto_close_ms": 4280
+        },
+        {
+          "id": "door_sec81",
+          "part_index": 3,
+          "travel": [
+            0,
+            0,
+            2.125
+          ],
+          "duration_ms": 960,
+          "starts_open": false,
+          "rest_state": "closed",
+          "auto_close_ms": 4280
+        },
+        {
+          "id": "floor_sec59",
+          "part_index": 4,
+          "travel": [
+            0,
+            0,
+            -4.25
+          ],
+          "duration_ms": 1000,
+          "starts_open": false,
+          "rest_state": "closed",
+          "auto_close_ms": 0
+        },
+        {
+          "id": "lift_sec70",
+          "part_index": 5,
+          "travel": [
+            0,
+            0,
+            -4.75
+          ],
+          "duration_ms": 1100,
+          "starts_open": false,
+          "rest_state": "closed",
+          "auto_close_ms": 3000
+        }
+      ],
+      "lights": [
+        {
+          "id": "light_sec1_0",
+          "pos": [
+            89,
+            7,
+            6.65
+          ],
+          "color": "#e8e4d4",
+          "intensity": 2.2,
+          "range": 12,
+          "starts_on": true
+        },
+        {
+          "id": "light_sec3_1",
+          "pos": [
+            71,
+            14,
+            6.65
+          ],
+          "color": "#e8e4d4",
+          "intensity": 2.2,
+          "range": 12,
+          "starts_on": true
+        },
+        {
+          "id": "light_sec5_2",
+          "pos": [
+            88.25,
+            38,
+            10.65
+          ],
+          "color": "#e8e4d4",
+          "intensity": 2.2,
+          "range": 12,
+          "starts_on": true
+        },
+        {
+          "id": "light_sec6_3",
+          "pos": [
+            83,
+            21,
+            6.65
+          ],
+          "color": "#e8e4d4",
+          "intensity": 2.2,
+          "range": 12,
+          "starts_on": true
+        },
+        {
+          "id": "light_sec8_4",
+          "pos": [
+            91.5,
+            12,
+            8.65
+          ],
+          "color": "#e8e4d4",
+          "intensity": 2.2,
+          "range": 12,
+          "starts_on": true
+        },
+        {
+          "id": "light_sec9_5",
+          "pos": [
+            83,
+            7,
+            10.9
+          ],
+          "color": "#e8e4d4",
+          "intensity": 2.2,
+          "range": 12,
+          "starts_on": true
+        },
+        {
+          "id": "light_sec10_6",
+          "pos": [
+            83,
+            7,
+            6.9
+          ],
+          "color": "#e8e4d4",
+          "intensity": 2.2,
+          "range": 12,
+          "starts_on": true
+        },
+        {
+          "id": "light_sec11_7",
+          "pos": [
+            83,
+            17,
+            10.9
+          ],
+          "color": "#e8e4d4",
+          "intensity": 2.2,
+          "range": 12,
+          "starts_on": true
+        },
+        {
+          "id": "light_sec12_8",
+          "pos": [
+            83,
+            17,
+            6.9
+          ],
+          "color": "#e8e4d4",
+          "intensity": 2.2,
+          "range": 12,
+          "starts_on": true
+        },
+        {
+          "id": "light_sec13_9",
+          "pos": [
+            81,
+            38.375,
+            2.85
+          ],
+          "color": "#48d63e",
+          "intensity": 1.8,
+          "range": 9,
+          "starts_on": true
+        },
+        {
+          "id": "light_sec14_10",
+          "pos": [
+            66.5,
+            39.5,
+            9.9
+          ],
+          "color": "#e8e4d4",
+          "intensity": 2.2,
+          "range": 12,
+          "starts_on": true
+        },
+        {
+          "id": "light_sec15_11",
+          "pos": [
+            66.5,
+            34.5,
+            9.9
+          ],
+          "color": "#e8e4d4",
+          "intensity": 2.2,
+          "range": 12,
+          "starts_on": true
+        },
+        {
+          "id": "light_sec20_12",
+          "pos": [
+            76.5,
+            52,
+            4.65
+          ],
+          "color": "#e8e4d4",
+          "intensity": 2.2,
+          "range": 12,
+          "starts_on": true
+        },
+        {
+          "id": "light_sec22_13",
+          "pos": [
+            90,
+            52,
+            5.9
+          ],
+          "color": "#e8e4d4",
+          "intensity": 2.2,
+          "range": 12,
+          "starts_on": true
+        },
+        {
+          "id": "light_sec23_14",
+          "pos": [
+            90,
+            52.5,
+            4.4
+          ],
+          "color": "#e8e4d4",
+          "intensity": 2.2,
+          "range": 12,
+          "starts_on": true
+        },
+        {
+          "id": "light_sec28_15",
+          "pos": [
+            13,
+            37,
+            7.9
+          ],
+          "color": "#e8e4d4",
+          "intensity": 2.2,
+          "range": 12,
+          "starts_on": true
+        },
+        {
+          "id": "light_sec29_16",
+          "pos": [
+            18,
+            37,
+            12.15
+          ],
+          "color": "#e8e4d4",
+          "intensity": 2.2,
+          "range": 12,
+          "starts_on": true
+        },
+        {
+          "id": "light_sec30_17",
+          "pos": [
+            15,
+            37,
+            12.15
+          ],
+          "color": "#e8e4d4",
+          "intensity": 2.2,
+          "range": 12,
+          "starts_on": true
+        },
+        {
+          "id": "light_sec31_18",
+          "pos": [
+            18,
+            33.75,
+            11.4
+          ],
+          "color": "#e8e4d4",
+          "intensity": 2.2,
+          "range": 12,
+          "starts_on": true
+        },
+        {
+          "id": "light_sec32_19",
+          "pos": [
+            17,
+            37,
+            12.15
+          ],
+          "color": "#e8e4d4",
+          "intensity": 2.2,
+          "range": 12,
+          "starts_on": true
+        },
+        {
+          "id": "light_sec33_20",
+          "pos": [
+            13.75,
+            37,
+            11.4
+          ],
+          "color": "#e8e4d4",
+          "intensity": 2.2,
+          "range": 12,
+          "starts_on": true
+        },
+        {
+          "id": "light_sec34_21",
+          "pos": [
+            18,
+            40.25,
+            11.4
+          ],
+          "color": "#e8e4d4",
+          "intensity": 2.2,
+          "range": 12,
+          "starts_on": true
+        },
+        {
+          "id": "light_sec35_22",
+          "pos": [
+            25,
+            37,
+            9.9
+          ],
+          "color": "#e8e4d4",
+          "intensity": 2.2,
+          "range": 12,
+          "starts_on": true
+        },
+        {
+          "id": "light_sec37_23",
+          "pos": [
+            56.5,
+            37,
+            7.65
+          ],
+          "color": "#e8e4d4",
+          "intensity": 2.2,
+          "range": 12,
+          "starts_on": true
+        },
+        {
+          "id": "light_sec39_24",
+          "pos": [
+            59.5,
+            37,
+            10.15
+          ],
+          "color": "#e8e4d4",
+          "intensity": 2.2,
+          "range": 12,
+          "starts_on": true
+        },
+        {
+          "id": "light_sec40_25",
+          "pos": [
+            57,
+            50.5,
+            6.15
+          ],
+          "color": "#e8e4d4",
+          "intensity": 2.2,
+          "range": 12,
+          "starts_on": true
+        },
+        {
+          "id": "light_sec44_26",
+          "pos": [
+            33,
+            41,
+            9.65
+          ],
+          "color": "#e8e4d4",
+          "intensity": 2.2,
+          "range": 12,
+          "starts_on": true
+        },
+        {
+          "id": "light_sec45_27",
+          "pos": [
+            33,
+            33,
+            9.65
+          ],
+          "color": "#e8e4d4",
+          "intensity": 2.2,
+          "range": 12,
+          "starts_on": true
+        },
+        {
+          "id": "light_sec46_28",
+          "pos": [
+            109.75,
+            37.125,
+            8.15
+          ],
+          "color": "#e8e4d4",
+          "intensity": 2.2,
+          "range": 12,
+          "starts_on": true
+        },
+        {
+          "id": "light_sec47_29",
+          "pos": [
+            101.75,
+            52,
+            4.65
+          ],
+          "color": "#e8e4d4",
+          "intensity": 2.2,
+          "range": 12,
+          "starts_on": true
+        },
+        {
+          "id": "light_sec51_30",
+          "pos": [
+            92.5,
+            12,
+            8.65
+          ],
+          "color": "#e8e4d4",
+          "intensity": 2.2,
+          "range": 12,
+          "starts_on": true
+        },
+        {
+          "id": "light_sec52_31",
+          "pos": [
+            94.5,
+            12,
+            8.65
+          ],
+          "color": "#e8e4d4",
+          "intensity": 2.2,
+          "range": 12,
+          "starts_on": true
+        },
+        {
+          "id": "light_sec55_32",
+          "pos": [
+            113,
+            44.5,
+            3.85
+          ],
+          "color": "#48d63e",
+          "intensity": 1.8,
+          "range": 9,
+          "starts_on": true
+        },
+        {
+          "id": "light_sec57_33",
+          "pos": [
+            124.875,
+            40,
+            3.85
+          ],
+          "color": "#48d63e",
+          "intensity": 1.8,
+          "range": 9,
+          "starts_on": true
+        },
+        {
+          "id": "light_sec60_34",
+          "pos": [
+            118.625,
+            38,
+            9.4
+          ],
+          "color": "#e8e4d4",
+          "intensity": 2.2,
+          "range": 12,
+          "starts_on": true
+        },
+        {
+          "id": "light_sec61_35",
+          "pos": [
+            115.625,
+            38.875,
+            3.85
+          ],
+          "color": "#48d63e",
+          "intensity": 1.8,
+          "range": 9,
+          "starts_on": true
+        },
+        {
+          "id": "light_sec69_36",
+          "pos": [
+            126,
+            56.5,
+            4.9
+          ],
+          "color": "#e8e4d4",
+          "intensity": 2.2,
+          "range": 12,
+          "starts_on": true
+        },
+        {
+          "id": "light_sec72_37",
+          "pos": [
+            118,
+            69,
+            7.15
+          ],
+          "color": "#e8e4d4",
+          "intensity": 2.2,
+          "range": 12,
+          "starts_on": true
+        },
+        {
+          "id": "light_sec77_38",
+          "pos": [
+            96,
+            62,
+            3.15
+          ],
+          "color": "#e8e4d4",
+          "intensity": 2.2,
+          "range": 12,
+          "starts_on": true
+        },
+        {
+          "id": "light_sec78_39",
+          "pos": [
+            118,
+            79,
+            6.15
+          ],
+          "color": "#e8e4d4",
+          "intensity": 2.2,
+          "range": 12,
+          "starts_on": true
+        },
+        {
+          "id": "light_sec79_40",
+          "pos": [
+            118,
+            79.625,
+            5.65
+          ],
+          "color": "#e8e4d4",
+          "intensity": 2.2,
+          "range": 12,
+          "starts_on": true
+        },
+        {
+          "id": "light_sec80_41",
+          "pos": [
+            118,
+            80.375,
+            5.4
+          ],
+          "color": "#e8e4d4",
+          "intensity": 2.2,
+          "range": 12,
+          "starts_on": true
+        },
+        {
+          "id": "light_sec82_42",
+          "pos": [
+            118,
+            85,
+            6.65
+          ],
+          "color": "#e8e4d4",
+          "intensity": 2.2,
+          "range": 12,
+          "starts_on": true
+        },
+        {
+          "id": "light_sec83_43",
+          "pos": [
+            118,
+            87.375,
+            6.15
+          ],
+          "color": "#e8e4d4",
+          "intensity": 2.2,
+          "range": 12,
+          "starts_on": true
+        },
+        {
+          "id": "light_sec84_44",
+          "pos": [
+            118,
+            81.625,
+            5.4
+          ],
+          "color": "#e8e4d4",
+          "intensity": 2.2,
+          "range": 12,
+          "starts_on": true
+        }
+      ],
+      "triggers": [
+        {
+          "id": "trig_lower_floor_59",
+          "kind": "plate",
+          "min": [
+            114.4,
+            65.4,
+            3.1
+          ],
+          "max": [
+            121.6,
+            66.6,
+            5.7
+          ],
+          "once": true,
+          "event": "activate_floor_59"
+        },
+        {
+          "id": "trig_cycle_lift_70",
+          "kind": "plate",
+          "min": [
+            109.4,
+            25.4,
+            3.1
+          ],
+          "max": [
+            119.85,
+            31.85,
+            5.7
+          ],
+          "once": false,
+          "event": "activate_lift_70"
+        },
+        {
+          "id": "trig_secret_1",
+          "kind": "plate",
+          "min": [
+            115,
+            54,
+            3
+          ],
+          "max": [
+            116,
+            58,
+            6
+          ],
+          "once": true,
+          "event": "secret_1_found"
+        },
+        {
+          "id": "trig_secret_2",
+          "kind": "plate",
+          "min": [
+            124,
+            53,
+            2.25
+          ],
+          "max": [
+            128,
+            60,
+            5.25
+          ],
+          "once": true,
+          "event": "secret_2_found"
+        },
+        {
+          "id": "trig_secret_3",
+          "kind": "plate",
+          "min": [
+            134,
+            56,
+            7
+          ],
+          "max": [
+            136,
+            58,
+            10
+          ],
+          "once": true,
+          "event": "secret_3_found"
+        }
+      ]
+    },
+    "interactables": [
+      {
+        "id": "use_door_sec4",
+        "name": "Blast Door",
+        "kind": "door",
+        "pos": [
+          72.25,
+          14,
+          5.35
+        ],
+        "radius": 1.8,
+        "reach": 4,
+        "sight": false,
+        "door": "door_sec4",
+        "label": "Open Door"
+      },
+      {
+        "id": "use_door_sec68",
+        "name": "Hidden Service Door",
+        "kind": "door",
+        "pos": [
+          115.5,
+          56,
+          4.6
+        ],
+        "radius": 1.8,
+        "reach": 4,
+        "sight": false,
+        "door": "door_sec68",
+        "label": "Open Door"
+      },
+      {
+        "id": "use_door_sec76",
+        "name": "Blast Door",
+        "kind": "door",
+        "pos": [
+          118,
+          61.75,
+          4.6
+        ],
+        "radius": 1.8,
+        "reach": 4,
+        "sight": false,
+        "door": "door_sec76",
+        "label": "Open Door"
+      },
+      {
+        "id": "use_door_sec81",
+        "name": "Exit Airlock Door",
+        "kind": "door",
+        "pos": [
+          118,
+          81,
+          4.6
+        ],
+        "radius": 1.8,
+        "reach": 4,
+        "sight": false,
+        "door": "door_sec81",
+        "label": "Open Door"
+      },
+      {
+        "id": "use_lift_70",
+        "name": "Eastern Gallery Lift",
+        "kind": "lever",
+        "pos": [
+          135,
+          57,
+          8
+        ],
+        "radius": 1.8,
+        "reach": 4,
+        "sight": false,
+        "door": "lift_sec70",
+        "label": "Cycle Lift"
+      },
+      {
+        "id": "exit_switch",
+        "name": "Hangar Exit Switch",
+        "kind": "lever",
+        "pos": [
+          115,
+          85,
+          4.5
+        ],
+        "radius": 1.6,
+        "reach": 3.8,
+        "sight": false,
+        "once": true,
+        "label": "Complete E1M1: Hangar",
+        "event": "exit_e1m1"
+      },
+      {
+        "id": "pickup_0_2019",
+        "name": "Combat Armor (Blue)",
+        "kind": "pickup",
+        "pos": [
+          81,
+          38.5,
+          1.8
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Combat Armor (Blue)",
+        "event": "pickup_blue_armor",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200",
+        "sprite": "doom-art:icon_armor_blue",
+        "height": 0.85
+      },
+      {
+        "id": "pickup_1_2012",
+        "name": "Medikit",
+        "kind": "pickup",
+        "pos": [
+          114,
+          74,
+          3.55
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Medikit",
+        "event": "pickup_medikit",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.hp < 100",
+        "sprite": "doom-art:icon_health",
+        "height": 0.72
+      },
+      {
+        "id": "pickup_2_2007",
+        "name": "Ammo Clip (+10 Bullets)",
+        "kind": "pickup",
+        "pos": [
+          109.5,
+          66,
+          3.55
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Ammo Clip (+10 Bullets)",
+        "event": "pickup_bullet_clip",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.ammo_bullets < 200",
+        "sprite": "doom-art:icon_ammo",
+        "height": 0.55
+      },
+      {
+        "id": "pickup_3_2007",
+        "name": "Ammo Clip (+10 Bullets)",
+        "kind": "pickup",
+        "pos": [
+          126.5,
+          66,
+          3.55
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Ammo Clip (+10 Bullets)",
+        "event": "pickup_bullet_clip",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.ammo_bullets < 200",
+        "sprite": "doom-art:icon_ammo",
+        "height": 0.55
+      },
+      {
+        "id": "pickup_4_2014",
+        "name": "Health Bonus",
+        "kind": "pickup",
+        "pos": [
+          28.5,
+          34,
+          4.05
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Health Bonus",
+        "event": "pickup_health_bonus",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.hp < 200",
+        "sprite": "doom-art:sprite_health_bonus",
+        "height": 0.55
+      },
+      {
+        "id": "pickup_5_2014",
+        "name": "Health Bonus",
+        "kind": "pickup",
+        "pos": [
+          28.5,
+          40,
+          4.05
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Health Bonus",
+        "event": "pickup_health_bonus",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.hp < 200",
+        "sprite": "doom-art:sprite_health_bonus",
+        "height": 0.55
+      },
+      {
+        "id": "pickup_6_2014",
+        "name": "Health Bonus",
+        "kind": "pickup",
+        "pos": [
+          27,
+          42,
+          4.05
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Health Bonus",
+        "event": "pickup_health_bonus",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.hp < 200",
+        "sprite": "doom-art:sprite_health_bonus",
+        "height": 0.55
+      },
+      {
+        "id": "pickup_7_2014",
+        "name": "Health Bonus",
+        "kind": "pickup",
+        "pos": [
+          27,
+          32,
+          4.05
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Health Bonus",
+        "event": "pickup_health_bonus",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.hp < 200",
+        "sprite": "doom-art:sprite_health_bonus",
+        "height": 0.55
+      },
+      {
+        "id": "pickup_8_2015",
+        "name": "Armor Bonus",
+        "kind": "pickup",
+        "pos": [
+          37.5,
+          31,
+          4.05
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Armor Bonus",
+        "event": "pickup_armor_bonus",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200",
+        "sprite": "doom-art:sprite_armor_bonus",
+        "height": 0.55
+      },
+      {
+        "id": "pickup_9_2015",
+        "name": "Armor Bonus",
+        "kind": "pickup",
+        "pos": [
+          37.5,
+          43,
+          4.05
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Armor Bonus",
+        "event": "pickup_armor_bonus",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200",
+        "sprite": "doom-art:sprite_armor_bonus",
+        "height": 0.55
+      },
+      {
+        "id": "pickup_10_2015",
+        "name": "Armor Bonus",
+        "kind": "pickup",
+        "pos": [
+          25,
+          37,
+          7.55
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Armor Bonus",
+        "event": "pickup_armor_bonus",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200",
+        "sprite": "doom-art:sprite_armor_bonus",
+        "height": 0.55
+      },
+      {
+        "id": "pickup_11_2015",
+        "name": "Armor Bonus",
+        "kind": "pickup",
+        "pos": [
+          23,
+          37,
+          7.55
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Armor Bonus",
+        "event": "pickup_armor_bonus",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200",
+        "sprite": "doom-art:sprite_armor_bonus",
+        "height": 0.55
+      },
+      {
+        "id": "pickup_12_2014",
+        "name": "Health Bonus",
+        "kind": "pickup",
+        "pos": [
+          65,
+          46,
+          4.3
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Health Bonus",
+        "event": "pickup_health_bonus",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.hp < 200",
+        "sprite": "doom-art:sprite_health_bonus",
+        "height": 0.55
+      },
+      {
+        "id": "pickup_13_2014",
+        "name": "Health Bonus",
+        "kind": "pickup",
+        "pos": [
+          47,
+          46,
+          4.3
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Health Bonus",
+        "event": "pickup_health_bonus",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.hp < 200",
+        "sprite": "doom-art:sprite_health_bonus",
+        "height": 0.55
+      },
+      {
+        "id": "pickup_14_2015",
+        "name": "Armor Bonus",
+        "kind": "pickup",
+        "pos": [
+          47,
+          29,
+          4.3
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Armor Bonus",
+        "event": "pickup_armor_bonus",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200",
+        "sprite": "doom-art:sprite_armor_bonus",
+        "height": 0.55
+      },
+      {
+        "id": "pickup_15_2015",
+        "name": "Armor Bonus",
+        "kind": "pickup",
+        "pos": [
+          54.5,
+          27,
+          4.3
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Armor Bonus",
+        "event": "pickup_armor_bonus",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200",
+        "sprite": "doom-art:sprite_armor_bonus",
+        "height": 0.55
+      },
+      {
+        "id": "pickup_16_2014",
+        "name": "Health Bonus",
+        "kind": "pickup",
+        "pos": [
+          107.5,
+          22,
+          3.8
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Health Bonus",
+        "event": "pickup_health_bonus",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.hp < 200",
+        "sprite": "doom-art:sprite_health_bonus",
+        "height": 0.55
+      },
+      {
+        "id": "pickup_17_2014",
+        "name": "Health Bonus",
+        "kind": "pickup",
+        "pos": [
+          110,
+          18.5,
+          3.8
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Health Bonus",
+        "event": "pickup_health_bonus",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.hp < 200",
+        "sprite": "doom-art:sprite_health_bonus",
+        "height": 0.55
+      },
+      {
+        "id": "pickup_18_2008",
+        "name": "4 Shotgun Shells",
+        "kind": "pickup",
+        "pos": [
+          113,
+          48,
+          3.55
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take 4 Shotgun Shells",
+        "event": "pickup_shell_pack",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.ammo_shells < 50",
+        "sprite": "doom-art:sprite_ammo_shells",
+        "height": 0.55
+      },
+      {
+        "id": "pickup_19_2008",
+        "name": "4 Shotgun Shells",
+        "kind": "pickup",
+        "pos": [
+          118,
+          60,
+          3.55
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take 4 Shotgun Shells",
+        "event": "pickup_shell_pack",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.ammo_shells < 50",
+        "sprite": "doom-art:sprite_ammo_shells",
+        "height": 0.55
+      },
+      {
+        "id": "pickup_20_2014",
+        "name": "Health Bonus",
+        "kind": "pickup",
+        "pos": [
+          123.5,
+          66.5,
+          3.55
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Health Bonus",
+        "event": "pickup_health_bonus",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.hp < 200",
+        "sprite": "doom-art:sprite_health_bonus",
+        "height": 0.55
+      },
+      {
+        "id": "pickup_21_2014",
+        "name": "Health Bonus",
+        "kind": "pickup",
+        "pos": [
+          112.5,
+          66.5,
+          3.55
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Health Bonus",
+        "event": "pickup_health_bonus",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.hp < 200",
+        "sprite": "doom-art:sprite_health_bonus",
+        "height": 0.55
+      },
+      {
+        "id": "pickup_22_2014",
+        "name": "Health Bonus",
+        "kind": "pickup",
+        "pos": [
+          109.5,
+          67,
+          3.55
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Health Bonus",
+        "event": "pickup_health_bonus",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.hp < 200",
+        "sprite": "doom-art:sprite_health_bonus",
+        "height": 0.55
+      },
+      {
+        "id": "pickup_23_2014",
+        "name": "Health Bonus",
+        "kind": "pickup",
+        "pos": [
+          126.5,
+          67,
+          3.55
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Health Bonus",
+        "event": "pickup_health_bonus",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.hp < 200",
+        "sprite": "doom-art:sprite_health_bonus",
+        "height": 0.55
+      },
+      {
+        "id": "pickup_24_2014",
+        "name": "Health Bonus",
+        "kind": "pickup",
+        "pos": [
+          126.5,
+          75,
+          3.55
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Health Bonus",
+        "event": "pickup_health_bonus",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.hp < 200",
+        "sprite": "doom-art:sprite_health_bonus",
+        "height": 0.55
+      },
+      {
+        "id": "pickup_25_2015",
+        "name": "Armor Bonus",
+        "kind": "pickup",
+        "pos": [
+          109.5,
+          75,
+          3.55
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Armor Bonus",
+        "event": "pickup_armor_bonus",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200",
+        "sprite": "doom-art:sprite_armor_bonus",
+        "height": 0.55
+      },
+      {
+        "id": "pickup_26_2015",
+        "name": "Armor Bonus",
+        "kind": "pickup",
+        "pos": [
+          120,
+          87,
+          3.55
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Armor Bonus",
+        "event": "pickup_armor_bonus",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200",
+        "sprite": "doom-art:sprite_armor_bonus",
+        "height": 0.55
+      },
+      {
+        "id": "pickup_27_2015",
+        "name": "Armor Bonus",
+        "kind": "pickup",
+        "pos": [
+          116,
+          87,
+          3.55
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Armor Bonus",
+        "event": "pickup_armor_bonus",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200",
+        "sprite": "doom-art:sprite_armor_bonus",
+        "height": 0.55
+      },
+      {
+        "id": "pickup_28_2015",
+        "name": "Armor Bonus",
+        "kind": "pickup",
+        "pos": [
+          120,
+          83,
+          3.55
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Armor Bonus",
+        "event": "pickup_armor_bonus",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200",
+        "sprite": "doom-art:sprite_armor_bonus",
+        "height": 0.55
+      },
+      {
+        "id": "pickup_29_2015",
+        "name": "Armor Bonus",
+        "kind": "pickup",
+        "pos": [
+          116,
+          83,
+          3.55
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Armor Bonus",
+        "event": "pickup_armor_bonus",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200",
+        "sprite": "doom-art:sprite_armor_bonus",
+        "height": 0.55
+      },
+      {
+        "id": "pickup_30_2011",
+        "name": "Stimpack",
+        "kind": "pickup",
+        "pos": [
+          120,
+          85,
+          3.55
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Stimpack",
+        "event": "pickup_stimpack",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.hp < 100",
+        "sprite": "doom-art:sprite_stimpack",
+        "height": 0.65
+      },
+      {
+        "id": "pickup_31_2012",
+        "name": "Medikit",
+        "kind": "pickup",
+        "pos": [
+          96,
+          62,
+          0.05
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Medikit",
+        "event": "pickup_medikit",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.hp < 100",
+        "sprite": "doom-art:icon_health",
+        "height": 0.72
+      },
+      {
+        "id": "pickup_32_2049",
+        "name": "Box of Shells (+20)",
+        "kind": "pickup",
+        "pos": [
+          92,
+          61,
+          0.05
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Box of Shells (+20)",
+        "event": "pickup_shell_box",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.ammo_shells < 50",
+        "sprite": "doom-art:sprite_ammo_shells",
+        "height": 0.7
+      },
+      {
+        "id": "pickup_33_2048",
+        "name": "Box of Bullets (+50)",
+        "kind": "pickup",
+        "pos": [
+          100,
+          61,
+          0.05
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Box of Bullets (+50)",
+        "event": "pickup_bullet_box",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.ammo_bullets < 200",
+        "sprite": "doom-art:icon_ammo",
+        "height": 0.7
+      },
+      {
+        "id": "pickup_34_2018",
+        "name": "Security Armor (Green)",
+        "kind": "pickup",
+        "pos": [
+          17,
+          37,
+          8.3
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Security Armor (Green)",
+        "event": "pickup_green_armor",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 100",
+        "sprite": "doom-art:icon_armor_green",
+        "height": 0.85
+      },
+      {
+        "id": "pickup_35_2015",
+        "name": "Armor Bonus",
+        "kind": "pickup",
+        "pos": [
+          93.5,
+          8.5,
+          5.05
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Armor Bonus",
+        "event": "pickup_armor_bonus",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200",
+        "sprite": "doom-art:sprite_armor_bonus",
+        "height": 0.55
+      },
+      {
+        "id": "pickup_36_2015",
+        "name": "Armor Bonus",
+        "kind": "pickup",
+        "pos": [
+          93.5,
+          15.5,
+          5.05
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Armor Bonus",
+        "event": "pickup_armor_bonus",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200",
+        "sprite": "doom-art:sprite_armor_bonus",
+        "height": 0.55
+      },
+      {
+        "id": "pickup_37_2015",
+        "name": "Armor Bonus",
+        "kind": "pickup",
+        "pos": [
+          95.5,
+          15.5,
+          5.05
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Armor Bonus",
+        "event": "pickup_armor_bonus",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200",
+        "sprite": "doom-art:sprite_armor_bonus",
+        "height": 0.55
+      },
+      {
+        "id": "pickup_38_2015",
+        "name": "Armor Bonus",
+        "kind": "pickup",
+        "pos": [
+          95.5,
+          8.5,
+          5.05
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Armor Bonus",
+        "event": "pickup_armor_bonus",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200",
+        "sprite": "doom-art:sprite_armor_bonus",
+        "height": 0.55
+      },
+      {
+        "id": "pickup_39_2015",
+        "name": "Armor Bonus",
+        "kind": "pickup",
+        "pos": [
+          77.5,
+          3,
+          4.3
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Armor Bonus",
+        "event": "pickup_armor_bonus",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200",
+        "sprite": "doom-art:sprite_armor_bonus",
+        "height": 0.55
+      },
+      {
+        "id": "pickup_40_2015",
+        "name": "Armor Bonus",
+        "kind": "pickup",
+        "pos": [
+          94,
+          6.5,
+          4.3
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Armor Bonus",
+        "event": "pickup_armor_bonus",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200",
+        "sprite": "doom-art:sprite_armor_bonus",
+        "height": 0.55
+      },
+      {
+        "id": "pickup_41_2049",
+        "name": "Box of Shells (+20)",
+        "kind": "pickup",
+        "pos": [
+          126,
+          56.5,
+          2.8
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Box of Shells (+20)",
+        "event": "pickup_shell_box",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.ammo_shells < 50",
+        "sprite": "doom-art:sprite_ammo_shells",
+        "height": 0.7
+      },
+      {
+        "id": "pickup_42_2001",
+        "name": "Pump Shotgun",
+        "kind": "pickup",
+        "pos": [
+          126,
+          59,
+          2.8
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Pump Shotgun",
+        "event": "pickup_shotgun",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "sprite": "doom-art:icon_weapon",
+        "height": 0.8
+      },
+      {
+        "id": "pickup_43_2012",
+        "name": "Medikit",
+        "kind": "pickup",
+        "pos": [
+          125,
+          55,
+          2.8
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Medikit",
+        "event": "pickup_medikit",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.hp < 100",
+        "sprite": "doom-art:icon_health",
+        "height": 0.72
+      },
+      {
+        "id": "pickup_44_2049",
+        "name": "Box of Shells (+20)",
+        "kind": "pickup",
+        "pos": [
+          138,
+          50,
+          7.55
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Box of Shells (+20)",
+        "event": "pickup_shell_box",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.ammo_shells < 50",
+        "sprite": "doom-art:sprite_ammo_shells",
+        "height": 0.7
+      },
+      {
+        "id": "pickup_45_2015",
+        "name": "Armor Bonus",
+        "kind": "pickup",
+        "pos": [
+          137,
+          42,
+          7.55
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Armor Bonus",
+        "event": "pickup_armor_bonus",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200",
+        "sprite": "doom-art:sprite_armor_bonus",
+        "height": 0.55
+      },
+      {
+        "id": "pickup_46_2015",
+        "name": "Armor Bonus",
+        "kind": "pickup",
+        "pos": [
+          140,
+          38,
+          7.55
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Armor Bonus",
+        "event": "pickup_armor_bonus",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200",
+        "sprite": "doom-art:sprite_armor_bonus",
+        "height": 0.55
+      },
+      {
+        "id": "pickup_47_2015",
+        "name": "Armor Bonus",
+        "kind": "pickup",
+        "pos": [
+          132.5,
+          28.5,
+          7.55
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Armor Bonus",
+        "event": "pickup_armor_bonus",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200",
+        "sprite": "doom-art:sprite_armor_bonus",
+        "height": 0.55
+      },
+      {
+        "id": "pickup_48_2015",
+        "name": "Armor Bonus",
+        "kind": "pickup",
+        "pos": [
+          129.5,
+          30.5,
+          7.55
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Armor Bonus",
+        "event": "pickup_armor_bonus",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200",
+        "sprite": "doom-art:sprite_armor_bonus",
+        "height": 0.55
+      },
+      {
+        "id": "pickup_49_2015",
+        "name": "Armor Bonus",
+        "kind": "pickup",
+        "pos": [
+          135.5,
+          29.5,
+          7.55
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Armor Bonus",
+        "event": "pickup_armor_bonus",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200",
+        "sprite": "doom-art:sprite_armor_bonus",
+        "height": 0.55
+      },
+      {
+        "id": "pickup_50_2015",
+        "name": "Armor Bonus",
+        "kind": "pickup",
+        "pos": [
+          137,
+          32.5,
+          7.55
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Armor Bonus",
+        "event": "pickup_armor_bonus",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200",
+        "sprite": "doom-art:sprite_armor_bonus",
+        "height": 0.55
+      },
+      {
+        "id": "pickup_51_2015",
+        "name": "Armor Bonus",
+        "kind": "pickup",
+        "pos": [
+          138.5,
+          35,
+          7.55
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Armor Bonus",
+        "event": "pickup_armor_bonus",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200",
+        "sprite": "doom-art:sprite_armor_bonus",
+        "height": 0.55
+      },
+      {
+        "id": "pickup_52_2015",
+        "name": "Armor Bonus",
+        "kind": "pickup",
+        "pos": [
+          138,
+          56,
+          7.55
+        ],
+        "radius": 0.85,
+        "reach": 2.5,
+        "sight": false,
+        "once": true,
+        "label": "Take Armor Bonus",
+        "event": "pickup_armor_bonus",
+        "automap_landmark": false,
+        "auto_collect": true,
+        "collect_radius": 1.35,
+        "when": "self.armor < 200",
+        "sprite": "doom-art:sprite_armor_bonus",
+        "height": 0.55
+      }
+    ]
+  }
+]

@@ -31,7 +31,8 @@
     "source": { "path": "modules/doom-art/source" },
     "rules": { "path": "modules/doom-rules", "readonly": true },
     "campaign": { "path": "modules/doom-e1m1", "readonly": true },
-    "fireteam": { "path": "modules/doom-fireteam", "readonly": true }
+    "fireteam": { "path": "modules/doom-fireteam", "readonly": true },
+    "tales-rust": { "path": "modules/tales-rust", "readonly": true }
   },
   "stores": {
     "sqlite": ".asset-studio/studio.sqlite3",
@@ -88,7 +89,9 @@
       { "id": "audio", "label": "Retro SFX & Synth Metal Music", "runtime": "modules/doom-art/audio", "authoring": "modules/doom-art/source/audio" },
       { "id": "rules", "label": "Ruleset (doom-rules)", "runtime": "modules/doom-rules", "extensions": [".json", ".ts"] },
       { "id": "campaign", "label": "Campaign (doom-e1m1)", "runtime": "modules/doom-e1m1", "extensions": [".json", ".ts"] },
-      { "id": "fireteam", "label": "Fireteam Roguelike (doom-fireteam)", "runtime": "modules/doom-fireteam", "extensions": [".json", ".ts", ".png"] }
+      { "id": "fireteam", "label": "Fireteam Roguelike (doom-fireteam)", "runtime": "modules/doom-fireteam", "extensions": [".json", ".ts", ".png"] },
+      { "id": "tales-rust", "label": "Tales of Rust — Bots vs. Hell-Bugs (tales-rust)", "runtime": "modules/tales-rust", "extensions": [".json", ".ts", ".png", ".glb"] },
+      { "id": "rust-concepts", "label": "Tales of Rust — Bot & Hell-Bug Concepts", "runtime": "modules/doom-art/source/concepts/tales-rust" }
     ]
   },
   "services": {

@@ -1,0 +1,66 @@
+---
+title: Tales of Rust — Bots vs. Hell-Bugs Design & Roadmap
+type: design
+status: active
+tags: [tales-rust, m5, bots-vs-bugs, parabot, diet-brutal, destructible, rpg]
+summary: Creative pivot and technical design for Tales of Rust (modules/tales-rust/), a 4-bot modular RPG roguelike fighting chitinous Mars hell-bugs with crunchy low-poly parabot meshes, part damage/repair, diet Brutal Doom kinetic FX, and future mildly destructible level R&D.
+pinned: true
+---
+
+# Tales of Rust — Mars Bot Squad vs. Hell-Bugs
+
+**`modules/tales-rust/`** (*Tales of Rust*) is our signature original Doom-adjacent tactical RPG roguelike, branched cleanly from `modules/doom-fireteam/` so both classic **`modules/doom-e1m1/`** and **`modules/doom-fireteam/`** remain intact for E1M1 parity and ongoing agent training sweeps.
+
+> **Core pitch:** *4 weathered industrial Mars combat bots with swappable, damageable parts kicking chitinous hell-bug butt across procedural Martian complexes — full RPG under the hood, with diet Brutal Doom kinetic destruction and zero grim human gore.*
+
+---
+
+## 1. Visual & Tone Direction
+
+- **Bots (Your 4-Unit Squad):** Classic 1990s space-marine silhouette re-imagined as old, scuffed, heavily bolted industrial Mars combat robots (`Vance-01` Pointman, `Kowalski-02` Heavy, `Chen-03` Repair/Medic, `Reyes-04` Tech). Glowing visors, riveted plates, stenciled serial numbers, exposed copper servos, and clearly bolted modular hardpoints.
+- **Hell-Bugs (Your Martian Invaders):** Demonic insectoids pouring into the Mars base — horned chitinous carapaces, glowing hell-eyes, mandibles, segmented shells, and **neon-green bioluminescent ichor / acid sacs** instead of red human gore (*Acid Skitter*, *Carapace Breacher*, *Hell-Mantis*, *Brood-Stalker*, *Armored Goliath*, plus volatile *Acid Pods*).
+- **Diet Brutal Doom Kinetic Feel:** Heavy punchy responsiveness — 35–60 ms hit-stop, camera kick, weapon recoil, metallic electrical sparks on bot armor hits, flying chitin shards, bright neon-green ichor bursts, and persistent glowing green floor splatter decals. All the joyful messiness and impact of *Brutal Doom*, none of the mean-spirited gore.
+- **Crunchy Low-Poly 3D Meshes (`parabot`):** Authored as crunchy retro low-poly `.glb` rigs with crisp nearest-neighbor pixelated VGA textures (`sampling: "nearest"`). Modular weapons, armor plating, and aux equipment mount directly onto bot bone sockets (`hand_r`, `chest`, `back`, `head`) — eliminating the 8-angle × N-frame 2D sprite combinatorial explosion while letting you see your actual squad's gear in full 3D.
+
+---
+
+## 2. RPG Loadout, Part Damage & Field Repair
+
+Built directly on Rusty Tales Core RPG primitives (`slot`, `item`, `item_state`, `condition`, `timed_action`, `hotbar_slots`, `act_slot`):
+
+- **Shared, Panel-Filling Squad Inventory:** `shared: true`, `spaces: 48`, `fill_panel: true` — all salvaged weapons, armor plates, and modules flow straight into one shared bay.
+- **5 Modular Bot Hardpoints:**
+  - `1` **`main_gun`** (*Main Gun*), `2` **`sidearm`** (*Sidearm*), `3` **`melee`** (*Melee*) via `continuous.hotbar_slots`.
+  - **`Q`** — **Quick Kick** (`doom-rules:quick_kick`), always usable alongside any gun or melee weapon to crack chitin and stagger rushers.
+  - **`armor`** — Single swappable chassis armor plating (`Green Plate`, `MegaArmor`, `Hazmat Shroud`, `Recon Frame`).
+  - **`G` (`equipment`)** — Dedicated `act_slot equipment` trigger for mounted tactical pods (*Frag Rack*, *Field Welder / Med-Injector*, *Armor Patch Cell*, *Overclock Rig*).
+- **Part Damage & Repair (M5 Task `#19`):**
+  - Heavy blows and crits can impair modular robot components (`Cracked Optic` `-3 Marksmanship`, `Sparking Leg Servo` `-2 Reflex`, `Jammed Actuator`, `Breached Plating` reduced `armor_ratio`) tracked through real RPG `condition`s and `item_state` integrity.
+  - Repaired in the field via **Chen-03's Arc-Welder**, **Field Repair Kits**, **UAC Repair Bay Terminals**, or by **swapping in a fresh salvaged component** from the shared inventory.
+
+---
+
+## 3. Procedural Mars Complexes & Future Destructible Level R&D
+
+- **Multi-Wing Procedural Exploration:** Built on our 3-sector Phobos Procgen v2 pipeline (`34×26` → `38×30` → `42×34`), 6 stamped Doom setpiece fragments (Octagonal 45° Hub, Nukage Catwalk, Pillared Arena, Mainframe Core, Killbox Barracks, Reactor Vault), keycard/relay locked progression, one-way return shortcuts, secret maintenance bulkheads, and animated point lights.
+- **Future R&D — Mildly Destructible Level Elements (M5 Task `#21`):**
+  - Goal: let heavy firefights visibly shred **upper wall cladding, support columns, cover crates, and blast doors** to sell the kinetic oomph of *Tales of Rust*, while keeping **floors intact** so navigation and agent pathfinding stay reliable.
+  - Candidate approaches to prototype & compare:
+    1. **Sub-cell Voxels / Iso-Volume DC Voxels** on walls/columns (chipping craters and blasting chunks out of pillars and wall edges).
+    2. **Multi-Stage Breakaway Damage Meshes** mounted on walls, columns, cover, and doors (intact → cracked/sparking → shredded skeleton + flying debris bursts).
+
+---
+
+## 4. Milestone M5 Task Breakdown
+
+Tracked locally in Asset Studio Hub (Milestone `#5`) and mirrored in [scripts/seed-studio-tasks.sh](../scripts/seed-studio-tasks.sh):
+
+| Studio Task | Priority | Focus |
+| :---: | :---: | --- |
+| **`#15`** | P1 | Clone `doom-fireteam` into standalone `modules/tales-rust/` campaign *(Done)* |
+| **`#16`** | P1 | Generate Bots vs. Hell-Bugs concept art studies in MOSS LivingWorlds VGA *(In Progress)* |
+| **`#17`** | P1 | Author crunchy low-poly Bot & Hell-Bug `.glb` rigs + swappable socket attachments via `parabot` |
+| **`#18`** | P1 | Diet Brutal Doom kinetic FX pass (green ichor, chitin shards, sparks, decals & hit-stop) |
+| **`#19`** | P1 | Modular Bot Part Damage & Field Repair RPG system |
+| **`#20`** | P2 | Re-theme `tales-rust` roster, hell-bug bestiary, salvage loot & Mars sectors |
+| **`#21`** | P3 | R&D: Mildly destructible level elements (shredding walls, columns, cover & doors) |

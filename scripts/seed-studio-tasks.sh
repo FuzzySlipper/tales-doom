@@ -47,6 +47,12 @@ M4=$(studio task milestone create --dir "$ROOT_DIR" \
   --description "Follow-up extension modules layering a 4-Marine squad, RPG builds, and turn-based tactical combat onto the faithful E1M1 base." \
   --json | id_of)
 
+M5=$(studio task milestone create --dir "$ROOT_DIR" \
+  --title "M5 — Tales of Rust: Bots vs. Hell-Bugs" \
+  --description "Signature original Doom-adjacent roguelike (modules/tales-rust/): 4 weathered modular combat bots with swappable/damageable parts fighting chitinous Mars hell-bugs in procedural levels with diet Brutal Doom kinetic destruction, crunchy parabot meshes, and mildly destructible level elements." \
+  --doc "docs/tales-of-rust.md" \
+  --json | id_of)
+
 echo "Creating tasks..."
 
 # M1 tasks
@@ -153,7 +159,7 @@ T13=$(studio task create --dir "$ROOT_DIR" --milestone "$M3" --priority 1 --stat
   --json | id_of)
 
 # M4 follow-up task
-T14=$(studio task create --dir "$ROOT_DIR" --milestone "$M4" --priority 3 --status backlog \
+T14=$(studio task create --dir "$ROOT_DIR" --milestone "$M4" --priority 3 --status done \
   --depends "$T13" \
   --title "Design follow-up extension module: 4-Marine Squad Dungeon Crawler (doom-squad)" \
   --description "Extemporize on top of the faithful E1M1 base as a separate extension module: 4-Marine squad roles (Pointman, Breacher, Tech, Medic), mid-run RPG leveling/perks, and tactical real-time/turn-based encounters." \
@@ -161,8 +167,63 @@ T14=$(studio task create --dir "$ROOT_DIR" --milestone "$M4" --priority 3 --stat
   --link "doc:docs/design.md" \
   --json | id_of)
 
-echo "Setting pinned project handoff..."
-studio handoff set --dir "$ROOT_DIR" --by "tales-doom.bootstrap" \
-  "M0 complete: public repo bootstrapped, Asset Studio Hub PM initialized, and 5 upstream rusty-tales tasks filed in Den (rusty-goldbox #11702-#11706). Next up in parallel: (1) M1 offline E1M1 PRMESH02 converter + full-RPG doom-rules scaffold, and (2) M2 VGA pixel-art LoRA calibration studies in studio imggen."
+# M5 — Tales of Rust: Bots vs. Hell-Bugs
+T15=$(studio task create --dir "$ROOT_DIR" --milestone "$M5" --priority 1 --status done \
+  --title "Clone doom-fireteam into standalone modules/tales-rust campaign" \
+  --description "Keep doom-e1m1 and doom-fireteam intact (preserving agent training sessions), clone doom-fireteam into modules/tales-rust ('Tales of Rust — Mars Bot Squad'), wire into asset-studio.json, and validate cleanly." \
+  --tags "m5,tales-rust,campaign,scaffold" \
+  --link "doc:docs/tales-of-rust.md" \
+  --json | id_of)
 
-echo "Seeded 4 milestones, 14 tasks, and project handoff."
+T16=$(studio task create --dir "$ROOT_DIR" --milestone "$M5" --priority 1 --status done \
+  --title "Generate Bots vs. Hell-Bugs concept art studies (MOSS LivingWorlds VGA)" \
+  --description "Explore weathered modular space-marine combat bots (Pointman, Heavy, Medic/Tech chassis) and chitinous Mars hell-bugs (Skitter-Spitter, Hell-Mantis, Brood-Goliath with neon-green bioluminescent ichor) using our locked phobos-vga-moss-lw2 LoRA recipe, and publish contact sheets + review batch to Asset Studio Hub Feed." \
+  --tags "m5,tales-rust,art,concepts,imggen" \
+  --link "doc:docs/tales-of-rust.md" \
+  --json | id_of)
+
+T17=$(studio task create --dir "$ROOT_DIR" --milestone "$M5" --priority 1 --status planned \
+  --depends "$T15,$T16" \
+  --title "Author crunchy low-poly Bot & Hell-Bug rigs + swappable socket gear via parabot" \
+  --description "Once Asset Studio's parabot tool lands, author modular low-poly nearest-neighbor-textured .glb rigs for the 4 combat bot chassis (with hand_r, chest, back, head sockets) + swappable weapon/armor/equipment .glb attachments, plus chitinous Mars hell-bug rigs (Skitter, Breacher, Hell-Mantis, Brood-Goliath)." \
+  --tags "m5,tales-rust,art,parabot,meshes" \
+  --link "doc:docs/tales-of-rust.md" \
+  --json | id_of)
+
+T18=$(studio task create --dir "$ROOT_DIR" --milestone "$M5" --priority 1 --status planned \
+  --depends "$T15" \
+  --title "Diet Brutal Doom kinetic FX pass (green ichor, chitin shards, sparks, decals & hit-stop)" \
+  --description "Build full fx + fx_cue suite for tales-rust: snappy 35-60ms hit-stop, camera kick, weapon recoil, metallic electrical sparks on bot armor hits, bright chitin-fragment bursts + neon-green ichor splashes + persistent glowing green floor splatter decals on bug hits/kills, and chunky Quick Kick / Frag impact feedback — zero grim human gore." \
+  --tags "m5,tales-rust,fx,combat-feel,diet-brutal" \
+  --link "doc:docs/tales-of-rust.md" \
+  --json | id_of)
+
+T19=$(studio task create --dir "$ROOT_DIR" --milestone "$M5" --priority 1 --status planned \
+  --depends "$T15" \
+  --title "Modular Bot Part Damage & Field Repair RPG system" \
+  --description "Model swappable robot components and battle damage through full Rusty Tales RPG mechanics (item_state integrity + component impairment conditions): Cracked Optic (-3 Marksmanship), Sparking Leg Servo (-2 Reflex), Jammed Actuator, and Breached Plating (reduced armor_ratio). Add Field Repair Kits, Chen-03's Arc-Welder repair action, UAC Repair Bay Terminals, and salvage part swaps from shared squad inventory." \
+  --tags "m5,tales-rust,rpg,part-damage,repair" \
+  --link "doc:docs/tales-of-rust.md" \
+  --json | id_of)
+
+T20=$(studio task create --dir "$ROOT_DIR" --milestone "$M5" --priority 2 --status planned \
+  --depends "$T15,$T18,$T19" \
+  --title "Re-theme tales-rust roster, hell-bug bestiary, salvage loot & Mars sectors" \
+  --description "Re-skin modules/tales-rust/ entities, dialogue, codex, loot tables, and procedural sectors from human Marines/zombies to 4 weathered Mars combat bots (Vance-01, Kowalski-02, Chen-03, Reyes-04) vs. chitinous Mars hell-bugs (Acid Skitter, Carapace Breacher, Hell-Mantis, Brood-Stalker, Armored Goliath) and volatile Acid Pods." \
+  --tags "m5,tales-rust,content,procgen,rpg" \
+  --link "doc:docs/tales-of-rust.md" \
+  --json | id_of)
+
+T21=$(studio task create --dir "$ROOT_DIR" --milestone "$M5" --priority 3 --status backlog \
+  --depends "$T18" \
+  --title "R&D: Mildly destructible level elements (shredding walls, columns, cover & doors)" \
+  --description "Explore kinetic firefight destructibility without breaking floor navigation: chipping/shredding upper wall cladding, support columns, cover crates, and blast doors during heavy weapon / frag / kick exchanges. Prototype and evaluate two approaches (1: sub-cell subdivided voxels / iso-volume DC voxels on walls/pillars; 2: multi-stage breakaway damage meshes attached to walls/columns/doors) and file focused upstream rusty-tales R&D tasks once a clean pattern emerges." \
+  --tags "m5,tales-rust,r-and-d,destructible,voxels" \
+  --link "doc:docs/tales-of-rust.md" \
+  --json | id_of)
+
+echo "Setting pinned project handoff..."
+studio handoff set --dir "$ROOT_DIR" --by "tales-doom.lead" \
+  "M5 (Tales of Rust — Bots vs. Hell-Bugs) kicked off: cloned doom-fireteam -> modules/tales-rust/ (leaving doom-e1m1 & doom-fireteam untouched for agent training), generated MOSS LivingWorlds concept art for modular combat bots & Mars hell-bugs, and queued M5 tasks (#17 parabot meshes, #18 diet Brutal Doom FX, #19 part-damage/repair RPG, #20 re-theme, #21 destructible level R&D)."
+
+echo "Seeded 5 milestones, 21 tasks, and project handoff."

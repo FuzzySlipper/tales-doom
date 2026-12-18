@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "id": "tales-rust",
+  "kind": "campaign",
+  "version": "0.1.0",
+  "title": "Tales of Rust — Mars Bot Squad",
+  "releases": "github:FuzzySlipper/tales-doom",
+  "requires": [
+    { "id": "doom-rules", "version": "^0.1.0" },
+    { "id": "doom-art", "version": "^0.1.0" }
+  ],
+  "scripts": {
+    "files": ["scripts/tales_rust.ts"],
+    "state": {
+      "kills": 0,
+      "total_enemies": 29,
+      "items_collected": 0,
+      "secrets_found": 0,
+      "total_secrets": 3,
+      "secret_1": false,
+      "secret_2": false,
+      "secret_3": false,
+      "armor_tier": "green (33%)",
+      "barrels_exploded": 0,
+      "e1m1_completed": false,
+      "procgen_sector": 0,
+      "status_line": "TALES OF RUST — MARS BOT SQUAD | KILLS 0 | LOOT 0 | CHASSIS: 4/4"
+    }
+  },
+  "provenance": "Tales of Rust: 4-Bot tactical RPG roguelike on a Martian facility overrun by chitinous hell-bugs (branched from doom-fireteam). See docs/tales-of-rust.md and PROVENANCE.md."
+}
