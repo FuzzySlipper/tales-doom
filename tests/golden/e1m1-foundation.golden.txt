@@ -37,21 +37,12 @@ seed 1
   Superhot active-time mode disabled: real-time clock runs freely.
 > goto 17.5 37
   collect Armor Bonus (pickup_10_2015): Collected Armor Bonus..
-  doom-e1m1: items_collected is now 1.
-  doom-e1m1: armor_tier is now green (33%).
-  doom-e1m1: status_line is now E1M1: HANGAR — KILLS 0/29 | ITEMS 1 | SECRETS 0/3 | ARMOR: GREEN (33%).
   Picked up an Armor Bonus (+1 Armor).
   Marine regains 1 armor (1).
   collect Armor Bonus (pickup_11_2015): Collected Armor Bonus..
-  doom-e1m1: items_collected is now 2.
-  doom-e1m1: armor_tier is now green (33%).
-  doom-e1m1: status_line is now E1M1: HANGAR — KILLS 0/29 | ITEMS 2 | SECRETS 0/3 | ARMOR: GREEN (33%).
   Picked up an Armor Bonus (+1 Armor).
   Marine regains 1 armor (2).
   collect Security Armor (Green) (pickup_34_2018): Collected Security Armor (Green)..
-  doom-e1m1: items_collected is now 3.
-  doom-e1m1: armor_tier is now green (33%).
-  doom-e1m1: status_line is now E1M1: HANGAR — KILLS 0/29 | ITEMS 3 | SECRETS 0/3 | ARMOR: GREEN (33%).
   Picked up Security Armor (Green, 33% absorption).
   Marine regains 100 armor (102).
   Marine is Security Armor (33%).
@@ -162,17 +153,11 @@ seed 1
   Former Trooper finishes Rifle Burst at 2170 ms.
   Former Trooper finishes Rifle Burst at 2170 ms.
 > goto 115.5 56
-  doom-e1m1: secret_1 is now true.
-  doom-e1m1: secrets_found is now 1.
-  doom-e1m1: status_line is now E1M1: HANGAR — KILLS 0/29 | ITEMS 3 | SECRETS 1/3 | ARMOR: GREEN (33%).
   secret_1 is now true.
   A secret is revealed! (Hidden Service Door — 1/3)
   Pose [115.57, 55.98, 3.52] yaw 252.8° pitch -5.0°.
 > goto 118 59.5
   collect 4 Shotgun Shells (pickup_19_2008): Collected 4 Shotgun Shells..
-  doom-e1m1: items_collected is now 4.
-  doom-e1m1: armor_tier is now green (33%).
-  doom-e1m1: status_line is now E1M1: HANGAR — KILLS 0/29 | ITEMS 4 | SECRETS 1/3 | ARMOR: GREEN (33%).
   Picked up 4 Shotgun Shells.
   Marine regains 4 shells (4).
   Pose [117.92, 59.39, 3.52] yaw 141.0° pitch -5.0°.
@@ -288,8 +273,6 @@ seed 1
   Pose [116.30, 84.67, 3.52] yaw 228.3° pitch -5.0°.
 > use exit_switch
   use Hangar Exit Switch (exit_switch): activated.
-  doom-e1m1: e1m1_completed is now true.
-  doom-e1m1: status_line is now E1M1: HANGAR [CLEARED] — KILLS 0/29 | ITEMS 4 | SECRETS 1/3 | ARMOR: GREEN (33%).
   === E1M1: HANGAR FINISHED === Kills 0% (0/29) | Items 4 | Secrets 33% (1/3)
   e1m1_complete is now true.
   The heavy exit switch slams down! E1M1: Hangar Complete — Entering E1M2: Nuclear Plant (coming soon).

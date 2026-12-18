@@ -108,8 +108,8 @@ An offline pure-.NET tool (`tools/doom-import/`) converts pure geometric & entit
 | **`#11867`** | P2 | **Integrated (`970e66c0`)** | Added party-member-backed 3D companion bodies (`tactics.companions`) and `lead <1..N>` pointman swap in continuous-3D areas. |
 | **`#11868`** | P3 | **Integrated (`970e66c0`)** | Added compact `F1`–`F4` squad roster strip + `FLW/HLD/ENG/FOC` stance controls (`Z`/`X`/`C`/`V`) in `fps_bar` when `party.length > 1`. |
 | **`#11878`** | P2 | **Integrated (`2800f848`)** | Clamped `follow_party` arrival step distance to remaining `distToGoal` and added `FollowSettled` stop/resume hysteresis in `TacticalWorld.Continuous.cs` to stop companion slot jitter (also picked up `#11872`–`#11876` continuous FPS polish, animated voxel doors, and 3D item drops). |
-| **`#11895`** | P3 | **Filed (M4)** | Allow optional per-door `surface` override on voxel map doors (`area.doors[]` / `door_fields`) so locked keycard doors, exit bulkheads, and secret panels telegraph visually (`den-01MA3NFSWHE1B4FSTJGVR8GQNZ`). |
-| **`#11896`** | P4 | **Filed (M4)** | Add optional animated light modes (`steady`/`flicker`/`pulse`/`strobe`) on area point lights (`den-01MA3NFSWHE1B4FSTJGVR8GQNZ`). |
+| **`#11895`** | P3 | **Integrated (`9e788c9c`)** | Added per-door `surface` & `jamb_surface` overrides on voxel map doors; wired `exit_door` leaf + `cobalt_floor` blue security jambs onto locked Blue Security Doors across all 3 Phobos procedural sectors. |
+| **`#11896`** | P4 | **Integrated (`9e788c9c`)** | Added animated area point light modes (`steady`/`flicker`/`pulse`/`strobe`, `speed`, `min_intensity`); wired pulsing mainframe & nukage glows, flickering arena overheads, and red strobe reactor/exit beacons across all 3 Phobos sectors. |
 
 ---
 

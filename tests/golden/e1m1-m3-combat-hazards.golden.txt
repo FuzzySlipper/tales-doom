@@ -33,9 +33,6 @@ seed 7
   Pose [53.92, 44.01, 4.26] yaw 110.2° pitch 0.0°.
 > goto 82 38
   collect Combat Armor (Blue) (pickup_0_2019): Collected Combat Armor (Blue)..
-  doom-e1m1: items_collected is now 1.
-  doom-e1m1: armor_tier is now blue (50%).
-  doom-e1m1: status_line is now E1M1: HANGAR — KILLS 0/29 | ITEMS 1 | SECRETS 0/3 | ARMOR: BLUE (50%).
   Picked up Combat MegaArmor (Blue, 50% absorption)!
   Marine regains 200 armor (200).
   Marine is Combat MegaArmor (50%).

@@ -122,7 +122,9 @@
         "doors": 0.34,
         "door_fields": {
           "id": "blue_security_door",
-          "key": "blue_keycard"
+          "key": "blue_keycard",
+          "surface": "exit_door",
+          "jamb_surface": "cobalt_floor"
         },
         "loop_doors": 0.65,
         "loop_edge": "door"
@@ -688,37 +690,53 @@
           "color": "#dce6e0",
           "intensity": 2.0,
           "range": 10.5,
-          "height": 1.9
+          "height": 1.9,
+          "mode": "steady"
         },
         "light_blue": {
           "color": "#7ecbff",
           "intensity": 2.3,
           "range": 11.5,
-          "height": 2.1
+          "height": 2.1,
+          "mode": "pulse",
+          "speed": 0.9,
+          "min_intensity": 0.72
         },
         "light_amber": {
           "color": "#ffbe6b",
           "intensity": 2.2,
           "range": 11.5,
-          "height": 2.4
+          "height": 2.4,
+          "mode": "flicker",
+          "speed": 1.6,
+          "min_intensity": 0.62
         },
         "light_green": {
           "color": "#64ff96",
           "intensity": 2.0,
           "range": 9.5,
-          "height": 1.8
+          "height": 1.8,
+          "mode": "pulse",
+          "speed": 1.4,
+          "min_intensity": 0.45
         },
         "light_red": {
           "color": "#ff5b5b",
           "intensity": 2.5,
           "range": 12.0,
-          "height": 2.2
+          "height": 2.2,
+          "mode": "strobe",
+          "speed": 1.8,
+          "min_intensity": 0.2
         },
         "exit": {
           "color": "#ff4d4d",
           "intensity": 2.4,
           "range": 10.0,
-          "height": 2.0
+          "height": 2.0,
+          "mode": "pulse",
+          "speed": 2.2,
+          "min_intensity": 0.3
         }
       },
       "tactics": {
@@ -924,7 +942,9 @@
         "doors": 0.34,
         "door_fields": {
           "id": "reactor_security_door",
-          "key": "blue_keycard"
+          "key": "blue_keycard",
+          "surface": "exit_door",
+          "jamb_surface": "cobalt_floor"
         },
         "loop_doors": 0.7,
         "loop_edge": "door"
@@ -1510,37 +1530,53 @@
           "color": "#dce6e0",
           "intensity": 2.0,
           "range": 10.5,
-          "height": 1.9
+          "height": 1.9,
+          "mode": "steady"
         },
         "light_blue": {
           "color": "#7ecbff",
           "intensity": 2.3,
           "range": 11.5,
-          "height": 2.1
+          "height": 2.1,
+          "mode": "pulse",
+          "speed": 0.9,
+          "min_intensity": 0.72
         },
         "light_amber": {
           "color": "#ffbe6b",
           "intensity": 2.2,
           "range": 11.5,
-          "height": 2.4
+          "height": 2.4,
+          "mode": "flicker",
+          "speed": 1.6,
+          "min_intensity": 0.62
         },
         "light_green": {
           "color": "#64ff96",
           "intensity": 2.0,
           "range": 9.5,
-          "height": 1.8
+          "height": 1.8,
+          "mode": "pulse",
+          "speed": 1.4,
+          "min_intensity": 0.45
         },
         "light_red": {
           "color": "#ff5b5b",
           "intensity": 2.5,
           "range": 12.0,
-          "height": 2.2
+          "height": 2.2,
+          "mode": "strobe",
+          "speed": 1.8,
+          "min_intensity": 0.2
         },
         "exit": {
           "color": "#ff4d4d",
           "intensity": 2.4,
           "range": 10.0,
-          "height": 2.0
+          "height": 2.0,
+          "mode": "pulse",
+          "speed": 2.2,
+          "min_intensity": 0.3
         }
       },
       "tactics": {
@@ -1746,7 +1782,9 @@
         "doors": 0.36,
         "door_fields": {
           "id": "core_vault_door",
-          "key": "blue_keycard"
+          "key": "blue_keycard",
+          "surface": "exit_door",
+          "jamb_surface": "cobalt_floor"
         },
         "loop_doors": 0.72,
         "loop_edge": "door"
@@ -2341,37 +2379,53 @@
           "color": "#dce6e0",
           "intensity": 2.0,
           "range": 10.5,
-          "height": 1.9
+          "height": 1.9,
+          "mode": "steady"
         },
         "light_blue": {
           "color": "#7ecbff",
           "intensity": 2.3,
           "range": 11.5,
-          "height": 2.1
+          "height": 2.1,
+          "mode": "pulse",
+          "speed": 0.9,
+          "min_intensity": 0.72
         },
         "light_amber": {
           "color": "#ffbe6b",
           "intensity": 2.2,
           "range": 11.5,
-          "height": 2.4
+          "height": 2.4,
+          "mode": "flicker",
+          "speed": 1.6,
+          "min_intensity": 0.62
         },
         "light_green": {
           "color": "#64ff96",
           "intensity": 2.0,
           "range": 9.5,
-          "height": 1.8
+          "height": 1.8,
+          "mode": "pulse",
+          "speed": 1.4,
+          "min_intensity": 0.45
         },
         "light_red": {
           "color": "#ff5b5b",
           "intensity": 2.5,
           "range": 12.0,
-          "height": 2.2
+          "height": 2.2,
+          "mode": "strobe",
+          "speed": 1.8,
+          "min_intensity": 0.2
         },
         "exit": {
           "color": "#ff4d4d",
           "intensity": 2.4,
           "range": 10.0,
-          "height": 2.0
+          "height": 2.0,
+          "mode": "pulse",
+          "speed": 2.2,
+          "min_intensity": 0.3
         }
       },
       "tactics": {
