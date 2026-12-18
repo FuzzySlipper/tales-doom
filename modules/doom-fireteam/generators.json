@@ -470,10 +470,10 @@
           "air_control": 0.4,
           "indoor": true,
           "primary_action": "doom-rules:fire_shotgun",
-          "hotbar_items": [
-            "doom-rules:weapon_fist",
-            "doom-rules:weapon_pistol",
-            "doom-rules:weapon_shotgun"
+          "hotbar_slots": [
+            "main_gun",
+            "sidearm",
+            "melee"
           ],
           "surfaces": [
             {
@@ -1356,10 +1356,10 @@
           "air_control": 0.4,
           "indoor": true,
           "primary_action": "doom-rules:fire_shotgun",
-          "hotbar_items": [
-            "doom-rules:weapon_fist",
-            "doom-rules:weapon_pistol",
-            "doom-rules:weapon_shotgun"
+          "hotbar_slots": [
+            "main_gun",
+            "sidearm",
+            "melee"
           ],
           "surfaces": [
             {
@@ -2248,10 +2248,10 @@
           "air_control": 0.4,
           "indoor": true,
           "primary_action": "doom-rules:fire_shotgun",
-          "hotbar_items": [
-            "doom-rules:weapon_fist",
-            "doom-rules:weapon_pistol",
-            "doom-rules:weapon_shotgun"
+          "hotbar_slots": [
+            "main_gun",
+            "sidearm",
+            "melee"
           ],
           "surfaces": [
             {

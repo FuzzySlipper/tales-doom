@@ -134,11 +134,11 @@
       "controls": "fps",
       "fov": 90,
       "sprint_scale": 1.45,
-      "primary_action": "fire_pistol",
-      "hotbar_items": [
-        "weapon_fist",
-        "weapon_pistol",
-        "weapon_shotgun"
+      "primary_action": "fire_shotgun",
+      "hotbar_slots": [
+        "main_gun",
+        "sidearm",
+        "melee"
       ]
     },
     "sky": {

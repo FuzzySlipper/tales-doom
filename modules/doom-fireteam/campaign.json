@@ -17,6 +17,14 @@
         "default_key": "KeyQ",
         "command": "act doom-rules:quick_kick",
         "description": "Fast close-range boot kick usable alongside any equipped gun or melee weapon."
+      },
+      {
+        "id": "use_equipment",
+        "label": "Use Equipment",
+        "category": "Combat",
+        "default_key": "KeyG",
+        "command": "act_slot equipment",
+        "description": "Trigger whichever tactical gadget is equipped in the active leader's Equipment slot (Frag Grenade, Med-Injector, Armor Patch Cell, Adrenaline Rig)."
       }
     ]
   },

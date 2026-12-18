@@ -1,21 +1,26 @@
 choose 1
 status
+hotbar 1
+hotbar 2
+hotbar 3
+hotbar 1
 unequip 2 weapon_carbine
 equip 1 weapon_carbine
 unequip 4 recon_rig
 equip 1 recon_rig
 act quick_kick
 wait 600ms
-act throw_frag
+act_slot equipment
 wait 900ms
 lead 2
-act use_shield_cell
+hotbar 2
+act_slot equipment
 wait 700ms
 lead 3
-act use_med_injector
+act_slot equipment
 wait 700ms
 lead 4
-act use_stim_booster
+act_slot equipment
 wait 700ms
 lead 1
 status
