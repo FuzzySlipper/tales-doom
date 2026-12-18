@@ -74,6 +74,41 @@
   },
   {
     "type": "action",
+    "id": "boot_kick",
+    "name": "Tactical Boot Kick",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "check": "attack_melee",
+    "outcomes": {
+      "crit": [
+        { "op": "damage", "track": "hp", "amount": "2d6 + 6 + self.grit_mod", "damage_type": "bludgeoning" },
+        { "op": "apply_condition", "condition": "pained", "rounds": "1" }
+      ],
+      "hit": [
+        { "op": "damage", "track": "hp", "amount": "1d6 + 4 + self.grit_mod", "damage_type": "bludgeoning" },
+        { "op": "apply_condition", "condition": "pained", "rounds": "1" }
+      ],
+      "graze": [
+        { "op": "damage", "track": "hp", "amount": "1d4 + 2", "damage_type": "bludgeoning" }
+      ]
+    }
+  },
+  {
+    "type": "action",
+    "id": "frag_detonation",
+    "name": "Frag Grenade Detonation",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "parameters": ["damage"],
+    "check": "attack_ranged",
+    "outcomes": {
+      "crit": [ { "op": "damage", "track": "hp", "amount": "use.damage + 10", "damage_type": "explosive" } ],
+      "hit": [ { "op": "damage", "track": "hp", "amount": "use.damage", "damage_type": "explosive" } ],
+      "graze": [ { "op": "damage", "track": "hp", "amount": "2d6 + 6", "damage_type": "explosive" } ]
+    }
+  },
+  {
+    "type": "action",
     "id": "ballistic_shot",
     "name": "Ballistic Shot",
     "cost": { "action": 1 },

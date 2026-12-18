@@ -28,13 +28,77 @@
     "succeeds": "at-least"
   },
   {
+    "type": "loot-table",
+    "id": "loot_armory_crate",
+    "name": "UAC Armory Weapon Crate",
+    "rolls": 1,
+    "entries": [
+      { "weight": 3, "item": "doom-rules:weapon_carbine" },
+      { "weight": 2, "item": "doom-rules:weapon_combat_shotgun" },
+      { "weight": 3, "item": "doom-rules:weapon_smg" },
+      { "weight": 2, "item": "doom-rules:weapon_magnum" },
+      { "weight": 2, "item": "doom-rules:weapon_sawed_off" },
+      { "weight": 2, "item": "doom-rules:weapon_bayonet" },
+      { "weight": 2, "item": "doom-rules:weapon_crowbar" }
+    ]
+  },
+  {
+    "type": "loot-table",
+    "id": "loot_armor_rack",
+    "name": "UAC Tactical Armor Locker",
+    "rolls": 1,
+    "entries": [
+      { "weight": 3, "item": "doom-rules:green_armor" },
+      { "weight": 2, "item": "doom-rules:blue_armor" },
+      { "weight": 3, "item": "doom-rules:hazmat_rig" },
+      { "weight": 3, "item": "doom-rules:recon_rig" }
+    ]
+  },
+  {
+    "type": "loot-table",
+    "id": "loot_gadget_locker",
+    "name": "UAC Tactical Equipment Case",
+    "rolls": 1,
+    "entries": [
+      { "weight": 3, "item": "doom-rules:equip_frag_grenade" },
+      { "weight": 3, "item": "doom-rules:equip_med_injector" },
+      { "weight": 3, "item": "doom-rules:equip_shield_cell" },
+      { "weight": 2, "item": "doom-rules:equip_stim_booster" }
+    ]
+  },
+  {
+    "type": "loot-table",
+    "id": "loot_sergeant_elite",
+    "name": "Armored Sergeant Drop",
+    "rolls": 1,
+    "entries": [
+      { "weight": 2, "item": "doom-rules:weapon_combat_shotgun" },
+      { "weight": 2, "item": "doom-rules:weapon_magnum" },
+      { "weight": 2, "item": "doom-rules:blue_armor" },
+      { "weight": 3, "item": "doom-rules:equip_frag_grenade" },
+      { "weight": 2, "item": "doom-rules:equip_shield_cell" }
+    ]
+  },
+  {
+    "type": "loot-table",
+    "id": "loot_stalker_elite",
+    "name": "Hellion Stalker Trophies",
+    "rolls": 1,
+    "entries": [
+      { "weight": 3, "item": "doom-rules:weapon_bayonet" },
+      { "weight": 2, "item": "doom-rules:recon_rig" },
+      { "weight": 3, "item": "doom-rules:equip_stim_booster" },
+      { "weight": 2, "item": "doom-rules:equip_med_injector" }
+    ]
+  },
+  {
     "type": "monster",
     "id": "armored_sergeant",
     "name": "Armored Sergeant",
     "xp": 160,
     "stats": { "grit": 13, "reflex": 12, "tech": 10, "nerve": 12 },
     "tracks": { "doom-rules:hp": "75", "doom-rules:armor": "30", "doom-rules:ammo_bullets": "0", "doom-rules:ammo_shells": "24" },
-    "loot_table": "doom-rules:loot_shotgun_guy",
+    "loot_table": "loot_sergeant_elite",
     "actions": [
       { "action": "doom-rules:breacher_pellet", "name": "Heavy Scattergun Blast" }
     ]
@@ -46,6 +110,7 @@
     "xp": 150,
     "stats": { "grit": 14, "reflex": 14, "tech": 5, "nerve": 12 },
     "tracks": { "doom-rules:hp": "80", "doom-rules:armor": "0", "doom-rules:ammo_bullets": "0", "doom-rules:ammo_shells": "0" },
+    "loot_table": "loot_stalker_elite",
     "actions": [
       { "action": "doom-rules:imp_scratch", "name": "Frenzied Rend" }
     ]

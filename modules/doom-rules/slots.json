@@ -1,4 +1,7 @@
 [
-  { "type": "slot", "id": "weapon", "name": "Active Weapon", "kinds": ["weapon"] },
-  { "type": "slot", "id": "armor", "name": "Body Armor", "kinds": ["armor"] }
+  { "type": "slot", "id": "main_gun", "name": "Main Gun", "kinds": ["main_gun"] },
+  { "type": "slot", "id": "sidearm", "name": "Sidearm", "kinds": ["sidearm"] },
+  { "type": "slot", "id": "melee", "name": "Melee", "kinds": ["melee"] },
+  { "type": "slot", "id": "armor", "name": "Body Armor", "kinds": ["armor"] },
+  { "type": "slot", "id": "equipment", "name": "Equipment", "kinds": ["equipment"] }
 ]

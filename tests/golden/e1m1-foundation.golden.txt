@@ -25,12 +25,8 @@ seed 1
   Pose [57.00, 36.16, 4.89] yaw 25.0° pitch -5.0°, airborne.
 > hotbar 1
   Marine equips Armored Fists.
-  Marine unequips UAC 9mm Pistol.
-  UAC 9mm Pistol goes to party inventory.
 > hotbar 2
-  Marine equips UAC 9mm Pistol.
-  Marine unequips Armored Fists.
-  Armored Fists goes to party inventory.
+  Marine already has weapon_pistol equipped.
 > superhot on
   Superhot active-time mode enabled: time moves only while you move, act, or hold pass_time.
 > superhot off
@@ -279,4 +275,4 @@ seed 1
 > tallies
   E1M1: Hangar — Kills: 0/29 (0%) | Items: 4 | Secrets: 1/3 (33%) | Barrels Detonated: 0 | Armor Tier: green (33%)
 > status
-  Marine (health 56/100, armor 89/200, bullets 49/200, shells 4/50, 0 xp) | uac credits 0 | carrying Armored Fists
+  Marine (health 56/100, armor 89/200, bullets 49/200, shells 4/50, 0 xp) | uac credits 0

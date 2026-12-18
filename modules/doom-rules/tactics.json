@@ -154,6 +154,281 @@
     "combat_action": "imp_flame"
   },
   {
+    "type": "timed_action",
+    "id": "quick_kick",
+    "name": "Quick Kick",
+    "windup_ms": "85",
+    "commit_ms": "0",
+    "effect_ms": "70",
+    "recovery_ms": "350",
+    "target": {
+      "shape": "cone",
+      "aim": "crosshair",
+      "require_target": false,
+      "vertical_assist_deg": 24,
+      "cone_angle": 45,
+      "range": 2.8,
+      "hits": "any"
+    },
+    "combat_action": "boot_kick"
+  },
+  {
+    "type": "timed_action",
+    "id": "slash_bayonet",
+    "name": "Vibro-Bayonet Slash",
+    "uses": "bayonet",
+    "windup_ms": "80",
+    "commit_ms": "0",
+    "effect_ms": "55",
+    "recovery_ms": "340",
+    "target": {
+      "shape": "line",
+      "aim": "crosshair",
+      "require_target": false,
+      "vertical_assist_deg": 20,
+      "range": 3.1,
+      "hits": "any"
+    },
+    "combat_action": "melee_punch"
+  },
+  {
+    "type": "timed_action",
+    "id": "swing_crowbar",
+    "name": "Breaching Bar Smash",
+    "uses": "crowbar",
+    "windup_ms": "150",
+    "commit_ms": "0",
+    "effect_ms": "70",
+    "recovery_ms": "520",
+    "target": {
+      "shape": "cone",
+      "aim": "crosshair",
+      "require_target": false,
+      "vertical_assist_deg": 22,
+      "cone_angle": 40,
+      "range": 3.2,
+      "hits": "any"
+    },
+    "combat_action": "melee_punch"
+  },
+  {
+    "type": "timed_action",
+    "id": "fire_carbine",
+    "name": "Fire Pulse Carbine",
+    "uses": "carbine",
+    "requires": "self.ammo_bullets >= 2",
+    "unready": "out of 9mm bullets",
+    "windup_ms": "70",
+    "commit_ms": "0",
+    "effect_ms": "50",
+    "recovery_ms": "340",
+    "noise": "26",
+    "commit": [
+      { "op": "damage", "track": "ammo_bullets", "amount": "2" }
+    ],
+    "target": {
+      "shape": "line",
+      "aim": "crosshair",
+      "require_target": false,
+      "vertical_assist_deg": 20,
+      "range": 68.0,
+      "pellets": 2,
+      "spread_deg": 1.4,
+      "hits": "any"
+    },
+    "combat_action": "ballistic_shot"
+  },
+  {
+    "type": "timed_action",
+    "id": "fire_combat_shotgun",
+    "name": "Fire Breacher-12",
+    "uses": "combat_shotgun",
+    "requires": "self.ammo_shells >= 1",
+    "unready": "out of shotgun shells",
+    "windup_ms": "90",
+    "commit_ms": "0",
+    "effect_ms": "60",
+    "recovery_ms": "740",
+    "noise": "28",
+    "commit": [
+      { "op": "damage", "track": "ammo_shells", "amount": "1" }
+    ],
+    "target": {
+      "shape": "line",
+      "aim": "crosshair",
+      "require_target": false,
+      "vertical_assist_deg": 20,
+      "range": 52.0,
+      "pellets": 8,
+      "spread_deg": 6.2,
+      "hits": "any"
+    },
+    "combat_action": "ballistic_shot"
+  },
+  {
+    "type": "timed_action",
+    "id": "fire_smg",
+    "name": "Fire Rapid SMG",
+    "uses": "smg",
+    "requires": "self.ammo_bullets >= 3",
+    "unready": "out of 9mm bullets",
+    "windup_ms": "55",
+    "commit_ms": "0",
+    "effect_ms": "45",
+    "recovery_ms": "230",
+    "noise": "24",
+    "commit": [
+      { "op": "damage", "track": "ammo_bullets", "amount": "3" }
+    ],
+    "target": {
+      "shape": "line",
+      "aim": "crosshair",
+      "require_target": false,
+      "vertical_assist_deg": 20,
+      "range": 46.0,
+      "pellets": 3,
+      "spread_deg": 4.2,
+      "hits": "any"
+    },
+    "combat_action": "ballistic_shot"
+  },
+  {
+    "type": "timed_action",
+    "id": "fire_magnum",
+    "name": "Fire Mars .44",
+    "uses": "magnum",
+    "requires": "self.ammo_bullets >= 1",
+    "unready": "out of 9mm bullets",
+    "windup_ms": "100",
+    "commit_ms": "0",
+    "effect_ms": "50",
+    "recovery_ms": "460",
+    "noise": "26",
+    "commit": [
+      { "op": "damage", "track": "ammo_bullets", "amount": "1" }
+    ],
+    "target": {
+      "shape": "line",
+      "aim": "crosshair",
+      "require_target": false,
+      "vertical_assist_deg": 20,
+      "range": 62.0,
+      "pellets": 1,
+      "spread_deg": 0.4,
+      "hits": "any"
+    },
+    "combat_action": "ballistic_shot"
+  },
+  {
+    "type": "timed_action",
+    "id": "fire_sawed_off",
+    "name": "Fire Sawed-Off",
+    "uses": "sawed_off",
+    "requires": "self.ammo_shells >= 1",
+    "unready": "out of shotgun shells",
+    "windup_ms": "85",
+    "commit_ms": "0",
+    "effect_ms": "55",
+    "recovery_ms": "780",
+    "noise": "26",
+    "commit": [
+      { "op": "damage", "track": "ammo_shells", "amount": "1" }
+    ],
+    "target": {
+      "shape": "line",
+      "aim": "crosshair",
+      "require_target": false,
+      "vertical_assist_deg": 22,
+      "range": 30.0,
+      "pellets": 5,
+      "spread_deg": 13.5,
+      "hits": "any"
+    },
+    "combat_action": "ballistic_shot"
+  },
+  {
+    "type": "timed_action",
+    "id": "throw_frag",
+    "name": "Throw Frag Grenade",
+    "uses": "frag_grenade",
+    "requires": "item.state.gadget_charges >= 1",
+    "unready": "out of frag grenades",
+    "windup_ms": "180",
+    "commit_ms": "0",
+    "effect_ms": "80",
+    "recovery_ms": "600",
+    "noise": "34",
+    "commit": [
+      { "op": "set_item_state", "state": "gadget_charges", "value": "item.state.gadget_charges - 1" }
+    ],
+    "target": {
+      "shape": "cone",
+      "aim": "crosshair",
+      "require_target": false,
+      "vertical_assist_deg": 25,
+      "cone_angle": 45,
+      "range": 18.0,
+      "units_per_sec": 16.0,
+      "hits": "any"
+    },
+    "combat_action": "frag_detonation"
+  },
+  {
+    "type": "timed_action",
+    "id": "use_med_injector",
+    "name": "Trigger Med-Injector",
+    "uses": "med_injector",
+    "requires": "item.state.gadget_charges >= 1",
+    "unready": "med-injector depleted",
+    "windup_ms": "120",
+    "commit_ms": "0",
+    "effect_ms": "80",
+    "recovery_ms": "400",
+    "commit": [
+      { "op": "set_item_state", "state": "gadget_charges", "value": "item.state.gadget_charges - 1" }
+    ],
+    "effect": [
+      { "op": "heal", "track": "hp", "amount": "35" }
+    ]
+  },
+  {
+    "type": "timed_action",
+    "id": "use_shield_cell",
+    "name": "Trigger Armor Patch Cell",
+    "uses": "shield_cell",
+    "requires": "item.state.gadget_charges >= 1",
+    "unready": "armor patch cell depleted",
+    "windup_ms": "120",
+    "commit_ms": "0",
+    "effect_ms": "80",
+    "recovery_ms": "400",
+    "commit": [
+      { "op": "set_item_state", "state": "gadget_charges", "value": "item.state.gadget_charges - 1" }
+    ],
+    "effect": [
+      { "op": "heal", "track": "armor", "amount": "45" }
+    ]
+  },
+  {
+    "type": "timed_action",
+    "id": "use_stim_booster",
+    "name": "Trigger Adrenaline Rig",
+    "uses": "stim_booster",
+    "requires": "item.state.gadget_charges >= 1",
+    "unready": "adrenaline rig depleted",
+    "windup_ms": "100",
+    "commit_ms": "0",
+    "effect_ms": "80",
+    "recovery_ms": "350",
+    "commit": [
+      { "op": "set_item_state", "state": "gadget_charges", "value": "item.state.gadget_charges - 1" }
+    ],
+    "effect": [
+      { "op": "heal", "track": "hp", "amount": "20" },
+      { "op": "apply_condition", "condition": "adrenaline_surge", "rounds": "4" }
+    ]
+  },
+  {
     "type": "body",
     "id": "marine_body",
     "name": "UAC Marine",
@@ -162,7 +437,13 @@
     "move_speed": 8.5,
     "radius": 0.42,
     "height": 1.75,
-    "actions": ["fire_pistol", "fire_shotgun", "punch"]
+    "actions": [
+      "fire_shotgun", "fire_carbine", "fire_combat_shotgun", "fire_smg",
+      "fire_pistol", "fire_magnum", "fire_sawed_off",
+      "punch", "slash_bayonet", "swing_crowbar",
+      "quick_kick",
+      "throw_frag", "use_med_injector", "use_shield_cell", "use_stim_booster"
+    ]
   },
   {
     "type": "body",

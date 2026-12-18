@@ -1,0 +1,21 @@
+choose 1
+status
+unequip 2 weapon_carbine
+equip 1 weapon_carbine
+unequip 4 recon_rig
+equip 1 recon_rig
+act quick_kick
+wait 600ms
+act throw_frag
+wait 900ms
+lead 2
+act use_shield_cell
+wait 700ms
+lead 3
+act use_med_injector
+wait 700ms
+lead 4
+act use_stim_booster
+wait 700ms
+lead 1
+status

@@ -1,9 +1,107 @@
 [
   {
+    "type": "item_state",
+    "id": "gadget_charges",
+    "value_type": "number",
+    "initial": "0",
+    "description": "Remaining field uses stored in an equipped tactical gadget."
+  },
+  {
+    "type": "item",
+    "id": "weapon_shotgun",
+    "name": "Pump Scattergun",
+    "kind": "main_gun",
+    "tags": ["shotgun", "main_gun", "ranged", "ballistic"],
+    "cost": 150,
+    "currency": "credits",
+    "weight": 6,
+    "parameters": {
+      "damage": "1d3 * 5"
+    }
+  },
+  {
+    "type": "item",
+    "id": "weapon_carbine",
+    "name": "UAC Pulse Carbine",
+    "kind": "main_gun",
+    "tags": ["carbine", "main_gun", "ranged", "ballistic"],
+    "cost": 220,
+    "currency": "credits",
+    "weight": 6,
+    "parameters": {
+      "damage": "1d4 * 5"
+    }
+  },
+  {
+    "type": "item",
+    "id": "weapon_combat_shotgun",
+    "name": "Tactical Breacher-12",
+    "kind": "main_gun",
+    "tags": ["combat_shotgun", "main_gun", "ranged", "ballistic"],
+    "cost": 280,
+    "currency": "credits",
+    "weight": 7,
+    "parameters": {
+      "damage": "1d3 * 5 + 2"
+    }
+  },
+  {
+    "type": "item",
+    "id": "weapon_smg",
+    "name": "Phobos Rapid SMG",
+    "kind": "main_gun",
+    "tags": ["smg", "main_gun", "ranged", "ballistic"],
+    "cost": 180,
+    "currency": "credits",
+    "weight": 4,
+    "parameters": {
+      "damage": "1d3 * 4"
+    }
+  },
+  {
+    "type": "item",
+    "id": "weapon_pistol",
+    "name": "UAC 9mm Pistol",
+    "kind": "sidearm",
+    "tags": ["pistol", "sidearm", "ranged", "ballistic"],
+    "cost": 50,
+    "currency": "credits",
+    "weight": 2,
+    "parameters": {
+      "damage": "1d3 * 5"
+    }
+  },
+  {
+    "type": "item",
+    "id": "weapon_magnum",
+    "name": "Mars .44 Sidearm",
+    "kind": "sidearm",
+    "tags": ["magnum", "sidearm", "ranged", "ballistic"],
+    "cost": 140,
+    "currency": "credits",
+    "weight": 3,
+    "parameters": {
+      "damage": "2d6 + 8"
+    }
+  },
+  {
+    "type": "item",
+    "id": "weapon_sawed_off",
+    "name": "Backup Sawed-Off",
+    "kind": "sidearm",
+    "tags": ["sawed_off", "sidearm", "ranged", "ballistic"],
+    "cost": 160,
+    "currency": "credits",
+    "weight": 4,
+    "parameters": {
+      "damage": "1d3 * 5"
+    }
+  },
+  {
     "type": "item",
     "id": "weapon_fist",
     "name": "Armored Fists",
-    "kind": "weapon",
+    "kind": "melee",
     "tags": ["fist", "melee"],
     "cost": 0,
     "currency": "credits",
@@ -14,28 +112,28 @@
   },
   {
     "type": "item",
-    "id": "weapon_pistol",
-    "name": "UAC 9mm Pistol",
-    "kind": "weapon",
-    "tags": ["pistol", "ranged", "ballistic"],
-    "cost": 50,
+    "id": "weapon_bayonet",
+    "name": "UAC Vibro-Bayonet",
+    "kind": "melee",
+    "tags": ["bayonet", "melee"],
+    "cost": 90,
     "currency": "credits",
     "weight": 2,
     "parameters": {
-      "damage": "1d3 * 5"
+      "damage": "2d8 + 4"
     }
   },
   {
     "type": "item",
-    "id": "weapon_shotgun",
-    "name": "Pump Scattergun",
-    "kind": "weapon",
-    "tags": ["shotgun", "ranged", "ballistic"],
-    "cost": 150,
+    "id": "weapon_crowbar",
+    "name": "Heavy Breaching Bar",
+    "kind": "melee",
+    "tags": ["crowbar", "melee"],
+    "cost": 110,
     "currency": "credits",
-    "weight": 6,
+    "weight": 4,
     "parameters": {
-      "damage": "1d3 * 5"
+      "damage": "3d6 + 4"
     }
   },
   {
@@ -63,6 +161,90 @@
     "modifiers": [
       { "stat": "armor_ratio", "value": "0.5" }
     ]
+  },
+  {
+    "type": "item",
+    "id": "hazmat_rig",
+    "name": "UAC Hazmat Armor",
+    "kind": "armor",
+    "tags": ["armor", "hazmat"],
+    "cost": 200,
+    "currency": "credits",
+    "weight": 9,
+    "modifiers": [
+      { "stat": "armor_ratio", "value": "0.25" },
+      { "damage_type": "nukage", "multiplier": "0" }
+    ]
+  },
+  {
+    "type": "item",
+    "id": "recon_rig",
+    "name": "Phobos Recon Vest",
+    "kind": "armor",
+    "tags": ["armor", "recon"],
+    "cost": 180,
+    "currency": "credits",
+    "weight": 5,
+    "modifiers": [
+      { "stat": "armor_ratio", "value": "0.25" },
+      { "stat": "reflex", "value": "2" },
+      { "stat": "evasion", "value": "1" }
+    ]
+  },
+  {
+    "type": "item",
+    "id": "equip_frag_grenade",
+    "name": "M-84 Frag Grenades",
+    "kind": "equipment",
+    "tags": ["frag_grenade", "equipment", "explosive"],
+    "cost": 120,
+    "currency": "credits",
+    "weight": 2,
+    "state": {
+      "gadget_charges": "3"
+    },
+    "parameters": {
+      "damage": "4d8 + 12"
+    }
+  },
+  {
+    "type": "item",
+    "id": "equip_med_injector",
+    "name": "Field Med-Injector",
+    "kind": "equipment",
+    "tags": ["med_injector", "equipment", "medical"],
+    "cost": 140,
+    "currency": "credits",
+    "weight": 2,
+    "state": {
+      "gadget_charges": "3"
+    }
+  },
+  {
+    "type": "item",
+    "id": "equip_shield_cell",
+    "name": "Armor Patch Cell",
+    "kind": "equipment",
+    "tags": ["shield_cell", "equipment", "armor_repair"],
+    "cost": 140,
+    "currency": "credits",
+    "weight": 2,
+    "state": {
+      "gadget_charges": "3"
+    }
+  },
+  {
+    "type": "item",
+    "id": "equip_stim_booster",
+    "name": "Combat Adrenaline Rig",
+    "kind": "equipment",
+    "tags": ["stim_booster", "equipment", "medical"],
+    "cost": 160,
+    "currency": "credits",
+    "weight": 1,
+    "state": {
+      "gadget_charges": "2"
+    }
   },
   {
     "type": "item",

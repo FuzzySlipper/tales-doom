@@ -5,9 +5,21 @@
   "clock": { "mode": "real_time", "step_ms": 50 },
   "start": { "area": "hangar", "entry": "spawn" },
   "party": { "min": 4, "max": 4 },
-  "inventory": { "shared": false, "spaces": 12, "columns": 4 },
+  "inventory": { "shared": true, "spaces": 48, "columns": 8, "fill_panel": true, "show_coords": false },
   "combat_presentation": "first_person",
   "camera": { "fov": 90, "controls": "fps", "mouse_sensitivity": 0.22 },
+  "controls": {
+    "extra": [
+      {
+        "id": "quick_kick",
+        "label": "Quick Kick (Melee)",
+        "category": "Combat",
+        "default_key": "KeyQ",
+        "command": "act doom-rules:quick_kick",
+        "description": "Fast close-range boot kick usable alongside any equipped gun or melee weapon."
+      }
+    ]
+  },
   "starting_party": ["marine_vance", "marine_kowalski", "marine_chen", "marine_reyes"],
   "intro": "intro_hangar",
   "skin": "doom-art:uac_steel",

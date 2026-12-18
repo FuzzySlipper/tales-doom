@@ -24,12 +24,18 @@
         "ammo_shells": { "current": 16, "max": 50 }
       },
       "balances": { "credits": 0 },
-      "equipment": [ "doom-rules:weapon_shotgun" ],
-      "pack": [
-        { "item": "doom-rules:weapon_pistol" },
-        { "item": "doom-rules:weapon_fist" }
+      "equipment": [
+        "doom-rules:weapon_shotgun",
+        "doom-rules:weapon_pistol",
+        "doom-rules:weapon_bayonet",
+        "doom-rules:green_armor",
+        "doom-rules:equip_frag_grenade"
       ],
-      "conditions": [ "doom-rules:armor_green" ]
+      "pack": [
+        { "item": "doom-rules:stimpack" },
+        { "item": "doom-rules:ammo_clip" }
+      ],
+      "conditions": []
     }
   },
   {
@@ -56,12 +62,17 @@
         "ammo_shells": { "current": 0, "max": 50 }
       },
       "balances": { "credits": 0 },
-      "equipment": [ "doom-rules:weapon_pistol" ],
+      "equipment": [
+        "doom-rules:weapon_carbine",
+        "doom-rules:weapon_magnum",
+        "doom-rules:weapon_crowbar",
+        "doom-rules:green_armor",
+        "doom-rules:equip_shield_cell"
+      ],
       "pack": [
-        { "item": "doom-rules:weapon_fist" },
         { "item": "doom-rules:ammo_clip" }
       ],
-      "conditions": [ "doom-rules:armor_green" ]
+      "conditions": []
     }
   },
   {
@@ -87,14 +98,18 @@
         "ammo_shells": { "current": 0, "max": 50 }
       },
       "balances": { "credits": 0 },
-      "equipment": [ "doom-rules:weapon_pistol" ],
+      "equipment": [
+        "doom-rules:weapon_smg",
+        "doom-rules:weapon_pistol",
+        "doom-rules:weapon_fist",
+        "doom-rules:green_armor",
+        "doom-rules:equip_med_injector"
+      ],
       "pack": [
-        { "item": "doom-rules:weapon_fist" },
-        { "item": "doom-rules:stimpack" },
         { "item": "doom-rules:stimpack" },
         { "item": "doom-rules:medikit" }
       ],
-      "conditions": [ "doom-rules:armor_green" ]
+      "conditions": []
     }
   },
   {
@@ -122,12 +137,17 @@
         "ammo_shells": { "current": 12, "max": 50 }
       },
       "balances": { "credits": 0 },
-      "equipment": [ "doom-rules:weapon_shotgun" ],
-      "pack": [
-        { "item": "doom-rules:weapon_pistol" },
-        { "item": "doom-rules:weapon_fist" }
+      "equipment": [
+        "doom-rules:weapon_shotgun",
+        "doom-rules:weapon_pistol",
+        "doom-rules:weapon_fist",
+        "doom-rules:recon_rig",
+        "doom-rules:equip_stim_booster"
       ],
-      "conditions": [ "doom-rules:armor_green" ]
+      "pack": [
+        { "item": "doom-rules:ammo_shells_pack" }
+      ],
+      "conditions": []
     }
   }
 ]

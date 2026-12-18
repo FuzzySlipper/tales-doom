@@ -110,6 +110,7 @@ An offline pure-.NET tool (`tools/doom-import/`) converts pure geometric & entit
 | **`#11878`** | P2 | **Integrated (`2800f848`)** | Clamped `follow_party` arrival step distance to remaining `distToGoal` and added `FollowSettled` stop/resume hysteresis in `TacticalWorld.Continuous.cs` to stop companion slot jitter (also picked up `#11872`–`#11876` continuous FPS polish, animated voxel doors, and 3D item drops). |
 | **`#11895`** | P3 | **Integrated (`9e788c9c`)** | Added per-door `surface` & `jamb_surface` overrides on voxel map doors; wired `exit_door` leaf + `cobalt_floor` blue security jambs onto locked Blue Security Doors across all 3 Phobos procedural sectors. |
 | **`#11896`** | P4 | **Integrated (`9e788c9c`)** | Added animated area point light modes (`steady`/`flicker`/`pulse`/`strobe`, `speed`, `min_intensity`); wired pulsing mainframe & nukage glows, flickering arena overheads, and red strobe reactor/exit beacons across all 3 Phobos sectors. |
+| **`#11897`** | P1 | **Filed (M4)** | Support multi-slot active weapon switching (`continuous.hotbar_slots: ["main_gun", "sidearm", "melee"]`) without unequipping to pack, plus dedicated slot trigger command (`act_slot equipment`) for tactical gadgets (`den-01MA3NFSWHE1B4FSTJGVR8GQNZ`). |
 
 ---
 

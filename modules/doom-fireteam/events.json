@@ -203,7 +203,15 @@
     "type": "event",
     "id": "pickup_green_armor",
     "kind": "text",
-    "text": "Picked up Security Armor (Green, 33% absorption).",
+    "text": "Looted Security Armor (Green, 33% absorption) into the squad inventory and replenished +100 armor plates.",
+    "next": "pickup_green_armor_give"
+  },
+  {
+    "type": "event",
+    "id": "pickup_green_armor_give",
+    "kind": "give",
+    "item": "doom-rules:green_armor",
+    "count": 1,
     "next": "pickup_green_armor_fx"
   },
   {
@@ -215,14 +223,6 @@
         "op": "heal",
         "track": "doom-rules:armor",
         "amount": "100"
-      },
-      {
-        "op": "remove_condition",
-        "condition": "doom-rules:armor_blue"
-      },
-      {
-        "op": "apply_condition",
-        "condition": "doom-rules:armor_green"
       }
     ]
   },
@@ -230,7 +230,15 @@
     "type": "event",
     "id": "pickup_blue_armor",
     "kind": "text",
-    "text": "Picked up Combat MegaArmor (Blue, 50% absorption)!",
+    "text": "Looted Combat MegaArmor (Blue, 50% absorption) into the squad inventory and replenished +200 armor plates!",
+    "next": "pickup_blue_armor_give"
+  },
+  {
+    "type": "event",
+    "id": "pickup_blue_armor_give",
+    "kind": "give",
+    "item": "doom-rules:blue_armor",
+    "count": 1,
     "next": "pickup_blue_armor_fx"
   },
   {
@@ -242,14 +250,6 @@
         "op": "heal",
         "track": "doom-rules:armor",
         "amount": "200"
-      },
-      {
-        "op": "remove_condition",
-        "condition": "doom-rules:armor_green"
-      },
-      {
-        "op": "apply_condition",
-        "condition": "doom-rules:armor_blue"
       }
     ]
   },
@@ -431,6 +431,14 @@
   {
     "type": "event",
     "id": "pickup_rad_suit",
+    "kind": "give",
+    "item": "doom-rules:hazmat_rig",
+    "count": 1,
+    "next": "pickup_rad_suit_fx"
+  },
+  {
+    "type": "event",
+    "id": "pickup_rad_suit_fx",
     "kind": "effect",
     "operations": [
       {
@@ -444,7 +452,33 @@
     "type": "event",
     "id": "pickup_rad_suit_msg",
     "kind": "text",
-    "text": "Equipped UAC Radiation Shielding Suits — Fireteam Alpha is now immune to corrosive nukage pits in this sector."
+    "text": "Looted UAC Hazmat Armor into the squad inventory (and sealed bio-suit vents — nukage immunity active)."
+  },
+  {
+    "type": "event",
+    "id": "pickup_weapon_crate",
+    "kind": "treasure",
+    "loot_table": "loot_armory_crate",
+    "next": "pickup_weapon_crate_msg"
+  },
+  {
+    "type": "event",
+    "id": "pickup_weapon_crate_msg",
+    "kind": "text",
+    "text": "Cracked open a UAC Armory Crate — new weapon stashed in the shared squad inventory!"
+  },
+  {
+    "type": "event",
+    "id": "pickup_gadget_locker",
+    "kind": "treasure",
+    "loot_table": "loot_gadget_locker",
+    "next": "pickup_gadget_locker_msg"
+  },
+  {
+    "type": "event",
+    "id": "pickup_gadget_locker_msg",
+    "kind": "text",
+    "text": "Recovered UAC tactical gear — stashed in the shared squad inventory (equip in the Equipment slot)!"
   },
   {
     "type": "event",
@@ -452,6 +486,13 @@
     "kind": "set",
     "variable": "sector_secrets",
     "value": "campaign.var.sector_secrets + 1",
+    "next": "discover_sector_secret_loot"
+  },
+  {
+    "type": "event",
+    "id": "discover_sector_secret_loot",
+    "kind": "treasure",
+    "loot_table": "loot_armor_rack",
     "next": "discover_sector_secret_xp"
   },
   {
@@ -459,7 +500,7 @@
     "id": "discover_sector_secret_xp",
     "kind": "experience",
     "amount": "60",
-    "text": "SECRET VAULT DISCOVERED! Hidden UAC maintenance cache logged (+60 XP)."
+    "text": "SECRET VAULT DISCOVERED! Hidden UAC armor rig recovered into squad inventory (+60 XP)."
   },
   {
     "type": "event",

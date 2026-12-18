@@ -23,6 +23,8 @@ const FEATURE_STYLE = {
   uac_terminal:   { bg: '#38bdf8', fg: '#081822', tag: 'TM', shape: 'square',  label: 'UAC Terminal' },
   rad_suit:       { bg: '#c6f135', fg: '#111a05', tag: 'RS', shape: 'diamond', label: 'Rad-Suit' },
   secret_cache:   { bg: '#c084fc', fg: '#14081f', tag: 'SC', shape: 'star',    label: 'Secret Cache' },
+  weapon_crate:   { bg: '#f59e0b', fg: '#170f03', tag: 'WC', shape: 'square',  label: 'Weapon Crate' },
+  gadget_locker:  { bg: '#14b8a6', fg: '#041a18', tag: 'GL', shape: 'square',  label: 'Gear Case' },
   sergeant:       { bg: '#ff2d55', fg: '#ffffff', tag: 'SG', shape: 'diamond', label: 'Armored Sgt' },
   stalker:        { bg: '#ff5500', fg: '#ffffff', tag: 'ST', shape: 'diamond', label: 'Hellion Stalker' },
   imp:            { bg: '#e86a17', fg: '#ffffff', tag: 'I',  shape: 'diamond', label: 'Hellion Imp' },

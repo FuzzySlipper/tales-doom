@@ -8,7 +8,23 @@
     "move_speed": 5.4,
     "radius": 0.32,
     "height": 1.65,
-    "actions": ["doom-rules:fire_pistol", "doom-rules:fire_shotgun", "doom-rules:punch"]
+    "actions": [
+      "doom-rules:fire_shotgun",
+      "doom-rules:fire_carbine",
+      "doom-rules:fire_combat_shotgun",
+      "doom-rules:fire_smg",
+      "doom-rules:fire_pistol",
+      "doom-rules:fire_magnum",
+      "doom-rules:fire_sawed_off",
+      "doom-rules:punch",
+      "doom-rules:slash_bayonet",
+      "doom-rules:swing_crowbar",
+      "doom-rules:quick_kick",
+      "doom-rules:throw_frag",
+      "doom-rules:use_med_injector",
+      "doom-rules:use_shield_cell",
+      "doom-rules:use_stim_booster"
+    ]
   },
   {
     "type": "body",
