@@ -47,14 +47,23 @@ from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
 
-# 2x2 orthographic layout in Blender Z-up (character faces -Y after glTF import)
-ORTHO_VIEWS = [
-    # (name, grid_col, grid_row, cam_dir_from_center)
-    ("front", 0, 0, Vector((0.0, -1.0, 0.0))),
-    ("back",  1, 0, Vector((0.0,  1.0, 0.0))),
-    ("left",  0, 1, Vector((-1.0, 0.0, 0.0))),
-    ("right", 1, 1, Vector((1.0,  0.0, 0.0))),
-]
+# 2x2 orthographic layouts in Blender Z-up (character faces -Y after glTF import)
+ORTHO_PRESETS = {
+    "biped": [
+        # (name, grid_col, grid_row, cam_dir_from_center, up_hint)
+        ("front", 0, 0, Vector((0.0, -1.0, 0.0)), Vector((0.0, 0.0, 1.0))),
+        ("back",  1, 0, Vector((0.0,  1.0, 0.0)), Vector((0.0, 0.0, 1.0))),
+        ("left",  0, 1, Vector((-1.0, 0.0, 0.0)), Vector((0.0, 0.0, 1.0))),
+        ("right", 1, 1, Vector((1.0,  0.0, 0.0)), Vector((0.0, 0.0, 1.0))),
+    ],
+    "hexapod": [
+        # Horizontal insectoid: top-down dorsal view replaces back so carapace & legs get 100% coverage!
+        ("front", 0, 0, Vector((0.0, -1.0, 0.15)), Vector((0.0, 0.0, 1.0))),
+        ("top",   1, 0, Vector((0.0,  0.0, 1.0)),  Vector((0.0, -1.0, 0.0))),
+        ("left",  0, 1, Vector((-1.0, 0.0, 0.12)), Vector((0.0, 0.0, 1.0))),
+        ("right", 1, 1, Vector((1.0,  0.0, 0.12)), Vector((0.0, 0.0, 1.0))),
+    ],
+}
 
 
 def parse_args():
@@ -65,6 +74,7 @@ def parse_args():
         argv = []
     p = argparse.ArgumentParser()
     p.add_argument("--mode", required=True, choices=["render-clay", "bake-paint", "render-proof"])
+    p.add_argument("--preset", default="biped", choices=["biped", "hexapod"])
     p.add_argument("--glb", required=True)
     p.add_argument("--out-dir", default=".")
     p.add_argument("--work-dir", default=".")
@@ -167,7 +177,7 @@ def add_studio_lights(center, span, bright=True):
     add_area("TopFill", (0.0, 0.0, 2.5), 90.0 * s, span * 1.8, (1.0, 1.0, 1.0))
 
 
-def make_ortho_camera(name, center, cam_dir, ortho_scale, dist):
+def make_ortho_camera(name, center, cam_dir, ortho_scale, dist, up_hint=None):
     cam_data = bpy.data.cameras.new(name)
     cam_data.type = "ORTHO"
     cam_data.ortho_scale = ortho_scale
@@ -178,7 +188,7 @@ def make_ortho_camera(name, center, cam_dir, ortho_scale, dist):
     cam_pos = center + cam_dir.normalized() * dist
     cam_obj.location = cam_pos
     fwd = (center - cam_pos).normalized()
-    world_up = Vector((0.0, 0.0, 1.0))
+    world_up = (up_hint if up_hint is not None else Vector((0.0, 0.0, 1.0))).normalized()
     right = fwd.cross(world_up).normalized()
     up = right.cross(fwd).normalized()
     # Camera local axes: +X = right, +Y = up, -Z = fwd
@@ -269,8 +279,8 @@ def mode_render_clay(args):
 
     views_meta = {}
     tmp_tile_path = os.path.join(args.out_dir, f"_{args.name}_tile_tmp.png")
-    for vname, col, row, cam_dir in ORTHO_VIEWS:
-        cam_obj, vinfo = make_ortho_camera(f"Cam_{vname}", center, cam_dir, ortho_scale, dist)
+    for vname, col, row, cam_dir, up_hint in ORTHO_PRESETS[args.preset]:
+        cam_obj, vinfo = make_ortho_camera(f"Cam_{vname}", center, cam_dir, ortho_scale, dist, up_hint=up_hint)
         scene.camera = cam_obj
         scene.render.filepath = os.path.abspath(tmp_tile_path)
         bpy.ops.render.render(write_still=True)

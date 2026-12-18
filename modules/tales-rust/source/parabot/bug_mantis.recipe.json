@@ -1,0 +1,64 @@
+{
+  "schema": "parabot-recipe/1",
+  "id": "bug_mantis",
+  "label": "Acid-Mantis Obsidian Stalker",
+  "family": "biped-bug",
+  "generatorVersion": "1.0.0",
+  "seeds": {
+    "frame": 6301,
+    "parts": 6302,
+    "joints": 6303,
+    "finish": 6304
+  },
+  "locks": {
+    "streams": { "frame": true },
+    "slots": {}
+  },
+  "frame": {
+    "scale": 1.06,
+    "mirrorLR": true,
+    "proportions": {
+      "torso_width": 0.88,
+      "arm_length": 1.04,
+      "leg_length": 0.94
+    }
+  },
+  "slots": {
+    "pelvis": { "partId": "bug-biped-pelvis" },
+    "chassis": { "partId": "mantis-chassis" },
+    "head": { "partId": "mantis-head" },
+    "arm_upper_l": { "partId": "mantis-arm-upper-l" },
+    "arm_lower_l": { "partId": "mantis-arm-lower-l" },
+    "hand_l": { "partId": "mantis-scythe-hand-l" },
+    "arm_upper_r": { "partId": "mantis-arm-upper-r" },
+    "arm_lower_r": { "partId": "mantis-arm-lower-r" },
+    "hand_r": { "partId": "mantis-scythe-hand-r" },
+    "leg_upper_l": { "partId": "bug-biped-leg-upper-l" },
+    "leg_lower_l": { "partId": "bug-biped-leg-lower-l" },
+    "foot_l": { "partId": "bug-biped-foot-l" },
+    "leg_upper_r": { "partId": "bug-biped-leg-upper-r" },
+    "leg_lower_r": { "partId": "bug-biped-leg-lower-r" },
+    "foot_r": { "partId": "bug-biped-foot-r" }
+  },
+  "joints": {
+    "defaultStyle": "chitin-overlap-collar",
+    "overrides": {
+      "neck": "socket-condyle",
+      "elbow_l": "segmented-membrane-bellows",
+      "elbow_r": "segmented-membrane-bellows",
+      "knee_l": "segmented-membrane-bellows",
+      "knee_r": "segmented-membrane-bellows"
+    }
+  },
+  "finish": {
+    "preset": "obsidian-scarab",
+    "wear": 0.16,
+    "zones": {
+      "dorsalChitin": { "color": "#4f1d28", "roughness": 0.68, "metalness": 0.18 },
+      "ventralPlates": { "color": "#26171d", "roughness": 0.72, "metalness": 0.22 },
+      "jointMembrane": { "color": "#1c1317", "roughness": 0.80, "metalness": 0.08 },
+      "stumpInterior": { "color": "#2c1a20", "roughness": 0.78, "metalness": 0.08 },
+      "emissiveAccents": { "color": "#74ff24", "roughness": 0.22, "metalness": 0.05, "emissive": "#7dff28", "emissiveIntensity": 2.3 }
+    }
+  }
+}

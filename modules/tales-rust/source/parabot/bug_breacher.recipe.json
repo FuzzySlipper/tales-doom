@@ -1,0 +1,65 @@
+{
+  "schema": "parabot-recipe/1",
+  "id": "bug_breacher",
+  "label": "Spined Breacher Chitin Brute",
+  "family": "biped-bug",
+  "generatorVersion": "1.0.0",
+  "seeds": {
+    "frame": 6201,
+    "parts": 6202,
+    "joints": 6203,
+    "finish": 6204
+  },
+  "locks": {
+    "streams": { "frame": true },
+    "slots": {}
+  },
+  "frame": {
+    "scale": 1.08,
+    "mirrorLR": true,
+    "proportions": {
+      "torso_width": 1.06,
+      "arm_length": 1.02,
+      "leg_length": 0.90
+    }
+  },
+  "slots": {
+    "pelvis": { "partId": "bug-biped-pelvis" },
+    "chassis": { "partId": "breacher-chassis" },
+    "head": { "partId": "breacher-head" },
+    "arm_upper_l": { "partId": "breacher-arm-upper-l" },
+    "arm_lower_l": { "partId": "breacher-arm-lower-l" },
+    "hand_l": { "partId": "breacher-claw-l" },
+    "arm_upper_r": { "partId": "breacher-arm-upper-r" },
+    "arm_lower_r": { "partId": "breacher-arm-lower-r" },
+    "hand_r": { "partId": "breacher-claw-r" },
+    "leg_upper_l": { "partId": "bug-biped-leg-upper-l" },
+    "leg_lower_l": { "partId": "bug-biped-leg-lower-l" },
+    "foot_l": { "partId": "bug-biped-foot-l" },
+    "leg_upper_r": { "partId": "bug-biped-leg-upper-r" },
+    "leg_lower_r": { "partId": "bug-biped-leg-lower-r" },
+    "foot_r": { "partId": "bug-biped-foot-r" },
+    "carapace_dorsal": { "partId": "breacher-carapace" }
+  },
+  "joints": {
+    "defaultStyle": "chitin-overlap-collar",
+    "overrides": {
+      "neck": "socket-condyle",
+      "elbow_l": "segmented-membrane-bellows",
+      "elbow_r": "segmented-membrane-bellows",
+      "knee_l": "segmented-membrane-bellows",
+      "knee_r": "segmented-membrane-bellows"
+    }
+  },
+  "finish": {
+    "preset": "obsidian-scarab",
+    "wear": 0.22,
+    "zones": {
+      "dorsalChitin": { "color": "#874734", "roughness": 0.74, "metalness": 0.10 },
+      "ventralPlates": { "color": "#452922", "roughness": 0.78, "metalness": 0.08 },
+      "jointMembrane": { "color": "#241d1b", "roughness": 0.82, "metalness": 0.04 },
+      "stumpInterior": { "color": "#382822", "roughness": 0.78, "metalness": 0.04 },
+      "emissiveAccents": { "color": "#48ff28", "roughness": 0.24, "metalness": 0.05, "emissive": "#52ff30", "emissiveIntensity": 2.3 }
+    }
+  }
+}

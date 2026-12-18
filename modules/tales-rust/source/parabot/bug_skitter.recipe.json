@@ -1,0 +1,74 @@
+{
+  "schema": "parabot-recipe/1",
+  "id": "bug_skitter",
+  "label": "Hell-Skitter Horned Swarm Bug",
+  "family": "hexapod-bug",
+  "generatorVersion": "1.0.0",
+  "seeds": {
+    "frame": 6101,
+    "parts": 6102,
+    "joints": 6103,
+    "finish": 6104
+  },
+  "locks": {
+    "streams": { "frame": true },
+    "slots": {}
+  },
+  "frame": {
+    "scale": 0.96,
+    "mirrorLR": true,
+    "proportions": {
+      "thorax_length": 1.05,
+      "leg_span": 1.06
+    }
+  },
+  "slots": {
+    "thorax": { "partId": "skitter-thorax" },
+    "head": { "partId": "skitter-head" },
+    "abdomen": { "partId": "skitter-abdomen" },
+    "forelimb_l": { "partId": "skitter-scythe-l" },
+    "forelimb_r": { "partId": "skitter-scythe-r" },
+    "leg_01_upper_l": { "partId": "bug-leg-01-femur-l" },
+    "leg_01_lower_l": { "partId": "bug-leg-01-tibia-l" },
+    "leg_01_foot_l": { "partId": "bug-leg-01-tarsus-l" },
+    "leg_01_upper_r": { "partId": "bug-leg-01-femur-r" },
+    "leg_01_lower_r": { "partId": "bug-leg-01-tibia-r" },
+    "leg_01_foot_r": { "partId": "bug-leg-01-tarsus-r" },
+    "leg_02_upper_l": { "partId": "bug-leg-02-femur-l" },
+    "leg_02_lower_l": { "partId": "bug-leg-02-tibia-l" },
+    "leg_02_foot_l": { "partId": "bug-leg-02-tarsus-l" },
+    "leg_02_upper_r": { "partId": "bug-leg-02-femur-r" },
+    "leg_02_lower_r": { "partId": "bug-leg-02-tibia-r" },
+    "leg_02_foot_r": { "partId": "bug-leg-02-tarsus-r" },
+    "leg_03_upper_l": { "partId": "bug-leg-03-femur-l" },
+    "leg_03_lower_l": { "partId": "bug-leg-03-tibia-l" },
+    "leg_03_foot_l": { "partId": "bug-leg-03-tarsus-l" },
+    "leg_03_upper_r": { "partId": "bug-leg-03-femur-r" },
+    "leg_03_lower_r": { "partId": "bug-leg-03-tibia-r" },
+    "leg_03_foot_r": { "partId": "bug-leg-03-tarsus-r" },
+    "carapace_dorsal": { "partId": "skitter-carapace" }
+  },
+  "joints": {
+    "defaultStyle": "chitin-overlap-collar",
+    "overrides": {
+      "neck": "socket-condyle",
+      "leg_01_knee_l": "segmented-membrane-bellows",
+      "leg_01_knee_r": "segmented-membrane-bellows",
+      "leg_02_knee_l": "segmented-membrane-bellows",
+      "leg_02_knee_r": "segmented-membrane-bellows",
+      "leg_03_knee_l": "segmented-membrane-bellows",
+      "leg_03_knee_r": "segmented-membrane-bellows"
+    }
+  },
+  "finish": {
+    "preset": "emerald-mantis",
+    "wear": 0.18,
+    "zones": {
+      "dorsalChitin": { "color": "#7b392a", "roughness": 0.72, "metalness": 0.12 },
+      "ventralPlates": { "color": "#3d2420", "roughness": 0.76, "metalness": 0.10 },
+      "jointMembrane": { "color": "#261d1b", "roughness": 0.80, "metalness": 0.05 },
+      "stumpInterior": { "color": "#362620", "roughness": 0.78, "metalness": 0.05 },
+      "emissiveAccents": { "color": "#4cff2e", "roughness": 0.25, "metalness": 0.05, "emissive": "#55ff33", "emissiveIntensity": 2.2 }
+    }
+  }
+}
