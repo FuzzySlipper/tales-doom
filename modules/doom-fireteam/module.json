@@ -23,6 +23,7 @@
       "armor_tier": "green (33%)",
       "barrels_exploded": 0,
       "e1m1_completed": false,
+      "procgen_sector": 0,
       "status_line": "E1M1: FIRETEAM — KILLS 0/29 | ITEMS 0 | SECRETS 0/3 | SQUAD: 4/4"
     }
   },

@@ -14,7 +14,7 @@
       "require_target": false,
       "vertical_assist_deg": 18,
       "range": 3.0,
-      "hits": "any"
+      "hits": "foes"
     },
     "combat_action": "melee_punch"
   },
@@ -41,7 +41,7 @@
       "range": 64.0,
       "pellets": 1,
       "spread_deg": 0.6,
-      "hits": "any"
+      "hits": "foes"
     },
     "combat_action": "ballistic_shot"
   },
@@ -68,7 +68,7 @@
       "range": 48.0,
       "pellets": 7,
       "spread_deg": 9.0,
-      "hits": "any"
+      "hits": "foes"
     },
     "combat_action": "ballistic_shot"
   },
@@ -168,7 +168,7 @@
       "vertical_assist_deg": 24,
       "cone_angle": 45,
       "range": 2.8,
-      "hits": "any"
+      "hits": "foes"
     },
     "combat_action": "boot_kick"
   },
@@ -187,7 +187,7 @@
       "require_target": false,
       "vertical_assist_deg": 20,
       "range": 3.1,
-      "hits": "any"
+      "hits": "foes"
     },
     "combat_action": "melee_punch"
   },
@@ -207,7 +207,7 @@
       "vertical_assist_deg": 22,
       "cone_angle": 40,
       "range": 3.2,
-      "hits": "any"
+      "hits": "foes"
     },
     "combat_action": "melee_punch"
   },
@@ -234,7 +234,7 @@
       "range": 68.0,
       "pellets": 2,
       "spread_deg": 1.4,
-      "hits": "any"
+      "hits": "foes"
     },
     "combat_action": "ballistic_shot"
   },
@@ -261,7 +261,7 @@
       "range": 52.0,
       "pellets": 8,
       "spread_deg": 6.2,
-      "hits": "any"
+      "hits": "foes"
     },
     "combat_action": "ballistic_shot"
   },
@@ -288,7 +288,7 @@
       "range": 46.0,
       "pellets": 3,
       "spread_deg": 4.2,
-      "hits": "any"
+      "hits": "foes"
     },
     "combat_action": "ballistic_shot"
   },
@@ -315,7 +315,7 @@
       "range": 62.0,
       "pellets": 1,
       "spread_deg": 0.4,
-      "hits": "any"
+      "hits": "foes"
     },
     "combat_action": "ballistic_shot"
   },
@@ -342,7 +342,7 @@
       "range": 30.0,
       "pellets": 5,
       "spread_deg": 13.5,
-      "hits": "any"
+      "hits": "foes"
     },
     "combat_action": "ballistic_shot"
   },
@@ -369,7 +369,7 @@
       "cone_angle": 45,
       "range": 18.0,
       "units_per_sec": 16.0,
-      "hits": "any"
+      "hits": "foes"
     },
     "combat_action": "frag_detonation"
   },

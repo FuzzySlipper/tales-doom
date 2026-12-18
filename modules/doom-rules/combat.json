@@ -59,6 +59,15 @@
     "succeeds": "at-least"
   },
   {
+    "type": "check",
+    "id": "search",
+    "name": "Secret Panel Search",
+    "roll": "1d20",
+    "bonus": "self.perception",
+    "target": "8",
+    "succeeds": "at-least"
+  },
+  {
     "type": "action",
     "id": "melee_punch",
     "name": "Armored Punch",

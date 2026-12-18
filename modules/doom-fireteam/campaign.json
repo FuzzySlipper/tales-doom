@@ -32,13 +32,29 @@
       "id": "mission_fireteam",
       "category": "Mission",
       "title": "E1M1: Fireteam — Clear the Hangar as a 4-Marine Squad",
-      "text": "Lead UAC Fireteam Alpha (Vance, Kowalski, Chen, Reyes) through the Phobos Hangar. Your squad trails in a loose 3D fireteam behind you — turn around to check your flank, press F1–F4 to swap pointman, and use Z/X/C/V (Follow / Hold / Engage / Focus) to direct the squad.",
+      "text": "Lead UAC Fireteam Alpha (Vance, Kowalski, Chen, Reyes) through the Phobos Hangar. Your squad trails in a loose 3D fireteam behind you — turn around to check your flank, press F1–F4 to swap pointman, Q to Quick Kick, and Z/X/C/V (Follow / Hold / Engage / Focus) to direct the squad.",
+      "when": "campaign.var.sector_depth == 0",
       "done": "campaign.var.e1m1_complete",
       "steps": [
         { "text": "Uncover Secret #1 (Hidden Service Door)", "done": "campaign.var.secret_1" },
         { "text": "Uncover Secret #2 (Outer Courtyard Armor Alcove)", "done": "campaign.var.secret_2" },
         { "text": "Uncover Secret #3 (Eastern Gallery Lift)", "done": "campaign.var.secret_3" },
         { "text": "Activate the Hangar Exit Switch", "done": "campaign.var.e1m1_complete" }
+      ]
+    },
+    {
+      "id": "mission_phobos_procgen",
+      "category": "Mission",
+      "title": "Phobos Complex — 3-Sector Roguelike Fireteam Descent",
+      "text": "Breach three escalating procedural Phobos techbase complexes with UAC Fireteam Alpha. Locate the sector's Blue Security Keycard or Security Override Relays to unseal the locked Exit Wing bulkhead, loot weapons/armor/gadgets into the shared squad pack, watch for nukage pits (Rad-Suits / Hazmat Armor grant immunity), and search suspicious walls for hidden maintenance doors.",
+      "when": "campaign.var.sector_depth >= 1",
+      "steps": [
+        { "text": "Sector 1: Locate the UAC Blue Security Keycard", "when": "campaign.var.sector_depth == 1", "done": "campaign.var.has_blue_key" },
+        { "text": "Sector 1: Unlock the Blue Security Door and descend via the Sector Exit Airlock", "when": "campaign.var.sector_depth == 1", "done": "campaign.var.sector_depth >= 2" },
+        { "text": "Sector 2: Engage 2 Security Override Relays across separate wings", "when": "campaign.var.sector_depth == 2", "done": "campaign.var.relays_activated >= 2" },
+        { "text": "Sector 2: Unseal the Reactor Security Door and descend to Sector 3", "when": "campaign.var.sector_depth == 2", "done": "campaign.var.sector_depth >= 3" },
+        { "text": "Sector 3: Engage all 3 Reactor Override Relays across the complex", "when": "campaign.var.sector_depth == 3", "done": "campaign.var.relays_activated >= 3" },
+        { "text": "Sector 3: Breach the Core Vault and extract Fireteam Alpha", "when": "campaign.var.sector_depth == 3", "done": "false" }
       ]
     }
   ]

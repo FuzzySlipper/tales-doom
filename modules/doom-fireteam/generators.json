@@ -509,7 +509,8 @@
               ]
             ]
           }
-        }
+        },
+        "search": "doom-rules:secret_search"
       },
       "voxels": {
         "terrain_profiles": {
@@ -1394,7 +1395,8 @@
               ]
             ]
           }
-        }
+        },
+        "search": "doom-rules:secret_search"
       },
       "voxels": {
         "terrain_profiles": {
@@ -2285,7 +2287,8 @@
               ]
             ]
           }
-        }
+        },
+        "search": "doom-rules:secret_search"
       },
       "voxels": {
         "terrain_profiles": {

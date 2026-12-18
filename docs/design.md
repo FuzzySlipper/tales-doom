@@ -111,6 +111,7 @@ An offline pure-.NET tool (`tools/doom-import/`) converts pure geometric & entit
 | **`#11895`** | P3 | **Integrated (`9e788c9c`)** | Added per-door `surface` & `jamb_surface` overrides on voxel map doors; wired `exit_door` leaf + `cobalt_floor` blue security jambs onto locked Blue Security Doors across all 3 Phobos procedural sectors. |
 | **`#11896`** | P4 | **Integrated (`9e788c9c`)** | Added animated area point light modes (`steady`/`flicker`/`pulse`/`strobe`, `speed`, `min_intensity`); wired pulsing mainframe & nukage glows, flickering arena overheads, and red strobe reactor/exit beacons across all 3 Phobos sectors. |
 | **`#11897`** | P1 | **Filed (M4)** | Support multi-slot active weapon switching (`continuous.hotbar_slots: ["main_gun", "sidearm", "melee"]`) without unequipping to pack, plus dedicated slot trigger command (`act_slot equipment`) for tactical gadgets (`den-01MA3NFSWHE1B4FSTJGVR8GQNZ`). |
+| **`#11913`** | P1 | **Filed (M4)** | Fix `Doors.cs:206` falsely reporting `"no key, check or event opens it"` on key-locked doors, preserve caller-facing direction in `OpenEdge`, and clarify locked-door summary in `WorldInteraction` (`den-01MA3NFSWHE1B4FSTJGVR8GQNZ`). |
 
 ---
 
