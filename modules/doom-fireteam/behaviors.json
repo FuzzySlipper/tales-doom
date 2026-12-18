@@ -51,6 +51,32 @@
   },
   {
     "type": "body",
+    "id": "voxel_sergeant_body",
+    "name": "Armored Sergeant",
+    "faction": "demons",
+    "step_ms": 360,
+    "move_speed": 3.1,
+    "radius": 0.34,
+    "height": 1.78,
+    "aggro_radius": 13.0,
+    "actions": ["doom-rules:breacher_blast"],
+    "pain": { "chance": 0.35, "interrupt": true, "condition": "doom-rules:pained", "duration_ms": 200 }
+  },
+  {
+    "type": "body",
+    "id": "voxel_stalker_body",
+    "name": "Hellion Stalker",
+    "faction": "demons",
+    "step_ms": 280,
+    "move_speed": 4.4,
+    "radius": 0.34,
+    "height": 1.65,
+    "aggro_radius": 14.0,
+    "actions": ["doom-rules:imp_claw"],
+    "pain": { "chance": 0.55, "interrupt": true, "condition": "doom-rules:pained", "duration_ms": 220 }
+  },
+  {
+    "type": "body",
     "id": "voxel_barrel_body",
     "name": "Hazard Drum",
     "faction": "neutral",
@@ -61,6 +87,70 @@
     "corpse": false,
     "blocks": ["shots"],
     "actions": []
+  },
+  {
+    "type": "tactical_behavior",
+    "id": "voxel_patrol_ai",
+    "name": "Patrolling Trooper AI",
+    "think_ms": 260,
+    "sight": 16,
+    "hearing": 14,
+    "start": "patrol",
+    "states": {
+      "patrol": {
+        "do": "patrol",
+        "to": [
+          { "state": "engage", "when": "behavior.foes_seen > 0 or behavior.heard > 0", "score": "20" }
+        ]
+      },
+      "engage": {
+        "do": "hold_range",
+        "min": 4,
+        "max": 12,
+        "act": "doom-rules:trooper_shot",
+        "to": [
+          { "state": "search", "when": "behavior.foes_seen == 0 and behavior.since_seen_ms > 2500", "score": "15" }
+        ]
+      },
+      "search": {
+        "do": "search",
+        "to": [
+          { "state": "engage", "when": "behavior.foes_seen > 0", "score": "20" },
+          { "state": "patrol", "when": "behavior.state_ms >= 4500", "score": "10" }
+        ]
+      }
+    }
+  },
+  {
+    "type": "tactical_behavior",
+    "id": "voxel_stalker_ai",
+    "name": "Frenzied Stalker Rusher AI",
+    "think_ms": 220,
+    "sight": 18,
+    "hearing": 16,
+    "start": "patrol",
+    "states": {
+      "patrol": {
+        "do": "patrol",
+        "to": [
+          { "state": "rush", "when": "behavior.foes_seen > 0 or behavior.heard > 0", "score": "25" }
+        ]
+      },
+      "rush": {
+        "do": "chase",
+        "act": "doom-rules:imp_claw",
+        "to": [
+          { "state": "search", "when": "behavior.foes_seen == 0 and behavior.since_seen_ms > 3000", "score": "12" }
+        ]
+      },
+      "search": {
+        "do": "search",
+        "to": [
+          { "state": "rush", "when": "behavior.foes_seen > 0", "score": "25" },
+          { "state": "patrol", "when": "behavior.state_ms >= 5000", "score": "10" }
+        ]
+      }
+    }
   },
   {
     "type": "tactical_behavior",

@@ -1,0 +1,53 @@
+[
+  {
+    "type": "item",
+    "id": "blue_keycard",
+    "name": "UAC Blue Security Keycard",
+    "kind": "key",
+    "tags": ["key", "security", "uac_blue"],
+    "cost": 0,
+    "currency": "doom-rules:credits",
+    "weight": 0
+  },
+  {
+    "type": "condition",
+    "id": "rad_suit_active",
+    "name": "Radiation Shielding Suit",
+    "description": "Pressurized UAC bio-hazard suit conferring full immunity to radioactive nukage pits.",
+    "modifiers": [
+      { "damage_type": "nukage", "multiplier": "0" }
+    ]
+  },
+  {
+    "type": "check",
+    "id": "tech_override_check",
+    "name": "UAC Security Override",
+    "roll": "1d20",
+    "bonus": "self.tech_mod + 3",
+    "target": "11",
+    "succeeds": "at-least"
+  },
+  {
+    "type": "monster",
+    "id": "armored_sergeant",
+    "name": "Armored Sergeant",
+    "xp": 160,
+    "stats": { "grit": 13, "reflex": 12, "tech": 10, "nerve": 12 },
+    "tracks": { "doom-rules:hp": "75", "doom-rules:armor": "30", "doom-rules:ammo_bullets": "0", "doom-rules:ammo_shells": "24" },
+    "loot_table": "doom-rules:loot_shotgun_guy",
+    "actions": [
+      { "action": "doom-rules:breacher_pellet", "name": "Heavy Scattergun Blast" }
+    ]
+  },
+  {
+    "type": "monster",
+    "id": "hellion_stalker",
+    "name": "Frenzied Hellion Stalker",
+    "xp": 150,
+    "stats": { "grit": 14, "reflex": 14, "tech": 5, "nerve": 12 },
+    "tracks": { "doom-rules:hp": "80", "doom-rules:armor": "0", "doom-rules:ammo_bullets": "0", "doom-rules:ammo_shells": "0" },
+    "actions": [
+      { "action": "doom-rules:imp_scratch", "name": "Frenzied Rend" }
+    ]
+  }
+]

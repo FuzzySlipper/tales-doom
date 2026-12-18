@@ -16,22 +16,39 @@ const REGION_PALETTE = [
 ];
 
 const FEATURE_STYLE = {
-  entry:       { bg: '#2f9e66', fg: '#ffffff', tag: 'IN', shape: 'circle',  label: 'Fireteam Entry' },
-  exit:        { bg: '#e5b84b', fg: '#14120d', tag: 'EX', shape: 'star',    label: 'Sector Exit Airlock' },
-  light:       { bg: '#7fb3c8', fg: '#0c1519', tag: '☀',  shape: 'square',  label: 'Ceiling Light' },
-  trooper:     { bg: '#c84b31', fg: '#ffffff', tag: 'T',  shape: 'circle',  label: 'Former Trooper' },
-  breacher:    { bg: '#a62639', fg: '#ffffff', tag: 'B',  shape: 'circle',  label: 'Former Breacher' },
-  imp:         { bg: '#e86a17', fg: '#ffffff', tag: 'I',  shape: 'diamond', label: 'Hellion Imp' },
-  barrel:      { bg: '#a4d63c', fg: '#111907', tag: '!',  shape: 'diamond', label: 'Hazard Drum' },
-  stimpack:    { bg: '#4cc9a0', fg: '#091813', tag: '+',  shape: 'square',  label: 'Stimpack' },
-  medikit:     { bg: '#26b078', fg: '#ffffff', tag: '✚',  shape: 'square',  label: 'Medikit' },
-  ammo_clip:   { bg: '#d9a441', fg: '#171206', tag: 'a',  shape: 'square',  label: '9mm Clip' },
-  shell_pack:  { bg: '#d96b38', fg: '#ffffff', tag: 's',  shape: 'square',  label: 'Shotgun Shells' },
-  armor_green: { bg: '#3cb371', fg: '#07170e', tag: 'A',  shape: 'diamond', label: 'Green Armor' },
+  entry:          { bg: '#2f9e66', fg: '#ffffff', tag: 'IN', shape: 'circle',  label: 'Fireteam Entry' },
+  exit:           { bg: '#e5b84b', fg: '#14120d', tag: 'EX', shape: 'star',    label: 'Exit Airlock' },
+  blue_keycard:   { bg: '#2e9bff', fg: '#ffffff', tag: 'BK', shape: 'star',    label: 'Blue Keycard' },
+  security_relay: { bg: '#22d3ee', fg: '#061920', tag: 'RL', shape: 'star',    label: 'Override Relay' },
+  uac_terminal:   { bg: '#38bdf8', fg: '#081822', tag: 'TM', shape: 'square',  label: 'UAC Terminal' },
+  rad_suit:       { bg: '#c6f135', fg: '#111a05', tag: 'RS', shape: 'diamond', label: 'Rad-Suit' },
+  secret_cache:   { bg: '#c084fc', fg: '#14081f', tag: 'SC', shape: 'star',    label: 'Secret Cache' },
+  sergeant:       { bg: '#ff2d55', fg: '#ffffff', tag: 'SG', shape: 'diamond', label: 'Armored Sgt' },
+  stalker:        { bg: '#ff5500', fg: '#ffffff', tag: 'ST', shape: 'diamond', label: 'Hellion Stalker' },
+  imp:            { bg: '#e86a17', fg: '#ffffff', tag: 'I',  shape: 'diamond', label: 'Hellion Imp' },
+  breacher:       { bg: '#a62639', fg: '#ffffff', tag: 'B',  shape: 'circle',  label: 'Former Breacher' },
+  trooper:        { bg: '#c84b31', fg: '#ffffff', tag: 'T',  shape: 'circle',  label: 'Trooper Patrol' },
+  barrel:         { bg: '#a4d63c', fg: '#111907', tag: '!',  shape: 'diamond', label: 'Hazard Drum' },
+  armor_blue:     { bg: '#3b82f6', fg: '#ffffff', tag: 'MA', shape: 'diamond', label: 'MegaArmor' },
+  armor_green:    { bg: '#3cb371', fg: '#07170e', tag: 'A',  shape: 'diamond', label: 'Green Armor' },
+  medikit:        { bg: '#26b078', fg: '#ffffff', tag: '✚',  shape: 'square',  label: 'Medikit' },
+  stimpack:       { bg: '#4cc9a0', fg: '#091813', tag: '+',  shape: 'square',  label: 'Stimpack' },
+  shell_box:      { bg: '#f97316', fg: '#ffffff', tag: 'SB', shape: 'square',  label: 'Shell Box' },
+  shell_pack:     { bg: '#d96b38', fg: '#ffffff', tag: 's',  shape: 'square',  label: 'Shells' },
+  ammo_clip:      { bg: '#d9a441', fg: '#171206', tag: 'a',  shape: 'square',  label: '9mm Clip' },
+  light:          { bg: '#7fb3c8', fg: '#0c1519', tag: '☀',  shape: 'square',  label: 'Light' },
+  light_blue:     { bg: '#58b4ff', fg: '#071422', tag: '☀',  shape: 'square',  label: 'Blue Light' },
+  light_amber:    { bg: '#ffb84d', fg: '#1e1204', tag: '☀',  shape: 'square',  label: 'Amber Light' },
+  light_green:    { bg: '#52e67c', fg: '#061a0c', tag: '☀',  shape: 'square',  label: 'Nukage Glow' },
+  light_red:      { bg: '#ff4d4d', fg: '#ffffff', tag: '☀',  shape: 'square',  label: 'Alarm Light' },
 };
 
+const HOSTILE_KINDS = new Set(['trooper', 'breacher', 'imp', 'sergeant', 'stalker']);
+
 const DEFAULT_SEEDS = {
-  phobos_sector_gen: { seed: 42, instance: 'sector_1' },
+  phobos_sector_1: { seed: 42, instance: 'sector_1' },
+  phobos_sector_2: { seed: 42, instance: 'sector_2' },
+  phobos_sector_3: { seed: 42, instance: 'sector_3' },
 };
 
 function featureStyle(kind) {
@@ -83,7 +100,7 @@ function summarizeCanvas(canvas) {
   for (const f of canvas.features || []) {
     if (f.kind === 'room') continue;
     featureCounts[f.kind] = (featureCounts[f.kind] || 0) + 1;
-    if (f.kind === 'trooper' || f.kind === 'breacher' || f.kind === 'imp') hostiles++;
+    if (HOSTILE_KINDS.has(f.kind)) hostiles++;
   }
   const doors = (canvas.edges || []).filter((e) => e.mark && e.mark.includes('door')).length;
   return {
@@ -179,7 +196,7 @@ function drawDungeonCanvas(canvasEl, layerCanvas, opts = {}) {
   const boxW = Math.max(compact ? 160 : 320, canvasEl.clientWidth || (compact ? 220 : 680));
   const boxH = Math.max(compact ? 110 : 240, canvasEl.clientHeight || (compact ? 155 : 460));
   const cell = Math.max(
-    compact ? 8 : 16,
+    compact ? 6 : 14,
     Math.floor(Math.min((boxW - pad * 2) / w, (boxH - pad * 2) / h)),
   );
   const drawW = cell * w + pad * 2;
@@ -223,17 +240,66 @@ function drawDungeonCanvas(canvasEl, layerCanvas, opts = {}) {
       const solid = solidGlyphs.has(glyph);
       const reg = rrow[x] || 0;
 
-      if (solid) {
+      const isDiag = glyph === 'a' || glyph === 'b' || glyph === 'c' || glyph === 'd';
+      if (glyph === 'O') {
+        // Riveted support pillar inside an arena
+        ctx2d.fillStyle = '#383d38';
+        ctx2d.fillRect(px, py, cell, cell);
+        ctx2d.fillStyle = '#6e756a';
+        const m = Math.max(1, Math.floor(cell * 0.14));
+        ctx2d.fillRect(px + m, py + m, cell - m * 2, cell - m * 2);
+      } else if (isDiag) {
+        // 45-degree chamfered Doom corner
         ctx2d.fillStyle = '#12181c';
+        ctx2d.fillRect(px, py, cell, cell);
+        ctx2d.fillStyle = '#463f34';
+        ctx2d.beginPath();
+        if (glyph === 'a') { ctx2d.moveTo(px, py); ctx2d.lineTo(px + cell, py); ctx2d.lineTo(px, py + cell); }
+        else if (glyph === 'b') { ctx2d.moveTo(px, py); ctx2d.lineTo(px + cell, py); ctx2d.lineTo(px + cell, py + cell); }
+        else if (glyph === 'c') { ctx2d.moveTo(px, py); ctx2d.lineTo(px + cell, py + cell); ctx2d.lineTo(px, py + cell); }
+        else { ctx2d.moveTo(px + cell, py); ctx2d.lineTo(px + cell, py + cell); ctx2d.lineTo(px, py + cell); }
+        ctx2d.closePath();
+        ctx2d.fill();
+      } else if (solid) {
+        ctx2d.fillStyle = '#12181c';
+        ctx2d.fillRect(px, py, cell, cell);
       } else if (channelGrid) {
         ctx2d.fillStyle = heatColor(channelGrid[y]?.[x] ?? 0);
+        ctx2d.fillRect(px, py, cell, cell);
       } else if (viewMode === 'regions') {
         ctx2d.fillStyle = reg > 0 ? REGION_PALETTE[(reg - 1) % REGION_PALETTE.length] : '#2e3832';
+        ctx2d.fillRect(px, py, cell, cell);
       } else {
-        // UAC steel bay floor vs corridor shading
-        ctx2d.fillStyle = reg > 0 ? '#27312c' : '#1e2524';
+        // Doom terrain surface palette
+        if (glyph === '~') {
+          ctx2d.fillStyle = '#1f5a28';
+          ctx2d.fillRect(px, py, cell, cell);
+          if (cell >= 10) {
+            ctx2d.fillStyle = 'rgba(110, 255, 120, 0.28)';
+            ctx2d.fillRect(px + 2, py + Math.floor(cell * 0.45), Math.max(2, cell - 4), 2);
+          }
+        } else if (glyph === '=') {
+          ctx2d.fillStyle = '#4e5f68';
+          ctx2d.fillRect(px, py, cell, cell);
+          if (cell >= 10) {
+            ctx2d.strokeStyle = 'rgba(215, 232, 240, 0.35)';
+            ctx2d.lineWidth = 1;
+            ctx2d.strokeRect(px + 1.5, py + 1.5, cell - 3, cell - 3);
+          }
+        } else if (glyph === '^') {
+          ctx2d.fillStyle = '#264466';
+          ctx2d.fillRect(px, py, cell, cell);
+        } else if (glyph === '+') {
+          ctx2d.fillStyle = '#463f34';
+          ctx2d.fillRect(px, py, cell, cell);
+        } else if (glyph === ',') {
+          ctx2d.fillStyle = '#23282b';
+          ctx2d.fillRect(px, py, cell, cell);
+        } else {
+          ctx2d.fillStyle = reg > 0 ? '#27312c' : '#1e2524';
+          ctx2d.fillRect(px, py, cell, cell);
+        }
       }
-      ctx2d.fillRect(px, py, cell, cell);
 
       if (showGrid && !compact) {
         ctx2d.strokeStyle = solid ? 'rgba(255,255,255,0.03)' : 'rgba(180,210,190,0.10)';
@@ -305,15 +371,18 @@ function drawDungeonCanvas(canvasEl, layerCanvas, opts = {}) {
         ctx2d.strokeStyle = '#27312c';
         ctx2d.lineWidth = compact ? 2 : 3.5;
       } else if (mark.includes('secret')) {
-        ctx2d.strokeStyle = '#b180eb';
+        ctx2d.strokeStyle = '#c084fc';
         ctx2d.setLineDash([4, 3]);
-        ctx2d.lineWidth = compact ? 2 : 3.5;
-      } else if (mark.includes('oneway') || mark.includes('one_way')) {
-        ctx2d.strokeStyle = '#56ccf2';
         ctx2d.lineWidth = compact ? 2.5 : 4;
+      } else if (mark.includes('oneway') || mark.includes('one_way')) {
+        ctx2d.strokeStyle = '#2dd4bf';
+        ctx2d.lineWidth = compact ? 2.5 : 4;
+      } else if (edge.locked || edge.key || mark.includes('lock')) {
+        ctx2d.strokeStyle = '#38bdf8';
+        ctx2d.lineWidth = compact ? 3.5 : 5.5;
       } else {
         ctx2d.strokeStyle = '#e8b34a';
-        ctx2d.lineWidth = compact ? 3 : 5;
+        ctx2d.lineWidth = compact ? 3 : 4.5;
       }
       ctx2d.beginPath();
       ctx2d.moveTo(x1, y1);
@@ -325,7 +394,13 @@ function drawDungeonCanvas(canvasEl, layerCanvas, opts = {}) {
 
   // Features (skip generic 'room' markers; prioritize entry/exit/hostiles over lights when stacked)
   if (showFeatures && Array.isArray(layerCanvas.features)) {
-    const priority = { entry: 0, exit: 1, imp: 2, breacher: 3, trooper: 4, barrel: 5, armor_green: 6, medikit: 7, stimpack: 8, shell_pack: 9, ammo_clip: 10, light: 20 };
+    const priority = {
+      entry: 0, exit: 1, blue_keycard: 2, security_relay: 2, uac_terminal: 3, secret_cache: 3,
+      sergeant: 4, stalker: 4, imp: 5, breacher: 6, trooper: 7, barrel: 8,
+      rad_suit: 9, armor_blue: 9, armor_green: 10, medikit: 11, stimpack: 12,
+      shell_box: 13, shell_pack: 14, ammo_clip: 15,
+      light_red: 18, light_blue: 19, light_amber: 19, light_green: 19, light: 20,
+    };
     const grouped = new Map();
     for (const f of layerCanvas.features) {
       if (f.kind === 'room') continue;
@@ -777,8 +852,14 @@ export function mount(container, ctx) {
       const st = featureStyle(k);
       return `<span style="display:inline-flex;align-items:center;gap:5px"><span style="display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:3px;background:${st.bg};color:${st.fg};font-weight:700;font-size:9.5px">${esc(st.tag)}</span><span>${esc(st.label)}</span></span>`;
     });
+    items.push('<span style="display:inline-flex;align-items:center;gap:5px"><span style="display:inline-block;width:12px;height:12px;background:#1f5a28;border:1px solid #46d95c"></span><span>Nukage</span></span>');
+    items.push('<span style="display:inline-flex;align-items:center;gap:5px"><span style="display:inline-block;width:12px;height:12px;background:#4e5f68;border:1px solid #a8c0cc"></span><span>Catwalk</span></span>');
+    items.push('<span style="display:inline-flex;align-items:center;gap:5px"><span style="display:inline-block;width:12px;height:12px;background:#264466"></span><span>Mainframe</span></span>');
+    items.push('<span style="display:inline-flex;align-items:center;gap:5px"><span style="display:inline-block;width:12px;height:12px;background:#463f34"></span><span>Atrium</span></span>');
+    items.push('<span style="display:inline-flex;align-items:center;gap:5px"><span style="display:inline-block;width:14px;height:4px;background:#38bdf8"></span><span>Locked</span></span>');
     items.push('<span style="display:inline-flex;align-items:center;gap:5px"><span style="display:inline-block;width:14px;height:4px;background:#e8b34a"></span><span>Blast Door</span></span>');
-    items.push('<span style="display:inline-flex;align-items:center;gap:5px"><span style="display:inline-block;width:14px;height:4px;background:#b180eb"></span><span>Secret</span></span>');
+    items.push('<span style="display:inline-flex;align-items:center;gap:5px"><span style="display:inline-block;width:14px;height:4px;background:#2dd4bf"></span><span>One-Way</span></span>');
+    items.push('<span style="display:inline-flex;align-items:center;gap:5px"><span style="display:inline-block;width:14px;height:4px;background:#c084fc"></span><span>Secret</span></span>');
     legendEl.innerHTML = items.join('');
   };
 
@@ -1070,12 +1151,17 @@ export function mount(container, ctx) {
   container.querySelectorAll('[data-sector]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const depth = Number(btn.getAttribute('data-sector')) || 1;
-      params.depth = depth;
-      instance = `sector_${depth}`;
-      instanceInput.value = instance;
-      renderParamsAndFields();
-      if (mode === 'batch') runBatch();
-      else runCurrent();
+      const targetGenId = `phobos_sector_${depth}`;
+      if (generators.some((g) => g.id === targetGenId)) {
+        selectGenerator(targetGenId, { seed, instance: `sector_${depth}`, depth });
+      } else {
+        params.depth = depth;
+        instance = `sector_${depth}`;
+        instanceInput.value = instance;
+        renderParamsAndFields();
+        if (mode === 'batch') runBatch();
+        else runCurrent();
+      }
     });
   });
 
@@ -1261,7 +1347,7 @@ export const collectionEditors = {
       let alive = true;
       const def = DEFAULT_SEEDS[record.id] || { seed: 42, instance: 'sector_1' };
       let seed = def.seed;
-      let depth = 1;
+      let depth = Number(record.params?.depth || 1);
 
       const panel = document.createElement('div');
       panel.className = 'as-panel';
@@ -1282,7 +1368,7 @@ export const collectionEditors = {
           </div>
         </div>
         <div style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap">
-          <canvas data-role="mini" style="border:1px solid var(--border,#2e3442);border-radius:8px;width:360px;height:240px"></canvas>
+          <canvas data-role="mini" style="border:1px solid var(--border,#2e3442);border-radius:8px;width:420px;height:300px"></canvas>
           <div data-role="meta" class="as-muted" style="font-size:11.5px;line-height:1.6;flex:1;min-width:180px">Loading preview from Tales Workbench…</div>
         </div>
       `;
@@ -1307,13 +1393,15 @@ export const collectionEditors = {
           if (!alive) return;
           const finalLayer = data.layers?.[data.layers.length - 1];
           if (finalLayer?.canvas) {
+            const recTerrains = Object.entries(record.terrain || {}).map(([name, t]) => ({ name, glyph: t.glyph, solid: Boolean(t.solid) }));
             drawDungeonCanvas(miniCanvas, finalLayer.canvas, {
               viewMode: 'terrain',
               showFeatures: true,
               showEdges: true,
               showGrid: true,
               showCoords: false,
-              compact: false,
+              terrains: recTerrains,
+              compact: true,
             });
             const sum = summarizeCanvas(finalLayer.canvas);
             const feats = Object.entries(sum.featureCounts).map(([k, n]) => `${k}: ${n}`).join(' · ');

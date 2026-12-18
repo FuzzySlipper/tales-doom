@@ -12,6 +12,8 @@
   { "type": "figure", "id": "voxel_trooper_fig", "body": "voxel_trooper_body", "sprite": "doom-art:sprite_zombieman" },
   { "type": "figure", "id": "voxel_breacher_fig", "body": "voxel_breacher_body", "sprite": "doom-art:sprite_shotgun_guy" },
   { "type": "figure", "id": "voxel_imp_fig", "body": "voxel_imp_body", "sprite": "doom-art:sprite_imp" },
+  { "type": "figure", "id": "voxel_sergeant_fig", "body": "voxel_sergeant_body", "sprite": "doom-art:sprite_shotgun_guy" },
+  { "type": "figure", "id": "voxel_stalker_fig", "body": "voxel_stalker_body", "sprite": "doom-art:sprite_imp" },
   { "type": "figure", "id": "voxel_barrel_fig", "body": "voxel_barrel_body", "sprite": "doom-art:sprite_barrel" },
   { "type": "figure", "id": "hp_track_fig", "track": "doom-rules:hp", "icon": "doom-art:icon_health" },
   { "type": "figure", "id": "armor_track_fig", "track": "doom-rules:armor", "icon": "doom-art:icon_armor_green" },

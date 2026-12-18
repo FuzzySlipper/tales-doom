@@ -394,17 +394,243 @@
   },
   {
     "type": "event",
+    "id": "nukage_sector_tick",
+    "kind": "effect",
+    "operations": [
+      {
+        "op": "damage",
+        "track": "doom-rules:hp",
+        "amount": "5",
+        "damage_type": "nukage"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "id": "pickup_blue_keycard",
+    "kind": "set",
+    "variable": "has_blue_key",
+    "value": "true",
+    "next": "pickup_blue_keycard_give"
+  },
+  {
+    "type": "event",
+    "id": "pickup_blue_keycard_give",
+    "kind": "give",
+    "item": "blue_keycard",
+    "count": 1,
+    "next": "pickup_blue_keycard_xp"
+  },
+  {
+    "type": "event",
+    "id": "pickup_blue_keycard_xp",
+    "kind": "experience",
+    "amount": "40",
+    "text": "Picked up the UAC Blue Security Keycard! Blue-sealed blast bulkheads and the Sector Exit Wing can now be unlocked."
+  },
+  {
+    "type": "event",
+    "id": "pickup_rad_suit",
+    "kind": "effect",
+    "operations": [
+      {
+        "op": "apply_condition",
+        "condition": "rad_suit_active"
+      }
+    ],
+    "next": "pickup_rad_suit_msg"
+  },
+  {
+    "type": "event",
+    "id": "pickup_rad_suit_msg",
+    "kind": "text",
+    "text": "Equipped UAC Radiation Shielding Suits — Fireteam Alpha is now immune to corrosive nukage pits in this sector."
+  },
+  {
+    "type": "event",
+    "id": "discover_sector_secret",
+    "kind": "set",
+    "variable": "sector_secrets",
+    "value": "campaign.var.sector_secrets + 1",
+    "next": "discover_sector_secret_xp"
+  },
+  {
+    "type": "event",
+    "id": "discover_sector_secret_xp",
+    "kind": "experience",
+    "amount": "60",
+    "text": "SECRET VAULT DISCOVERED! Hidden UAC maintenance cache logged (+60 XP)."
+  },
+  {
+    "type": "event",
+    "id": "use_security_relay",
+    "kind": "set",
+    "variable": "relays_activated",
+    "value": "campaign.var.relays_activated + 1",
+    "next": "use_security_relay_xp"
+  },
+  {
+    "type": "event",
+    "id": "use_security_relay_xp",
+    "kind": "experience",
+    "amount": "45",
+    "text": "Security Override Relay engaged — magnetic lockdown capacitors discharging...",
+    "next": "use_security_relay_branch"
+  },
+  {
+    "type": "event",
+    "id": "use_security_relay_branch",
+    "kind": "branch",
+    "branches": [
+      {
+        "when": "campaign.var.relays_activated >= campaign.var.relays_required and not campaign.var.has_blue_key",
+        "next": "relay_unlock_clearance"
+      }
+    ],
+    "otherwise": "relay_more_needed"
+  },
+  {
+    "type": "event",
+    "id": "relay_more_needed",
+    "kind": "text",
+    "text": "Partial override confirmed. Locate and engage the remaining Security Override Relays in the other wings to release the Sector Exit bulkhead."
+  },
+  {
+    "type": "event",
+    "id": "relay_unlock_clearance",
+    "kind": "set",
+    "variable": "has_blue_key",
+    "value": "true",
+    "next": "relay_unlock_give"
+  },
+  {
+    "type": "event",
+    "id": "relay_unlock_give",
+    "kind": "give",
+    "item": "blue_keycard",
+    "count": 1,
+    "next": "relay_unlock_msg"
+  },
+  {
+    "type": "event",
+    "id": "relay_unlock_msg",
+    "kind": "text",
+    "text": "ALL SECURITY RELAYS ONLINE! Emergency Blue Clearance Token issued — proceed to the sealed Exit Wing bulkhead!"
+  },
+  {
+    "type": "event",
+    "id": "use_uac_terminal",
+    "kind": "menu",
+    "text": "UAC FIELD TERMINAL — Select subsystem protocol:",
+    "options": [
+      {
+        "label": "Field Med-Bay Purge (+20 HP to entire fireteam)",
+        "next": "terminal_medbay"
+      },
+      {
+        "label": "Override Armory Locker (Tech check for ammo resupply)",
+        "next": "terminal_hack_check"
+      },
+      {
+        "label": "Download Tactical Telemetry (+50 squad XP)",
+        "next": "terminal_intel"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "id": "terminal_medbay",
+    "kind": "effect",
+    "operations": [
+      {
+        "op": "heal",
+        "track": "doom-rules:hp",
+        "amount": "20"
+      }
+    ],
+    "next": "terminal_medbay_msg"
+  },
+  {
+    "type": "event",
+    "id": "terminal_medbay_msg",
+    "kind": "text",
+    "text": "Nano-stimulant mist vents across the squad (+20 HP restored)."
+  },
+  {
+    "type": "event",
+    "id": "terminal_hack_check",
+    "kind": "check",
+    "check": "tech_override_check",
+    "member": 4,
+    "on_success": "terminal_hack_ok",
+    "on_failure": "terminal_hack_fail"
+  },
+  {
+    "type": "event",
+    "id": "terminal_hack_ok",
+    "kind": "effect",
+    "operations": [
+      {
+        "op": "heal",
+        "track": "doom-rules:ammo_bullets",
+        "amount": "30"
+      },
+      {
+        "op": "heal",
+        "track": "doom-rules:ammo_shells",
+        "amount": "8"
+      }
+    ],
+    "next": "terminal_hack_ok_msg"
+  },
+  {
+    "type": "event",
+    "id": "terminal_hack_ok_msg",
+    "kind": "text",
+    "text": "Reyes bypasses the UAC armory cipher! Magnetic cache snaps open (+30 Bullets, +8 Shells)."
+  },
+  {
+    "type": "event",
+    "id": "terminal_hack_fail",
+    "kind": "text",
+    "text": "Security cipher trips and locks out the armory dispenser. Terminal powered down."
+  },
+  {
+    "type": "event",
+    "id": "terminal_intel",
+    "kind": "experience",
+    "amount": "50",
+    "text": "Sector schematics and demonic thermal telemetry uploaded to Fireteam Alpha's HUD (+50 XP)."
+  },
+  {
+    "type": "event",
     "id": "deploy_sector_1",
     "kind": "set",
     "variable": "sector_depth",
     "value": "1",
+    "next": "deploy_sector_1_reset_key"
+  },
+  {
+    "type": "event",
+    "id": "deploy_sector_1_reset_key",
+    "kind": "set",
+    "variable": "has_blue_key",
+    "value": "false",
+    "next": "deploy_sector_1_reset_relays"
+  },
+  {
+    "type": "event",
+    "id": "deploy_sector_1_reset_relays",
+    "kind": "set",
+    "variable": "relays_required",
+    "value": "0",
     "next": "deploy_sector_1_tp"
   },
   {
     "type": "event",
     "id": "deploy_sector_1_tp",
     "kind": "teleport",
-    "generator": "phobos_sector_gen",
+    "generator": "phobos_sector_1",
     "instance": "'sector_1'",
     "entry": "entry",
     "params": {
@@ -416,7 +642,7 @@
     "type": "event",
     "id": "deploy_sector_1_msg",
     "kind": "text",
-    "text": "SECTOR 1 \u2014 OUTER TECHBASE. Heavy hostile signatures ahead (24+ contacts). Clear rooms as a fireteam, level up your squad, and reach the Sector Exit Airlock."
+    "text": "SECTOR 1 — OUTER TECHBASE (34x26 Multi-Wing Complex). Find the Blue Security Keycard to breach the locked Exit Wing bulkhead. Watch for nukage catwalks, patrolling troopers, one-way return bulkheads, and hidden supply vaults."
   },
   {
     "type": "event",
@@ -440,6 +666,39 @@
     "kind": "set",
     "variable": "sector_depth",
     "value": "2",
+    "next": "deploy_sector_2_take_key"
+  },
+  {
+    "type": "event",
+    "id": "deploy_sector_2_take_key",
+    "kind": "take",
+    "item": "blue_keycard",
+    "count": 1,
+    "next": "deploy_sector_2_reset_key",
+    "on_refused": "deploy_sector_2_reset_key"
+  },
+  {
+    "type": "event",
+    "id": "deploy_sector_2_reset_key",
+    "kind": "set",
+    "variable": "has_blue_key",
+    "value": "false",
+    "next": "deploy_sector_2_reset_ra"
+  },
+  {
+    "type": "event",
+    "id": "deploy_sector_2_reset_ra",
+    "kind": "set",
+    "variable": "relays_activated",
+    "value": "0",
+    "next": "deploy_sector_2_reset_rr"
+  },
+  {
+    "type": "event",
+    "id": "deploy_sector_2_reset_rr",
+    "kind": "set",
+    "variable": "relays_required",
+    "value": "2",
     "next": "deploy_sector_2_resupply"
   },
   {
@@ -448,6 +707,10 @@
     "kind": "effect",
     "operations": [
       {
+        "op": "remove_condition",
+        "condition": "rad_suit_active"
+      },
+      {
         "op": "heal",
         "track": "doom-rules:hp",
         "amount": "25"
@@ -455,12 +718,12 @@
       {
         "op": "heal",
         "track": "doom-rules:ammo_bullets",
-        "amount": "25"
+        "amount": "30"
       },
       {
         "op": "heal",
         "track": "doom-rules:ammo_shells",
-        "amount": "4"
+        "amount": "6"
       }
     ],
     "next": "deploy_sector_2_tp"
@@ -469,7 +732,7 @@
     "type": "event",
     "id": "deploy_sector_2_tp",
     "kind": "teleport",
-    "generator": "phobos_sector_gen",
+    "generator": "phobos_sector_2",
     "instance": "'sector_2'",
     "entry": "entry",
     "params": {
@@ -481,13 +744,46 @@
     "type": "event",
     "id": "deploy_sector_2_msg",
     "kind": "text",
-    "text": "SECTOR 2 \u2014 REACTOR CORRIDORS (Field Resupply: +25 HP, +25 Bullets, +4 Shells). Hostile density surging \u2014 Imps and Breachers entrenched ahead."
+    "text": "SECTOR 2 — NUKAGE PROCESSING (38x30 Complex, Field Resupply applied). Engage BOTH Security Override Relays across separate wings to unlock the sealed Exit Wing. Hellion Stalkers and Armored Sergeants detected!"
   },
   {
     "type": "event",
     "id": "deploy_sector_3",
     "kind": "set",
     "variable": "sector_depth",
+    "value": "3",
+    "next": "deploy_sector_3_take_key"
+  },
+  {
+    "type": "event",
+    "id": "deploy_sector_3_take_key",
+    "kind": "take",
+    "item": "blue_keycard",
+    "count": 1,
+    "next": "deploy_sector_3_reset_key",
+    "on_refused": "deploy_sector_3_reset_key"
+  },
+  {
+    "type": "event",
+    "id": "deploy_sector_3_reset_key",
+    "kind": "set",
+    "variable": "has_blue_key",
+    "value": "false",
+    "next": "deploy_sector_3_reset_ra"
+  },
+  {
+    "type": "event",
+    "id": "deploy_sector_3_reset_ra",
+    "kind": "set",
+    "variable": "relays_activated",
+    "value": "0",
+    "next": "deploy_sector_3_reset_rr"
+  },
+  {
+    "type": "event",
+    "id": "deploy_sector_3_reset_rr",
+    "kind": "set",
+    "variable": "relays_required",
     "value": "3",
     "next": "deploy_sector_3_resupply"
   },
@@ -497,6 +793,10 @@
     "kind": "effect",
     "operations": [
       {
+        "op": "remove_condition",
+        "condition": "rad_suit_active"
+      },
+      {
         "op": "heal",
         "track": "doom-rules:hp",
         "amount": "35"
@@ -504,12 +804,12 @@
       {
         "op": "heal",
         "track": "doom-rules:ammo_bullets",
-        "amount": "35"
+        "amount": "40"
       },
       {
         "op": "heal",
         "track": "doom-rules:ammo_shells",
-        "amount": "6"
+        "amount": "8"
       }
     ],
     "next": "deploy_sector_3_tp"
@@ -518,7 +818,7 @@
     "type": "event",
     "id": "deploy_sector_3_tp",
     "kind": "teleport",
-    "generator": "phobos_sector_gen",
+    "generator": "phobos_sector_3",
     "instance": "'sector_3'",
     "entry": "entry",
     "params": {
@@ -530,12 +830,12 @@
     "type": "event",
     "id": "deploy_sector_3_msg",
     "kind": "text",
-    "text": "SECTOR 3 \u2014 PHOBOS CORE (Final Assault \u2014 Field Resupply applied). Maximum demonic presence detected. Breach the core airlock to extract Fireteam Alpha!"
+    "text": "SECTOR 3 — PHOBOS REACTOR CORE (42x34 Final Complex, Field Resupply applied). Engage ALL THREE Reactor Override Relays across the complex to unseal the Extraction Core!"
   },
   {
     "type": "event",
     "id": "fireteam_victory",
     "kind": "end",
-    "text": "FIRETEAM ALPHA EXTRACTED! All three procedural Phobos sectors breached and cleared. Outstanding squad leadership, Commander."
+    "text": "FIRETEAM ALPHA EXTRACTED! All three procedural Phobos complexes breached and cleared. Outstanding squad leadership, Commander."
   }
 ]

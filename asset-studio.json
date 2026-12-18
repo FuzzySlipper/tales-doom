@@ -138,6 +138,19 @@
       ]
     },
     {
+      "id": "fragments",
+      "label": "Doom Setpiece Fragments",
+      "description": "Authored ASCII setpiece rooms (Nukage Catwalk, Pillared Arena, Octagonal Hub, Mainframe Core, Killbox Barracks, Reactor Vault) stamped into procedural sectors.",
+      "icon": "🧩",
+      "group": "Procgen",
+      "sidebar": true,
+      "source": { "kind": "pack", "path": "modules/doom-fireteam/fragments.json" },
+      "idField": "id",
+      "titleField": "name",
+      "listColumns": ["id"],
+      "writable": true
+    },
+    {
       "id": "fireteam-behaviors",
       "label": "Fireteam Bodies & AI",
       "description": "Fireteam tactical movement speeds, voxel-sized enemy/barrel bodies, and stance-aware follow_party AI in doom-fireteam.",

@@ -118,10 +118,22 @@
     "surfaces": {
       "green_tech": { "texture": "doom-art:tex_green_tech" },
       "steel_wall": { "texture": "doom-art:tex_steel_wall" },
+      "brown_wall": { "texture": "doom-art:tex_brown_wall" },
+      "tech_tan": { "texture": "doom-art:tex_tech_tan" },
+      "comp_bank": { "texture": "doom-art:tex_comp_bank" },
+      "support_strut": { "texture": "doom-art:tex_support_strut" },
       "steel_floor": { "texture": "doom-art:tex_floor_steel" },
+      "slate_floor": { "texture": "doom-art:tex_floor_slate" },
       "cobalt_floor": { "texture": "doom-art:tex_floor_cobalt" },
       "ceil_dark": { "texture": "doom-art:tex_ceil_dark" },
+      "ceil_light": { "texture": "doom-art:tex_ceil_light" },
       "blast_door": { "texture": "doom-art:tex_door_blast" },
+      "exit_door": { "texture": "doom-art:tex_door_exit" },
+      "door_track": { "texture": "doom-art:tex_door_track" },
+      "exit_sign": { "texture": "doom-art:tex_exit_sign" },
+      "switch_wall": { "texture": "doom-art:tex_switch_wall" },
+      "step_trim": { "texture": "doom-art:tex_step_trim" },
+      "light_strip": { "texture": "doom-art:tex_light_strip" },
       "nukage": { "texture": "doom-art:tex_nukage_slime" }
     }
   }

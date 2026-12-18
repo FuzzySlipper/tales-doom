@@ -1,51 +1,437 @@
 [
   {
     "type": "generator",
-    "id": "phobos_sector_gen",
-    "name": "UAC Phobos Sector",
-    "size": [22, 18],
+    "id": "phobos_sector_1",
+    "name": "Sector 1 \u2014 Outer Techbase (Blue Keycard)",
+    "size": [
+      34,
+      26
+    ],
     "terrain": {
-      "wall": { "glyph": "#", "solid": true },
-      "floor": { "glyph": "." }
+      "wall": {
+        "glyph": "#",
+        "solid": true
+      },
+      "floor": {
+        "glyph": "."
+      },
+      "nukage": {
+        "glyph": "~"
+      },
+      "catwalk": {
+        "glyph": "="
+      },
+      "dais": {
+        "glyph": "^"
+      },
+      "atrium": {
+        "glyph": "+"
+      },
+      "duct": {
+        "glyph": ","
+      },
+      "pillar": {
+        "glyph": "O",
+        "solid": true
+      },
+      "diag_ne": {
+        "glyph": "b"
+      },
+      "diag_nw": {
+        "glyph": "a"
+      },
+      "diag_se": {
+        "glyph": "d"
+      },
+      "diag_sw": {
+        "glyph": "c"
+      }
     },
-    "params": { "depth": 1 },
-    "attempts": 25,
+    "params": {
+      "depth": 1
+    },
+    "attempts": 64,
     "layers": [
-      { "id": "elev", "step": "noise", "channel": "elev", "noise": { "kind": "value", "scale": 5 } },
-      { "id": "rooms", "step": "rooms", "count": "1d3 + 6", "width": [4, 7], "height": [4, 7], "terrain": "floor", "feature": "room" },
-      { "id": "halls", "step": "connect", "terrain": "floor", "loops": 0.25, "doors": 0.65 },
-      { "id": "entry", "step": "place", "feature": "entry", "where": "cell.is.floor" },
-      { "id": "exit", "step": "place", "feature": "exit", "pick": "best", "weight": "cell.distance.entry", "where": "cell.is.floor" },
-      { "id": "lights", "step": "place", "feature": "light", "count": "10", "where": "cell.is.floor" },
-      { "id": "troopers", "step": "place", "feature": "trooper", "count": "8 + gen.param.depth * 4", "where": "cell.is.floor and cell.distance.entry >= 4" },
-      { "id": "breachers", "step": "place", "feature": "breacher", "count": "4 + gen.param.depth * 3", "where": "cell.is.floor and cell.distance.entry >= 5" },
-      { "id": "imps", "step": "place", "feature": "imp", "count": "2 + gen.param.depth * 3", "where": "cell.is.floor and cell.distance.entry >= 6" },
-      { "id": "barrels", "step": "place", "feature": "barrel", "count": "5 + gen.param.depth * 2", "where": "cell.is.floor and cell.distance.entry >= 3" },
-      { "id": "stimpacks", "step": "place", "feature": "stimpack", "count": "4 + gen.param.depth", "where": "cell.is.floor and cell.distance.entry >= 2" },
-      { "id": "medikits", "step": "place", "feature": "medikit", "count": "2 + gen.param.depth", "where": "cell.is.floor and cell.distance.entry >= 4" },
-      { "id": "clips", "step": "place", "feature": "ammo_clip", "count": "5 + gen.param.depth", "where": "cell.is.floor and cell.distance.entry >= 2" },
-      { "id": "shells", "step": "place", "feature": "shell_pack", "count": "4 + gen.param.depth", "where": "cell.is.floor and cell.distance.entry >= 2" },
-      { "id": "armors", "step": "place", "feature": "armor_green", "count": "2", "where": "cell.is.floor and cell.distance.entry >= 3" }
+      {
+        "id": "elev",
+        "step": "noise",
+        "channel": "elev",
+        "noise": {
+          "kind": "value",
+          "scale": 6
+        }
+      },
+      {
+        "id": "hub_stamp",
+        "step": "stamp",
+        "fragments": [
+          {
+            "fragment": "octagonal_hub",
+            "weight": 1
+          }
+        ],
+        "count": "1",
+        "rotate": false,
+        "where": "cell.is.wall and cell.border >= 2"
+      },
+      {
+        "id": "setpieces",
+        "step": "stamp",
+        "fragments": [
+          {
+            "fragment": "nukage_catwalk",
+            "weight": 3
+          },
+          {
+            "fragment": "pillared_arena",
+            "weight": 2
+          },
+          {
+            "fragment": "mainframe_core",
+            "weight": 3
+          },
+          {
+            "fragment": "killbox_barracks",
+            "weight": 2
+          }
+        ],
+        "count": "2",
+        "rotate": true,
+        "where": "cell.is.wall and cell.border >= 1"
+      },
+      {
+        "id": "rooms",
+        "step": "rooms",
+        "count": "1d4 + 10",
+        "width": [
+          4,
+          7
+        ],
+        "height": [
+          4,
+          7
+        ],
+        "terrain": "floor",
+        "feature": "room"
+      },
+      {
+        "id": "halls",
+        "step": "connect",
+        "terrain": "floor",
+        "loops": 0.12,
+        "doors": 0.34,
+        "door_fields": {
+          "id": "blue_security_door",
+          "key": "blue_keycard"
+        },
+        "loop_doors": 0.65,
+        "loop_edge": "door"
+      },
+      {
+        "id": "entry",
+        "step": "place",
+        "feature": "entry",
+        "where": "cell.is.floor"
+      },
+      {
+        "id": "exit",
+        "step": "place",
+        "feature": "exit",
+        "pick": "best",
+        "weight": "cell.distance.entry",
+        "where": "cell.is.floor or cell.is.atrium"
+      },
+      {
+        "id": "blue_keycard",
+        "step": "place",
+        "feature": "blue_keycard",
+        "weight": "1 / (1 + cell.distance.entry * 0.25)",
+        "where": "(cell.is.dais or cell.is.floor or cell.is.atrium) and cell.distance.entry >= 5"
+      },
+      {
+        "id": "return_shortcut",
+        "step": "shortcut",
+        "from": "blue_keycard",
+        "to": "entry",
+        "terrain": "duct",
+        "edge": "one_way",
+        "count": "1",
+        "max_dig": 10
+      },
+      {
+        "id": "nukage_lights",
+        "step": "place",
+        "feature": "light_green",
+        "count": "3",
+        "spacing": 4,
+        "where": "cell.is.nukage or cell.is.catwalk"
+      },
+      {
+        "id": "lights",
+        "step": "place",
+        "feature": "light",
+        "count": "14",
+        "spacing": 4,
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct)"
+      },
+      {
+        "id": "terminals",
+        "step": "place",
+        "feature": "uac_terminal",
+        "count": "2",
+        "spacing": 8,
+        "where": "(cell.is.floor or cell.is.dais) and cell.distance.entry >= 6"
+      },
+      {
+        "id": "rad_suits",
+        "step": "place",
+        "feature": "rad_suit",
+        "count": "2",
+        "spacing": 8,
+        "where": "cell.is.floor and cell.distance.entry >= 3"
+      },
+      {
+        "id": "secret_flank",
+        "step": "shortcut",
+        "from": "rad_suit",
+        "to": "uac_terminal",
+        "terrain": "duct",
+        "edge": "secret",
+        "count": "1",
+        "max_dig": 12
+      },
+      {
+        "id": "secret_caches",
+        "step": "place",
+        "feature": "secret_cache",
+        "count": "1",
+        "where": "(cell.is.duct or cell.is.floor) and cell.distance.entry >= 8"
+      },
+      {
+        "id": "hostiles",
+        "step": "populate",
+        "budget": "42",
+        "max_per_region": 5,
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 5",
+        "pool": [
+          {
+            "feature": "trooper",
+            "weight": "5",
+            "cost": "1",
+            "min": "10",
+            "max": "18",
+            "max_per_region": 3,
+            "spacing": 2,
+            "cell_weight": "1 + cell.distance.entry * 0.05"
+          },
+          {
+            "feature": "breacher",
+            "weight": "4",
+            "cost": "1.5",
+            "min": "6",
+            "max": "12",
+            "max_per_region": 2,
+            "spacing": 2,
+            "cell_weight": "(1 - cell.los.entry) * (1 + cell.distance.entry * 0.08)"
+          },
+          {
+            "feature": "imp",
+            "weight": "3",
+            "cost": "2",
+            "min": "4",
+            "max": "8",
+            "max_per_region": 2,
+            "spacing": 3,
+            "cell_weight": "(1 - cell.los.entry) * (1 + cell.sightline * 0.5)"
+          },
+          {
+            "feature": "sergeant",
+            "weight": "2",
+            "cost": "4",
+            "min": "1",
+            "max": "2",
+            "max_per_region": 1,
+            "spacing": 8,
+            "where": "cell.distance.entry >= 12",
+            "cell_weight": "cell.distance.entry"
+          }
+        ]
+      },
+      {
+        "id": "barrels",
+        "step": "place",
+        "feature": "barrel",
+        "count": "10",
+        "spacing": 3,
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 4"
+      },
+      {
+        "id": "stimpacks",
+        "step": "place",
+        "feature": "stimpack",
+        "count": "6",
+        "spacing": 4,
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 3"
+      },
+      {
+        "id": "medikits",
+        "step": "place",
+        "feature": "medikit",
+        "count": "4",
+        "spacing": 6,
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 6"
+      },
+      {
+        "id": "clips",
+        "step": "place",
+        "feature": "ammo_clip",
+        "count": "8",
+        "spacing": 4,
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 2"
+      },
+      {
+        "id": "shells",
+        "step": "place",
+        "feature": "shell_pack",
+        "count": "6",
+        "spacing": 4,
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 3"
+      },
+      {
+        "id": "armors",
+        "step": "place",
+        "feature": "armor_green",
+        "count": "2",
+        "spacing": 10,
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 5"
+      },
+      {
+        "id": "mega_armor",
+        "step": "place",
+        "feature": "armor_blue",
+        "count": "1",
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 12"
+      }
     ],
     "require": [
-      { "connected": ["entry", "exit"] },
-      { "holds": "gen.count.room >= 5", "message": "too few techbase rooms" }
+      {
+        "holds": "gen.count.room >= 6",
+        "message": "Sector 1 needs at least 6 techbase rooms"
+      },
+      {
+        "holds": "gen.locked_doors >= 1",
+        "message": "Sector 1 must place a Blue Security Door"
+      },
+      {
+        "key_group": "blue_keycard",
+        "count": 1,
+        "from": "entry",
+        "to": "exit",
+        "behind_lock": true,
+        "message": "Blue Keycard must be reachable before the locked door and Exit behind it"
+      },
+      {
+        "connected": [
+          "entry",
+          "exit",
+          "blue_keycard"
+        ]
+      }
     ],
     "emit": {
       "view": "first_person",
       "area": {
-        "name": "Phobos Techbase Sector",
+        "name": "Sector 1 \u2014 Outer Techbase",
         "renderer": "voxels",
-        "clock": { "mode": "real_time" },
-        "lighting": { "ambient": "0.58" },
+        "clock": {
+          "mode": "real_time"
+        },
+        "lighting": {
+          "ambient": "0.52"
+        },
         "voxels": {
           "surfaces": "uac_surfaces",
           "walls": "green_tech",
           "floors": "steel_floor",
           "ceilings": "ceil_dark",
           "doors": "blast_door",
+          "door_motion": "slide",
           "resolution": 8,
-          "ceiling": 20
+          "ceiling": 20,
+          "profiles": {
+            "~": {
+              "shape": "open",
+              "floor": 0,
+              "ceiling": 20,
+              "floors": "nukage",
+              "walls": "brown_wall",
+              "ceilings": "ceil_dark"
+            },
+            "=": {
+              "shape": "open",
+              "floor": 1,
+              "ceiling": 22,
+              "floors": "steel_floor",
+              "walls": "step_trim",
+              "ceilings": "ceil_light"
+            },
+            "^": {
+              "shape": "open",
+              "floor": 1,
+              "ceiling": 24,
+              "floors": "cobalt_floor",
+              "walls": "comp_bank",
+              "ceilings": "ceil_light"
+            },
+            "+": {
+              "shape": "open",
+              "floor": 0,
+              "ceiling": 28,
+              "floors": "slate_floor",
+              "walls": "tech_tan",
+              "ceilings": "ceil_light"
+            },
+            ",": {
+              "shape": "open",
+              "floor": 0,
+              "ceiling": 12,
+              "floors": "slate_floor",
+              "walls": "steel_wall",
+              "ceilings": "ceil_dark"
+            },
+            "O": {
+              "shape": "solid",
+              "walls": "support_strut"
+            },
+            "a": {
+              "shape": "diagonal",
+              "open": "north_west",
+              "walls": "steel_wall",
+              "floors": "slate_floor",
+              "ceilings": "ceil_light"
+            },
+            "b": {
+              "shape": "diagonal",
+              "open": "north_east",
+              "walls": "steel_wall",
+              "floors": "slate_floor",
+              "ceilings": "ceil_light"
+            },
+            "c": {
+              "shape": "diagonal",
+              "open": "south_west",
+              "walls": "steel_wall",
+              "floors": "slate_floor",
+              "ceilings": "ceil_light"
+            },
+            "d": {
+              "shape": "diagonal",
+              "open": "south_east",
+              "walls": "steel_wall",
+              "floors": "slate_floor",
+              "ceilings": "ceil_light"
+            }
+          }
         },
         "continuous": {
           "controls": "fps",
@@ -60,7 +446,7 @@
           "pitch_speed": 95,
           "pitch_min": -65,
           "pitch_max": 65,
-          "step_height": 0.65,
+          "step_height": 0.85,
           "jump_speed": 5.8,
           "gravity": 20,
           "air_control": 0.4,
@@ -70,6 +456,15 @@
             "doom-rules:weapon_fist",
             "doom-rules:weapon_pistol",
             "doom-rules:weapon_shotgun"
+          ],
+          "surfaces": [
+            {
+              "id": "nukage",
+              "kind": "hazard",
+              "speed_scale": 0.78,
+              "on_stay": "nukage_sector_tick",
+              "stay_interval_ms": 915
+            }
           ],
           "reticle": {
             "reach": 3.5,
@@ -81,15 +476,42 @@
             "enabled": true,
             "default_behavior": "fireteam_ai",
             "body": "fireteam_marine_body",
-            "slots": [[-0.85, 1.35], [0.85, 1.35], [0.0, 2.2]]
+            "slots": [
+              [
+                -0.85,
+                1.35
+              ],
+              [
+                0.85,
+                1.35
+              ],
+              [
+                0.0,
+                2.2
+              ]
+            ]
           }
         }
       },
       "voxels": {
+        "terrain_profiles": {
+          "nukage": "~",
+          "catwalk": "=",
+          "dais": "^",
+          "atrium": "+",
+          "duct": ",",
+          "pillar": "O",
+          "diag_nw": "a",
+          "diag_ne": "b",
+          "diag_sw": "c",
+          "diag_se": "d"
+        },
         "floor_channel": "elev",
-        "floor_scale": 2
+        "floor_scale": 1.4
       },
-      "entries": { "entry": "entry" },
+      "entries": {
+        "entry": "entry"
+      },
       "interactables": {
         "exit": {
           "name": "Sector Exit Airlock",
@@ -98,9 +520,48 @@
           "reach": 3.5,
           "sight": false,
           "once": true,
-          "height": 0.8,
+          "height": 0.9,
           "label": "Descend to Next Sector",
           "event": "descend_sector"
+        },
+        "uac_terminal": {
+          "name": "UAC Field Terminal",
+          "kind": "lever",
+          "radius": 1.0,
+          "reach": 3.2,
+          "sight": false,
+          "once": true,
+          "height": 0.95,
+          "label": "Access UAC Terminal",
+          "event": "use_uac_terminal"
+        },
+        "rad_suit": {
+          "name": "Radiation Shielding Suit",
+          "kind": "pickup",
+          "radius": 0.7,
+          "reach": 2.4,
+          "sight": false,
+          "once": true,
+          "height": 0.05,
+          "sprite": "doom-art:icon_armor_green",
+          "scale": 1.05,
+          "auto_collect": true,
+          "collect_radius": 1.15,
+          "event": "pickup_rad_suit"
+        },
+        "secret_cache": {
+          "name": "Secret UAC Supply Cache",
+          "kind": "pickup",
+          "radius": 0.7,
+          "reach": 2.4,
+          "sight": false,
+          "once": true,
+          "height": 0.05,
+          "sprite": "doom-art:icon_armor_blue",
+          "scale": 1.1,
+          "auto_collect": true,
+          "collect_radius": 1.15,
+          "event": "discover_sector_secret"
         },
         "stimpack": {
           "name": "Stimpack (+10 HP)",
@@ -162,6 +623,21 @@
           "when": "self.ammo_shells < 50",
           "event": "pickup_shell_pack"
         },
+        "shell_box": {
+          "name": "Box of Shells (+20)",
+          "kind": "pickup",
+          "radius": 0.7,
+          "reach": 2.0,
+          "sight": false,
+          "once": true,
+          "height": 0.05,
+          "sprite": "doom-art:sprite_ammo_shells",
+          "scale": 1.05,
+          "auto_collect": true,
+          "collect_radius": 1.1,
+          "when": "self.ammo_shells < 50",
+          "event": "pickup_shell_box"
+        },
         "armor_green": {
           "name": "Security Armor (Green)",
           "kind": "pickup",
@@ -176,40 +652,1799 @@
           "collect_radius": 1.1,
           "when": "self.armor < 100",
           "event": "pickup_green_armor"
+        },
+        "armor_blue": {
+          "name": "Combat MegaArmor (Blue)",
+          "kind": "pickup",
+          "radius": 0.75,
+          "reach": 2.2,
+          "sight": false,
+          "once": true,
+          "height": 0.05,
+          "sprite": "doom-art:icon_armor_blue",
+          "scale": 1.15,
+          "auto_collect": true,
+          "collect_radius": 1.1,
+          "when": "self.armor < 200",
+          "event": "pickup_blue_armor"
+        },
+        "blue_keycard": {
+          "name": "UAC Blue Security Keycard",
+          "kind": "pickup",
+          "radius": 0.8,
+          "reach": 2.8,
+          "sight": false,
+          "once": true,
+          "height": 0.15,
+          "sprite": "doom-art:icon_armor_blue",
+          "scale": 0.85,
+          "auto_collect": true,
+          "collect_radius": 1.25,
+          "event": "pickup_blue_keycard"
         }
       },
       "lights": {
-        "light": { "color": "#dce6e0", "intensity": 2.1, "range": 10.0, "height": 1.9 }
+        "light": {
+          "color": "#dce6e0",
+          "intensity": 2.0,
+          "range": 10.5,
+          "height": 1.9
+        },
+        "light_blue": {
+          "color": "#7ecbff",
+          "intensity": 2.3,
+          "range": 11.5,
+          "height": 2.1
+        },
+        "light_amber": {
+          "color": "#ffbe6b",
+          "intensity": 2.2,
+          "range": 11.5,
+          "height": 2.4
+        },
+        "light_green": {
+          "color": "#64ff96",
+          "intensity": 2.0,
+          "range": 9.5,
+          "height": 1.8
+        },
+        "light_red": {
+          "color": "#ff5b5b",
+          "intensity": 2.5,
+          "range": 12.0,
+          "height": 2.2
+        },
+        "exit": {
+          "color": "#ff4d4d",
+          "intensity": 2.4,
+          "range": 10.0,
+          "height": 2.0
+        }
       },
       "tactics": {
-        "party": { "body": "fireteam_marine_body" },
+        "party": {
+          "body": "fireteam_marine_body"
+        },
         "bodies": {
           "trooper": {
             "body": "voxel_trooper_body",
             "name": "Former Trooper",
-            "behavior": "doom-rules:trooper_ai",
+            "behavior": "voxel_patrol_ai",
             "on_defeat": "on_enemy_defeated",
-            "members": [{ "monster": "doom-rules:zombieman" }]
+            "patrol": 4,
+            "members": [
+              {
+                "monster": "doom-rules:zombieman"
+              }
+            ]
           },
           "breacher": {
             "body": "voxel_breacher_body",
             "name": "Former Breacher",
             "behavior": "doom-rules:breacher_ai",
             "on_defeat": "on_enemy_defeated",
-            "members": [{ "monster": "doom-rules:shotgun_guy" }]
+            "members": [
+              {
+                "monster": "doom-rules:shotgun_guy"
+              }
+            ]
           },
           "imp": {
             "body": "voxel_imp_body",
             "name": "Hellion Imp",
             "behavior": "doom-rules:imp_ai",
             "on_defeat": "on_enemy_defeated",
-            "members": [{ "monster": "doom-rules:imp" }]
+            "members": [
+              {
+                "monster": "doom-rules:imp"
+              }
+            ]
+          },
+          "sergeant": {
+            "body": "voxel_sergeant_body",
+            "name": "Armored Sergeant",
+            "behavior": "doom-rules:breacher_ai",
+            "on_defeat": "on_enemy_defeated",
+            "members": [
+              {
+                "monster": "armored_sergeant"
+              }
+            ]
+          },
+          "stalker": {
+            "body": "voxel_stalker_body",
+            "name": "Hellion Stalker",
+            "behavior": "voxel_stalker_ai",
+            "on_defeat": "on_enemy_defeated",
+            "patrol": 3,
+            "members": [
+              {
+                "monster": "hellion_stalker"
+              }
+            ]
           },
           "barrel": {
             "body": "voxel_barrel_body",
             "name": "Hazard Drum",
             "on_defeat": "on_barrel_exploded",
-            "members": [{ "monster": "doom-rules:explosive_barrel" }]
+            "members": [
+              {
+                "monster": "doom-rules:explosive_barrel"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "generator",
+    "id": "phobos_sector_2",
+    "name": "Sector 2 \u2014 Nukage Processing (2 Relays)",
+    "size": [
+      38,
+      30
+    ],
+    "terrain": {
+      "wall": {
+        "glyph": "#",
+        "solid": true
+      },
+      "floor": {
+        "glyph": "."
+      },
+      "nukage": {
+        "glyph": "~"
+      },
+      "catwalk": {
+        "glyph": "="
+      },
+      "dais": {
+        "glyph": "^"
+      },
+      "atrium": {
+        "glyph": "+"
+      },
+      "duct": {
+        "glyph": ","
+      },
+      "pillar": {
+        "glyph": "O",
+        "solid": true
+      },
+      "diag_ne": {
+        "glyph": "b"
+      },
+      "diag_nw": {
+        "glyph": "a"
+      },
+      "diag_se": {
+        "glyph": "d"
+      },
+      "diag_sw": {
+        "glyph": "c"
+      }
+    },
+    "params": {
+      "depth": 2
+    },
+    "attempts": 64,
+    "layers": [
+      {
+        "id": "elev",
+        "step": "noise",
+        "channel": "elev",
+        "noise": {
+          "kind": "value",
+          "scale": 6
+        }
+      },
+      {
+        "id": "hub_stamp",
+        "step": "stamp",
+        "fragments": [
+          {
+            "fragment": "octagonal_hub",
+            "weight": 1
+          }
+        ],
+        "count": "1",
+        "rotate": false,
+        "where": "cell.is.wall and cell.border >= 2"
+      },
+      {
+        "id": "setpieces",
+        "step": "stamp",
+        "fragments": [
+          {
+            "fragment": "nukage_catwalk",
+            "weight": 4
+          },
+          {
+            "fragment": "reactor_vault",
+            "weight": 3
+          },
+          {
+            "fragment": "mainframe_core",
+            "weight": 3
+          },
+          {
+            "fragment": "pillared_arena",
+            "weight": 2
+          },
+          {
+            "fragment": "killbox_barracks",
+            "weight": 2
+          }
+        ],
+        "count": "3",
+        "rotate": true,
+        "where": "cell.is.wall and cell.border >= 1"
+      },
+      {
+        "id": "rooms",
+        "step": "rooms",
+        "count": "1d4 + 12",
+        "width": [
+          4,
+          7
+        ],
+        "height": [
+          4,
+          7
+        ],
+        "terrain": "floor",
+        "feature": "room"
+      },
+      {
+        "id": "halls",
+        "step": "connect",
+        "terrain": "floor",
+        "loops": 0.12,
+        "doors": 0.34,
+        "door_fields": {
+          "id": "reactor_security_door",
+          "key": "blue_keycard"
+        },
+        "loop_doors": 0.7,
+        "loop_edge": "door"
+      },
+      {
+        "id": "entry",
+        "step": "place",
+        "feature": "entry",
+        "where": "cell.is.floor"
+      },
+      {
+        "id": "exit",
+        "step": "place",
+        "feature": "exit",
+        "pick": "best",
+        "weight": "cell.distance.entry",
+        "where": "cell.is.floor or cell.is.atrium"
+      },
+      {
+        "id": "security_relays",
+        "step": "place",
+        "feature": "security_relay",
+        "count": "4",
+        "spacing": 6,
+        "weight": "1 / (1 + cell.distance.entry * 0.22)",
+        "where": "(cell.is.dais or cell.is.floor or cell.is.atrium) and cell.distance.entry >= 5"
+      },
+      {
+        "id": "return_shortcut",
+        "step": "shortcut",
+        "from": "security_relay",
+        "to": "entry",
+        "terrain": "duct",
+        "edge": "one_way",
+        "count": "2",
+        "max_dig": 12
+      },
+      {
+        "id": "nukage_lights",
+        "step": "place",
+        "feature": "light_green",
+        "count": "5",
+        "spacing": 4,
+        "where": "cell.is.nukage or cell.is.catwalk"
+      },
+      {
+        "id": "lights",
+        "step": "place",
+        "feature": "light",
+        "count": "16",
+        "spacing": 4,
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct)"
+      },
+      {
+        "id": "terminals",
+        "step": "place",
+        "feature": "uac_terminal",
+        "count": "3",
+        "spacing": 8,
+        "where": "(cell.is.floor or cell.is.dais) and cell.distance.entry >= 6"
+      },
+      {
+        "id": "rad_suits",
+        "step": "place",
+        "feature": "rad_suit",
+        "count": "3",
+        "spacing": 8,
+        "where": "cell.is.floor and cell.distance.entry >= 3"
+      },
+      {
+        "id": "secret_flank",
+        "step": "shortcut",
+        "from": "rad_suit",
+        "to": "uac_terminal",
+        "terrain": "duct",
+        "edge": "secret",
+        "count": "1",
+        "max_dig": 14
+      },
+      {
+        "id": "secret_caches",
+        "step": "place",
+        "feature": "secret_cache",
+        "count": "2",
+        "spacing": 10,
+        "where": "(cell.is.duct or cell.is.floor) and cell.distance.entry >= 8"
+      },
+      {
+        "id": "hostiles",
+        "step": "populate",
+        "budget": "62",
+        "max_per_region": 6,
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 5",
+        "pool": [
+          {
+            "feature": "trooper",
+            "weight": "4",
+            "cost": "1",
+            "min": "10",
+            "max": "18",
+            "max_per_region": 3,
+            "spacing": 2,
+            "cell_weight": "1 + cell.distance.entry * 0.05"
+          },
+          {
+            "feature": "breacher",
+            "weight": "4",
+            "cost": "1.5",
+            "min": "8",
+            "max": "14",
+            "max_per_region": 2,
+            "spacing": 2,
+            "cell_weight": "(1 - cell.los.entry) * (1 + cell.distance.entry * 0.08)"
+          },
+          {
+            "feature": "imp",
+            "weight": "4",
+            "cost": "2",
+            "min": "6",
+            "max": "12",
+            "max_per_region": 2,
+            "spacing": 3,
+            "cell_weight": "(1 - cell.los.entry) * (1 + cell.sightline * 0.6)"
+          },
+          {
+            "feature": "stalker",
+            "weight": "3",
+            "cost": "3",
+            "min": "2",
+            "max": "5",
+            "max_per_region": 1,
+            "spacing": 5,
+            "where": "cell.distance.entry >= 10",
+            "cell_weight": "cell.distance.entry"
+          },
+          {
+            "feature": "sergeant",
+            "weight": "2",
+            "cost": "4",
+            "min": "2",
+            "max": "4",
+            "max_per_region": 1,
+            "spacing": 8,
+            "where": "cell.distance.entry >= 12",
+            "cell_weight": "cell.distance.entry"
+          }
+        ]
+      },
+      {
+        "id": "barrels",
+        "step": "place",
+        "feature": "barrel",
+        "count": "12",
+        "spacing": 3,
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 4"
+      },
+      {
+        "id": "stimpacks",
+        "step": "place",
+        "feature": "stimpack",
+        "count": "8",
+        "spacing": 4,
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 3"
+      },
+      {
+        "id": "medikits",
+        "step": "place",
+        "feature": "medikit",
+        "count": "5",
+        "spacing": 6,
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 6"
+      },
+      {
+        "id": "clips",
+        "step": "place",
+        "feature": "ammo_clip",
+        "count": "10",
+        "spacing": 4,
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 2"
+      },
+      {
+        "id": "shells",
+        "step": "place",
+        "feature": "shell_pack",
+        "count": "7",
+        "spacing": 4,
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 3"
+      },
+      {
+        "id": "shell_boxes",
+        "step": "place",
+        "feature": "shell_box",
+        "count": "2",
+        "spacing": 10,
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 10"
+      },
+      {
+        "id": "armors",
+        "step": "place",
+        "feature": "armor_green",
+        "count": "2",
+        "spacing": 10,
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 5"
+      },
+      {
+        "id": "mega_armor",
+        "step": "place",
+        "feature": "armor_blue",
+        "count": "1",
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 14"
+      }
+    ],
+    "require": [
+      {
+        "holds": "gen.count.room >= 7",
+        "message": "Sector 2 needs at least 7 rooms"
+      },
+      {
+        "holds": "gen.locked_doors >= 1",
+        "message": "Sector 2 must place a locked Reactor Security Door"
+      },
+      {
+        "key_group": "security_relay",
+        "count": 2,
+        "spread_regions": 2,
+        "from": "entry",
+        "to": "exit",
+        "behind_lock": true,
+        "message": "At least 2 Security Relays must sit in 2+ pre-lock wings with Exit behind the lock"
+      },
+      {
+        "connected": [
+          "entry",
+          "exit",
+          "security_relay"
+        ]
+      }
+    ],
+    "emit": {
+      "view": "first_person",
+      "area": {
+        "name": "Sector 2 \u2014 Nukage Processing",
+        "renderer": "voxels",
+        "clock": {
+          "mode": "real_time"
+        },
+        "lighting": {
+          "ambient": "0.46"
+        },
+        "voxels": {
+          "surfaces": "uac_surfaces",
+          "walls": "brown_wall",
+          "floors": "slate_floor",
+          "ceilings": "ceil_dark",
+          "doors": "blast_door",
+          "door_motion": "slide",
+          "resolution": 8,
+          "ceiling": 20,
+          "profiles": {
+            "~": {
+              "shape": "open",
+              "floor": 0,
+              "ceiling": 20,
+              "floors": "nukage",
+              "walls": "brown_wall",
+              "ceilings": "ceil_dark"
+            },
+            "=": {
+              "shape": "open",
+              "floor": 1,
+              "ceiling": 22,
+              "floors": "steel_floor",
+              "walls": "step_trim",
+              "ceilings": "ceil_light"
+            },
+            "^": {
+              "shape": "open",
+              "floor": 1,
+              "ceiling": 24,
+              "floors": "cobalt_floor",
+              "walls": "comp_bank",
+              "ceilings": "ceil_light"
+            },
+            "+": {
+              "shape": "open",
+              "floor": 0,
+              "ceiling": 28,
+              "floors": "slate_floor",
+              "walls": "tech_tan",
+              "ceilings": "ceil_light"
+            },
+            ",": {
+              "shape": "open",
+              "floor": 0,
+              "ceiling": 12,
+              "floors": "slate_floor",
+              "walls": "steel_wall",
+              "ceilings": "ceil_dark"
+            },
+            "O": {
+              "shape": "solid",
+              "walls": "support_strut"
+            },
+            "a": {
+              "shape": "diagonal",
+              "open": "north_west",
+              "walls": "steel_wall",
+              "floors": "slate_floor",
+              "ceilings": "ceil_light"
+            },
+            "b": {
+              "shape": "diagonal",
+              "open": "north_east",
+              "walls": "steel_wall",
+              "floors": "slate_floor",
+              "ceilings": "ceil_light"
+            },
+            "c": {
+              "shape": "diagonal",
+              "open": "south_west",
+              "walls": "steel_wall",
+              "floors": "slate_floor",
+              "ceilings": "ceil_light"
+            },
+            "d": {
+              "shape": "diagonal",
+              "open": "south_east",
+              "walls": "steel_wall",
+              "floors": "slate_floor",
+              "ceilings": "ceil_light"
+            }
+          }
+        },
+        "continuous": {
+          "controls": "fps",
+          "fov": 90,
+          "eye_height": 1.32,
+          "body_radius": 0.34,
+          "body_height": 1.65,
+          "walk_speed": 5.2,
+          "strafe_speed": 4.8,
+          "sprint_scale": 1.45,
+          "turn_speed": 135,
+          "pitch_speed": 95,
+          "pitch_min": -65,
+          "pitch_max": 65,
+          "step_height": 0.85,
+          "jump_speed": 5.8,
+          "gravity": 20,
+          "air_control": 0.4,
+          "indoor": true,
+          "primary_action": "doom-rules:fire_shotgun",
+          "hotbar_items": [
+            "doom-rules:weapon_fist",
+            "doom-rules:weapon_pistol",
+            "doom-rules:weapon_shotgun"
+          ],
+          "surfaces": [
+            {
+              "id": "nukage",
+              "kind": "hazard",
+              "speed_scale": 0.78,
+              "on_stay": "nukage_sector_tick",
+              "stay_interval_ms": 915
+            }
+          ],
+          "reticle": {
+            "reach": 3.5,
+            "cone_angle": 55,
+            "elevation_tolerance": 55,
+            "scan_radius": 16
+          },
+          "companions": {
+            "enabled": true,
+            "default_behavior": "fireteam_ai",
+            "body": "fireteam_marine_body",
+            "slots": [
+              [
+                -0.85,
+                1.35
+              ],
+              [
+                0.85,
+                1.35
+              ],
+              [
+                0.0,
+                2.2
+              ]
+            ]
+          }
+        }
+      },
+      "voxels": {
+        "terrain_profiles": {
+          "nukage": "~",
+          "catwalk": "=",
+          "dais": "^",
+          "atrium": "+",
+          "duct": ",",
+          "pillar": "O",
+          "diag_nw": "a",
+          "diag_ne": "b",
+          "diag_sw": "c",
+          "diag_se": "d"
+        },
+        "floor_channel": "elev",
+        "floor_scale": 1.4
+      },
+      "entries": {
+        "entry": "entry"
+      },
+      "interactables": {
+        "exit": {
+          "name": "Sector Exit Airlock",
+          "kind": "lever",
+          "radius": 1.2,
+          "reach": 3.5,
+          "sight": false,
+          "once": true,
+          "height": 0.9,
+          "label": "Descend to Next Sector",
+          "event": "descend_sector"
+        },
+        "uac_terminal": {
+          "name": "UAC Field Terminal",
+          "kind": "lever",
+          "radius": 1.0,
+          "reach": 3.2,
+          "sight": false,
+          "once": true,
+          "height": 0.95,
+          "label": "Access UAC Terminal",
+          "event": "use_uac_terminal"
+        },
+        "rad_suit": {
+          "name": "Radiation Shielding Suit",
+          "kind": "pickup",
+          "radius": 0.7,
+          "reach": 2.4,
+          "sight": false,
+          "once": true,
+          "height": 0.05,
+          "sprite": "doom-art:icon_armor_green",
+          "scale": 1.05,
+          "auto_collect": true,
+          "collect_radius": 1.15,
+          "event": "pickup_rad_suit"
+        },
+        "secret_cache": {
+          "name": "Secret UAC Supply Cache",
+          "kind": "pickup",
+          "radius": 0.7,
+          "reach": 2.4,
+          "sight": false,
+          "once": true,
+          "height": 0.05,
+          "sprite": "doom-art:icon_armor_blue",
+          "scale": 1.1,
+          "auto_collect": true,
+          "collect_radius": 1.15,
+          "event": "discover_sector_secret"
+        },
+        "stimpack": {
+          "name": "Stimpack (+10 HP)",
+          "kind": "pickup",
+          "radius": 0.65,
+          "reach": 2.0,
+          "sight": false,
+          "once": true,
+          "height": 0.05,
+          "sprite": "doom-art:sprite_stimpack",
+          "scale": 0.85,
+          "auto_collect": true,
+          "collect_radius": 1.1,
+          "when": "self.hp < 125",
+          "event": "pickup_stimpack"
+        },
+        "medikit": {
+          "name": "Medikit (+25 HP)",
+          "kind": "pickup",
+          "radius": 0.65,
+          "reach": 2.0,
+          "sight": false,
+          "once": true,
+          "height": 0.05,
+          "sprite": "doom-art:icon_health",
+          "scale": 0.95,
+          "auto_collect": true,
+          "collect_radius": 1.1,
+          "when": "self.hp < 125",
+          "event": "pickup_medikit"
+        },
+        "ammo_clip": {
+          "name": "9mm Bullet Clip (+10)",
+          "kind": "pickup",
+          "radius": 0.65,
+          "reach": 2.0,
+          "sight": false,
+          "once": true,
+          "height": 0.05,
+          "sprite": "doom-art:icon_ammo",
+          "scale": 0.75,
+          "auto_collect": true,
+          "collect_radius": 1.1,
+          "when": "self.ammo_bullets < 200",
+          "event": "pickup_bullet_clip"
+        },
+        "shell_pack": {
+          "name": "4 Shotgun Shells",
+          "kind": "pickup",
+          "radius": 0.65,
+          "reach": 2.0,
+          "sight": false,
+          "once": true,
+          "height": 0.05,
+          "sprite": "doom-art:sprite_ammo_shells",
+          "scale": 0.8,
+          "auto_collect": true,
+          "collect_radius": 1.1,
+          "when": "self.ammo_shells < 50",
+          "event": "pickup_shell_pack"
+        },
+        "shell_box": {
+          "name": "Box of Shells (+20)",
+          "kind": "pickup",
+          "radius": 0.7,
+          "reach": 2.0,
+          "sight": false,
+          "once": true,
+          "height": 0.05,
+          "sprite": "doom-art:sprite_ammo_shells",
+          "scale": 1.05,
+          "auto_collect": true,
+          "collect_radius": 1.1,
+          "when": "self.ammo_shells < 50",
+          "event": "pickup_shell_box"
+        },
+        "armor_green": {
+          "name": "Security Armor (Green)",
+          "kind": "pickup",
+          "radius": 0.7,
+          "reach": 2.0,
+          "sight": false,
+          "once": true,
+          "height": 0.05,
+          "sprite": "doom-art:icon_armor_green",
+          "scale": 1.1,
+          "auto_collect": true,
+          "collect_radius": 1.1,
+          "when": "self.armor < 100",
+          "event": "pickup_green_armor"
+        },
+        "armor_blue": {
+          "name": "Combat MegaArmor (Blue)",
+          "kind": "pickup",
+          "radius": 0.75,
+          "reach": 2.2,
+          "sight": false,
+          "once": true,
+          "height": 0.05,
+          "sprite": "doom-art:icon_armor_blue",
+          "scale": 1.15,
+          "auto_collect": true,
+          "collect_radius": 1.1,
+          "when": "self.armor < 200",
+          "event": "pickup_blue_armor"
+        },
+        "security_relay": {
+          "name": "Security Override Relay",
+          "kind": "lever",
+          "radius": 1.1,
+          "reach": 3.4,
+          "sight": false,
+          "once": true,
+          "height": 0.95,
+          "label": "Engage Security Override Relay",
+          "event": "use_security_relay"
+        }
+      },
+      "lights": {
+        "light": {
+          "color": "#dce6e0",
+          "intensity": 2.0,
+          "range": 10.5,
+          "height": 1.9
+        },
+        "light_blue": {
+          "color": "#7ecbff",
+          "intensity": 2.3,
+          "range": 11.5,
+          "height": 2.1
+        },
+        "light_amber": {
+          "color": "#ffbe6b",
+          "intensity": 2.2,
+          "range": 11.5,
+          "height": 2.4
+        },
+        "light_green": {
+          "color": "#64ff96",
+          "intensity": 2.0,
+          "range": 9.5,
+          "height": 1.8
+        },
+        "light_red": {
+          "color": "#ff5b5b",
+          "intensity": 2.5,
+          "range": 12.0,
+          "height": 2.2
+        },
+        "exit": {
+          "color": "#ff4d4d",
+          "intensity": 2.4,
+          "range": 10.0,
+          "height": 2.0
+        }
+      },
+      "tactics": {
+        "party": {
+          "body": "fireteam_marine_body"
+        },
+        "bodies": {
+          "trooper": {
+            "body": "voxel_trooper_body",
+            "name": "Former Trooper",
+            "behavior": "voxel_patrol_ai",
+            "on_defeat": "on_enemy_defeated",
+            "patrol": 4,
+            "members": [
+              {
+                "monster": "doom-rules:zombieman"
+              }
+            ]
+          },
+          "breacher": {
+            "body": "voxel_breacher_body",
+            "name": "Former Breacher",
+            "behavior": "doom-rules:breacher_ai",
+            "on_defeat": "on_enemy_defeated",
+            "members": [
+              {
+                "monster": "doom-rules:shotgun_guy"
+              }
+            ]
+          },
+          "imp": {
+            "body": "voxel_imp_body",
+            "name": "Hellion Imp",
+            "behavior": "doom-rules:imp_ai",
+            "on_defeat": "on_enemy_defeated",
+            "members": [
+              {
+                "monster": "doom-rules:imp"
+              }
+            ]
+          },
+          "sergeant": {
+            "body": "voxel_sergeant_body",
+            "name": "Armored Sergeant",
+            "behavior": "doom-rules:breacher_ai",
+            "on_defeat": "on_enemy_defeated",
+            "members": [
+              {
+                "monster": "armored_sergeant"
+              }
+            ]
+          },
+          "stalker": {
+            "body": "voxel_stalker_body",
+            "name": "Hellion Stalker",
+            "behavior": "voxel_stalker_ai",
+            "on_defeat": "on_enemy_defeated",
+            "patrol": 3,
+            "members": [
+              {
+                "monster": "hellion_stalker"
+              }
+            ]
+          },
+          "barrel": {
+            "body": "voxel_barrel_body",
+            "name": "Hazard Drum",
+            "on_defeat": "on_barrel_exploded",
+            "members": [
+              {
+                "monster": "doom-rules:explosive_barrel"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "generator",
+    "id": "phobos_sector_3",
+    "name": "Sector 3 \u2014 Phobos Reactor Core (3 Relays)",
+    "size": [
+      42,
+      34
+    ],
+    "terrain": {
+      "wall": {
+        "glyph": "#",
+        "solid": true
+      },
+      "floor": {
+        "glyph": "."
+      },
+      "nukage": {
+        "glyph": "~"
+      },
+      "catwalk": {
+        "glyph": "="
+      },
+      "dais": {
+        "glyph": "^"
+      },
+      "atrium": {
+        "glyph": "+"
+      },
+      "duct": {
+        "glyph": ","
+      },
+      "pillar": {
+        "glyph": "O",
+        "solid": true
+      },
+      "diag_ne": {
+        "glyph": "b"
+      },
+      "diag_nw": {
+        "glyph": "a"
+      },
+      "diag_se": {
+        "glyph": "d"
+      },
+      "diag_sw": {
+        "glyph": "c"
+      }
+    },
+    "params": {
+      "depth": 3
+    },
+    "attempts": 64,
+    "layers": [
+      {
+        "id": "elev",
+        "step": "noise",
+        "channel": "elev",
+        "noise": {
+          "kind": "value",
+          "scale": 6
+        }
+      },
+      {
+        "id": "hub_stamp",
+        "step": "stamp",
+        "fragments": [
+          {
+            "fragment": "octagonal_hub",
+            "weight": 1
+          }
+        ],
+        "count": "1",
+        "rotate": false,
+        "where": "cell.is.wall and cell.border >= 2"
+      },
+      {
+        "id": "setpieces",
+        "step": "stamp",
+        "fragments": [
+          {
+            "fragment": "reactor_vault",
+            "weight": 4
+          },
+          {
+            "fragment": "nukage_catwalk",
+            "weight": 3
+          },
+          {
+            "fragment": "pillared_arena",
+            "weight": 3
+          },
+          {
+            "fragment": "mainframe_core",
+            "weight": 3
+          },
+          {
+            "fragment": "killbox_barracks",
+            "weight": 2
+          }
+        ],
+        "count": "4",
+        "rotate": true,
+        "where": "cell.is.wall and cell.border >= 1"
+      },
+      {
+        "id": "rooms",
+        "step": "rooms",
+        "count": "1d4 + 14",
+        "width": [
+          4,
+          7
+        ],
+        "height": [
+          4,
+          7
+        ],
+        "terrain": "floor",
+        "feature": "room"
+      },
+      {
+        "id": "halls",
+        "step": "connect",
+        "terrain": "floor",
+        "loops": 0.1,
+        "doors": 0.36,
+        "door_fields": {
+          "id": "core_vault_door",
+          "key": "blue_keycard"
+        },
+        "loop_doors": 0.72,
+        "loop_edge": "door"
+      },
+      {
+        "id": "entry",
+        "step": "place",
+        "feature": "entry",
+        "where": "cell.is.floor"
+      },
+      {
+        "id": "exit",
+        "step": "place",
+        "feature": "exit",
+        "pick": "best",
+        "weight": "cell.distance.entry",
+        "where": "cell.is.floor or cell.is.atrium"
+      },
+      {
+        "id": "security_relays",
+        "step": "place",
+        "feature": "security_relay",
+        "count": "5",
+        "spacing": 6,
+        "weight": "1 / (1 + cell.distance.entry * 0.20)",
+        "where": "(cell.is.dais or cell.is.floor or cell.is.atrium) and cell.distance.entry >= 5"
+      },
+      {
+        "id": "return_shortcut",
+        "step": "shortcut",
+        "from": "security_relay",
+        "to": "entry",
+        "terrain": "duct",
+        "edge": "one_way",
+        "count": "2",
+        "max_dig": 14
+      },
+      {
+        "id": "nukage_lights",
+        "step": "place",
+        "feature": "light_green",
+        "count": "6",
+        "spacing": 4,
+        "where": "cell.is.nukage or cell.is.catwalk"
+      },
+      {
+        "id": "alarm_lights",
+        "step": "place",
+        "feature": "light_red",
+        "count": "4",
+        "spacing": 7,
+        "where": "cell.distance.exit <= 10 and (cell.is.floor or cell.is.atrium)"
+      },
+      {
+        "id": "lights",
+        "step": "place",
+        "feature": "light",
+        "count": "18",
+        "spacing": 4,
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct)"
+      },
+      {
+        "id": "terminals",
+        "step": "place",
+        "feature": "uac_terminal",
+        "count": "3",
+        "spacing": 8,
+        "where": "(cell.is.floor or cell.is.dais) and cell.distance.entry >= 6"
+      },
+      {
+        "id": "rad_suits",
+        "step": "place",
+        "feature": "rad_suit",
+        "count": "3",
+        "spacing": 8,
+        "where": "cell.is.floor and cell.distance.entry >= 3"
+      },
+      {
+        "id": "secret_flank",
+        "step": "shortcut",
+        "from": "rad_suit",
+        "to": "uac_terminal",
+        "terrain": "duct",
+        "edge": "secret",
+        "count": "2",
+        "max_dig": 16
+      },
+      {
+        "id": "secret_caches",
+        "step": "place",
+        "feature": "secret_cache",
+        "count": "2",
+        "spacing": 10,
+        "where": "(cell.is.duct or cell.is.floor) and cell.distance.entry >= 8"
+      },
+      {
+        "id": "hostiles",
+        "step": "populate",
+        "budget": "86",
+        "max_per_region": 6,
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 5",
+        "pool": [
+          {
+            "feature": "trooper",
+            "weight": "3",
+            "cost": "1",
+            "min": "12",
+            "max": "20",
+            "max_per_region": 3,
+            "spacing": 2,
+            "cell_weight": "1 + cell.distance.entry * 0.05"
+          },
+          {
+            "feature": "breacher",
+            "weight": "4",
+            "cost": "1.5",
+            "min": "10",
+            "max": "16",
+            "max_per_region": 2,
+            "spacing": 2,
+            "cell_weight": "(1 - cell.los.entry) * (1 + cell.distance.entry * 0.08)"
+          },
+          {
+            "feature": "imp",
+            "weight": "4",
+            "cost": "2",
+            "min": "8",
+            "max": "14",
+            "max_per_region": 2,
+            "spacing": 3,
+            "cell_weight": "(1 - cell.los.entry) * (1 + cell.sightline * 0.6)"
+          },
+          {
+            "feature": "stalker",
+            "weight": "3.5",
+            "cost": "3",
+            "min": "4",
+            "max": "8",
+            "max_per_region": 2,
+            "spacing": 5,
+            "where": "cell.distance.entry >= 10",
+            "cell_weight": "cell.distance.entry"
+          },
+          {
+            "feature": "sergeant",
+            "weight": "3",
+            "cost": "4",
+            "min": "3",
+            "max": "6",
+            "max_per_region": 1,
+            "spacing": 7,
+            "where": "cell.distance.entry >= 12",
+            "cell_weight": "cell.distance.entry"
+          }
+        ]
+      },
+      {
+        "id": "barrels",
+        "step": "place",
+        "feature": "barrel",
+        "count": "15",
+        "spacing": 3,
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 4"
+      },
+      {
+        "id": "stimpacks",
+        "step": "place",
+        "feature": "stimpack",
+        "count": "9",
+        "spacing": 4,
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 3"
+      },
+      {
+        "id": "medikits",
+        "step": "place",
+        "feature": "medikit",
+        "count": "6",
+        "spacing": 6,
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 6"
+      },
+      {
+        "id": "clips",
+        "step": "place",
+        "feature": "ammo_clip",
+        "count": "12",
+        "spacing": 4,
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 2"
+      },
+      {
+        "id": "shells",
+        "step": "place",
+        "feature": "shell_pack",
+        "count": "8",
+        "spacing": 4,
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 3"
+      },
+      {
+        "id": "shell_boxes",
+        "step": "place",
+        "feature": "shell_box",
+        "count": "3",
+        "spacing": 10,
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 10"
+      },
+      {
+        "id": "armors",
+        "step": "place",
+        "feature": "armor_green",
+        "count": "3",
+        "spacing": 10,
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 5"
+      },
+      {
+        "id": "mega_armor",
+        "step": "place",
+        "feature": "armor_blue",
+        "count": "2",
+        "spacing": 12,
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 14"
+      }
+    ],
+    "require": [
+      {
+        "holds": "gen.count.room >= 8",
+        "message": "Sector 3 needs at least 8 rooms"
+      },
+      {
+        "holds": "gen.locked_doors >= 1",
+        "message": "Sector 3 must place a locked Core Vault Door"
+      },
+      {
+        "key_group": "security_relay",
+        "count": 3,
+        "spread_regions": 3,
+        "from": "entry",
+        "to": "exit",
+        "behind_lock": true,
+        "message": "At least 3 Reactor Relays must span 3+ pre-lock wings with Exit behind the lock"
+      },
+      {
+        "connected": [
+          "entry",
+          "exit",
+          "security_relay"
+        ]
+      }
+    ],
+    "emit": {
+      "view": "first_person",
+      "area": {
+        "name": "Sector 3 \u2014 Phobos Reactor Core",
+        "renderer": "voxels",
+        "clock": {
+          "mode": "real_time"
+        },
+        "lighting": {
+          "ambient": "0.42"
+        },
+        "voxels": {
+          "surfaces": "uac_surfaces",
+          "walls": "steel_wall",
+          "floors": "steel_floor",
+          "ceilings": "ceil_dark",
+          "doors": "blast_door",
+          "door_motion": "slide",
+          "resolution": 8,
+          "ceiling": 20,
+          "profiles": {
+            "~": {
+              "shape": "open",
+              "floor": 0,
+              "ceiling": 20,
+              "floors": "nukage",
+              "walls": "brown_wall",
+              "ceilings": "ceil_dark"
+            },
+            "=": {
+              "shape": "open",
+              "floor": 1,
+              "ceiling": 22,
+              "floors": "steel_floor",
+              "walls": "step_trim",
+              "ceilings": "ceil_light"
+            },
+            "^": {
+              "shape": "open",
+              "floor": 1,
+              "ceiling": 24,
+              "floors": "cobalt_floor",
+              "walls": "comp_bank",
+              "ceilings": "ceil_light"
+            },
+            "+": {
+              "shape": "open",
+              "floor": 0,
+              "ceiling": 28,
+              "floors": "slate_floor",
+              "walls": "tech_tan",
+              "ceilings": "ceil_light"
+            },
+            ",": {
+              "shape": "open",
+              "floor": 0,
+              "ceiling": 12,
+              "floors": "slate_floor",
+              "walls": "steel_wall",
+              "ceilings": "ceil_dark"
+            },
+            "O": {
+              "shape": "solid",
+              "walls": "support_strut"
+            },
+            "a": {
+              "shape": "diagonal",
+              "open": "north_west",
+              "walls": "steel_wall",
+              "floors": "slate_floor",
+              "ceilings": "ceil_light"
+            },
+            "b": {
+              "shape": "diagonal",
+              "open": "north_east",
+              "walls": "steel_wall",
+              "floors": "slate_floor",
+              "ceilings": "ceil_light"
+            },
+            "c": {
+              "shape": "diagonal",
+              "open": "south_west",
+              "walls": "steel_wall",
+              "floors": "slate_floor",
+              "ceilings": "ceil_light"
+            },
+            "d": {
+              "shape": "diagonal",
+              "open": "south_east",
+              "walls": "steel_wall",
+              "floors": "slate_floor",
+              "ceilings": "ceil_light"
+            }
+          }
+        },
+        "continuous": {
+          "controls": "fps",
+          "fov": 90,
+          "eye_height": 1.32,
+          "body_radius": 0.34,
+          "body_height": 1.65,
+          "walk_speed": 5.2,
+          "strafe_speed": 4.8,
+          "sprint_scale": 1.45,
+          "turn_speed": 135,
+          "pitch_speed": 95,
+          "pitch_min": -65,
+          "pitch_max": 65,
+          "step_height": 0.85,
+          "jump_speed": 5.8,
+          "gravity": 20,
+          "air_control": 0.4,
+          "indoor": true,
+          "primary_action": "doom-rules:fire_shotgun",
+          "hotbar_items": [
+            "doom-rules:weapon_fist",
+            "doom-rules:weapon_pistol",
+            "doom-rules:weapon_shotgun"
+          ],
+          "surfaces": [
+            {
+              "id": "nukage",
+              "kind": "hazard",
+              "speed_scale": 0.78,
+              "on_stay": "nukage_sector_tick",
+              "stay_interval_ms": 915
+            }
+          ],
+          "reticle": {
+            "reach": 3.5,
+            "cone_angle": 55,
+            "elevation_tolerance": 55,
+            "scan_radius": 16
+          },
+          "companions": {
+            "enabled": true,
+            "default_behavior": "fireteam_ai",
+            "body": "fireteam_marine_body",
+            "slots": [
+              [
+                -0.85,
+                1.35
+              ],
+              [
+                0.85,
+                1.35
+              ],
+              [
+                0.0,
+                2.2
+              ]
+            ]
+          }
+        }
+      },
+      "voxels": {
+        "terrain_profiles": {
+          "nukage": "~",
+          "catwalk": "=",
+          "dais": "^",
+          "atrium": "+",
+          "duct": ",",
+          "pillar": "O",
+          "diag_nw": "a",
+          "diag_ne": "b",
+          "diag_sw": "c",
+          "diag_se": "d"
+        },
+        "floor_channel": "elev",
+        "floor_scale": 1.4
+      },
+      "entries": {
+        "entry": "entry"
+      },
+      "interactables": {
+        "exit": {
+          "name": "Sector Exit Airlock",
+          "kind": "lever",
+          "radius": 1.2,
+          "reach": 3.5,
+          "sight": false,
+          "once": true,
+          "height": 0.9,
+          "label": "Descend to Next Sector",
+          "event": "descend_sector"
+        },
+        "uac_terminal": {
+          "name": "UAC Field Terminal",
+          "kind": "lever",
+          "radius": 1.0,
+          "reach": 3.2,
+          "sight": false,
+          "once": true,
+          "height": 0.95,
+          "label": "Access UAC Terminal",
+          "event": "use_uac_terminal"
+        },
+        "rad_suit": {
+          "name": "Radiation Shielding Suit",
+          "kind": "pickup",
+          "radius": 0.7,
+          "reach": 2.4,
+          "sight": false,
+          "once": true,
+          "height": 0.05,
+          "sprite": "doom-art:icon_armor_green",
+          "scale": 1.05,
+          "auto_collect": true,
+          "collect_radius": 1.15,
+          "event": "pickup_rad_suit"
+        },
+        "secret_cache": {
+          "name": "Secret UAC Supply Cache",
+          "kind": "pickup",
+          "radius": 0.7,
+          "reach": 2.4,
+          "sight": false,
+          "once": true,
+          "height": 0.05,
+          "sprite": "doom-art:icon_armor_blue",
+          "scale": 1.1,
+          "auto_collect": true,
+          "collect_radius": 1.15,
+          "event": "discover_sector_secret"
+        },
+        "stimpack": {
+          "name": "Stimpack (+10 HP)",
+          "kind": "pickup",
+          "radius": 0.65,
+          "reach": 2.0,
+          "sight": false,
+          "once": true,
+          "height": 0.05,
+          "sprite": "doom-art:sprite_stimpack",
+          "scale": 0.85,
+          "auto_collect": true,
+          "collect_radius": 1.1,
+          "when": "self.hp < 125",
+          "event": "pickup_stimpack"
+        },
+        "medikit": {
+          "name": "Medikit (+25 HP)",
+          "kind": "pickup",
+          "radius": 0.65,
+          "reach": 2.0,
+          "sight": false,
+          "once": true,
+          "height": 0.05,
+          "sprite": "doom-art:icon_health",
+          "scale": 0.95,
+          "auto_collect": true,
+          "collect_radius": 1.1,
+          "when": "self.hp < 125",
+          "event": "pickup_medikit"
+        },
+        "ammo_clip": {
+          "name": "9mm Bullet Clip (+10)",
+          "kind": "pickup",
+          "radius": 0.65,
+          "reach": 2.0,
+          "sight": false,
+          "once": true,
+          "height": 0.05,
+          "sprite": "doom-art:icon_ammo",
+          "scale": 0.75,
+          "auto_collect": true,
+          "collect_radius": 1.1,
+          "when": "self.ammo_bullets < 200",
+          "event": "pickup_bullet_clip"
+        },
+        "shell_pack": {
+          "name": "4 Shotgun Shells",
+          "kind": "pickup",
+          "radius": 0.65,
+          "reach": 2.0,
+          "sight": false,
+          "once": true,
+          "height": 0.05,
+          "sprite": "doom-art:sprite_ammo_shells",
+          "scale": 0.8,
+          "auto_collect": true,
+          "collect_radius": 1.1,
+          "when": "self.ammo_shells < 50",
+          "event": "pickup_shell_pack"
+        },
+        "shell_box": {
+          "name": "Box of Shells (+20)",
+          "kind": "pickup",
+          "radius": 0.7,
+          "reach": 2.0,
+          "sight": false,
+          "once": true,
+          "height": 0.05,
+          "sprite": "doom-art:sprite_ammo_shells",
+          "scale": 1.05,
+          "auto_collect": true,
+          "collect_radius": 1.1,
+          "when": "self.ammo_shells < 50",
+          "event": "pickup_shell_box"
+        },
+        "armor_green": {
+          "name": "Security Armor (Green)",
+          "kind": "pickup",
+          "radius": 0.7,
+          "reach": 2.0,
+          "sight": false,
+          "once": true,
+          "height": 0.05,
+          "sprite": "doom-art:icon_armor_green",
+          "scale": 1.1,
+          "auto_collect": true,
+          "collect_radius": 1.1,
+          "when": "self.armor < 100",
+          "event": "pickup_green_armor"
+        },
+        "armor_blue": {
+          "name": "Combat MegaArmor (Blue)",
+          "kind": "pickup",
+          "radius": 0.75,
+          "reach": 2.2,
+          "sight": false,
+          "once": true,
+          "height": 0.05,
+          "sprite": "doom-art:icon_armor_blue",
+          "scale": 1.15,
+          "auto_collect": true,
+          "collect_radius": 1.1,
+          "when": "self.armor < 200",
+          "event": "pickup_blue_armor"
+        },
+        "security_relay": {
+          "name": "Security Override Relay",
+          "kind": "lever",
+          "radius": 1.1,
+          "reach": 3.4,
+          "sight": false,
+          "once": true,
+          "height": 0.95,
+          "label": "Engage Security Override Relay",
+          "event": "use_security_relay"
+        }
+      },
+      "lights": {
+        "light": {
+          "color": "#dce6e0",
+          "intensity": 2.0,
+          "range": 10.5,
+          "height": 1.9
+        },
+        "light_blue": {
+          "color": "#7ecbff",
+          "intensity": 2.3,
+          "range": 11.5,
+          "height": 2.1
+        },
+        "light_amber": {
+          "color": "#ffbe6b",
+          "intensity": 2.2,
+          "range": 11.5,
+          "height": 2.4
+        },
+        "light_green": {
+          "color": "#64ff96",
+          "intensity": 2.0,
+          "range": 9.5,
+          "height": 1.8
+        },
+        "light_red": {
+          "color": "#ff5b5b",
+          "intensity": 2.5,
+          "range": 12.0,
+          "height": 2.2
+        },
+        "exit": {
+          "color": "#ff4d4d",
+          "intensity": 2.4,
+          "range": 10.0,
+          "height": 2.0
+        }
+      },
+      "tactics": {
+        "party": {
+          "body": "fireteam_marine_body"
+        },
+        "bodies": {
+          "trooper": {
+            "body": "voxel_trooper_body",
+            "name": "Former Trooper",
+            "behavior": "voxel_patrol_ai",
+            "on_defeat": "on_enemy_defeated",
+            "patrol": 4,
+            "members": [
+              {
+                "monster": "doom-rules:zombieman"
+              }
+            ]
+          },
+          "breacher": {
+            "body": "voxel_breacher_body",
+            "name": "Former Breacher",
+            "behavior": "doom-rules:breacher_ai",
+            "on_defeat": "on_enemy_defeated",
+            "members": [
+              {
+                "monster": "doom-rules:shotgun_guy"
+              }
+            ]
+          },
+          "imp": {
+            "body": "voxel_imp_body",
+            "name": "Hellion Imp",
+            "behavior": "doom-rules:imp_ai",
+            "on_defeat": "on_enemy_defeated",
+            "members": [
+              {
+                "monster": "doom-rules:imp"
+              }
+            ]
+          },
+          "sergeant": {
+            "body": "voxel_sergeant_body",
+            "name": "Armored Sergeant",
+            "behavior": "doom-rules:breacher_ai",
+            "on_defeat": "on_enemy_defeated",
+            "members": [
+              {
+                "monster": "armored_sergeant"
+              }
+            ]
+          },
+          "stalker": {
+            "body": "voxel_stalker_body",
+            "name": "Hellion Stalker",
+            "behavior": "voxel_stalker_ai",
+            "on_defeat": "on_enemy_defeated",
+            "patrol": 3,
+            "members": [
+              {
+                "monster": "hellion_stalker"
+              }
+            ]
+          },
+          "barrel": {
+            "body": "voxel_barrel_body",
+            "name": "Hazard Drum",
+            "on_defeat": "on_barrel_exploded",
+            "members": [
+              {
+                "monster": "doom-rules:explosive_barrel"
+              }
+            ]
           }
         }
       }
