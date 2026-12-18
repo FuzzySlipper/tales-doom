@@ -223,13 +223,9 @@ seed 1
   Former Breacher's Scattergun Blast strikes the wall.
   Former Breacher's Scattergun Blast: recovery (3590-4510 ms).
   Hellion Imp #4 goes from idle to fireball at 3600 ms, after UAC Marine.
-  Shot 1 (Hellion Imp) strikes Former Breacher #15 at [118, 63] at 3750 ms.
-  Hellion Imp rolls Hostile Fire Check (member 0): 20 + 6 + 0 = 26, needs 10: hit.  [1d20: 20 = 20]
-  Former Breacher loses 21 health (fire, 9 left).  [1d8: 7 = 7]
   Hellion Imp's Hellfire Bolt: windup (3900-4240 ms).
   Hellion Imp's Hellfire Bolt aims at UAC Marine.
   Former Trooper finishes Rifle Burst at 3920 ms.
-  Former Breacher of Former Breacher #15 is no longer Staggered at 4050 ms.
   Former Breacher finishes Scattergun Blast at 4160 ms.
   Former Breacher finishes Scattergun Blast at 4160 ms.
   Hellion Imp finishes Hellfire Bolt at 4180 ms.

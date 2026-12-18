@@ -111,8 +111,8 @@ An offline pure-.NET tool (`tools/doom-import/`) converts pure geometric & entit
 | **`#11895`** | P3 | **Integrated (`9e788c9c`)** | Added per-door `surface` & `jamb_surface` overrides on voxel map doors; wired `exit_door` leaf + `cobalt_floor` blue security jambs onto locked Blue Security Doors across all 3 Phobos procedural sectors. |
 | **`#11896`** | P4 | **Integrated (`9e788c9c`)** | Added animated area point light modes (`steady`/`flicker`/`pulse`/`strobe`, `speed`, `min_intensity`); wired pulsing mainframe & nukage glows, flickering arena overheads, and red strobe reactor/exit beacons across all 3 Phobos sectors. |
 | **`#11897`** | P1 | **Integrated (`13c1fdf8`)** | Added `area.continuous.hotbar_slots` (`["main_gun", "sidearm", "melee"]`) active weapon-slot switching without unequipping to shared pack, plus `act_slot <slot_id>` (`KeyG` → `act_slot equipment`) triggering each Marine's equipped gadget. |
-| **`#11913`** | P1 | **Filed (M4)** | Fix `Doors.cs:206` falsely reporting `"no key, check or event opens it"` on key-locked doors, preserve caller-facing direction in `OpenEdge`, and clarify locked-door summary in `WorldInteraction` (`den-01MA3NFSWHE1B4FSTJGVR8GQNZ`). |
-| **`#11917`** | P2 | **Filed (M4)** | Respect `target.hits: "foes"` on continuous flying projectiles (`units_per_sec`) so thrown grenades skip allied squadmates along flight path (`den-01MA3NFSWHE1B4FSTJGVR8GQNZ`). |
+| **`#11913`** | P1 | **Integrated (`df8ee1d4`)** | Fixed `Doors.cs:206` to name required key (`requires UAC Blue Security Keycard`), preserved party-side facing in `OpenEdge`, clarified `Locked (requires <Key>)` in `WorldInteraction`, and distinguished aim-cone vs reach refusals. |
+| **`#11917`** | P2 | **Integrated (`df8ee1d4`)** | Persisted `FoesOnly` on continuous flying projectiles (`units_per_sec`) so thrown frag grenades honor `target.hits: "foes"` and skip allied squadmates cleanly. |
 
 ---
 
