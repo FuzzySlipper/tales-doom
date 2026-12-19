@@ -57,6 +57,66 @@
         "crawl": {
           "clip": "Crawl",
           "loop": true
+        },
+        "fps_idle": {
+          "clip": "FPS_Idle",
+          "loop": true
+        },
+        "fps_walk": {
+          "clip": "FPS_Walk",
+          "loop": true
+        },
+        "fps_attack": {
+          "clip": "FPS_Rifle_Fire",
+          "loop": false
+        },
+        "fps_fire_shotgun": {
+          "clip": "FPS_Shotgun_Fire",
+          "loop": false
+        },
+        "fps_fire_combat_shotgun": {
+          "clip": "FPS_Shotgun_Fire",
+          "loop": false
+        },
+        "fps_fire_sawed_off": {
+          "clip": "FPS_Shotgun_Fire",
+          "loop": false
+        },
+        "fps_fire_carbine": {
+          "clip": "FPS_Rifle_Fire",
+          "loop": false
+        },
+        "fps_fire_smg": {
+          "clip": "FPS_Rifle_Fire",
+          "loop": false
+        },
+        "fps_fire_pistol": {
+          "clip": "FPS_Pistol_Fire",
+          "loop": false
+        },
+        "fps_fire_magnum": {
+          "clip": "FPS_Pistol_Fire",
+          "loop": false
+        },
+        "fps_slash_bayonet": {
+          "clip": "FPS_Melee_Slash",
+          "loop": false
+        },
+        "fps_swing_crowbar": {
+          "clip": "FPS_Melee_Slash",
+          "loop": false
+        },
+        "fps_punch": {
+          "clip": "FPS_Melee_Slash",
+          "loop": false
+        },
+        "fps_quick_kick": {
+          "clip": "FPS_Kick",
+          "loop": false
+        },
+        "fps_throw_frag": {
+          "clip": "FPS_Throw",
+          "loop": false
         }
       },
       "sockets": {
@@ -112,8 +172,8 @@
       ],
       "fps_offset": [
         0.0,
-        -0.28,
-        -0.24
+        -0.3,
+        -0.26
       ]
     }
   },
@@ -175,6 +235,66 @@
         "crawl": {
           "clip": "Crawl",
           "loop": true
+        },
+        "fps_idle": {
+          "clip": "FPS_Idle",
+          "loop": true
+        },
+        "fps_walk": {
+          "clip": "FPS_Walk",
+          "loop": true
+        },
+        "fps_attack": {
+          "clip": "FPS_Rifle_Fire",
+          "loop": false
+        },
+        "fps_fire_shotgun": {
+          "clip": "FPS_Shotgun_Fire",
+          "loop": false
+        },
+        "fps_fire_combat_shotgun": {
+          "clip": "FPS_Shotgun_Fire",
+          "loop": false
+        },
+        "fps_fire_sawed_off": {
+          "clip": "FPS_Shotgun_Fire",
+          "loop": false
+        },
+        "fps_fire_carbine": {
+          "clip": "FPS_Rifle_Fire",
+          "loop": false
+        },
+        "fps_fire_smg": {
+          "clip": "FPS_Rifle_Fire",
+          "loop": false
+        },
+        "fps_fire_pistol": {
+          "clip": "FPS_Pistol_Fire",
+          "loop": false
+        },
+        "fps_fire_magnum": {
+          "clip": "FPS_Pistol_Fire",
+          "loop": false
+        },
+        "fps_slash_bayonet": {
+          "clip": "FPS_Melee_Slash",
+          "loop": false
+        },
+        "fps_swing_crowbar": {
+          "clip": "FPS_Melee_Slash",
+          "loop": false
+        },
+        "fps_punch": {
+          "clip": "FPS_Melee_Slash",
+          "loop": false
+        },
+        "fps_quick_kick": {
+          "clip": "FPS_Kick",
+          "loop": false
+        },
+        "fps_throw_frag": {
+          "clip": "FPS_Throw",
+          "loop": false
         }
       },
       "sockets": {
@@ -230,8 +350,8 @@
       ],
       "fps_offset": [
         0.0,
-        -0.28,
-        -0.24
+        -0.4,
+        -0.28
       ]
     }
   },
@@ -293,6 +413,66 @@
         "crawl": {
           "clip": "Crawl",
           "loop": true
+        },
+        "fps_idle": {
+          "clip": "FPS_Idle",
+          "loop": true
+        },
+        "fps_walk": {
+          "clip": "FPS_Walk",
+          "loop": true
+        },
+        "fps_attack": {
+          "clip": "FPS_Rifle_Fire",
+          "loop": false
+        },
+        "fps_fire_shotgun": {
+          "clip": "FPS_Shotgun_Fire",
+          "loop": false
+        },
+        "fps_fire_combat_shotgun": {
+          "clip": "FPS_Shotgun_Fire",
+          "loop": false
+        },
+        "fps_fire_sawed_off": {
+          "clip": "FPS_Shotgun_Fire",
+          "loop": false
+        },
+        "fps_fire_carbine": {
+          "clip": "FPS_Rifle_Fire",
+          "loop": false
+        },
+        "fps_fire_smg": {
+          "clip": "FPS_Rifle_Fire",
+          "loop": false
+        },
+        "fps_fire_pistol": {
+          "clip": "FPS_Pistol_Fire",
+          "loop": false
+        },
+        "fps_fire_magnum": {
+          "clip": "FPS_Pistol_Fire",
+          "loop": false
+        },
+        "fps_slash_bayonet": {
+          "clip": "FPS_Melee_Slash",
+          "loop": false
+        },
+        "fps_swing_crowbar": {
+          "clip": "FPS_Melee_Slash",
+          "loop": false
+        },
+        "fps_punch": {
+          "clip": "FPS_Melee_Slash",
+          "loop": false
+        },
+        "fps_quick_kick": {
+          "clip": "FPS_Kick",
+          "loop": false
+        },
+        "fps_throw_frag": {
+          "clip": "FPS_Throw",
+          "loop": false
         }
       },
       "sockets": {
@@ -348,7 +528,7 @@
       ],
       "fps_offset": [
         0.0,
-        -0.28,
+        -0.25,
         -0.24
       ]
     }
@@ -411,6 +591,66 @@
         "crawl": {
           "clip": "Crawl",
           "loop": true
+        },
+        "fps_idle": {
+          "clip": "FPS_Idle",
+          "loop": true
+        },
+        "fps_walk": {
+          "clip": "FPS_Walk",
+          "loop": true
+        },
+        "fps_attack": {
+          "clip": "FPS_Rifle_Fire",
+          "loop": false
+        },
+        "fps_fire_shotgun": {
+          "clip": "FPS_Shotgun_Fire",
+          "loop": false
+        },
+        "fps_fire_combat_shotgun": {
+          "clip": "FPS_Shotgun_Fire",
+          "loop": false
+        },
+        "fps_fire_sawed_off": {
+          "clip": "FPS_Shotgun_Fire",
+          "loop": false
+        },
+        "fps_fire_carbine": {
+          "clip": "FPS_Rifle_Fire",
+          "loop": false
+        },
+        "fps_fire_smg": {
+          "clip": "FPS_Rifle_Fire",
+          "loop": false
+        },
+        "fps_fire_pistol": {
+          "clip": "FPS_Pistol_Fire",
+          "loop": false
+        },
+        "fps_fire_magnum": {
+          "clip": "FPS_Pistol_Fire",
+          "loop": false
+        },
+        "fps_slash_bayonet": {
+          "clip": "FPS_Melee_Slash",
+          "loop": false
+        },
+        "fps_swing_crowbar": {
+          "clip": "FPS_Melee_Slash",
+          "loop": false
+        },
+        "fps_punch": {
+          "clip": "FPS_Melee_Slash",
+          "loop": false
+        },
+        "fps_quick_kick": {
+          "clip": "FPS_Kick",
+          "loop": false
+        },
+        "fps_throw_frag": {
+          "clip": "FPS_Throw",
+          "loop": false
         }
       },
       "sockets": {
@@ -467,7 +707,7 @@
       "fps_offset": [
         0.0,
         -0.28,
-        -0.24
+        -0.25
       ]
     }
   },
@@ -908,28 +1148,91 @@
     "id": "zbot_rifleman_model",
     "media": "model",
     "file": "meshes/zombies/zbot_rifleman.glb",
-    "tags": ["figure", "zombie_bot", "enemy"],
+    "tags": [
+      "figure",
+      "zombie_bot",
+      "enemy"
+    ],
     "figure": {
       "kind": "rigged_glb",
       "height": 1.72,
       "facing": 0,
       "clips": {
-        "idle": { "clip": "Idle", "loop": true },
-        "walk": { "clip": "Walk", "loop": true },
-        "attack": { "clip": "Attack", "loop": false },
-        "windup": { "clip": "Attack", "loop": false },
-        "effect": { "clip": "Attack", "loop": false },
-        "pain": { "clip": "Pain", "loop": false },
-        "hit": { "clip": "Pain", "loop": false },
-        "death": { "clip": "Death", "loop": false },
-        "die": { "clip": "Death", "loop": false },
-        "limp": { "clip": "Limp", "loop": true },
-        "crawl": { "clip": "Crawl", "loop": true }
+        "idle": {
+          "clip": "Idle",
+          "loop": true
+        },
+        "walk": {
+          "clip": "Walk",
+          "loop": true
+        },
+        "attack": {
+          "clip": "Attack",
+          "loop": false
+        },
+        "windup": {
+          "clip": "Attack",
+          "loop": false
+        },
+        "effect": {
+          "clip": "Attack",
+          "loop": false
+        },
+        "pain": {
+          "clip": "Pain",
+          "loop": false
+        },
+        "hit": {
+          "clip": "Pain",
+          "loop": false
+        },
+        "death": {
+          "clip": "Death",
+          "loop": false
+        },
+        "die": {
+          "clip": "Death",
+          "loop": false
+        },
+        "limp": {
+          "clip": "Limp",
+          "loop": true
+        },
+        "crawl": {
+          "clip": "Crawl",
+          "loop": true
+        }
       },
       "sockets": {
-        "hand_r": { "joint": "mixamorig:RightHand", "offset": [0.0, 0.06, 0.02], "rotation": [-58.0, 22.0, -130.0] },
-        "hand_l": { "joint": "mixamorig:LeftHand", "offset": [0.0, 0.06, 0.02], "rotation": [-58.0, -22.0, 130.0] },
-        "head": { "joint": "mixamorig:Head" }
+        "hand_r": {
+          "joint": "mixamorig:RightHand",
+          "offset": [
+            0.0,
+            0.06,
+            0.02
+          ],
+          "rotation": [
+            -58.0,
+            22.0,
+            -130.0
+          ]
+        },
+        "hand_l": {
+          "joint": "mixamorig:LeftHand",
+          "offset": [
+            0.0,
+            0.06,
+            0.02
+          ],
+          "rotation": [
+            -58.0,
+            -22.0,
+            130.0
+          ]
+        },
+        "head": {
+          "joint": "mixamorig:Head"
+        }
       }
     }
   },
@@ -938,28 +1241,91 @@
     "id": "zbot_breacher_model",
     "media": "model",
     "file": "meshes/zombies/zbot_breacher.glb",
-    "tags": ["figure", "zombie_bot", "enemy"],
+    "tags": [
+      "figure",
+      "zombie_bot",
+      "enemy"
+    ],
     "figure": {
       "kind": "rigged_glb",
       "height": 1.84,
       "facing": 0,
       "clips": {
-        "idle": { "clip": "Idle", "loop": true },
-        "walk": { "clip": "Walk", "loop": true },
-        "attack": { "clip": "Attack", "loop": false },
-        "windup": { "clip": "Attack", "loop": false },
-        "effect": { "clip": "Attack", "loop": false },
-        "pain": { "clip": "Pain", "loop": false },
-        "hit": { "clip": "Pain", "loop": false },
-        "death": { "clip": "Death", "loop": false },
-        "die": { "clip": "Death", "loop": false },
-        "limp": { "clip": "Limp", "loop": true },
-        "crawl": { "clip": "Crawl", "loop": true }
+        "idle": {
+          "clip": "Idle",
+          "loop": true
+        },
+        "walk": {
+          "clip": "Walk",
+          "loop": true
+        },
+        "attack": {
+          "clip": "Attack",
+          "loop": false
+        },
+        "windup": {
+          "clip": "Attack",
+          "loop": false
+        },
+        "effect": {
+          "clip": "Attack",
+          "loop": false
+        },
+        "pain": {
+          "clip": "Pain",
+          "loop": false
+        },
+        "hit": {
+          "clip": "Pain",
+          "loop": false
+        },
+        "death": {
+          "clip": "Death",
+          "loop": false
+        },
+        "die": {
+          "clip": "Death",
+          "loop": false
+        },
+        "limp": {
+          "clip": "Limp",
+          "loop": true
+        },
+        "crawl": {
+          "clip": "Crawl",
+          "loop": true
+        }
       },
       "sockets": {
-        "hand_r": { "joint": "mixamorig:RightHand", "offset": [0.0, 0.07, 0.02], "rotation": [-58.0, 22.0, -130.0] },
-        "hand_l": { "joint": "mixamorig:LeftHand", "offset": [0.0, 0.07, 0.02], "rotation": [-58.0, -22.0, 130.0] },
-        "head": { "joint": "mixamorig:Head" }
+        "hand_r": {
+          "joint": "mixamorig:RightHand",
+          "offset": [
+            0.0,
+            0.07,
+            0.02
+          ],
+          "rotation": [
+            -58.0,
+            22.0,
+            -130.0
+          ]
+        },
+        "hand_l": {
+          "joint": "mixamorig:LeftHand",
+          "offset": [
+            0.0,
+            0.07,
+            0.02
+          ],
+          "rotation": [
+            -58.0,
+            -22.0,
+            130.0
+          ]
+        },
+        "head": {
+          "joint": "mixamorig:Head"
+        }
       }
     }
   },

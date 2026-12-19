@@ -1,0 +1,211 @@
+{
+  "schema": "motion-spec/1",
+  "rig": "parahuman-mpfb-123-v1",
+  "id": "fps_idle",
+  "name": "FPS_Idle",
+  "description": "First-person shouldered combat-bot ready idle with subtle mechanical breathing and calm figure-8 barrel sway.",
+  "fps": 30,
+  "duration": 2.4,
+  "loop": true,
+  "stance": {
+    "from": "relaxed",
+    "values": {
+      "spine.bend": -2.0,
+      "spine.lean": 1.0,
+      "spine.twist": 10.0,
+      "head.nod": 0.0,
+      "head.tilt": 0.0,
+      "head.turn": 0.0,
+      "L.shrug": -8.0,
+      "R.shrug": -8.0,
+      "L.shoulder.reach": 16.0,
+      "R.shoulder.reach": 12.0,
+      "R.arm.raise": 54.0,
+      "R.arm.direction": 78.0,
+      "R.arm.twist": -18.0,
+      "R.elbow.bend": 72.0,
+      "R.forearm.turn": 26.0,
+      "R.wrist.bend": -46.0,
+      "R.wrist.tilt": -22.0,
+      "R.hand.curl": 0.86,
+      "R.hand.spread": -0.4,
+      "R.hand.trigger": -0.55,
+      "R.hand.thumb": 0.55,
+      "L.arm.raise": 34.0,
+      "L.arm.direction": 108.0,
+      "L.arm.twist": -14.0,
+      "L.elbow.bend": 82.0,
+      "L.forearm.turn": 74.0,
+      "L.wrist.bend": -8.0,
+      "L.wrist.tilt": -14.0,
+      "L.hand.curl": 0.58,
+      "L.hand.spread": -0.25,
+      "L.hand.trigger": -0.15,
+      "L.hand.thumb": 0.3,
+      "L.leg.out": 6.0,
+      "R.leg.out": 6.0,
+      "L.leg.raise": 8.0,
+      "R.leg.raise": 4.0,
+      "L.knee.bend": 12.0,
+      "R.knee.bend": 10.0,
+      "L.ankle.bend": 4.0,
+      "R.ankle.bend": 4.0
+    }
+  },
+  "layers": [
+    {
+      "track": "R.arm.raise",
+      "mode": "add",
+      "ease": "inOut",
+      "keys": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.6,
+          1.3
+        ],
+        [
+          1.2,
+          0.0
+        ],
+        [
+          1.8,
+          -1.1
+        ],
+        [
+          2.4,
+          0.0
+        ]
+      ]
+    },
+    {
+      "track": "L.arm.raise",
+      "mode": "add",
+      "ease": "inOut",
+      "keys": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.6,
+          1.1
+        ],
+        [
+          1.2,
+          0.0
+        ],
+        [
+          1.8,
+          -0.9
+        ],
+        [
+          2.4,
+          0.0
+        ]
+      ]
+    },
+    {
+      "track": "R.arm.direction",
+      "mode": "add",
+      "ease": "inOut",
+      "keys": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.6,
+          -0.8
+        ],
+        [
+          1.2,
+          0.0
+        ],
+        [
+          1.8,
+          0.8
+        ],
+        [
+          2.4,
+          0.0
+        ]
+      ]
+    },
+    {
+      "track": "L.arm.direction",
+      "mode": "add",
+      "ease": "inOut",
+      "keys": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.6,
+          0.7
+        ],
+        [
+          1.2,
+          0.0
+        ],
+        [
+          1.8,
+          -0.7
+        ],
+        [
+          2.4,
+          0.0
+        ]
+      ]
+    },
+    {
+      "track": "R.wrist.bend",
+      "mode": "add",
+      "ease": "inOut",
+      "keys": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.6,
+          -0.8
+        ],
+        [
+          1.2,
+          0.0
+        ],
+        [
+          1.8,
+          0.8
+        ],
+        [
+          2.4,
+          0.0
+        ]
+      ]
+    },
+    {
+      "track": "spine.bend",
+      "mode": "add",
+      "ease": "inOut",
+      "keys": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.2,
+          0.9
+        ],
+        [
+          2.4,
+          0.0
+        ]
+      ]
+    }
+  ]
+}

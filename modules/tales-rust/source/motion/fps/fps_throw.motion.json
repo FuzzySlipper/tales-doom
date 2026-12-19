@@ -1,0 +1,292 @@
+{
+  "schema": "motion-spec/1",
+  "rig": "parahuman-mpfb-123-v1",
+  "id": "fps_throw",
+  "name": "FPS_Throw",
+  "description": "First-person tactical left-hand frag grenade toss while keeping primary weapon braced low-right.",
+  "fps": 30,
+  "duration": 0.6,
+  "loop": false,
+  "stance": {
+    "from": "relaxed",
+    "values": {
+      "spine.bend": -2.0,
+      "spine.lean": 1.0,
+      "spine.twist": 10.0,
+      "head.nod": 0.0,
+      "head.tilt": 0.0,
+      "head.turn": 0.0,
+      "L.shrug": -8.0,
+      "R.shrug": -8.0,
+      "L.shoulder.reach": 16.0,
+      "R.shoulder.reach": 12.0,
+      "R.arm.raise": 54.0,
+      "R.arm.direction": 78.0,
+      "R.arm.twist": -18.0,
+      "R.elbow.bend": 72.0,
+      "R.forearm.turn": 26.0,
+      "R.wrist.bend": -46.0,
+      "R.wrist.tilt": -22.0,
+      "R.hand.curl": 0.86,
+      "R.hand.spread": -0.4,
+      "R.hand.trigger": -0.55,
+      "R.hand.thumb": 0.55,
+      "L.arm.raise": 34.0,
+      "L.arm.direction": 108.0,
+      "L.arm.twist": -14.0,
+      "L.elbow.bend": 82.0,
+      "L.forearm.turn": 74.0,
+      "L.wrist.bend": -8.0,
+      "L.wrist.tilt": -14.0,
+      "L.hand.curl": 0.58,
+      "L.hand.spread": -0.25,
+      "L.hand.trigger": -0.15,
+      "L.hand.thumb": 0.3,
+      "L.leg.out": 6.0,
+      "R.leg.out": 6.0,
+      "L.leg.raise": 8.0,
+      "R.leg.raise": 4.0,
+      "L.knee.bend": 12.0,
+      "R.knee.bend": 10.0,
+      "L.ankle.bend": 4.0,
+      "R.ankle.bend": 4.0
+    }
+  },
+  "layers": [
+    {
+      "track": "L.arm.raise",
+      "mode": "set",
+      "keys": [
+        [
+          0.0,
+          34.0,
+          "in"
+        ],
+        [
+          0.14,
+          108.0,
+          "in"
+        ],
+        [
+          0.24,
+          78.0,
+          "out"
+        ],
+        [
+          0.34,
+          56.0,
+          "inOut"
+        ],
+        [
+          0.6,
+          34.0,
+          "inOut"
+        ]
+      ]
+    },
+    {
+      "track": "L.arm.direction",
+      "mode": "set",
+      "keys": [
+        [
+          0.0,
+          108.0,
+          "in"
+        ],
+        [
+          0.14,
+          38.0,
+          "in"
+        ],
+        [
+          0.24,
+          102.0,
+          "out"
+        ],
+        [
+          0.34,
+          112.0,
+          "inOut"
+        ],
+        [
+          0.6,
+          108.0,
+          "inOut"
+        ]
+      ]
+    },
+    {
+      "track": "L.elbow.bend",
+      "mode": "set",
+      "keys": [
+        [
+          0.0,
+          82.0,
+          "in"
+        ],
+        [
+          0.14,
+          102.0,
+          "in"
+        ],
+        [
+          0.24,
+          22.0,
+          "out"
+        ],
+        [
+          0.36,
+          44.0,
+          "inOut"
+        ],
+        [
+          0.6,
+          82.0,
+          "inOut"
+        ]
+      ]
+    },
+    {
+      "track": "L.hand.curl",
+      "mode": "set",
+      "keys": [
+        [
+          0.0,
+          0.58,
+          "linear"
+        ],
+        [
+          0.12,
+          0.9,
+          "inOut"
+        ],
+        [
+          0.24,
+          0.12,
+          "out"
+        ],
+        [
+          0.42,
+          0.35,
+          "inOut"
+        ],
+        [
+          0.6,
+          0.58,
+          "inOut"
+        ]
+      ]
+    },
+    {
+      "track": "L.hand.spread",
+      "mode": "set",
+      "keys": [
+        [
+          0.0,
+          -0.25,
+          "linear"
+        ],
+        [
+          0.12,
+          -0.2,
+          "inOut"
+        ],
+        [
+          0.24,
+          0.3,
+          "out"
+        ],
+        [
+          0.6,
+          -0.25,
+          "inOut"
+        ]
+      ]
+    },
+    {
+      "track": "R.arm.raise",
+      "mode": "add",
+      "keys": [
+        [
+          0.0,
+          0.0,
+          "inOut"
+        ],
+        [
+          0.18,
+          -10.0,
+          "inOut"
+        ],
+        [
+          0.36,
+          -6.0,
+          "inOut"
+        ],
+        [
+          0.6,
+          0.0,
+          "inOut"
+        ]
+      ]
+    },
+    {
+      "track": "R.arm.direction",
+      "mode": "add",
+      "keys": [
+        [
+          0.0,
+          0.0,
+          "inOut"
+        ],
+        [
+          0.18,
+          -10.0,
+          "inOut"
+        ],
+        [
+          0.6,
+          0.0,
+          "inOut"
+        ]
+      ]
+    },
+    {
+      "track": "spine.twist",
+      "mode": "add",
+      "keys": [
+        [
+          0.0,
+          0.0,
+          "in"
+        ],
+        [
+          0.14,
+          12.0,
+          "in"
+        ],
+        [
+          0.24,
+          -10.0,
+          "out"
+        ],
+        [
+          0.6,
+          0.0,
+          "inOut"
+        ]
+      ]
+    }
+  ],
+  "marks": {
+    "start": 0.0,
+    "strike": 0.24,
+    "recover": 0.4,
+    "end": 0.6
+  },
+  "events": [
+    {
+      "time": 0.24,
+      "name": "Release"
+    }
+  ]
+}
