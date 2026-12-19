@@ -2,7 +2,7 @@
   {
     "type": "generator",
     "id": "phobos_sector_1",
-    "name": "Sector 1 \u2014 Outer Techbase (Blue Keycard)",
+    "name": "Sector 1 \u2014 Mars Outer Foundry (Blue Keycard)",
     "size": [
       34,
       26
@@ -391,7 +391,7 @@
     "emit": {
       "view": "first_person",
       "area": {
-        "name": "Sector 1 \u2014 Outer Techbase",
+        "name": "Sector 1 \u2014 Mars Outer Foundry",
         "renderer": "voxels",
         "clock": {
           "mode": "real_time"
@@ -635,7 +635,7 @@
           "event": "discover_sector_secret"
         },
         "stimpack": {
-          "name": "Stimpack (+10 HP)",
+          "name": "Nano-Weld Patch (+10 HP)",
           "kind": "pickup",
           "radius": 0.65,
           "reach": 2.0,
@@ -650,7 +650,7 @@
           "event": "pickup_stimpack"
         },
         "medikit": {
-          "name": "Medikit (+25 HP)",
+          "name": "Field Repair Pack (+25 HP)",
           "kind": "pickup",
           "radius": 0.65,
           "reach": 2.0,
@@ -841,7 +841,7 @@
         "bodies": {
           "trooper": {
             "body": "voxel_trooper_body",
-            "name": "Former Trooper",
+            "name": "Acid Skitter",
             "behavior": "voxel_patrol_ai",
             "on_defeat": "on_enemy_defeated",
             "patrol": 4,
@@ -853,7 +853,7 @@
           },
           "breacher": {
             "body": "voxel_breacher_body",
-            "name": "Former Breacher",
+            "name": "Carapace Breacher",
             "behavior": "doom-rules:breacher_ai",
             "on_defeat": "on_enemy_defeated",
             "members": [
@@ -864,7 +864,7 @@
           },
           "imp": {
             "body": "voxel_imp_body",
-            "name": "Hellion Imp",
+            "name": "Hell-Mantis",
             "behavior": "doom-rules:imp_ai",
             "on_defeat": "on_enemy_defeated",
             "members": [
@@ -875,7 +875,7 @@
           },
           "sergeant": {
             "body": "voxel_sergeant_body",
-            "name": "Armored Sergeant",
+            "name": "Armored Goliath",
             "behavior": "doom-rules:breacher_ai",
             "on_defeat": "on_enemy_defeated",
             "members": [
@@ -886,7 +886,7 @@
           },
           "stalker": {
             "body": "voxel_stalker_body",
-            "name": "Hellion Stalker",
+            "name": "Brood-Stalker",
             "behavior": "voxel_stalker_ai",
             "on_defeat": "on_enemy_defeated",
             "patrol": 3,
@@ -898,7 +898,7 @@
           },
           "barrel": {
             "body": "voxel_barrel_body",
-            "name": "Hazard Drum",
+            "name": "Volatile Acid Pod",
             "on_defeat": "on_barrel_exploded",
             "members": [
               {
@@ -952,7 +952,7 @@
   {
     "type": "generator",
     "id": "phobos_sector_2",
-    "name": "Sector 2 \u2014 Nukage Processing (2 Relays)",
+    "name": "Sector 2 \u2014 Acid Processing Works (2 Relays)",
     "size": [
       38,
       30
@@ -1368,7 +1368,7 @@
     "emit": {
       "view": "first_person",
       "area": {
-        "name": "Sector 2 \u2014 Nukage Processing",
+        "name": "Sector 2 \u2014 Acid Processing Works",
         "renderer": "voxels",
         "clock": {
           "mode": "real_time"
@@ -1613,7 +1613,7 @@
           "event": "discover_sector_secret"
         },
         "stimpack": {
-          "name": "Stimpack (+10 HP)",
+          "name": "Nano-Weld Patch (+10 HP)",
           "kind": "pickup",
           "radius": 0.65,
           "reach": 2.0,
@@ -1628,7 +1628,7 @@
           "event": "pickup_stimpack"
         },
         "medikit": {
-          "name": "Medikit (+25 HP)",
+          "name": "Field Repair Pack (+25 HP)",
           "kind": "pickup",
           "radius": 0.65,
           "reach": 2.0,
@@ -1816,7 +1816,7 @@
         "bodies": {
           "trooper": {
             "body": "voxel_trooper_body",
-            "name": "Former Trooper",
+            "name": "Acid Skitter",
             "behavior": "voxel_patrol_ai",
             "on_defeat": "on_enemy_defeated",
             "patrol": 4,
@@ -1828,7 +1828,7 @@
           },
           "breacher": {
             "body": "voxel_breacher_body",
-            "name": "Former Breacher",
+            "name": "Carapace Breacher",
             "behavior": "doom-rules:breacher_ai",
             "on_defeat": "on_enemy_defeated",
             "members": [
@@ -1839,7 +1839,7 @@
           },
           "imp": {
             "body": "voxel_imp_body",
-            "name": "Hellion Imp",
+            "name": "Hell-Mantis",
             "behavior": "doom-rules:imp_ai",
             "on_defeat": "on_enemy_defeated",
             "members": [
@@ -1850,7 +1850,7 @@
           },
           "sergeant": {
             "body": "voxel_sergeant_body",
-            "name": "Armored Sergeant",
+            "name": "Armored Goliath",
             "behavior": "doom-rules:breacher_ai",
             "on_defeat": "on_enemy_defeated",
             "members": [
@@ -1861,7 +1861,7 @@
           },
           "stalker": {
             "body": "voxel_stalker_body",
-            "name": "Hellion Stalker",
+            "name": "Brood-Stalker",
             "behavior": "voxel_stalker_ai",
             "on_defeat": "on_enemy_defeated",
             "patrol": 3,
@@ -1873,7 +1873,7 @@
           },
           "barrel": {
             "body": "voxel_barrel_body",
-            "name": "Hazard Drum",
+            "name": "Volatile Acid Pod",
             "on_defeat": "on_barrel_exploded",
             "members": [
               {
@@ -1927,7 +1927,7 @@
   {
     "type": "generator",
     "id": "phobos_sector_3",
-    "name": "Sector 3 \u2014 Phobos Reactor Core (3 Relays)",
+    "name": "Sector 3 \u2014 Mars Brood Reactor Core (3 Relays)",
     "size": [
       42,
       34
@@ -2352,7 +2352,7 @@
     "emit": {
       "view": "first_person",
       "area": {
-        "name": "Sector 3 \u2014 Phobos Reactor Core",
+        "name": "Sector 3 \u2014 Mars Brood Reactor Core",
         "renderer": "voxels",
         "clock": {
           "mode": "real_time"
@@ -2597,7 +2597,7 @@
           "event": "discover_sector_secret"
         },
         "stimpack": {
-          "name": "Stimpack (+10 HP)",
+          "name": "Nano-Weld Patch (+10 HP)",
           "kind": "pickup",
           "radius": 0.65,
           "reach": 2.0,
@@ -2612,7 +2612,7 @@
           "event": "pickup_stimpack"
         },
         "medikit": {
-          "name": "Medikit (+25 HP)",
+          "name": "Field Repair Pack (+25 HP)",
           "kind": "pickup",
           "radius": 0.65,
           "reach": 2.0,
@@ -2800,7 +2800,7 @@
         "bodies": {
           "trooper": {
             "body": "voxel_trooper_body",
-            "name": "Former Trooper",
+            "name": "Acid Skitter",
             "behavior": "voxel_patrol_ai",
             "on_defeat": "on_enemy_defeated",
             "patrol": 4,
@@ -2812,7 +2812,7 @@
           },
           "breacher": {
             "body": "voxel_breacher_body",
-            "name": "Former Breacher",
+            "name": "Carapace Breacher",
             "behavior": "doom-rules:breacher_ai",
             "on_defeat": "on_enemy_defeated",
             "members": [
@@ -2823,7 +2823,7 @@
           },
           "imp": {
             "body": "voxel_imp_body",
-            "name": "Hellion Imp",
+            "name": "Hell-Mantis",
             "behavior": "doom-rules:imp_ai",
             "on_defeat": "on_enemy_defeated",
             "members": [
@@ -2834,7 +2834,7 @@
           },
           "sergeant": {
             "body": "voxel_sergeant_body",
-            "name": "Armored Sergeant",
+            "name": "Armored Goliath",
             "behavior": "doom-rules:breacher_ai",
             "on_defeat": "on_enemy_defeated",
             "members": [
@@ -2845,7 +2845,7 @@
           },
           "stalker": {
             "body": "voxel_stalker_body",
-            "name": "Hellion Stalker",
+            "name": "Brood-Stalker",
             "behavior": "voxel_stalker_ai",
             "on_defeat": "on_enemy_defeated",
             "patrol": 3,
@@ -2857,7 +2857,7 @@
           },
           "barrel": {
             "body": "voxel_barrel_body",
-            "name": "Hazard Drum",
+            "name": "Volatile Acid Pod",
             "on_defeat": "on_barrel_exploded",
             "members": [
               {

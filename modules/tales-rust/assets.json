@@ -278,6 +278,13 @@
   },
   {
     "type": "asset",
+    "id": "portrait_pointman",
+    "media": "image",
+    "file": "portraits/portrait_pointman.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
     "id": "portrait_heavy",
     "media": "image",
     "file": "portraits/portrait_heavy.png",

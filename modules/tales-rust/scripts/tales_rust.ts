@@ -245,7 +245,7 @@ command(
         say(
             `=== SQUAD CHASSIS DIAGNOSTICS (${intactCount}/${members.length} INTACT) ===\n` +
                 lines.join("\n") +
-                `\nSupplies: ${fullKits}x UAC Chassis Repair Kit | ${splints}x Emergency Servo Splint | Reyes Field Jury-Rig: ${juryReady ? "READY" : "USED THIS SECTOR"} (run 'fieldrepair [1-4]')`
+                `\nSupplies: ${fullKits}x UAC Chassis Repair Kit | ${splints}x Emergency Servo Splint | Reyes-04 Field Jury-Rig: ${juryReady ? "READY" : "USED THIS SECTOR"} (run 'fieldrepair [1-4]')`
         );
     },
     {
@@ -280,7 +280,7 @@ command(
                 }
             }
             if (!target) {
-                return `Unknown squad bot '${argRaw}'. Use 1-${members.length} or a bot callsign (Vance, Kowalski, Chen, Reyes).`;
+                return `Unknown squad bot '${argRaw}'. Use 1-${members.length} or a bot callsign (Vance-01, Kowalski-02, Chen-03, Reyes-04).`;
             }
         } else {
             let bestScore = -1;
@@ -395,13 +395,13 @@ command(
             return undefined;
         }
 
-        // 3) Emergency Fallback — Reyes Field Jury-Rig (1/sector, 1d20 + tech_mod + 2 vs DC 12).
-        const reyes = members.find(m => m.name === "Reyes" && m.alive && !m.down);
+        // 3) Emergency Fallback — Reyes-04 Field Jury-Rig (1/sector, 1d20 + tech_mod + 2 vs DC 12).
+        const reyes = members.find(m => m.name.startsWith("Reyes") && m.alive && !m.down);
         if (!reyes) {
-            return "No repair kits in squad pack, and Tech Bot Reyes is offline for a Field Jury-Rig.";
+            return "No repair kits in squad pack, and Tech Bot Reyes-04 is offline for a Field Jury-Rig.";
         }
         if (state.jury_rig_used_sector === state.procgen_sector) {
-            return "No repair kits left and Reyes already used Field Jury-Rig in this sector — locate a UAC Field Terminal or supply locker.";
+            return "No repair kits left and Reyes-04 already used Field Jury-Rig in this sector — locate a UAC Field Terminal or supply locker.";
         }
 
         set("jury_rig_used_sector", state.procgen_sector);
@@ -433,7 +433,7 @@ command(
                 firstPart ? { name: target.name, parts: [firstPart] } : undefined
             );
             say(
-                `[JURY-RIG SUCCESS] Reyes rolled ${d20}+${techMod + 2}=${total} vs DC 12 — bypassed ${target.name}'s ${firstPart ? firstPart.label : "power bus"} (+15 HP).`
+                `[JURY-RIG SUCCESS] Reyes-04 rolled ${d20}+${techMod + 2}=${total} vs DC 12 — bypassed ${target.name}'s ${firstPart ? firstPart.label : "power bus"} (+15 HP).`
             );
             return undefined;
         }
@@ -444,7 +444,7 @@ command(
             operations: [{ op: "heal", track: "doom-rules:hp", amount: "5" }],
         });
         say(
-            `[JURY-RIG PARTIAL] Reyes rolled ${d20}+${techMod + 2}=${total} vs DC 12 — arcing harness resisted full bypass (+5 HP emergency patch only; find a UAC Terminal or Repair Kit).`
+            `[JURY-RIG PARTIAL] Reyes-04 rolled ${d20}+${techMod + 2}=${total} vs DC 12 — arcing harness resisted full bypass (+5 HP emergency patch only; find a UAC Terminal or Repair Kit).`
         );
         return undefined;
     },

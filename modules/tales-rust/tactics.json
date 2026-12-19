@@ -34,7 +34,7 @@
       {
         "id": "imp_1",
         "body": "doom-rules:imp_body",
-        "name": "Hellion Imp #1",
+        "name": "Hell-Mantis #1",
         "pos": [
           131,
           44.5,
@@ -52,7 +52,7 @@
       {
         "id": "imp_2",
         "body": "doom-rules:imp_body",
-        "name": "Hellion Imp #2",
+        "name": "Hell-Mantis #2",
         "pos": [
           129,
           45.5,
@@ -70,7 +70,7 @@
       {
         "id": "trooper_1",
         "body": "doom-rules:zombieman_body",
-        "name": "Former Trooper #1",
+        "name": "Acid Skitter #1",
         "pos": [
           115,
           24,
@@ -88,7 +88,7 @@
       {
         "id": "trooper_2",
         "body": "doom-rules:zombieman_body",
-        "name": "Former Trooper #2",
+        "name": "Acid Skitter #2",
         "pos": [
           119.5,
           48,
@@ -106,7 +106,7 @@
       {
         "id": "trooper_3",
         "body": "doom-rules:zombieman_body",
-        "name": "Former Trooper #3",
+        "name": "Acid Skitter #3",
         "pos": [
           122,
           42.5,
@@ -124,7 +124,7 @@
       {
         "id": "trooper_4",
         "body": "doom-rules:zombieman_body",
-        "name": "Former Trooper #4",
+        "name": "Acid Skitter #4",
         "pos": [
           109.5,
           69,
@@ -142,7 +142,7 @@
       {
         "id": "trooper_5",
         "body": "doom-rules:zombieman_body",
-        "name": "Former Trooper #5",
+        "name": "Acid Skitter #5",
         "pos": [
           126.5,
           69,
@@ -160,7 +160,7 @@
       {
         "id": "imp_3",
         "body": "doom-rules:imp_body",
-        "name": "Hellion Imp #3",
+        "name": "Hell-Mantis #3",
         "pos": [
           118,
           74,
@@ -178,7 +178,7 @@
       {
         "id": "trooper_6",
         "body": "doom-rules:zombieman_body",
-        "name": "Former Trooper #6",
+        "name": "Acid Skitter #6",
         "pos": [
           126.5,
           70.5,
@@ -196,7 +196,7 @@
       {
         "id": "trooper_7",
         "body": "doom-rules:zombieman_body",
-        "name": "Former Trooper #7",
+        "name": "Acid Skitter #7",
         "pos": [
           109.5,
           70.5,
@@ -214,7 +214,7 @@
       {
         "id": "barrel_1",
         "body": "doom-rules:barrel_body",
-        "name": "Hazard Drum #1",
+        "name": "Volatile Acid Pod #1",
         "pos": [
           65,
           38,
@@ -231,7 +231,7 @@
       {
         "id": "barrel_2",
         "body": "doom-rules:barrel_body",
-        "name": "Hazard Drum #2",
+        "name": "Volatile Acid Pod #2",
         "pos": [
           60,
           27,
@@ -248,7 +248,7 @@
       {
         "id": "barrel_3",
         "body": "doom-rules:barrel_body",
-        "name": "Hazard Drum #3",
+        "name": "Volatile Acid Pod #3",
         "pos": [
           51,
           40,
@@ -265,7 +265,7 @@
       {
         "id": "barrel_4",
         "body": "doom-rules:barrel_body",
-        "name": "Hazard Drum #4",
+        "name": "Volatile Acid Pod #4",
         "pos": [
           116,
           71,
@@ -282,7 +282,7 @@
       {
         "id": "barrel_5",
         "body": "doom-rules:barrel_body",
-        "name": "Hazard Drum #5",
+        "name": "Volatile Acid Pod #5",
         "pos": [
           123.5,
           68,
@@ -299,7 +299,7 @@
       {
         "id": "barrel_6",
         "body": "doom-rules:barrel_body",
-        "name": "Hazard Drum #6",
+        "name": "Volatile Acid Pod #6",
         "pos": [
           112.5,
           68.5,
@@ -316,7 +316,7 @@
       {
         "id": "imp_4",
         "body": "doom-rules:imp_body",
-        "name": "Hellion Imp #4",
+        "name": "Hell-Mantis #4",
         "pos": [
           118,
           86.5,
@@ -334,7 +334,7 @@
       {
         "id": "trooper_8",
         "body": "doom-rules:zombieman_body",
-        "name": "Former Trooper #8",
+        "name": "Acid Skitter #8",
         "pos": [
           95,
           12,
@@ -352,7 +352,7 @@
       {
         "id": "trooper_9",
         "body": "doom-rules:zombieman_body",
-        "name": "Former Trooper #9",
+        "name": "Acid Skitter #9",
         "pos": [
           95,
           9.5,
@@ -370,7 +370,7 @@
       {
         "id": "breacher_1",
         "body": "doom-rules:shotgun_guy_body",
-        "name": "Former Breacher #1",
+        "name": "Carapace Breacher #1",
         "pos": [
           95,
           14.5,
@@ -388,7 +388,7 @@
       {
         "id": "breacher_2",
         "body": "doom-rules:shotgun_guy_body",
-        "name": "Former Breacher #2",
+        "name": "Carapace Breacher #2",
         "pos": [
           101,
           12,
@@ -406,7 +406,7 @@
       {
         "id": "breacher_3",
         "body": "doom-rules:shotgun_guy_body",
-        "name": "Former Breacher #3",
+        "name": "Carapace Breacher #3",
         "pos": [
           124.85,
           57.5,
@@ -424,7 +424,7 @@
       {
         "id": "breacher_4",
         "body": "doom-rules:shotgun_guy_body",
-        "name": "Former Breacher #4",
+        "name": "Carapace Breacher #4",
         "pos": [
           19,
           37,
@@ -442,7 +442,7 @@
       {
         "id": "breacher_5",
         "body": "doom-rules:shotgun_guy_body",
-        "name": "Former Breacher #5",
+        "name": "Carapace Breacher #5",
         "pos": [
           31.1,
           41.5,
@@ -460,7 +460,7 @@
       {
         "id": "breacher_6",
         "body": "doom-rules:shotgun_guy_body",
-        "name": "Former Breacher #6",
+        "name": "Carapace Breacher #6",
         "pos": [
           31.1,
           32.5,
@@ -478,7 +478,7 @@
       {
         "id": "breacher_7",
         "body": "doom-rules:shotgun_guy_body",
-        "name": "Former Breacher #7",
+        "name": "Carapace Breacher #7",
         "pos": [
           77,
           20,
@@ -496,7 +496,7 @@
       {
         "id": "breacher_8",
         "body": "doom-rules:shotgun_guy_body",
-        "name": "Former Breacher #8",
+        "name": "Carapace Breacher #8",
         "pos": [
           84,
           4,
@@ -514,7 +514,7 @@
       {
         "id": "breacher_9",
         "body": "doom-rules:shotgun_guy_body",
-        "name": "Former Breacher #9",
+        "name": "Carapace Breacher #9",
         "pos": [
           117,
           38,
@@ -532,7 +532,7 @@
       {
         "id": "breacher_10",
         "body": "doom-rules:shotgun_guy_body",
-        "name": "Former Breacher #10",
+        "name": "Carapace Breacher #10",
         "pos": [
           118,
           46,
@@ -550,7 +550,7 @@
       {
         "id": "breacher_11",
         "body": "doom-rules:shotgun_guy_body",
-        "name": "Former Breacher #11",
+        "name": "Carapace Breacher #11",
         "pos": [
           118,
           32,
@@ -568,7 +568,7 @@
       {
         "id": "breacher_12",
         "body": "doom-rules:shotgun_guy_body",
-        "name": "Former Breacher #12",
+        "name": "Carapace Breacher #12",
         "pos": [
           112,
           20,
@@ -586,7 +586,7 @@
       {
         "id": "breacher_13",
         "body": "doom-rules:shotgun_guy_body",
-        "name": "Former Breacher #13",
+        "name": "Carapace Breacher #13",
         "pos": [
           102,
           60,
@@ -604,7 +604,7 @@
       {
         "id": "breacher_14",
         "body": "doom-rules:shotgun_guy_body",
-        "name": "Former Breacher #14",
+        "name": "Carapace Breacher #14",
         "pos": [
           94.5,
           63,
@@ -622,7 +622,7 @@
       {
         "id": "breacher_15",
         "body": "doom-rules:shotgun_guy_body",
-        "name": "Former Breacher #15",
+        "name": "Carapace Breacher #15",
         "pos": [
           120,
           69,
@@ -640,7 +640,7 @@
       {
         "id": "breacher_16",
         "body": "doom-rules:shotgun_guy_body",
-        "name": "Former Breacher #16",
+        "name": "Carapace Breacher #16",
         "pos": [
           18,
           39,

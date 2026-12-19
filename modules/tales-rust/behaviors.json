@@ -2,7 +2,7 @@
   {
     "type": "body",
     "id": "fireteam_marine_body",
-    "name": "UAC Fireteam Marine",
+    "name": "Mars Combat Bot",
     "faction": "marine",
     "step_ms": 220,
     "move_speed": 5.4,
@@ -29,7 +29,7 @@
   {
     "type": "body",
     "id": "voxel_trooper_body",
-    "name": "Former Trooper",
+    "name": "Acid Skitter",
     "faction": "demons",
     "step_ms": 380,
     "move_speed": 3.2,
@@ -42,7 +42,7 @@
   {
     "type": "body",
     "id": "voxel_breacher_body",
-    "name": "Former Breacher",
+    "name": "Carapace Breacher",
     "faction": "demons",
     "step_ms": 380,
     "move_speed": 3.2,
@@ -55,7 +55,7 @@
   {
     "type": "body",
     "id": "voxel_imp_body",
-    "name": "Hellion Imp",
+    "name": "Hell-Mantis",
     "faction": "demons",
     "step_ms": 340,
     "move_speed": 3.5,
@@ -68,7 +68,7 @@
   {
     "type": "body",
     "id": "voxel_sergeant_body",
-    "name": "Armored Sergeant",
+    "name": "Armored Goliath",
     "faction": "demons",
     "step_ms": 360,
     "move_speed": 3.1,
@@ -81,7 +81,7 @@
   {
     "type": "body",
     "id": "voxel_stalker_body",
-    "name": "Hellion Stalker",
+    "name": "Brood-Stalker",
     "faction": "demons",
     "step_ms": 280,
     "move_speed": 4.4,
@@ -94,7 +94,7 @@
   {
     "type": "body",
     "id": "voxel_barrel_body",
-    "name": "Hazard Drum",
+    "name": "Volatile Acid Pod",
     "faction": "neutral",
     "step_ms": 1000,
     "move_speed": 0.1,
@@ -107,7 +107,7 @@
   {
     "type": "tactical_behavior",
     "id": "voxel_patrol_ai",
-    "name": "Patrolling Trooper AI",
+    "name": "Acid Skitter Pack Patrol AI",
     "think_ms": 260,
     "sight": 16,
     "hearing": 14,
@@ -140,7 +140,7 @@
   {
     "type": "tactical_behavior",
     "id": "voxel_stalker_ai",
-    "name": "Frenzied Stalker Rusher AI",
+    "name": "Frenzied Brood-Stalker AI",
     "think_ms": 220,
     "sight": 18,
     "hearing": 16,
@@ -171,7 +171,7 @@
   {
     "type": "tactical_behavior",
     "id": "fireteam_ai",
-    "name": "UAC Fireteam AI",
+    "name": "Rust Squad Fireteam AI",
     "think_ms": 220,
     "sight": 26,
     "hearing": 18,

@@ -3,9 +3,9 @@
     "type": "npc",
     "id": "marine_vance",
     "character": {
-      "name": "Vance",
+      "name": "Vance-01",
       "race": "doom-rules:human",
-      "portrait": "doom-art:portrait_marine",
+      "portrait": "portrait_pointman",
       "creation": "doom-rules:marine_enlistment",
       "levels": [ { "class": "uac_pointman", "gain": 110 } ],
       "experience": 0,
@@ -42,7 +42,7 @@
     "type": "npc",
     "id": "marine_kowalski",
     "character": {
-      "name": "Kowalski",
+      "name": "Kowalski-02",
       "race": "doom-rules:human",
       "portrait": "portrait_heavy",
       "creation": "doom-rules:marine_enlistment",
@@ -79,7 +79,7 @@
     "type": "npc",
     "id": "marine_chen",
     "character": {
-      "name": "Chen",
+      "name": "Chen-03",
       "race": "doom-rules:human",
       "portrait": "portrait_medic",
       "creation": "doom-rules:marine_enlistment",
@@ -117,7 +117,7 @@
     "type": "npc",
     "id": "marine_reyes",
     "character": {
-      "name": "Reyes",
+      "name": "Reyes-04",
       "race": "doom-rules:human",
       "portrait": "portrait_tech",
       "creation": "doom-rules:marine_enlistment",

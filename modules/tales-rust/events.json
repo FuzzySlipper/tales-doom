@@ -121,13 +121,13 @@
     "type": "event",
     "id": "on_barrel_exploded_msg",
     "kind": "text",
-    "text": "BOOM! The pressurized hazard drum ruptures in a fiery blast!"
+    "text": "BOOM! The pressurized Volatile Acid Pod ruptures in a caustic shockwave!"
   },
   {
     "type": "event",
     "id": "pickup_health_bonus",
     "kind": "text",
-    "text": "Picked up a Health Bonus (+1 HP).",
+    "text": "Salvaged a Coolant Cell (+1 HP).",
     "next": "pickup_health_bonus_fx"
   },
   {
@@ -146,7 +146,7 @@
     "type": "event",
     "id": "pickup_stimpack",
     "kind": "text",
-    "text": "Picked up a Stimpack (+10 HP).",
+    "text": "Applied a Nano-Weld Patch (+10 HP).",
     "next": "pickup_stimpack_fx"
   },
   {
@@ -165,7 +165,7 @@
     "type": "event",
     "id": "pickup_medikit",
     "kind": "text",
-    "text": "Picked up a Medikit (+25 HP).",
+    "text": "Applied a Field Repair Pack (+25 HP).",
     "next": "pickup_medikit_fx"
   },
   {
@@ -184,7 +184,7 @@
     "type": "event",
     "id": "pickup_armor_bonus",
     "kind": "text",
-    "text": "Picked up an Armor Bonus (+1 Armor).",
+    "text": "Bolted on Scrap Armor Plate (+1 Armor).",
     "next": "pickup_armor_bonus_fx"
   },
   {
@@ -558,22 +558,22 @@
     "type": "event",
     "id": "use_uac_terminal",
     "kind": "menu",
-    "text": "UAC FIELD TERMINAL \u2014 Select subsystem protocol:",
+    "text": "UAC FIELD TERMINAL — Select bot-squad subsystem protocol:",
     "options": [
       {
-        "label": "Field Med-Bay Purge (+20 HP to entire fireteam)",
+        "label": "Coolant & Nano-Weld Purge (+20 HP to entire bot squad)",
         "next": "terminal_medbay"
       },
       {
-        "label": "Override Armory Locker (Tech check for ammo resupply)",
+        "label": "Override Salvage Armory (Reyes-04 Tech check for ammo resupply)",
         "next": "terminal_hack_check"
       },
       {
-        "label": "Download Tactical Telemetry (+50 squad XP)",
+        "label": "Download Brood Telemetry (+50 squad XP)",
         "next": "terminal_intel"
       },
       {
-        "label": "Chassis Servo Repair Bay (Reyes Tech check — repair ALL bot parts +35 Armor)",
+        "label": "Chassis Servo Repair Bay (Reyes-04 Tech check — repair ALL bot parts +35 Armor)",
         "next": "terminal_repair_check"
       }
     ]
@@ -606,7 +606,7 @@
     "type": "event",
     "id": "terminal_repair_ok_msg",
     "kind": "text",
-    "text": "Reyes routes the terminal's diagnostic welding gantry over Fireteam Alpha — all damaged bot actuators, optics, and chassis plates are restored (+25 HP, +35 Armor)!"
+    "text": "Reyes-04 routes the terminal's diagnostic welding gantry over Rust Squad — all damaged bot actuators, optics, and chassis plates are restored (+25 HP, +35 Armor)!"
   },
   {
     "type": "event",
@@ -631,7 +631,7 @@
     "type": "event",
     "id": "terminal_medbay_msg",
     "kind": "text",
-    "text": "Nano-stimulant mist vents across the squad (+20 HP restored)."
+    "text": "Coolant foam and nano-weld mist vent across Rust Squad (+20 HP restored)."
   },
   {
     "type": "event",
@@ -664,7 +664,7 @@
     "type": "event",
     "id": "terminal_hack_ok_msg",
     "kind": "text",
-    "text": "Reyes bypasses the UAC armory cipher! Magnetic cache snaps open (+30 Bullets, +8 Shells)."
+    "text": "Reyes-04 bypasses the UAC salvage cipher! Magnetic cache snaps open (+30 Bullets, +8 Shells)."
   },
   {
     "type": "event",
@@ -677,7 +677,7 @@
     "id": "terminal_intel",
     "kind": "experience",
     "amount": "50",
-    "text": "Sector schematics and demonic thermal telemetry uploaded to Fireteam Alpha's HUD (+50 XP)."
+    "text": "Mars sector schematics and Hell-Bug thermal telemetry uploaded to Rust Squad's optics (+50 XP)."
   },
   {
     "type": "event",
@@ -719,7 +719,7 @@
     "type": "event",
     "id": "deploy_sector_1_msg",
     "kind": "text",
-    "text": "SECTOR 1 \u2014 OUTER TECHBASE (34x26 Multi-Wing Complex). Find the Blue Security Keycard to breach the locked Exit Wing bulkhead. Watch for nukage catwalks, patrolling troopers, one-way return bulkheads, and hidden supply vaults."
+    "text": "SECTOR 1 — MARS OUTER FOUNDRY (34x26 Infested Complex). Rust Squad online. Locate the Blue Security Keycard to breach the sealed Exit Wing bulkhead. Watch for Acid Skitters, Carapace Breachers, Hell-Mantises, breakaway cover, and Volatile Acid Pods."
   },
   {
     "type": "event",
@@ -821,7 +821,7 @@
     "type": "event",
     "id": "deploy_sector_2_msg",
     "kind": "text",
-    "text": "SECTOR 2 \u2014 NUKAGE PROCESSING (38x30 Complex, Field Resupply applied). Engage BOTH Security Override Relays across separate wings to unlock the sealed Exit Wing. Hellion Stalkers and Armored Sergeants detected!"
+    "text": "SECTOR 2 — ACID PROCESSING WORKS (38x30 Complex, Chassis Resupply applied). Engage BOTH Security Override Relays across separate wings to unseal the Exit Wing. Brood-Stalkers and Armored Goliaths detected!"
   },
   {
     "type": "event",
@@ -907,12 +907,12 @@
     "type": "event",
     "id": "deploy_sector_3_msg",
     "kind": "text",
-    "text": "SECTOR 3 \u2014 PHOBOS REACTOR CORE (42x34 Final Complex, Field Resupply applied). Engage ALL THREE Reactor Override Relays across the complex to unseal the Extraction Core!"
+    "text": "SECTOR 3 — MARS BROOD REACTOR CORE (42x34 Final Hive Complex, Chassis Resupply applied). Engage ALL THREE Reactor Override Relays across the hive to unseal the Extraction Core!"
   },
   {
     "type": "event",
     "id": "fireteam_victory",
     "kind": "end",
-    "text": "FIRETEAM ALPHA EXTRACTED! All three procedural Phobos complexes breached and cleared. Outstanding squad leadership, Commander."
+    "text": "RUST SQUAD EXTRACTED! Vance-01, Kowalski-02, Chen-03, and Reyes-04 purged all three procedural Mars sectors of the Hell-Bug brood. Outstanding tactical command."
   }
 ]

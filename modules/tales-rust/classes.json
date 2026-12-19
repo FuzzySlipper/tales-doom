@@ -2,7 +2,7 @@
   {
     "type": "class",
     "id": "uac_pointman",
-    "name": "UAC Pointman",
+    "name": "Pointbot Vanguard",
     "prime_requisites": ["grit", "reflex"],
     "starting_skills": ["doom-rules:unarmed", "doom-rules:sidearms", "doom-rules:scatterguns", "doom-rules:fieldcraft"],
     "levels": [
@@ -14,7 +14,7 @@
     ],
     "actions": [
       { "action": "doom-rules:ballistic_shot", "from_item": "weapon" },
-      { "action": "doom-rules:melee_punch", "name": "Breach Strike", "damage": "1d10 * 2" }
+      { "action": "doom-rules:melee_punch", "name": "Hydraulic Breach Strike", "damage": "1d10 * 2" }
     ],
     "skill_caps": {
       "doom-rules:unarmed": { "max_tier": "grandmaster" },
@@ -27,7 +27,7 @@
   {
     "type": "class",
     "id": "uac_heavy",
-    "name": "UAC Heavy Gunner",
+    "name": "Juggernaut Heavy Bot",
     "prime_requisites": ["grit", "nerve"],
     "starting_skills": ["doom-rules:unarmed", "doom-rules:sidearms", "doom-rules:demolitions"],
     "levels": [
@@ -39,7 +39,7 @@
     ],
     "actions": [
       { "action": "doom-rules:ballistic_shot", "from_item": "weapon" },
-      { "action": "doom-rules:melee_punch", "name": "Heavy Bash", "damage": "1d12 * 2" }
+      { "action": "doom-rules:melee_punch", "name": "Servo Ram", "damage": "1d12 * 2" }
     ],
     "skill_caps": {
       "doom-rules:unarmed": { "max_tier": "master" },
@@ -52,7 +52,7 @@
   {
     "type": "class",
     "id": "uac_medic",
-    "name": "UAC Combat Medic",
+    "name": "Trauma-Repair Bot",
     "prime_requisites": ["nerve", "tech"],
     "starting_skills": ["doom-rules:sidearms", "doom-rules:fieldcraft"],
     "levels": [
@@ -64,7 +64,7 @@
     ],
     "actions": [
       { "action": "doom-rules:ballistic_shot", "from_item": "weapon" },
-      { "action": "doom-rules:melee_punch", "name": "Pistol Whip", "damage": "1d8 * 2" }
+      { "action": "doom-rules:melee_punch", "name": "Weld-Torch Jab", "damage": "1d8 * 2" }
     ],
     "skill_caps": {
       "doom-rules:unarmed": { "max_tier": "expert" },
@@ -77,7 +77,7 @@
   {
     "type": "class",
     "id": "uac_tech",
-    "name": "UAC Field Tech",
+    "name": "Field-Rig Tech Bot",
     "prime_requisites": ["tech", "reflex"],
     "starting_skills": ["doom-rules:sidearms", "doom-rules:scatterguns", "doom-rules:demolitions", "doom-rules:fieldcraft"],
     "levels": [
@@ -89,7 +89,7 @@
     ],
     "actions": [
       { "action": "doom-rules:ballistic_shot", "from_item": "weapon" },
-      { "action": "doom-rules:melee_punch", "name": "Wrench Strike", "damage": "1d8 * 2" }
+      { "action": "doom-rules:melee_punch", "name": "Arc-Wrench Strike", "damage": "1d8 * 2" }
     ],
     "skill_caps": {
       "doom-rules:unarmed": { "max_tier": "expert" },
