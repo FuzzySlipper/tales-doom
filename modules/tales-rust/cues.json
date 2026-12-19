@@ -27,6 +27,11 @@
       "hit_flash_ms": 115,
       "hit_recoil": 0.85,
       "hit_marker": true
+    },
+    "world_hit": {
+      "fx": "fx_cover_chip_debris",
+      "sound": "doom-art:imp_hit_bank",
+      "shake": 0.14
     }
   },
   {
@@ -48,6 +53,11 @@
       "hit_flash_ms": 120,
       "hit_recoil": 0.92,
       "hit_marker": true
+    },
+    "world_hit": {
+      "fx": "fx_cover_chip_debris",
+      "sound": "doom-art:imp_hit_bank",
+      "shake": 0.14
     }
   },
   {
@@ -69,6 +79,11 @@
       "hit_flash_ms": 120,
       "hit_recoil": 0.95,
       "hit_marker": true
+    },
+    "world_hit": {
+      "fx": "fx_cover_chip_debris",
+      "sound": "doom-art:imp_hit_bank",
+      "shake": 0.14
     }
   },
   {
@@ -90,6 +105,11 @@
       "hit_flash_ms": 85,
       "hit_recoil": 0.52,
       "hit_marker": true
+    },
+    "world_hit": {
+      "fx": "fx_cover_chip_debris",
+      "sound": "doom-art:imp_hit_bank",
+      "shake": 0.07
     }
   },
   {
@@ -111,6 +131,11 @@
       "hit_flash_ms": 70,
       "hit_recoil": 0.38,
       "hit_marker": true
+    },
+    "world_hit": {
+      "fx": "fx_cover_chip_debris",
+      "sound": "doom-art:imp_hit_bank",
+      "shake": 0.07
     }
   },
   {
@@ -132,6 +157,11 @@
       "hit_flash_ms": 80,
       "hit_recoil": 0.45,
       "hit_marker": true
+    },
+    "world_hit": {
+      "fx": "fx_cover_chip_debris",
+      "sound": "doom-art:imp_hit_bank",
+      "shake": 0.07
     }
   },
   {
@@ -153,6 +183,11 @@
       "hit_flash_ms": 105,
       "hit_recoil": 0.78,
       "hit_marker": true
+    },
+    "world_hit": {
+      "fx": "fx_cover_chip_debris",
+      "sound": "doom-art:imp_hit_bank",
+      "shake": 0.14
     }
   },
   {
@@ -174,6 +209,11 @@
       "hit_flash_ms": 100,
       "hit_recoil": 0.75,
       "hit_marker": true
+    },
+    "world_hit": {
+      "fx": "fx_cover_chip_debris",
+      "sound": "doom-art:imp_hit_bank",
+      "shake": 0.07
     }
   },
   {
@@ -195,6 +235,11 @@
       "hit_flash_ms": 115,
       "hit_recoil": 0.95,
       "hit_marker": true
+    },
+    "world_hit": {
+      "fx": "fx_cover_chip_debris",
+      "sound": "doom-art:imp_hit_bank",
+      "shake": 0.07
     }
   },
   {
@@ -216,6 +261,11 @@
       "hit_flash_ms": 110,
       "hit_recoil": 0.8,
       "hit_marker": true
+    },
+    "world_hit": {
+      "fx": "fx_cover_chip_debris",
+      "sound": "doom-art:imp_hit_bank",
+      "shake": 0.07
     }
   },
   {
@@ -235,6 +285,11 @@
       "hit_flash_ms": 130,
       "hit_recoil": 0.96,
       "hit_marker": true
+    },
+    "world_hit": {
+      "fx": "fx_cover_chip_debris",
+      "sound": "doom-art:imp_hit_bank",
+      "shake": 0.07
     }
   },
   {
@@ -305,6 +360,11 @@
       "camera_kick": -0.18,
       "hit_flash_ms": 95,
       "hit_recoil": 0.42
+    },
+    "world_hit": {
+      "fx": "fx_cover_chip_debris",
+      "sound": "doom-art:imp_hit_bank",
+      "shake": 0.07
     }
   },
   {
@@ -325,6 +385,11 @@
       "camera_kick": -0.28,
       "hit_flash_ms": 115,
       "hit_recoil": 0.62
+    },
+    "world_hit": {
+      "fx": "fx_cover_chip_debris",
+      "sound": "doom-art:imp_hit_bank",
+      "shake": 0.07
     }
   },
   {
@@ -343,6 +408,11 @@
       "camera_kick": -0.24,
       "hit_flash_ms": 110,
       "hit_recoil": 0.55
+    },
+    "world_hit": {
+      "fx": "fx_cover_chip_debris",
+      "sound": "doom-art:imp_hit_bank",
+      "shake": 0.07
     }
   },
   {
@@ -363,6 +433,11 @@
       "camera_kick": -0.22,
       "hit_flash_ms": 105,
       "hit_recoil": 0.52
+    },
+    "world_hit": {
+      "fx": "fx_cover_chip_debris",
+      "sound": "doom-art:imp_hit_bank",
+      "shake": 0.07
     }
   }
 ]

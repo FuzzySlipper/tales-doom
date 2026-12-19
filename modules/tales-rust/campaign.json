@@ -7,7 +7,7 @@
   "party": { "min": 4, "max": 4 },
   "inventory": { "shared": true, "spaces": 48, "columns": 8, "fill_panel": true, "show_coords": false },
   "combat_presentation": "first_person",
-  "camera": { "fov": 90, "controls": "fps", "mouse_sensitivity": 0.22 },
+  "camera": { "fov": 90, "controls": "fps", "mouse_sensitivity": 0.22, "fps_viewmodel": "rigged_body" },
   "controls": {
     "extra": [
       {
@@ -49,6 +49,21 @@
       "start_game": "DEPLOY SQUAD"
     },
     "credits": "Tales of Rust — a Rusty Tales 4-bot squad roguelike cover honoring classic 1993 Martian corridor shooters, built with original VGA pixel-art-in-3D parabot rigs, Motion Builder animations, and full RPG mechanics under the hood.",
+    "quick_starts": [
+      {
+        "id": "start_procgen",
+        "label": "DEPLOY MARS PROCGEN",
+        "description": "Drop straight into 3 escalating procedural Mars techbase sectors.",
+        "primary": true,
+        "options": { "mission_mode": "procgen" }
+      },
+      {
+        "id": "start_hangar",
+        "label": "DEPLOY E1M1 HANGAR",
+        "description": "Classic 4-Bot Mars Hangar Proving Ground.",
+        "options": { "mission_mode": "hangar" }
+      }
+    ],
     "new_game": {
       "title": "DEPLOY MARS BOT SQUAD",
       "allow_seed": true,

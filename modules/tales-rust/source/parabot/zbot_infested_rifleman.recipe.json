@@ -1,0 +1,67 @@
+{
+  "schema": "parabot-recipe/1",
+  "id": "zbot_infested_rifleman",
+  "label": "Infested Security Bot (Chitin-Overgrown Rifleman)",
+  "family": "biped-bot",
+  "generatorVersion": "1.0.0",
+  "seeds": {
+    "frame": 6101,
+    "parts": 6202,
+    "joints": 6303,
+    "finish": 6404
+  },
+  "locks": {
+    "streams": { "frame": true },
+    "slots": {}
+  },
+  "frame": {
+    "scale": 1.03,
+    "mirrorLR": false,
+    "proportions": {
+      "torso_width": 1.02,
+      "arm_length": 1.0,
+      "leg_length": 0.96
+    }
+  },
+  "slots": {
+    "pelvis": { "partId": "marine-pelvis" },
+    "chassis": { "partId": "marine-chassis" },
+    "head": { "partId": "zbot-rifleman-head" },
+    "arm_upper_l": { "partId": "marine-arm-upper-l" },
+    "arm_lower_l": { "partId": "marine-arm-lower-l" },
+    "hand_l": { "partId": "marine-hand-l" },
+    "arm_upper_r": { "partId": "marine-arm-upper-r" },
+    "arm_lower_r": { "partId": "marine-arm-lower-r" },
+    "hand_r": { "partId": "marine-hand-r" },
+    "leg_upper_l": { "partId": "marine-leg-upper-l" },
+    "leg_lower_l": { "partId": "marine-leg-lower-l" },
+    "foot_l": { "partId": "marine-foot-l" },
+    "leg_upper_r": { "partId": "marine-leg-upper-r" },
+    "leg_lower_r": { "partId": "marine-leg-lower-r" },
+    "foot_r": { "partId": "marine-foot-r" },
+    "armor_chest_front": { "partId": "zbot-corrupted-chest" },
+    "pauldron_l": { "partId": "zbot-chitin-pauldron-l" },
+    "pauldron_r": { "partId": "marine-pauldron-r" }
+  },
+  "joints": {
+    "defaultStyle": "ball-gimbal",
+    "overrides": {
+      "neck": "turret-ring",
+      "elbow_l": "clevis-hinge",
+      "elbow_r": "clevis-hinge",
+      "knee_l": "hydraulic-piston",
+      "knee_r": "hydraulic-piston"
+    }
+  },
+  "finish": {
+    "preset": "industrial-ochre",
+    "wear": 0.25,
+    "zones": {
+      "primaryArmor": { "color": "#7b8472", "roughness": 0.78, "metalness": 0.14 },
+      "secondaryTrim": { "color": "#5c2b22", "roughness": 0.80, "metalness": 0.10 },
+      "frameJoints": { "color": "#383d42", "roughness": 0.70, "metalness": 0.35 },
+      "stumpInterior": { "color": "#26282c", "roughness": 0.74, "metalness": 0.30 },
+      "emissiveOptics": { "color": "#58ff2a", "roughness": 0.22, "metalness": 0.05, "emissive": "#48f220", "emissiveIntensity": 2.6 }
+    }
+  }
+}

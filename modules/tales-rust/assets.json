@@ -4,29 +4,117 @@
     "id": "bot_vance_model",
     "media": "model",
     "file": "meshes/bots/bot_vance_pointman.glb",
-    "tags": ["figure", "bot", "squad"],
+    "tags": [
+      "figure",
+      "bot",
+      "squad"
+    ],
     "figure": {
       "kind": "rigged_glb",
       "height": 1.75,
       "facing": 0,
       "clips": {
-        "idle": { "clip": "Idle", "loop": true },
-        "walk": { "clip": "Walk", "loop": true },
-        "attack": { "clip": "Attack", "loop": false },
-        "windup": { "clip": "Attack", "loop": false },
-        "effect": { "clip": "Attack", "loop": false },
-        "pain": { "clip": "Pain", "loop": false },
-        "hit": { "clip": "Pain", "loop": false },
-        "death": { "clip": "Death", "loop": false },
-        "die": { "clip": "Death", "loop": false },
-        "limp": { "clip": "Limp", "loop": true },
-        "crawl": { "clip": "Crawl", "loop": true }
+        "idle": {
+          "clip": "Idle",
+          "loop": true
+        },
+        "walk": {
+          "clip": "Walk",
+          "loop": true
+        },
+        "attack": {
+          "clip": "Attack",
+          "loop": false
+        },
+        "windup": {
+          "clip": "Attack",
+          "loop": false
+        },
+        "effect": {
+          "clip": "Attack",
+          "loop": false
+        },
+        "pain": {
+          "clip": "Pain",
+          "loop": false
+        },
+        "hit": {
+          "clip": "Pain",
+          "loop": false
+        },
+        "death": {
+          "clip": "Death",
+          "loop": false
+        },
+        "die": {
+          "clip": "Death",
+          "loop": false
+        },
+        "limp": {
+          "clip": "Limp",
+          "loop": true
+        },
+        "crawl": {
+          "clip": "Crawl",
+          "loop": true
+        }
       },
       "sockets": {
-        "hand_r": { "joint": "mixamorig:RightHand", "offset": [0.0, 0.06, 0.02], "rotation": [-58.0, 22.0, -130.0] },
-        "hand_l": { "joint": "mixamorig:LeftHand", "offset": [0.0, 0.06, 0.02], "rotation": [-58.0, -22.0, 130.0] },
-        "head": { "joint": "mixamorig:Head" }
-      }
+        "hand_r": {
+          "joint": "mixamorig:RightHand",
+          "offset": [
+            0.0,
+            0.06,
+            0.02
+          ],
+          "rotation": [
+            -58.0,
+            22.0,
+            -130.0
+          ]
+        },
+        "hand_l": {
+          "joint": "mixamorig:LeftHand",
+          "offset": [
+            0.0,
+            0.06,
+            0.02
+          ],
+          "rotation": [
+            -58.0,
+            -22.0,
+            130.0
+          ]
+        },
+        "head": {
+          "joint": "mixamorig:Head"
+        }
+      },
+      "condition_clips": {
+        "part_leg_actuator_damaged": {
+          "walk": "limp"
+        },
+        "part_chassis_breached": {
+          "walk": "limp"
+        }
+      },
+      "condition_hide_parts": {
+        "part_left_arm_blown": [
+          "mixamorig:LeftForeArm"
+        ],
+        "part_right_arm_blown": [
+          "mixamorig:RightForeArm"
+        ]
+      },
+      "fps_hide_parts": [
+        "mixamorig:Head",
+        "mixamorig:Neck"
+      ],
+      "fps_offset": [
+        0.0,
+        -0.28,
+        -0.24
+      ]
     }
   },
   {
@@ -34,29 +122,117 @@
     "id": "bot_kowalski_model",
     "media": "model",
     "file": "meshes/bots/bot_kowalski_heavy.glb",
-    "tags": ["figure", "bot", "squad"],
+    "tags": [
+      "figure",
+      "bot",
+      "squad"
+    ],
     "figure": {
       "kind": "rigged_glb",
       "height": 1.88,
       "facing": 0,
       "clips": {
-        "idle": { "clip": "Idle", "loop": true },
-        "walk": { "clip": "Walk", "loop": true },
-        "attack": { "clip": "Attack", "loop": false },
-        "windup": { "clip": "Attack", "loop": false },
-        "effect": { "clip": "Attack", "loop": false },
-        "pain": { "clip": "Pain", "loop": false },
-        "hit": { "clip": "Pain", "loop": false },
-        "death": { "clip": "Death", "loop": false },
-        "die": { "clip": "Death", "loop": false },
-        "limp": { "clip": "Limp", "loop": true },
-        "crawl": { "clip": "Crawl", "loop": true }
+        "idle": {
+          "clip": "Idle",
+          "loop": true
+        },
+        "walk": {
+          "clip": "Walk",
+          "loop": true
+        },
+        "attack": {
+          "clip": "Attack",
+          "loop": false
+        },
+        "windup": {
+          "clip": "Attack",
+          "loop": false
+        },
+        "effect": {
+          "clip": "Attack",
+          "loop": false
+        },
+        "pain": {
+          "clip": "Pain",
+          "loop": false
+        },
+        "hit": {
+          "clip": "Pain",
+          "loop": false
+        },
+        "death": {
+          "clip": "Death",
+          "loop": false
+        },
+        "die": {
+          "clip": "Death",
+          "loop": false
+        },
+        "limp": {
+          "clip": "Limp",
+          "loop": true
+        },
+        "crawl": {
+          "clip": "Crawl",
+          "loop": true
+        }
       },
       "sockets": {
-        "hand_r": { "joint": "mixamorig:RightHand", "offset": [0.0, 0.07, 0.02], "rotation": [-58.0, 22.0, -130.0] },
-        "hand_l": { "joint": "mixamorig:LeftHand", "offset": [0.0, 0.07, 0.02], "rotation": [-58.0, -22.0, 130.0] },
-        "head": { "joint": "mixamorig:Head" }
-      }
+        "hand_r": {
+          "joint": "mixamorig:RightHand",
+          "offset": [
+            0.0,
+            0.07,
+            0.02
+          ],
+          "rotation": [
+            -58.0,
+            22.0,
+            -130.0
+          ]
+        },
+        "hand_l": {
+          "joint": "mixamorig:LeftHand",
+          "offset": [
+            0.0,
+            0.07,
+            0.02
+          ],
+          "rotation": [
+            -58.0,
+            -22.0,
+            130.0
+          ]
+        },
+        "head": {
+          "joint": "mixamorig:Head"
+        }
+      },
+      "condition_clips": {
+        "part_leg_actuator_damaged": {
+          "walk": "limp"
+        },
+        "part_chassis_breached": {
+          "walk": "limp"
+        }
+      },
+      "condition_hide_parts": {
+        "part_left_arm_blown": [
+          "mixamorig:LeftForeArm"
+        ],
+        "part_right_arm_blown": [
+          "mixamorig:RightForeArm"
+        ]
+      },
+      "fps_hide_parts": [
+        "mixamorig:Head",
+        "mixamorig:Neck"
+      ],
+      "fps_offset": [
+        0.0,
+        -0.28,
+        -0.24
+      ]
     }
   },
   {
@@ -64,29 +240,117 @@
     "id": "bot_chen_model",
     "media": "model",
     "file": "meshes/bots/bot_chen_medic.glb",
-    "tags": ["figure", "bot", "squad"],
+    "tags": [
+      "figure",
+      "bot",
+      "squad"
+    ],
     "figure": {
       "kind": "rigged_glb",
       "height": 1.68,
       "facing": 0,
       "clips": {
-        "idle": { "clip": "Idle", "loop": true },
-        "walk": { "clip": "Walk", "loop": true },
-        "attack": { "clip": "Attack", "loop": false },
-        "windup": { "clip": "Attack", "loop": false },
-        "effect": { "clip": "Attack", "loop": false },
-        "pain": { "clip": "Pain", "loop": false },
-        "hit": { "clip": "Pain", "loop": false },
-        "death": { "clip": "Death", "loop": false },
-        "die": { "clip": "Death", "loop": false },
-        "limp": { "clip": "Limp", "loop": true },
-        "crawl": { "clip": "Crawl", "loop": true }
+        "idle": {
+          "clip": "Idle",
+          "loop": true
+        },
+        "walk": {
+          "clip": "Walk",
+          "loop": true
+        },
+        "attack": {
+          "clip": "Attack",
+          "loop": false
+        },
+        "windup": {
+          "clip": "Attack",
+          "loop": false
+        },
+        "effect": {
+          "clip": "Attack",
+          "loop": false
+        },
+        "pain": {
+          "clip": "Pain",
+          "loop": false
+        },
+        "hit": {
+          "clip": "Pain",
+          "loop": false
+        },
+        "death": {
+          "clip": "Death",
+          "loop": false
+        },
+        "die": {
+          "clip": "Death",
+          "loop": false
+        },
+        "limp": {
+          "clip": "Limp",
+          "loop": true
+        },
+        "crawl": {
+          "clip": "Crawl",
+          "loop": true
+        }
       },
       "sockets": {
-        "hand_r": { "joint": "mixamorig:RightHand", "offset": [0.0, 0.06, 0.02], "rotation": [-58.0, 22.0, -130.0] },
-        "hand_l": { "joint": "mixamorig:LeftHand", "offset": [0.0, 0.06, 0.02], "rotation": [-58.0, -22.0, 130.0] },
-        "head": { "joint": "mixamorig:Head" }
-      }
+        "hand_r": {
+          "joint": "mixamorig:RightHand",
+          "offset": [
+            0.0,
+            0.06,
+            0.02
+          ],
+          "rotation": [
+            -58.0,
+            22.0,
+            -130.0
+          ]
+        },
+        "hand_l": {
+          "joint": "mixamorig:LeftHand",
+          "offset": [
+            0.0,
+            0.06,
+            0.02
+          ],
+          "rotation": [
+            -58.0,
+            -22.0,
+            130.0
+          ]
+        },
+        "head": {
+          "joint": "mixamorig:Head"
+        }
+      },
+      "condition_clips": {
+        "part_leg_actuator_damaged": {
+          "walk": "limp"
+        },
+        "part_chassis_breached": {
+          "walk": "limp"
+        }
+      },
+      "condition_hide_parts": {
+        "part_left_arm_blown": [
+          "mixamorig:LeftForeArm"
+        ],
+        "part_right_arm_blown": [
+          "mixamorig:RightForeArm"
+        ]
+      },
+      "fps_hide_parts": [
+        "mixamorig:Head",
+        "mixamorig:Neck"
+      ],
+      "fps_offset": [
+        0.0,
+        -0.28,
+        -0.24
+      ]
     }
   },
   {
@@ -94,29 +358,117 @@
     "id": "bot_reyes_model",
     "media": "model",
     "file": "meshes/bots/bot_reyes_tech.glb",
-    "tags": ["figure", "bot", "squad"],
+    "tags": [
+      "figure",
+      "bot",
+      "squad"
+    ],
     "figure": {
       "kind": "rigged_glb",
       "height": 1.72,
       "facing": 0,
       "clips": {
-        "idle": { "clip": "Idle", "loop": true },
-        "walk": { "clip": "Walk", "loop": true },
-        "attack": { "clip": "Attack", "loop": false },
-        "windup": { "clip": "Attack", "loop": false },
-        "effect": { "clip": "Attack", "loop": false },
-        "pain": { "clip": "Pain", "loop": false },
-        "hit": { "clip": "Pain", "loop": false },
-        "death": { "clip": "Death", "loop": false },
-        "die": { "clip": "Death", "loop": false },
-        "limp": { "clip": "Limp", "loop": true },
-        "crawl": { "clip": "Crawl", "loop": true }
+        "idle": {
+          "clip": "Idle",
+          "loop": true
+        },
+        "walk": {
+          "clip": "Walk",
+          "loop": true
+        },
+        "attack": {
+          "clip": "Attack",
+          "loop": false
+        },
+        "windup": {
+          "clip": "Attack",
+          "loop": false
+        },
+        "effect": {
+          "clip": "Attack",
+          "loop": false
+        },
+        "pain": {
+          "clip": "Pain",
+          "loop": false
+        },
+        "hit": {
+          "clip": "Pain",
+          "loop": false
+        },
+        "death": {
+          "clip": "Death",
+          "loop": false
+        },
+        "die": {
+          "clip": "Death",
+          "loop": false
+        },
+        "limp": {
+          "clip": "Limp",
+          "loop": true
+        },
+        "crawl": {
+          "clip": "Crawl",
+          "loop": true
+        }
       },
       "sockets": {
-        "hand_r": { "joint": "mixamorig:RightHand", "offset": [0.0, 0.06, 0.02], "rotation": [-58.0, 22.0, -130.0] },
-        "hand_l": { "joint": "mixamorig:LeftHand", "offset": [0.0, 0.06, 0.02], "rotation": [-58.0, -22.0, 130.0] },
-        "head": { "joint": "mixamorig:Head" }
-      }
+        "hand_r": {
+          "joint": "mixamorig:RightHand",
+          "offset": [
+            0.0,
+            0.06,
+            0.02
+          ],
+          "rotation": [
+            -58.0,
+            22.0,
+            -130.0
+          ]
+        },
+        "hand_l": {
+          "joint": "mixamorig:LeftHand",
+          "offset": [
+            0.0,
+            0.06,
+            0.02
+          ],
+          "rotation": [
+            -58.0,
+            -22.0,
+            130.0
+          ]
+        },
+        "head": {
+          "joint": "mixamorig:Head"
+        }
+      },
+      "condition_clips": {
+        "part_leg_actuator_damaged": {
+          "walk": "limp"
+        },
+        "part_chassis_breached": {
+          "walk": "limp"
+        }
+      },
+      "condition_hide_parts": {
+        "part_left_arm_blown": [
+          "mixamorig:LeftForeArm"
+        ],
+        "part_right_arm_blown": [
+          "mixamorig:RightForeArm"
+        ]
+      },
+      "fps_hide_parts": [
+        "mixamorig:Head",
+        "mixamorig:Neck"
+      ],
+      "fps_offset": [
+        0.0,
+        -0.28,
+        -0.24
+      ]
     }
   },
   {
@@ -124,26 +476,64 @@
     "id": "bug_skitter_model",
     "media": "model",
     "file": "meshes/bugs/bug_skitter.glb",
-    "tags": ["figure", "hellbug"],
+    "tags": [
+      "figure",
+      "hellbug"
+    ],
     "figure": {
       "kind": "rigged_glb",
       "height": 0.72,
       "facing": 0,
       "clips": {
-        "idle": { "clip": "Idle", "loop": true },
-        "walk": { "clip": "Walk", "loop": true },
-        "attack": { "clip": "Attack", "loop": false },
-        "windup": { "clip": "Threat", "loop": false },
-        "effect": { "clip": "Attack", "loop": false },
-        "pain": { "clip": "Pain", "loop": false },
-        "hit": { "clip": "Pain", "loop": false },
-        "death": { "clip": "Death", "loop": false },
-        "die": { "clip": "Death", "loop": false },
-        "limp": { "clip": "Limp", "loop": true },
-        "crawl": { "clip": "Crawl", "loop": true }
+        "idle": {
+          "clip": "Idle",
+          "loop": true
+        },
+        "walk": {
+          "clip": "Walk",
+          "loop": true
+        },
+        "attack": {
+          "clip": "Attack",
+          "loop": false
+        },
+        "windup": {
+          "clip": "Threat",
+          "loop": false
+        },
+        "effect": {
+          "clip": "Attack",
+          "loop": false
+        },
+        "pain": {
+          "clip": "Pain",
+          "loop": false
+        },
+        "hit": {
+          "clip": "Pain",
+          "loop": false
+        },
+        "death": {
+          "clip": "Death",
+          "loop": false
+        },
+        "die": {
+          "clip": "Death",
+          "loop": false
+        },
+        "limp": {
+          "clip": "Limp",
+          "loop": true
+        },
+        "crawl": {
+          "clip": "Crawl",
+          "loop": true
+        }
       },
       "sockets": {
-        "head": { "joint": "head" }
+        "head": {
+          "joint": "head"
+        }
       }
     }
   },
@@ -152,27 +542,67 @@
     "id": "bug_breacher_model",
     "media": "model",
     "file": "meshes/bugs/bug_breacher.glb",
-    "tags": ["figure", "hellbug"],
+    "tags": [
+      "figure",
+      "hellbug"
+    ],
     "figure": {
       "kind": "rigged_glb",
       "height": 1.75,
       "facing": 0,
       "clips": {
-        "idle": { "clip": "Idle", "loop": true },
-        "walk": { "clip": "Walk", "loop": true },
-        "attack": { "clip": "Shoot", "loop": false },
-        "windup": { "clip": "Shoot", "loop": false },
-        "effect": { "clip": "Shoot", "loop": false },
-        "pain": { "clip": "Pain", "loop": false },
-        "hit": { "clip": "Pain", "loop": false },
-        "death": { "clip": "Death", "loop": false },
-        "die": { "clip": "Death", "loop": false },
-        "limp": { "clip": "Limp", "loop": true },
-        "crawl": { "clip": "Crawl", "loop": true }
+        "idle": {
+          "clip": "Idle",
+          "loop": true
+        },
+        "walk": {
+          "clip": "Walk",
+          "loop": true
+        },
+        "attack": {
+          "clip": "Shoot",
+          "loop": false
+        },
+        "windup": {
+          "clip": "Shoot",
+          "loop": false
+        },
+        "effect": {
+          "clip": "Shoot",
+          "loop": false
+        },
+        "pain": {
+          "clip": "Pain",
+          "loop": false
+        },
+        "hit": {
+          "clip": "Pain",
+          "loop": false
+        },
+        "death": {
+          "clip": "Death",
+          "loop": false
+        },
+        "die": {
+          "clip": "Death",
+          "loop": false
+        },
+        "limp": {
+          "clip": "Limp",
+          "loop": true
+        },
+        "crawl": {
+          "clip": "Crawl",
+          "loop": true
+        }
       },
       "sockets": {
-        "hand_r": { "joint": "mixamorig:RightHand" },
-        "head": { "joint": "mixamorig:Head" }
+        "hand_r": {
+          "joint": "mixamorig:RightHand"
+        },
+        "head": {
+          "joint": "mixamorig:Head"
+        }
       }
     }
   },
@@ -181,27 +611,67 @@
     "id": "bug_mantis_model",
     "media": "model",
     "file": "meshes/bugs/bug_mantis.glb",
-    "tags": ["figure", "hellbug"],
+    "tags": [
+      "figure",
+      "hellbug"
+    ],
     "figure": {
       "kind": "rigged_glb",
       "height": 1.88,
       "facing": 0,
       "clips": {
-        "idle": { "clip": "Idle", "loop": true },
-        "walk": { "clip": "Walk", "loop": true },
-        "attack": { "clip": "Attack", "loop": false },
-        "windup": { "clip": "Attack", "loop": false },
-        "effect": { "clip": "Attack", "loop": false },
-        "pain": { "clip": "Pain", "loop": false },
-        "hit": { "clip": "Pain", "loop": false },
-        "death": { "clip": "Death", "loop": false },
-        "die": { "clip": "Death", "loop": false },
-        "limp": { "clip": "Limp", "loop": true },
-        "crawl": { "clip": "Crawl", "loop": true }
+        "idle": {
+          "clip": "Idle",
+          "loop": true
+        },
+        "walk": {
+          "clip": "Walk",
+          "loop": true
+        },
+        "attack": {
+          "clip": "Attack",
+          "loop": false
+        },
+        "windup": {
+          "clip": "Attack",
+          "loop": false
+        },
+        "effect": {
+          "clip": "Attack",
+          "loop": false
+        },
+        "pain": {
+          "clip": "Pain",
+          "loop": false
+        },
+        "hit": {
+          "clip": "Pain",
+          "loop": false
+        },
+        "death": {
+          "clip": "Death",
+          "loop": false
+        },
+        "die": {
+          "clip": "Death",
+          "loop": false
+        },
+        "limp": {
+          "clip": "Limp",
+          "loop": true
+        },
+        "crawl": {
+          "clip": "Crawl",
+          "loop": true
+        }
       },
       "sockets": {
-        "hand_r": { "joint": "mixamorig:RightHand" },
-        "head": { "joint": "mixamorig:Head" }
+        "hand_r": {
+          "joint": "mixamorig:RightHand"
+        },
+        "head": {
+          "joint": "mixamorig:Head"
+        }
       }
     }
   },
@@ -210,27 +680,67 @@
     "id": "bug_goliath_model",
     "media": "model",
     "file": "meshes/bugs/bug_goliath.glb",
-    "tags": ["figure", "hellbug"],
+    "tags": [
+      "figure",
+      "hellbug"
+    ],
     "figure": {
       "kind": "rigged_glb",
       "height": 2.15,
       "facing": 0,
       "clips": {
-        "idle": { "clip": "Idle", "loop": true },
-        "walk": { "clip": "Walk", "loop": true },
-        "attack": { "clip": "Shoot", "loop": false },
-        "windup": { "clip": "Shoot", "loop": false },
-        "effect": { "clip": "Shoot", "loop": false },
-        "pain": { "clip": "Pain", "loop": false },
-        "hit": { "clip": "Pain", "loop": false },
-        "death": { "clip": "Death", "loop": false },
-        "die": { "clip": "Death", "loop": false },
-        "limp": { "clip": "Limp", "loop": true },
-        "crawl": { "clip": "Crawl", "loop": true }
+        "idle": {
+          "clip": "Idle",
+          "loop": true
+        },
+        "walk": {
+          "clip": "Walk",
+          "loop": true
+        },
+        "attack": {
+          "clip": "Shoot",
+          "loop": false
+        },
+        "windup": {
+          "clip": "Shoot",
+          "loop": false
+        },
+        "effect": {
+          "clip": "Shoot",
+          "loop": false
+        },
+        "pain": {
+          "clip": "Pain",
+          "loop": false
+        },
+        "hit": {
+          "clip": "Pain",
+          "loop": false
+        },
+        "death": {
+          "clip": "Death",
+          "loop": false
+        },
+        "die": {
+          "clip": "Death",
+          "loop": false
+        },
+        "limp": {
+          "clip": "Limp",
+          "loop": true
+        },
+        "crawl": {
+          "clip": "Crawl",
+          "loop": true
+        }
       },
       "sockets": {
-        "hand_r": { "joint": "mixamorig:RightHand" },
-        "head": { "joint": "mixamorig:Head" }
+        "hand_r": {
+          "joint": "mixamorig:RightHand"
+        },
+        "head": {
+          "joint": "mixamorig:Head"
+        }
       }
     }
   },
@@ -239,42 +749,54 @@
     "id": "weapon_shotgun_model",
     "media": "mesh",
     "file": "meshes/weapons/weapon_shotgun.glb",
-    "tags": ["weapon"]
+    "tags": [
+      "weapon"
+    ]
   },
   {
     "type": "asset",
     "id": "weapon_carbine_model",
     "media": "mesh",
     "file": "meshes/weapons/weapon_carbine.glb",
-    "tags": ["weapon"]
+    "tags": [
+      "weapon"
+    ]
   },
   {
     "type": "asset",
     "id": "weapon_smg_model",
     "media": "mesh",
     "file": "meshes/weapons/weapon_smg.glb",
-    "tags": ["weapon"]
+    "tags": [
+      "weapon"
+    ]
   },
   {
     "type": "asset",
     "id": "weapon_pistol_model",
     "media": "mesh",
     "file": "meshes/weapons/weapon_pistol.glb",
-    "tags": ["weapon"]
+    "tags": [
+      "weapon"
+    ]
   },
   {
     "type": "asset",
     "id": "weapon_bayonet_model",
     "media": "mesh",
     "file": "meshes/weapons/weapon_bayonet.glb",
-    "tags": ["weapon"]
+    "tags": [
+      "weapon"
+    ]
   },
   {
     "type": "asset",
     "id": "weapon_crowbar_model",
     "media": "mesh",
     "file": "meshes/weapons/weapon_crowbar.glb",
-    "tags": ["weapon"]
+    "tags": [
+      "weapon"
+    ]
   },
   {
     "type": "asset",
@@ -383,20 +905,99 @@
   },
   {
     "type": "asset",
+    "id": "zbot_rifleman_model",
+    "media": "model",
+    "file": "meshes/zombies/zbot_rifleman.glb",
+    "tags": ["figure", "zombie_bot", "enemy"],
+    "figure": {
+      "kind": "rigged_glb",
+      "height": 1.72,
+      "facing": 0,
+      "clips": {
+        "idle": { "clip": "Idle", "loop": true },
+        "walk": { "clip": "Walk", "loop": true },
+        "attack": { "clip": "Attack", "loop": false },
+        "windup": { "clip": "Attack", "loop": false },
+        "effect": { "clip": "Attack", "loop": false },
+        "pain": { "clip": "Pain", "loop": false },
+        "hit": { "clip": "Pain", "loop": false },
+        "death": { "clip": "Death", "loop": false },
+        "die": { "clip": "Death", "loop": false },
+        "limp": { "clip": "Limp", "loop": true },
+        "crawl": { "clip": "Crawl", "loop": true }
+      },
+      "sockets": {
+        "hand_r": { "joint": "mixamorig:RightHand", "offset": [0.0, 0.06, 0.02], "rotation": [-58.0, 22.0, -130.0] },
+        "hand_l": { "joint": "mixamorig:LeftHand", "offset": [0.0, 0.06, 0.02], "rotation": [-58.0, -22.0, 130.0] },
+        "head": { "joint": "mixamorig:Head" }
+      }
+    }
+  },
+  {
+    "type": "asset",
+    "id": "zbot_breacher_model",
+    "media": "model",
+    "file": "meshes/zombies/zbot_breacher.glb",
+    "tags": ["figure", "zombie_bot", "enemy"],
+    "figure": {
+      "kind": "rigged_glb",
+      "height": 1.84,
+      "facing": 0,
+      "clips": {
+        "idle": { "clip": "Idle", "loop": true },
+        "walk": { "clip": "Walk", "loop": true },
+        "attack": { "clip": "Attack", "loop": false },
+        "windup": { "clip": "Attack", "loop": false },
+        "effect": { "clip": "Attack", "loop": false },
+        "pain": { "clip": "Pain", "loop": false },
+        "hit": { "clip": "Pain", "loop": false },
+        "death": { "clip": "Death", "loop": false },
+        "die": { "clip": "Death", "loop": false },
+        "limp": { "clip": "Limp", "loop": true },
+        "crawl": { "clip": "Crawl", "loop": true }
+      },
+      "sockets": {
+        "hand_r": { "joint": "mixamorig:RightHand", "offset": [0.0, 0.07, 0.02], "rotation": [-58.0, 22.0, -130.0] },
+        "hand_l": { "joint": "mixamorig:LeftHand", "offset": [0.0, 0.07, 0.02], "rotation": [-58.0, -22.0, 130.0] },
+        "head": { "joint": "mixamorig:Head" }
+      }
+    }
+  },
+  {
+    "type": "asset",
     "id": "prop_barricade_model",
     "media": "model",
     "file": "meshes/props/prop_barricade.glb",
-    "tags": ["figure", "prop", "destructible"],
+    "tags": [
+      "figure",
+      "prop",
+      "destructible"
+    ],
     "figure": {
       "kind": "rigged_glb",
       "height": 1.05,
       "facing": 0,
       "clips": {
-        "idle": { "clip": "Idle", "loop": true },
-        "pain": { "clip": "Pain", "loop": false },
-        "hit": { "clip": "Pain", "loop": false },
-        "death": { "clip": "Death", "loop": false },
-        "die": { "clip": "Death", "loop": false }
+        "idle": {
+          "clip": "Idle",
+          "loop": true
+        },
+        "pain": {
+          "clip": "Pain",
+          "loop": false
+        },
+        "hit": {
+          "clip": "Pain",
+          "loop": false
+        },
+        "death": {
+          "clip": "Death",
+          "loop": false
+        },
+        "die": {
+          "clip": "Death",
+          "loop": false
+        }
       }
     }
   },
@@ -405,17 +1006,36 @@
     "id": "prop_column_model",
     "media": "model",
     "file": "meshes/props/prop_column.glb",
-    "tags": ["figure", "prop", "destructible"],
+    "tags": [
+      "figure",
+      "prop",
+      "destructible"
+    ],
     "figure": {
       "kind": "rigged_glb",
       "height": 2.35,
       "facing": 0,
       "clips": {
-        "idle": { "clip": "Idle", "loop": true },
-        "pain": { "clip": "Pain", "loop": false },
-        "hit": { "clip": "Pain", "loop": false },
-        "death": { "clip": "Death", "loop": false },
-        "die": { "clip": "Death", "loop": false }
+        "idle": {
+          "clip": "Idle",
+          "loop": true
+        },
+        "pain": {
+          "clip": "Pain",
+          "loop": false
+        },
+        "hit": {
+          "clip": "Pain",
+          "loop": false
+        },
+        "death": {
+          "clip": "Death",
+          "loop": false
+        },
+        "die": {
+          "clip": "Death",
+          "loop": false
+        }
       }
     }
   },
@@ -424,17 +1044,36 @@
     "id": "prop_crate_model",
     "media": "model",
     "file": "meshes/props/prop_crate.glb",
-    "tags": ["figure", "prop", "destructible"],
+    "tags": [
+      "figure",
+      "prop",
+      "destructible"
+    ],
     "figure": {
       "kind": "rigged_glb",
       "height": 0.86,
       "facing": 0,
       "clips": {
-        "idle": { "clip": "Idle", "loop": true },
-        "pain": { "clip": "Pain", "loop": false },
-        "hit": { "clip": "Pain", "loop": false },
-        "death": { "clip": "Death", "loop": false },
-        "die": { "clip": "Death", "loop": false }
+        "idle": {
+          "clip": "Idle",
+          "loop": true
+        },
+        "pain": {
+          "clip": "Pain",
+          "loop": false
+        },
+        "hit": {
+          "clip": "Pain",
+          "loop": false
+        },
+        "death": {
+          "clip": "Death",
+          "loop": false
+        },
+        "die": {
+          "clip": "Death",
+          "loop": false
+        }
       }
     }
   },
@@ -443,17 +1082,36 @@
     "id": "prop_bulkhead_model",
     "media": "model",
     "file": "meshes/props/prop_bulkhead.glb",
-    "tags": ["figure", "prop", "destructible"],
+    "tags": [
+      "figure",
+      "prop",
+      "destructible"
+    ],
     "figure": {
       "kind": "rigged_glb",
-      "height": 2.20,
+      "height": 2.2,
       "facing": 0,
       "clips": {
-        "idle": { "clip": "Idle", "loop": true },
-        "pain": { "clip": "Pain", "loop": false },
-        "hit": { "clip": "Pain", "loop": false },
-        "death": { "clip": "Death", "loop": false },
-        "die": { "clip": "Death", "loop": false }
+        "idle": {
+          "clip": "Idle",
+          "loop": true
+        },
+        "pain": {
+          "clip": "Pain",
+          "loop": false
+        },
+        "hit": {
+          "clip": "Pain",
+          "loop": false
+        },
+        "death": {
+          "clip": "Death",
+          "loop": false
+        },
+        "die": {
+          "clip": "Death",
+          "loop": false
+        }
       }
     }
   },
@@ -461,25 +1119,63 @@
     "type": "surface_set",
     "id": "uac_surfaces",
     "surfaces": {
-      "green_tech": { "texture": "doom-art:tex_green_tech" },
-      "steel_wall": { "texture": "doom-art:tex_steel_wall" },
-      "brown_wall": { "texture": "doom-art:tex_brown_wall" },
-      "tech_tan": { "texture": "doom-art:tex_tech_tan" },
-      "comp_bank": { "texture": "doom-art:tex_comp_bank" },
-      "support_strut": { "texture": "doom-art:tex_support_strut" },
-      "steel_floor": { "texture": "doom-art:tex_floor_steel" },
-      "slate_floor": { "texture": "doom-art:tex_floor_slate" },
-      "cobalt_floor": { "texture": "doom-art:tex_floor_cobalt" },
-      "ceil_dark": { "texture": "doom-art:tex_ceil_dark" },
-      "ceil_light": { "texture": "doom-art:tex_ceil_light" },
-      "blast_door": { "texture": "doom-art:tex_door_blast" },
-      "exit_door": { "texture": "doom-art:tex_door_exit" },
-      "door_track": { "texture": "doom-art:tex_door_track" },
-      "exit_sign": { "texture": "doom-art:tex_exit_sign" },
-      "switch_wall": { "texture": "doom-art:tex_switch_wall" },
-      "step_trim": { "texture": "doom-art:tex_step_trim" },
-      "light_strip": { "texture": "doom-art:tex_light_strip" },
-      "nukage": { "texture": "doom-art:tex_nukage_slime" }
+      "green_tech": {
+        "texture": "doom-art:tex_green_tech"
+      },
+      "steel_wall": {
+        "texture": "doom-art:tex_steel_wall"
+      },
+      "brown_wall": {
+        "texture": "doom-art:tex_brown_wall"
+      },
+      "tech_tan": {
+        "texture": "doom-art:tex_tech_tan"
+      },
+      "comp_bank": {
+        "texture": "doom-art:tex_comp_bank"
+      },
+      "support_strut": {
+        "texture": "doom-art:tex_support_strut"
+      },
+      "steel_floor": {
+        "texture": "doom-art:tex_floor_steel"
+      },
+      "slate_floor": {
+        "texture": "doom-art:tex_floor_slate"
+      },
+      "cobalt_floor": {
+        "texture": "doom-art:tex_floor_cobalt"
+      },
+      "ceil_dark": {
+        "texture": "doom-art:tex_ceil_dark"
+      },
+      "ceil_light": {
+        "texture": "doom-art:tex_ceil_light"
+      },
+      "blast_door": {
+        "texture": "doom-art:tex_door_blast"
+      },
+      "exit_door": {
+        "texture": "doom-art:tex_door_exit"
+      },
+      "door_track": {
+        "texture": "doom-art:tex_door_track"
+      },
+      "exit_sign": {
+        "texture": "doom-art:tex_exit_sign"
+      },
+      "switch_wall": {
+        "texture": "doom-art:tex_switch_wall"
+      },
+      "step_trim": {
+        "texture": "doom-art:tex_step_trim"
+      },
+      "light_strip": {
+        "texture": "doom-art:tex_light_strip"
+      },
+      "nukage": {
+        "texture": "doom-art:tex_nukage_slime"
+      }
     }
   }
 ]

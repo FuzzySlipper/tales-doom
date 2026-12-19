@@ -14,6 +14,8 @@
   { "type": "figure", "id": "voxel_imp_fig", "body": "voxel_imp_body", "sprite": "bug_mantis_model" },
   { "type": "figure", "id": "voxel_sergeant_fig", "body": "voxel_sergeant_body", "sprite": "bug_goliath_model" },
   { "type": "figure", "id": "voxel_stalker_fig", "body": "voxel_stalker_body", "sprite": "bug_mantis_model" },
+  { "type": "figure", "id": "zbot_rifleman_fig", "body": "zbot_rifleman_body", "sprite": "zbot_rifleman_model" },
+  { "type": "figure", "id": "zbot_breacher_fig", "body": "zbot_breacher_body", "sprite": "zbot_breacher_model" },
   { "type": "figure", "id": "voxel_barrel_fig", "body": "voxel_barrel_body", "sprite": "doom-art:sprite_barrel" },
   { "type": "figure", "id": "prop_barricade_fig", "body": "prop_barricade_body", "sprite": "prop_barricade_model" },
   { "type": "figure", "id": "prop_column_fig", "body": "prop_column_body", "sprite": "prop_column_model" },

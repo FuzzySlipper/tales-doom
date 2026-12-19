@@ -268,6 +268,22 @@
         "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 4"
       },
       {
+        "id": "zbot_riflemen",
+        "step": "place",
+        "feature": "zbot_rifleman",
+        "count": "5",
+        "spacing": 4,
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.duct) and cell.distance.entry >= 4"
+      },
+      {
+        "id": "zbot_breachers",
+        "step": "place",
+        "feature": "zbot_breacher",
+        "count": "4",
+        "spacing": 5,
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais) and cell.distance.entry >= 5"
+      },
+      {
         "id": "cover_barricades",
         "step": "place",
         "feature": "barricade",
@@ -944,6 +960,29 @@
                 "monster": "destructible_bulkhead"
               }
             ]
+          },
+          "zbot_rifleman": {
+            "body": "zbot_rifleman_body",
+            "name": "Infested Security Bot",
+            "behavior": "voxel_patrol_ai",
+            "on_defeat": "on_enemy_defeated",
+            "patrol": 3,
+            "members": [
+              {
+                "monster": "zbot_rifleman"
+              }
+            ]
+          },
+          "zbot_breacher": {
+            "body": "zbot_breacher_body",
+            "name": "Infested Breacher Bot",
+            "behavior": "doom-rules:breacher_ai",
+            "on_defeat": "on_enemy_defeated",
+            "members": [
+              {
+                "monster": "zbot_breacher"
+              }
+            ]
           }
         }
       }
@@ -1234,6 +1273,22 @@
         "count": "12",
         "spacing": 3,
         "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 4"
+      },
+      {
+        "id": "zbot_riflemen",
+        "step": "place",
+        "feature": "zbot_rifleman",
+        "count": "6",
+        "spacing": 4,
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.duct) and cell.distance.entry >= 4"
+      },
+      {
+        "id": "zbot_breachers",
+        "step": "place",
+        "feature": "zbot_breacher",
+        "count": "5",
+        "spacing": 5,
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais) and cell.distance.entry >= 5"
       },
       {
         "id": "cover_barricades",
@@ -1919,6 +1974,29 @@
                 "monster": "destructible_bulkhead"
               }
             ]
+          },
+          "zbot_rifleman": {
+            "body": "zbot_rifleman_body",
+            "name": "Infested Security Bot",
+            "behavior": "voxel_patrol_ai",
+            "on_defeat": "on_enemy_defeated",
+            "patrol": 3,
+            "members": [
+              {
+                "monster": "zbot_rifleman"
+              }
+            ]
+          },
+          "zbot_breacher": {
+            "body": "zbot_breacher_body",
+            "name": "Infested Breacher Bot",
+            "behavior": "doom-rules:breacher_ai",
+            "on_defeat": "on_enemy_defeated",
+            "members": [
+              {
+                "monster": "zbot_breacher"
+              }
+            ]
           }
         }
       }
@@ -2217,6 +2295,22 @@
         "count": "15",
         "spacing": 3,
         "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 4"
+      },
+      {
+        "id": "zbot_riflemen",
+        "step": "place",
+        "feature": "zbot_rifleman",
+        "count": "7",
+        "spacing": 4,
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.duct) and cell.distance.entry >= 4"
+      },
+      {
+        "id": "zbot_breachers",
+        "step": "place",
+        "feature": "zbot_breacher",
+        "count": "6",
+        "spacing": 5,
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais) and cell.distance.entry >= 5"
       },
       {
         "id": "cover_barricades",
@@ -2901,6 +2995,29 @@
             "members": [
               {
                 "monster": "destructible_bulkhead"
+              }
+            ]
+          },
+          "zbot_rifleman": {
+            "body": "zbot_rifleman_body",
+            "name": "Infested Security Bot",
+            "behavior": "voxel_patrol_ai",
+            "on_defeat": "on_enemy_defeated",
+            "patrol": 3,
+            "members": [
+              {
+                "monster": "zbot_rifleman"
+              }
+            ]
+          },
+          "zbot_breacher": {
+            "body": "zbot_breacher_body",
+            "name": "Infested Breacher Bot",
+            "behavior": "doom-rules:breacher_ai",
+            "on_defeat": "on_enemy_defeated",
+            "members": [
+              {
+                "monster": "zbot_breacher"
               }
             ]
           }

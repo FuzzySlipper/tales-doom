@@ -1,0 +1,96 @@
+[
+  {
+    "type": "loot-table",
+    "id": "loot_zbot_rifleman",
+    "name": "Infested Security Bot Salvage",
+    "rolls": "1",
+    "entries": [
+      { "weight": 48, "item": "doom-rules:ammo_clip", "count": "1" },
+      { "weight": 20, "item": "servo_patch_kit", "count": "1" },
+      { "weight": 17, "item": "doom-rules:stimpack", "count": "1" },
+      { "weight": 15, "item": "doom-rules:weapon_carbine", "count": "1" }
+    ]
+  },
+  {
+    "type": "loot-table",
+    "id": "loot_zbot_breacher",
+    "name": "Infested Breacher Bot Salvage",
+    "rolls": "1",
+    "entries": [
+      { "weight": 48, "item": "doom-rules:ammo_shells_pack", "count": "1" },
+      { "weight": 20, "item": "doom-rules:weapon_shotgun", "count": "1" },
+      { "weight": 17, "item": "field_repair_kit", "count": "1" },
+      { "weight": 15, "item": "doom-rules:weapon_combat_shotgun", "count": "1" }
+    ]
+  },
+  {
+    "type": "monster",
+    "id": "zbot_rifleman",
+    "name": "Infested Security Bot",
+    "xp": 45,
+    "stats": { "grit": 10, "reflex": 10, "tech": 8, "nerve": 10 },
+    "tracks": {
+      "doom-rules:hp": "34",
+      "doom-rules:armor": "10",
+      "doom-rules:ammo_bullets": "40",
+      "doom-rules:ammo_shells": "0"
+    },
+    "loot_table": "loot_zbot_rifleman",
+    "actions": [
+      { "action": "doom-rules:trooper_rifle", "name": "Corrupted Carbine Burst" }
+    ]
+  },
+  {
+    "type": "monster",
+    "id": "zbot_breacher",
+    "name": "Infested Breacher Bot",
+    "xp": 75,
+    "stats": { "grit": 12, "reflex": 10, "tech": 8, "nerve": 11 },
+    "tracks": {
+      "doom-rules:hp": "52",
+      "doom-rules:armor": "18",
+      "doom-rules:ammo_bullets": "0",
+      "doom-rules:ammo_shells": "16"
+    },
+    "loot_table": "loot_zbot_breacher",
+    "actions": [
+      { "action": "doom-rules:breacher_pellet", "name": "Corrupted Scattergun Blast" }
+    ]
+  },
+  {
+    "type": "body",
+    "id": "zbot_rifleman_body",
+    "name": "Infested Security Bot",
+    "faction": "demons",
+    "step_ms": 370,
+    "move_speed": 3.1,
+    "radius": 0.36,
+    "height": 1.72,
+    "aggro_radius": 11.5,
+    "actions": ["doom-rules:trooper_shot"],
+    "pain": {
+      "chance": 0.65,
+      "interrupt": true,
+      "condition": "doom-rules:pained",
+      "duration_ms": 240
+    }
+  },
+  {
+    "type": "body",
+    "id": "zbot_breacher_body",
+    "name": "Infested Breacher Bot",
+    "faction": "demons",
+    "step_ms": 380,
+    "move_speed": 2.9,
+    "radius": 0.40,
+    "height": 1.84,
+    "aggro_radius": 11.5,
+    "actions": ["doom-rules:breacher_blast"],
+    "pain": {
+      "chance": 0.50,
+      "interrupt": true,
+      "condition": "doom-rules:pained",
+      "duration_ms": 220
+    }
+  }
+]

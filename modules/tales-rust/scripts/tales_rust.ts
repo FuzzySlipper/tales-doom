@@ -471,6 +471,15 @@ function isDestructibleMonster(monsterId: string): boolean {
     );
 }
 
+function isZombieBotMonster(monsterId: string): boolean {
+    return (
+        monsterId.endsWith(":zbot_rifleman") ||
+        monsterId.endsWith(":zbot_breacher") ||
+        monsterId === "zbot_rifleman" ||
+        monsterId === "zbot_breacher"
+    );
+}
+
 function isPropFaction(faction: string): boolean {
     return faction === "cover" || faction === "hazards";
 }
@@ -494,10 +503,33 @@ hook("tactics.select_target", (q) => {
     return real[0]?.body ?? null;
 });
 
+// Incremental 12.5 cm sub-voxel wall & pillar carving (#11964) whenever gunfire, melee, or blasts
+// strike world geometry — floors and outer perimeter walls remain 100% protected.
+on("tactics.world_hit", (ev, _state) => {
+    if (ev.reason !== "wall" || !ev.pos) return;
+    const act = `${ev.action}`.toLowerCase();
+    let radius = 1;
+    if (act.includes("frag") || act.includes("barrel") || act.includes("blast")) {
+        radius = 3;
+    } else if (act.includes("shotgun") || act.includes("sawed_off") || act.includes("magnum")) {
+        radius = 2;
+    }
+    op({
+        op: "carve_voxels",
+        pos: { x: ev.pos.x, y: ev.pos.y, z: ev.pos.z },
+        radius_voxels: radius,
+        min_z_voxel: 2,
+        preserve_floor: true,
+        preserve_perimeter: true,
+        scorch_surface: "steel_floor",
+    });
+});
+
 on("tactics.member_damaged", (ev, state) => {
     if (ev.damage <= 0) return;
 
-    // Material-aware hit FX: steel/concrete chips on cover props vs acid-green ichor & chitin on Hell-Bugs.
+    // Material-aware hit FX: steel/concrete chips on cover props, dual sparks + acid spores on Infested Zombie-Bots,
+    // and acid-green ichor & chitin on Hell-Bugs.
     if (!ev.party) {
         const monsterId = `${ev.monster}`;
         const hitPos = resolveBodyPos(ev.body);
@@ -508,6 +540,20 @@ on("tactics.member_damaged", (ev, state) => {
                     fx: "tales-rust:fx_cover_chip_debris",
                     pos: { x: hitPos.x, y: hitPos.y, z: hitPos.z + 0.55 },
                     duration: 0.6,
+                });
+            } else if (isZombieBotMonster(monsterId)) {
+                op({
+                    op: "spawn_fx",
+                    fx: "tales-rust:fx_bot_sparks_hit",
+                    pos: { x: hitPos.x, y: hitPos.y, z: hitPos.z + 0.85 },
+                    duration: 0.65,
+                });
+                op({
+                    op: "spawn_fx",
+                    fx: "tales-rust:fx_bug_ichor_burst",
+                    pos: { x: hitPos.x, y: hitPos.y, z: hitPos.z + 0.65 },
+                    duration: 0.65,
+                    decal_duration: 0,
                 });
             } else if (!monsterId.endsWith(":explosive_barrel") && monsterId !== "explosive_barrel") {
                 const heavy = ev.damage >= 9;
@@ -651,6 +697,24 @@ on("tactics.body_defeated", (ev, state) => {
         return;
     }
 
+    const isZBot = ev.monsters.some(m => isZombieBotMonster(`${m}`));
+    if (isZBot) {
+        op({
+            op: "spawn_fx",
+            fx: "tales-rust:fx_bot_sparks_hit",
+            pos: { x: pos.x, y: pos.y, z: pos.z + 0.85 },
+            duration: 0.85,
+        });
+        op({
+            op: "spawn_fx",
+            fx: "tales-rust:fx_bug_kill_rupture",
+            pos: { x: pos.x, y: pos.y, z: pos.z + 0.65 },
+            duration: 1.0,
+            decal_duration: 0,
+        });
+        return;
+    }
+
     if (ev.faction === "demons") {
         op({
             op: "spawn_fx",
@@ -672,6 +736,15 @@ on("tactics.body_defeated", (ev, state) => {
             pos: { x: pos.x, y: pos.y, z: pos.z + 0.55 },
             duration: 1.25,
             decal_duration: 0,
+        });
+        op({
+            op: "carve_voxels",
+            pos: { x: pos.x, y: pos.y, z: pos.z + 0.85 },
+            radius_voxels: 3,
+            min_z_voxel: 2,
+            preserve_floor: true,
+            preserve_perimeter: true,
+            scorch_surface: "steel_floor",
         });
     }
 });
