@@ -7,18 +7,18 @@
     "safe_zone": true,
     "tags": ["safe", "airlock"],
     "rows": [
-      "#########",
-      "#SSSSSSS#",
-      "#SOSSSOS#",
-      "#SSSESSS#",
-      "#SSSLSSS#",
-      "#SSSSSSS#",
-      "#########"
+      "WWWWWWWWW",
+      "WSSSSSSSW",
+      "WSHSSSHSW",
+      "WSSSESSSW",
+      "WSSSLSSSW",
+      "WSSSSSSSW",
+      "WWWWWWWWW"
     ],
     "legend": {
-      "#": "wall",
+      "W": "wall_steel",
       "S": "staging",
-      "O": "pillar",
+      "H": "wall_light",
       "E": "staging",
       "L": "staging"
     },
@@ -39,20 +39,20 @@
     "role": "exit",
     "tags": ["exit", "airlock"],
     "rows": [
-      "#########",
-      "#+++++++#",
-      "#+O+++O+#",
-      "#+++X+++#",
-      "#+++R+++#",
-      "#+++++++#",
-      "#########"
+      "WWWWWWWWW",
+      "WhhhhhhhW",
+      "WhHhhhHhW",
+      "WhhhXhhhW",
+      "WhhhRhhhW",
+      "WhhhhhhhW",
+      "WWWWWWWWW"
     ],
     "legend": {
-      "#": "wall",
-      "+": "atrium",
-      "O": "pillar",
-      "X": "atrium",
-      "R": "atrium"
+      "W": "wall_steel",
+      "h": "steel_hall",
+      "H": "wall_light",
+      "X": "steel_hall",
+      "R": "steel_hall"
     },
     "features": {
       "X": "exit",
@@ -69,21 +69,21 @@
     "role": "interior",
     "tags": ["concourse", "adapter"],
     "rows": [
-      "#########",
-      "#+++++++#",
-      "#+O+++O+#",
-      "#+++++++#",
-      "#+++L+++#",
-      "#+++++++#",
-      "#+O+++O+#",
-      "#+++++++#",
-      "#########"
+      "WWWWWWWWW",
+      "WhhhhhhhW",
+      "WhOhhhOhW",
+      "WhhhhhhhW",
+      "WhhhLhhhW",
+      "WhhhhhhhW",
+      "WhOhhhOhW",
+      "WhhhhhhhW",
+      "WWWWWWWWW"
     ],
     "legend": {
-      "#": "wall",
-      "+": "atrium",
+      "W": "wall_steel",
+      "h": "steel_hall",
       "O": "pillar",
-      "L": "atrium"
+      "L": "steel_hall"
     },
     "features": {
       "L": "light_amber"
@@ -102,16 +102,20 @@
     "role": "interior",
     "tags": ["corridor", "vent"],
     "rows": [
-      "#########",
-      "#..,,,..#",
-      "#.......#",
-      "#..,,,..#",
-      "#########"
+      "KKKKKKKKK",
+      "Kff,,,ffK",
+      "KfffFfffK",
+      "Kff,,,ffK",
+      "KKKKKKKKK"
     ],
     "legend": {
-      "#": "wall",
-      ".": "floor",
-      ",": "duct"
+      "K": "wall_brown",
+      "f": "foundry_floor",
+      ",": "duct",
+      "F": "foundry_floor"
+    },
+    "features": {
+      "F": "light_flicker_dim"
     },
     "ports": [
       { "edge": "west",  "offset": 1, "width": 2, "kind": "hall", "door": "auto" },
@@ -127,30 +131,33 @@
     "role": "interior",
     "tags": ["hero", "arena", "hangar"],
     "rows": [
-      "#################",
-      "#+++++++++++++++#",
-      "#+^^+++===+++^^+#",
-      "#+^O+++=L=+++O^+#",
-      "#++++++===++++++#",
-      "#++O+++++++++O++#",
-      "#++++++===++++++#",
-      "#+^O+++=A=+++O^+#",
-      "#+^^+++===+++^^+#",
-      "#+++++++++++++++#",
-      "#################"
+      "MMMMMMMMMMMMMMMMM",
+      "M+++++++++++++++M",
+      "M+^^+++===+++^^+M",
+      "M+^H+++=L=+++H^+M",
+      "M++++++===++++++M",
+      "M++O+++A++A++O++M",
+      "M++++++===++++++M",
+      "M+^H+++=B=+++H^+M",
+      "M+^^+++===+++^^+M",
+      "M+++++++++++++++M",
+      "MMMMMMMMMMMMMMMMM"
     ],
     "legend": {
-      "#": "wall",
+      "M": "wall_tan",
       "+": "atrium",
       "^": "dais",
       "=": "catwalk",
       "O": "pillar",
+      "H": "wall_light",
       "L": "catwalk",
-      "A": "catwalk"
+      "A": "atrium",
+      "B": "catwalk"
     },
     "features": {
       "L": "light_blue",
-      "A": "light_amber"
+      "A": "light_amber",
+      "B": "light_blue"
     },
     "ports": [
       { "edge": "north", "offset": 7, "width": 3, "kind": "avenue", "door": "open" },
@@ -167,30 +174,34 @@
     "role": "hazard",
     "tags": ["hero", "nukage", "refinery"],
     "rows": [
-      "###############",
-      "#..^^^^^^^^^..#",
-      "#..~~~~~~~~~..#",
-      "#..==~~~~~~~..#",
-      "#..~==~~~B~~..#",
-      "#..~~===L~~~..#",
-      "#..~~~B~===~..#",
-      "#..~~~~~~~==..#",
-      "#..~~~~~~~~~..#",
-      "#.............#",
-      "###############"
+      "KKKKKKKKKKKKKKK",
+      "Kff^^^A^^^A^ffK",
+      "Kff~~~~~~~~~ffK",
+      "Kff==~~~G~~~ffK",
+      "Kff~==~~~B~~ffK",
+      "Kff~~===L~~~ffK",
+      "Kff~~~B~===~ffK",
+      "Kff~~~G~~~==ffK",
+      "Kff~~~~~~~~~ffK",
+      "KfffffffffffffK",
+      "KKKKKKKKKKKKKKK"
     ],
     "legend": {
-      "#": "wall",
-      ".": "floor",
+      "K": "wall_brown",
+      "f": "foundry_floor",
       "^": "dais",
       "~": "nukage",
       "=": "catwalk",
       "B": "catwalk",
-      "L": "catwalk"
+      "L": "catwalk",
+      "G": "nukage",
+      "A": "dais"
     },
     "features": {
       "B": "barrel",
-      "L": "light_green"
+      "L": "light_green",
+      "G": "light_green",
+      "A": "light_amber"
     },
     "ports": [
       { "edge": "west",  "offset": 4, "width": 3, "kind": "avenue", "door": "open" },
@@ -206,24 +217,25 @@
     "role": "objective",
     "tags": ["hero", "command"],
     "rows": [
-      "#############",
-      "#..^^^^^^^..#",
-      "#..^T^^^C^..#",
-      "#..^^^^^^^..#",
-      "#+++++++++++#",
-      "#+O+++++++O+#",
-      "#+++++L+++++#",
-      "#+O+++++++O+#",
-      "#+++++++++++#",
-      "#...........#",
-      "#############"
+      "PPPPPPPPPPPPP",
+      "Pmm^^^^^^^mmP",
+      "Pmm^T^P^C^mmP",
+      "Pmm^^^^^^^mmP",
+      "P+++++++++++P",
+      "P+H+++++++H+P",
+      "P+++++L+++++P",
+      "P+O+++++++O+P",
+      "P+++++++++++P",
+      "PmmmmmmmmmmmP",
+      "PPPPPPPPPPPPP"
     ],
     "legend": {
-      "#": "wall",
-      ".": "floor",
+      "P": "wall_comp",
+      "m": "comp_floor",
       "^": "dais",
       "+": "atrium",
       "O": "pillar",
+      "H": "wall_light",
       "T": "dais",
       "C": "dais",
       "L": "atrium"
@@ -247,25 +259,27 @@
     "role": "interior",
     "tags": ["hero", "colonnade"],
     "rows": [
-      "###############",
-      "#.............#",
-      "#..O+++O+++O..#",
-      "#..+++++++++..#",
-      "#..++++L++++..#",
-      "#..+++++++++..#",
-      "#..O+++O+++O..#",
-      "#.............#",
-      "###############"
+      "MMMMMMMMMMMMMMM",
+      "MhhhhhhhhhhhhhM",
+      "MhhO+++O+++OhhM",
+      "Mhh+++++++++hhM",
+      "Mhh+A++L++A+hhM",
+      "Mhh+++++++++hhM",
+      "MhhO+++O+++OhhM",
+      "MhhhhhhhhhhhhhM",
+      "MMMMMMMMMMMMMMM"
     ],
     "legend": {
-      "#": "wall",
-      ".": "floor",
+      "M": "wall_tan",
+      "h": "steel_hall",
       "+": "atrium",
       "O": "pillar",
-      "L": "atrium"
+      "L": "atrium",
+      "A": "atrium"
     },
     "features": {
-      "L": "light_amber"
+      "L": "light_blue",
+      "A": "light_amber"
     },
     "ports": [
       { "edge": "west",  "offset": 3, "width": 3, "kind": "avenue", "door": "open" },
@@ -281,32 +295,34 @@
     "role": "boss",
     "tags": ["hero", "reactor", "boss"],
     "rows": [
-      "#############",
-      "#...........#",
-      "#.~~=====~~.#",
-      "#.~+O+++O+~.#",
-      "#.~=++^++=~.#",
-      "#.~=+^^^+=~.#",
-      "#.~=+^R^+=~.#",
-      "#.~=+^^^+=~.#",
-      "#.~=++^++=~.#",
-      "#.~+O+++O+~.#",
-      "#.~~=====~~.#",
-      "#...........#",
-      "#############"
+      "WWWWWWWWWWWWW",
+      "WfffffffffffW",
+      "Wf~~=====~~fW",
+      "Wf~+O+++O+~fW",
+      "Wf~=++^++=~fW",
+      "Wf~=+^^^+=~fW",
+      "WfG=+^R^+=GfW",
+      "Wf~=+^^^+=~fW",
+      "Wf~=++^++=~fW",
+      "Wf~+O+++O+~fW",
+      "Wf~~=====~~fW",
+      "WfffffffffffW",
+      "WWWWWWWWWWWWW"
     ],
     "legend": {
-      "#": "wall",
-      ".": "floor",
+      "W": "wall_steel",
+      "f": "foundry_floor",
       "~": "nukage",
       "=": "catwalk",
       "+": "atrium",
       "^": "dais",
       "O": "pillar",
-      "R": "dais"
+      "R": "dais",
+      "G": "nukage"
     },
     "features": {
-      "R": "light_red"
+      "R": "light_red",
+      "G": "light_green"
     },
     "ports": [
       { "edge": "north", "offset": 5, "width": 3, "kind": "avenue", "door": "auto" },
@@ -322,22 +338,23 @@
     "role": "interior",
     "tags": ["hub", "octagonal"],
     "rows": [
-      "###########",
-      "##+++++++##",
-      "#+++++++++#",
-      "#++O+++O++#",
-      "#++++L++++#",
-      "#+++++++++#",
-      "#++++T++++#",
-      "#++O+++O++#",
-      "#+++++++++#",
-      "##+++++++##",
-      "###########"
+      "MMMMMMMMMMM",
+      "MM+++++++MM",
+      "M+++++++++M",
+      "M++H+++H++M",
+      "M++++L++++M",
+      "M+++++++++M",
+      "M++++T++++M",
+      "M++O+++O++M",
+      "M+++++++++M",
+      "MM+++++++MM",
+      "MMMMMMMMMMM"
     ],
     "legend": {
-      "#": "wall",
+      "M": "wall_tan",
       "+": "atrium",
       "O": "pillar",
+      "H": "wall_light",
       "L": "atrium",
       "T": "atrium"
     },
@@ -359,26 +376,30 @@
     "role": "interior",
     "tags": ["armory", "flank"],
     "rows": [
-      "###########",
-      "#...^^^^..#",
-      "#...^L^^..#",
-      "#....###..#",
-      "#....#....#",
-      "#,O..#..O.#",
-      "#,,.......#",
-      "#,,.......#",
-      "###########"
+      "KKKKKKKKKKK",
+      "Kfff^^^^ffK",
+      "Kfff^L^^ffK",
+      "KffffWWWffK",
+      "KffffWffffK",
+      "K,OdfWffOfK",
+      "K,,fffffffK",
+      "K,,ffFffffK",
+      "KKKKKKKKKKK"
     ],
     "legend": {
-      "#": "wall",
-      ".": "floor",
+      "K": "wall_brown",
+      "W": "wall_steel",
+      "f": "foundry_floor",
+      "d": "foundry_floor",
       "^": "dais",
       ",": "duct",
       "O": "pillar",
-      "L": "dais"
+      "L": "dais",
+      "F": "foundry_floor"
     },
     "features": {
-      "L": "light_amber"
+      "L": "light_amber",
+      "F": "light_flicker_dim"
     },
     "ports": [
       { "edge": "north", "offset": 4, "width": 2, "kind": "hall", "door": "auto" },
@@ -394,20 +415,20 @@
     "role": "interior",
     "tags": ["courtyard", "arena"],
     "rows": [
-      "###########",
-      "###+++++###",
-      "###+++++###",
-      "#+++++++++#",
-      "#+++^^^+++#",
-      "#+++^L^+++#",
-      "#+++^^^+++#",
-      "#+++++++++#",
-      "###+++++###",
-      "###+++++###",
-      "###########"
+      "MMMMMMMMMMM",
+      "MMM+++++MMM",
+      "MMM+++++MMM",
+      "M+++++++++M",
+      "M+++^^^+++M",
+      "M+++^L^+++M",
+      "M+++^^^+++M",
+      "M+++++++++M",
+      "MMM+++++MMM",
+      "MMM+++++MMM",
+      "MMMMMMMMMMM"
     ],
     "legend": {
-      "#": "wall",
+      "M": "wall_tan",
       "+": "atrium",
       "^": "dais",
       "L": "dais"
@@ -429,19 +450,19 @@
     "role": "hazard",
     "tags": ["nukage", "catwalk"],
     "rows": [
-      "###########",
-      "#..~~~~~..#",
-      "#..=====..#",
-      "#..~~B~~..#",
-      "#..~~L~~..#",
-      "#..~~B~~..#",
-      "#..=====..#",
-      "#..~~~~~..#",
-      "###########"
+      "KKKKKKKKKKK",
+      "Kff~~~~~ffK",
+      "Kff=====ffK",
+      "Kff~~B~~ffK",
+      "Kff~~L~~ffK",
+      "Kff~~B~~ffK",
+      "Kff=====ffK",
+      "Kff~~~~~ffK",
+      "KKKKKKKKKKK"
     ],
     "legend": {
-      "#": "wall",
-      ".": "floor",
+      "K": "wall_brown",
+      "f": "foundry_floor",
       "~": "nukage",
       "=": "catwalk",
       "B": "nukage",
@@ -465,19 +486,19 @@
     "role": "objective",
     "tags": ["mainframe", "terminal"],
     "rows": [
-      "#########",
-      "#.......#",
-      "#.^^^^^.#",
-      "#.^T^C^.#",
-      "#.^^^^^.#",
-      "#.^...^.#",
-      "#.^^^^^.#",
-      "#.......#",
-      "#########"
+      "PPPPPPPPP",
+      "PmmmmmmmP",
+      "Pm^^^^^mP",
+      "Pm^T^C^mP",
+      "Pm^^P^^mP",
+      "Pm^mmm^mP",
+      "Pm^^^^^mP",
+      "PmmmmmmmP",
+      "PPPPPPPPP"
     ],
     "legend": {
-      "#": "wall",
-      ".": "floor",
+      "P": "wall_comp",
+      "m": "comp_floor",
       "^": "dais",
       "T": "dais",
       "C": "dais"
@@ -502,7 +523,7 @@
     "rows": [
       "#########",
       "#,,...,,#",
-      "#,O...O,#",
+      "#,O.F.O,#",
       "#..B.B..#",
       "#,O...O,#",
       "#,,...,,#",
@@ -513,10 +534,12 @@
       ",": "duct",
       ".": "floor",
       "O": "pillar",
-      "B": "floor"
+      "B": "floor",
+      "F": "floor"
     },
     "features": {
-      "B": "barrel"
+      "B": "barrel",
+      "F": "light_flicker_dim"
     },
     "ports": [
       { "edge": "north", "offset": 3, "width": 2, "kind": "hall", "door": "auto" },
@@ -532,19 +555,19 @@
     "role": "interior",
     "tags": ["checkpoint", "compact"],
     "rows": [
-      "#######",
-      "#.....#",
-      "#.O.O.#",
-      "#..L..#",
-      "#.....#",
-      "#.....#",
-      "#######"
+      "WWWWWWW",
+      "WhhhhhW",
+      "WhOhOhW",
+      "WhhLhhW",
+      "WhhhhhW",
+      "WhhhhhW",
+      "WWWWWWW"
     ],
     "legend": {
-      "#": "wall",
-      ".": "floor",
+      "W": "wall_steel",
+      "h": "steel_hall",
       "O": "pillar",
-      "L": "floor"
+      "L": "steel_hall"
     },
     "features": {
       "L": "light_amber"

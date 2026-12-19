@@ -48,6 +48,35 @@
       },
       "staging": {
         "glyph": "S"
+      },
+      "foundry_floor": {
+        "glyph": "f"
+      },
+      "comp_floor": {
+        "glyph": "m"
+      },
+      "steel_hall": {
+        "glyph": "h"
+      },
+      "wall_steel": {
+        "glyph": "W",
+        "solid": true
+      },
+      "wall_tan": {
+        "glyph": "M",
+        "solid": true
+      },
+      "wall_brown": {
+        "glyph": "K",
+        "solid": true
+      },
+      "wall_comp": {
+        "glyph": "P",
+        "solid": true
+      },
+      "wall_light": {
+        "glyph": "H",
+        "solid": true
       }
     },
     "params": {
@@ -241,7 +270,7 @@
         "step": "place",
         "feature": "blue_keycard",
         "weight": "1 / (1 + cell.distance.entry * 0.35)",
-        "where": "(cell.is.dais or cell.is.floor or cell.is.atrium) and cell.value.safe_zone == 0 and cell.distance.entry >= 8"
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.value.safe_zone == 0 and cell.distance.entry >= 8"
       },
       {
         "id": "return_shortcut",
@@ -268,7 +297,25 @@
         "feature": "light",
         "count": "24",
         "spacing": 6,
-        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct)"
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall)"
+      },
+      {
+        "id": "wall_sconces",
+        "step": "place",
+        "note": "Warm wall-mounted industrial sconces along Mars corridors & room perimeters",
+        "feature": "light_sconce",
+        "count": "18",
+        "spacing": 5,
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and (cell.near.wall >= 1 or cell.near.wall_steel >= 1 or cell.near.wall_tan >= 1 or cell.near.wall_brown >= 1 or cell.near.wall_comp >= 1)"
+      },
+      {
+        "id": "duct_flickers",
+        "step": "place",
+        "note": "Eerie flickering fluorescent lamps inside dark maintenance ducts",
+        "feature": "light_flicker_dim",
+        "count": "5",
+        "spacing": 6,
+        "where": "cell.is.duct"
       },
       {
         "id": "terminals",
@@ -276,7 +323,7 @@
         "feature": "uac_terminal",
         "count": "2",
         "spacing": 8,
-        "where": "not cell.is.staging and ((cell.is.floor or cell.is.dais) and cell.distance.entry >= 6)"
+        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.distance.entry >= 6)"
       },
       {
         "id": "rad_suits",
@@ -302,14 +349,14 @@
         "step": "place",
         "feature": "secret_cache",
         "count": "1",
-        "where": "not cell.is.staging and ((cell.is.duct or cell.is.floor) and cell.distance.entry >= 8)"
+        "where": "not cell.is.staging and ((cell.is.duct or cell.is.floor or cell.is.foundry_floor) and cell.distance.entry >= 8)"
       },
       {
         "id": "hostiles",
         "step": "populate",
         "budget": "42",
         "max_per_region": 7,
-        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.value.safe_zone == 0 and cell.value.block_depth >= 1 and not cell.is.staging and cell.distance.entry >= 11 and cell.los.entry == 0",
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.value.safe_zone == 0 and cell.value.block_depth >= 1 and not cell.is.staging and cell.distance.entry >= 11 and cell.los.entry == 0",
         "pool": [
           {
             "feature": "trooper",
@@ -360,7 +407,7 @@
         "feature": "barrel",
         "count": "10",
         "spacing": 3,
-        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.value.safe_zone == 0 and not cell.is.staging and cell.distance.entry >= 10"
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.value.safe_zone == 0 and not cell.is.staging and cell.distance.entry >= 10"
       },
       {
         "id": "zbot_riflemen",
@@ -368,7 +415,7 @@
         "feature": "zbot_rifleman",
         "count": "5",
         "spacing": 4,
-        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.duct) and cell.value.safe_zone == 0 and cell.value.block_depth >= 1 and not cell.is.staging and cell.distance.entry >= 11 and cell.los.entry == 0"
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.value.safe_zone == 0 and cell.value.block_depth >= 1 and not cell.is.staging and cell.distance.entry >= 11 and cell.los.entry == 0"
       },
       {
         "id": "zbot_breachers",
@@ -376,7 +423,7 @@
         "feature": "zbot_breacher",
         "count": "4",
         "spacing": 5,
-        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.duct) and cell.value.safe_zone == 0 and cell.value.block_depth >= 1 and not cell.is.staging and cell.distance.entry >= 11 and cell.los.entry == 0"
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.value.safe_zone == 0 and cell.value.block_depth >= 1 and not cell.is.staging and cell.distance.entry >= 11 and cell.los.entry == 0"
       },
       {
         "id": "cover_barricades",
@@ -384,7 +431,7 @@
         "feature": "barricade",
         "count": "10",
         "spacing": 4,
-        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais) and cell.value.safe_zone == 0 and not cell.is.staging and cell.distance.entry >= 6 and cell.near.wall == 0"
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.value.safe_zone == 0 and not cell.is.staging and cell.distance.entry >= 6 and cell.near.wall == 0"
       },
       {
         "id": "cover_columns",
@@ -392,7 +439,7 @@
         "feature": "column",
         "count": "8",
         "spacing": 5,
-        "where": "(cell.is.floor or cell.is.atrium) and cell.value.safe_zone == 0 and not cell.is.staging and cell.distance.entry >= 6 and cell.near.wall == 0"
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.value.safe_zone == 0 and not cell.is.staging and cell.distance.entry >= 6 and cell.near.wall == 0"
       },
       {
         "id": "supply_crates",
@@ -400,7 +447,7 @@
         "feature": "crate",
         "count": "10",
         "spacing": 3,
-        "where": "(cell.is.floor or cell.is.atrium or cell.is.duct) and cell.value.safe_zone == 0 and not cell.is.staging and cell.distance.entry >= 6"
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.value.safe_zone == 0 and not cell.is.staging and cell.distance.entry >= 6"
       },
       {
         "id": "weak_bulkheads",
@@ -408,7 +455,7 @@
         "feature": "bulkhead",
         "count": "4",
         "spacing": 5,
-        "where": "(cell.is.floor or cell.is.duct) and cell.value.safe_zone == 0 and not cell.is.staging and cell.distance.entry >= 6 and cell.near.wall >= 1"
+        "where": "(cell.is.floor or cell.is.duct or cell.is.foundry_floor or cell.is.steel_hall) and cell.value.safe_zone == 0 and not cell.is.staging and cell.distance.entry >= 6 and cell.near.wall >= 1"
       },
       {
         "id": "stimpacks",
@@ -416,7 +463,7 @@
         "feature": "stimpack",
         "count": "6",
         "spacing": 4,
-        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 3)"
+        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.distance.entry >= 3)"
       },
       {
         "id": "medikits",
@@ -424,7 +471,7 @@
         "feature": "medikit",
         "count": "4",
         "spacing": 6,
-        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 6)"
+        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.distance.entry >= 6)"
       },
       {
         "id": "clips",
@@ -432,7 +479,7 @@
         "feature": "ammo_clip",
         "count": "8",
         "spacing": 4,
-        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 2)"
+        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.distance.entry >= 2)"
       },
       {
         "id": "shells",
@@ -440,7 +487,7 @@
         "feature": "shell_pack",
         "count": "6",
         "spacing": 4,
-        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 3)"
+        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.distance.entry >= 3)"
       },
       {
         "id": "armors",
@@ -448,14 +495,14 @@
         "feature": "armor_green",
         "count": "2",
         "spacing": 10,
-        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 5)"
+        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.distance.entry >= 5)"
       },
       {
         "id": "mega_armor",
         "step": "place",
         "feature": "armor_blue",
         "count": "1",
-        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 12)"
+        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.distance.entry >= 12)"
       },
       {
         "id": "weapon_crates",
@@ -463,7 +510,7 @@
         "feature": "weapon_crate",
         "count": "2",
         "spacing": 8,
-        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 6)"
+        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.distance.entry >= 6)"
       },
       {
         "id": "gadget_lockers",
@@ -471,7 +518,7 @@
         "feature": "gadget_locker",
         "count": "2",
         "spacing": 8,
-        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 5)"
+        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.distance.entry >= 5)"
       }
     ],
     "require": [
@@ -516,12 +563,12 @@
           "mode": "real_time"
         },
         "lighting": {
-          "ambient": "0.52"
+          "ambient": "0.22"
         },
         "atmosphere": {
           "bloom": {
-            "threshold": 0.84,
-            "intensity": 0.38
+            "threshold": 0.76,
+            "intensity": 0.48
           },
           "precipitation": {
             "drops": 30,
@@ -627,6 +674,50 @@
               "floors": "steel_floor",
               "walls": "steel_wall",
               "ceilings": "ceil_light"
+            },
+            "f": {
+              "shape": "open",
+              "floor": 0,
+              "ceiling": 22,
+              "floors": "slate_floor",
+              "walls": "brown_wall",
+              "ceilings": "ceil_dark"
+            },
+            "m": {
+              "shape": "open",
+              "floor": 0,
+              "ceiling": 24,
+              "floors": "cobalt_floor",
+              "walls": "comp_bank",
+              "ceilings": "ceil_light"
+            },
+            "h": {
+              "shape": "open",
+              "floor": 0,
+              "ceiling": 22,
+              "floors": "steel_floor",
+              "walls": "steel_wall",
+              "ceilings": "ceil_dark"
+            },
+            "W": {
+              "shape": "solid",
+              "walls": "steel_wall"
+            },
+            "M": {
+              "shape": "solid",
+              "walls": "tech_tan"
+            },
+            "K": {
+              "shape": "solid",
+              "walls": "brown_wall"
+            },
+            "P": {
+              "shape": "solid",
+              "walls": "comp_bank"
+            },
+            "H": {
+              "shape": "solid",
+              "walls": "light_strip"
             }
           }
         },
@@ -702,7 +793,16 @@
           "diag_nw": "a",
           "diag_ne": "b",
           "diag_sw": "c",
-          "diag_se": "d"
+          "diag_se": "d",
+          "staging": "S",
+          "foundry_floor": "f",
+          "comp_floor": "m",
+          "steel_hall": "h",
+          "wall_steel": "W",
+          "wall_tan": "M",
+          "wall_brown": "K",
+          "wall_comp": "P",
+          "wall_light": "H"
         },
         "floor_channel": "elev",
         "floor_scale": 1.4
@@ -909,56 +1009,73 @@
       },
       "lights": {
         "light": {
-          "color": "#dce6e0",
-          "intensity": 2.0,
+          "color": "#e6efe8",
+          "intensity": 2.9,
           "range": 10.5,
-          "height": 1.9,
+          "height": 2.35,
+          "mode": "steady"
+        },
+        "light_sconce": {
+          "color": "#ffd296",
+          "intensity": 2.4,
+          "range": 8.5,
+          "height": 1.85,
+          "mount": "wall",
           "mode": "steady"
         },
         "light_blue": {
-          "color": "#7ecbff",
-          "intensity": 2.3,
+          "color": "#64c4ff",
+          "intensity": 3.2,
           "range": 11.5,
-          "height": 2.1,
+          "height": 2.25,
           "mode": "pulse",
           "speed": 0.9,
           "min_intensity": 0.72
         },
         "light_amber": {
-          "color": "#ffbe6b",
-          "intensity": 2.2,
-          "range": 11.5,
-          "height": 2.4,
+          "color": "#ffae42",
+          "intensity": 3.3,
+          "range": 12.5,
+          "height": 2.65,
           "mode": "flicker",
-          "speed": 1.6,
-          "min_intensity": 0.62
+          "speed": 1.7,
+          "min_intensity": 0.58
         },
         "light_green": {
-          "color": "#64ff96",
-          "intensity": 2.0,
+          "color": "#4dff7c",
+          "intensity": 3.2,
           "range": 9.5,
-          "height": 1.8,
+          "height": 0.75,
           "mode": "pulse",
           "speed": 1.4,
           "min_intensity": 0.45
         },
         "light_red": {
-          "color": "#ff5b5b",
-          "intensity": 2.5,
+          "color": "#ff3b3b",
+          "intensity": 3.5,
           "range": 12.0,
-          "height": 2.2,
+          "height": 2.3,
           "mode": "strobe",
-          "speed": 1.8,
-          "min_intensity": 0.2
+          "speed": 1.9,
+          "min_intensity": 0.18
+        },
+        "light_flicker_dim": {
+          "color": "#b8d4c8",
+          "intensity": 1.9,
+          "range": 6.8,
+          "height": 1.45,
+          "mode": "flicker",
+          "speed": 4.2,
+          "min_intensity": 0.14
         },
         "exit": {
-          "color": "#ff4d4d",
-          "intensity": 2.4,
-          "range": 10.0,
-          "height": 2.0,
+          "color": "#ff4444",
+          "intensity": 3.0,
+          "range": 10.5,
+          "height": 2.1,
           "mode": "pulse",
           "speed": 2.2,
-          "min_intensity": 0.3
+          "min_intensity": 0.28
         }
       },
       "tactics": {
@@ -1148,6 +1265,35 @@
       },
       "staging": {
         "glyph": "S"
+      },
+      "foundry_floor": {
+        "glyph": "f"
+      },
+      "comp_floor": {
+        "glyph": "m"
+      },
+      "steel_hall": {
+        "glyph": "h"
+      },
+      "wall_steel": {
+        "glyph": "W",
+        "solid": true
+      },
+      "wall_tan": {
+        "glyph": "M",
+        "solid": true
+      },
+      "wall_brown": {
+        "glyph": "K",
+        "solid": true
+      },
+      "wall_comp": {
+        "glyph": "P",
+        "solid": true
+      },
+      "wall_light": {
+        "glyph": "H",
+        "solid": true
       }
     },
     "params": {
@@ -1352,7 +1498,7 @@
         "count": "6",
         "spacing": 8,
         "weight": "1 / (1 + cell.distance.entry * 0.25)",
-        "where": "(cell.is.dais or cell.is.floor or cell.is.atrium) and cell.value.safe_zone == 0 and cell.distance.entry >= 8"
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.value.safe_zone == 0 and cell.distance.entry >= 8"
       },
       {
         "id": "return_shortcut",
@@ -1379,7 +1525,25 @@
         "feature": "light",
         "count": "30",
         "spacing": 6,
-        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct)"
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall)"
+      },
+      {
+        "id": "wall_sconces",
+        "step": "place",
+        "note": "Warm wall-mounted industrial sconces along Mars corridors & room perimeters",
+        "feature": "light_sconce",
+        "count": "24",
+        "spacing": 5,
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and (cell.near.wall >= 1 or cell.near.wall_steel >= 1 or cell.near.wall_tan >= 1 or cell.near.wall_brown >= 1 or cell.near.wall_comp >= 1)"
+      },
+      {
+        "id": "duct_flickers",
+        "step": "place",
+        "note": "Eerie flickering fluorescent lamps inside dark maintenance ducts",
+        "feature": "light_flicker_dim",
+        "count": "5",
+        "spacing": 6,
+        "where": "cell.is.duct"
       },
       {
         "id": "terminals",
@@ -1387,7 +1551,7 @@
         "feature": "uac_terminal",
         "count": "3",
         "spacing": 8,
-        "where": "not cell.is.staging and ((cell.is.floor or cell.is.dais) and cell.distance.entry >= 6)"
+        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.distance.entry >= 6)"
       },
       {
         "id": "rad_suits",
@@ -1414,14 +1578,14 @@
         "feature": "secret_cache",
         "count": "2",
         "spacing": 10,
-        "where": "not cell.is.staging and ((cell.is.duct or cell.is.floor) and cell.distance.entry >= 8)"
+        "where": "not cell.is.staging and ((cell.is.duct or cell.is.floor or cell.is.foundry_floor) and cell.distance.entry >= 8)"
       },
       {
         "id": "hostiles",
         "step": "populate",
         "budget": "62",
         "max_per_region": 7,
-        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.value.safe_zone == 0 and cell.value.block_depth >= 1 and not cell.is.staging and cell.distance.entry >= 11 and cell.los.entry == 0",
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.value.safe_zone == 0 and cell.value.block_depth >= 1 and not cell.is.staging and cell.distance.entry >= 11 and cell.los.entry == 0",
         "pool": [
           {
             "feature": "trooper",
@@ -1483,7 +1647,7 @@
         "feature": "barrel",
         "count": "12",
         "spacing": 3,
-        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.value.safe_zone == 0 and not cell.is.staging and cell.distance.entry >= 10"
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.value.safe_zone == 0 and not cell.is.staging and cell.distance.entry >= 10"
       },
       {
         "id": "zbot_riflemen",
@@ -1491,7 +1655,7 @@
         "feature": "zbot_rifleman",
         "count": "6",
         "spacing": 4,
-        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.duct) and cell.value.safe_zone == 0 and cell.value.block_depth >= 1 and not cell.is.staging and cell.distance.entry >= 11 and cell.los.entry == 0"
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.value.safe_zone == 0 and cell.value.block_depth >= 1 and not cell.is.staging and cell.distance.entry >= 11 and cell.los.entry == 0"
       },
       {
         "id": "zbot_breachers",
@@ -1499,7 +1663,7 @@
         "feature": "zbot_breacher",
         "count": "5",
         "spacing": 5,
-        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.duct) and cell.value.safe_zone == 0 and cell.value.block_depth >= 1 and not cell.is.staging and cell.distance.entry >= 11 and cell.los.entry == 0"
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.value.safe_zone == 0 and cell.value.block_depth >= 1 and not cell.is.staging and cell.distance.entry >= 11 and cell.los.entry == 0"
       },
       {
         "id": "cover_barricades",
@@ -1507,7 +1671,7 @@
         "feature": "barricade",
         "count": "10",
         "spacing": 4,
-        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais) and cell.value.safe_zone == 0 and not cell.is.staging and cell.distance.entry >= 6 and cell.near.wall == 0"
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.value.safe_zone == 0 and not cell.is.staging and cell.distance.entry >= 6 and cell.near.wall == 0"
       },
       {
         "id": "cover_columns",
@@ -1515,7 +1679,7 @@
         "feature": "column",
         "count": "8",
         "spacing": 5,
-        "where": "(cell.is.floor or cell.is.atrium) and cell.value.safe_zone == 0 and not cell.is.staging and cell.distance.entry >= 6 and cell.near.wall == 0"
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.value.safe_zone == 0 and not cell.is.staging and cell.distance.entry >= 6 and cell.near.wall == 0"
       },
       {
         "id": "supply_crates",
@@ -1523,7 +1687,7 @@
         "feature": "crate",
         "count": "10",
         "spacing": 3,
-        "where": "(cell.is.floor or cell.is.atrium or cell.is.duct) and cell.value.safe_zone == 0 and not cell.is.staging and cell.distance.entry >= 6"
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.value.safe_zone == 0 and not cell.is.staging and cell.distance.entry >= 6"
       },
       {
         "id": "weak_bulkheads",
@@ -1531,7 +1695,7 @@
         "feature": "bulkhead",
         "count": "4",
         "spacing": 5,
-        "where": "(cell.is.floor or cell.is.duct) and cell.value.safe_zone == 0 and not cell.is.staging and cell.distance.entry >= 6 and cell.near.wall >= 1"
+        "where": "(cell.is.floor or cell.is.duct or cell.is.foundry_floor or cell.is.steel_hall) and cell.value.safe_zone == 0 and not cell.is.staging and cell.distance.entry >= 6 and cell.near.wall >= 1"
       },
       {
         "id": "stimpacks",
@@ -1539,7 +1703,7 @@
         "feature": "stimpack",
         "count": "8",
         "spacing": 4,
-        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 3)"
+        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.distance.entry >= 3)"
       },
       {
         "id": "medikits",
@@ -1547,7 +1711,7 @@
         "feature": "medikit",
         "count": "5",
         "spacing": 6,
-        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 6)"
+        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.distance.entry >= 6)"
       },
       {
         "id": "clips",
@@ -1555,7 +1719,7 @@
         "feature": "ammo_clip",
         "count": "10",
         "spacing": 4,
-        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 2)"
+        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.distance.entry >= 2)"
       },
       {
         "id": "shells",
@@ -1563,7 +1727,7 @@
         "feature": "shell_pack",
         "count": "7",
         "spacing": 4,
-        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 3)"
+        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.distance.entry >= 3)"
       },
       {
         "id": "shell_boxes",
@@ -1571,7 +1735,7 @@
         "feature": "shell_box",
         "count": "2",
         "spacing": 10,
-        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 10)"
+        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.distance.entry >= 10)"
       },
       {
         "id": "armors",
@@ -1579,14 +1743,14 @@
         "feature": "armor_green",
         "count": "2",
         "spacing": 10,
-        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 5)"
+        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.distance.entry >= 5)"
       },
       {
         "id": "mega_armor",
         "step": "place",
         "feature": "armor_blue",
         "count": "1",
-        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 14)"
+        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.distance.entry >= 14)"
       },
       {
         "id": "weapon_crates",
@@ -1594,7 +1758,7 @@
         "feature": "weapon_crate",
         "count": "3",
         "spacing": 8,
-        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 6)"
+        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.distance.entry >= 6)"
       },
       {
         "id": "gadget_lockers",
@@ -1602,7 +1766,7 @@
         "feature": "gadget_locker",
         "count": "3",
         "spacing": 8,
-        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 5)"
+        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.distance.entry >= 5)"
       }
     ],
     "require": [
@@ -1648,12 +1812,12 @@
           "mode": "real_time"
         },
         "lighting": {
-          "ambient": "0.46"
+          "ambient": "0.18"
         },
         "atmosphere": {
           "bloom": {
-            "threshold": 0.8,
-            "intensity": 0.42
+            "threshold": 0.76,
+            "intensity": 0.48
           },
           "precipitation": {
             "drops": 36,
@@ -1760,6 +1924,50 @@
               "floors": "steel_floor",
               "walls": "steel_wall",
               "ceilings": "ceil_light"
+            },
+            "f": {
+              "shape": "open",
+              "floor": 0,
+              "ceiling": 22,
+              "floors": "slate_floor",
+              "walls": "brown_wall",
+              "ceilings": "ceil_dark"
+            },
+            "m": {
+              "shape": "open",
+              "floor": 0,
+              "ceiling": 24,
+              "floors": "cobalt_floor",
+              "walls": "comp_bank",
+              "ceilings": "ceil_light"
+            },
+            "h": {
+              "shape": "open",
+              "floor": 0,
+              "ceiling": 22,
+              "floors": "steel_floor",
+              "walls": "steel_wall",
+              "ceilings": "ceil_dark"
+            },
+            "W": {
+              "shape": "solid",
+              "walls": "steel_wall"
+            },
+            "M": {
+              "shape": "solid",
+              "walls": "tech_tan"
+            },
+            "K": {
+              "shape": "solid",
+              "walls": "brown_wall"
+            },
+            "P": {
+              "shape": "solid",
+              "walls": "comp_bank"
+            },
+            "H": {
+              "shape": "solid",
+              "walls": "light_strip"
             }
           }
         },
@@ -1835,7 +2043,16 @@
           "diag_nw": "a",
           "diag_ne": "b",
           "diag_sw": "c",
-          "diag_se": "d"
+          "diag_se": "d",
+          "staging": "S",
+          "foundry_floor": "f",
+          "comp_floor": "m",
+          "steel_hall": "h",
+          "wall_steel": "W",
+          "wall_tan": "M",
+          "wall_brown": "K",
+          "wall_comp": "P",
+          "wall_light": "H"
         },
         "floor_channel": "elev",
         "floor_scale": 1.4
@@ -2039,56 +2256,73 @@
       },
       "lights": {
         "light": {
-          "color": "#dce6e0",
-          "intensity": 2.0,
+          "color": "#e6efe8",
+          "intensity": 2.9,
           "range": 10.5,
-          "height": 1.9,
+          "height": 2.35,
+          "mode": "steady"
+        },
+        "light_sconce": {
+          "color": "#ffd296",
+          "intensity": 2.4,
+          "range": 8.5,
+          "height": 1.85,
+          "mount": "wall",
           "mode": "steady"
         },
         "light_blue": {
-          "color": "#7ecbff",
-          "intensity": 2.3,
+          "color": "#64c4ff",
+          "intensity": 3.2,
           "range": 11.5,
-          "height": 2.1,
+          "height": 2.25,
           "mode": "pulse",
           "speed": 0.9,
           "min_intensity": 0.72
         },
         "light_amber": {
-          "color": "#ffbe6b",
-          "intensity": 2.2,
-          "range": 11.5,
-          "height": 2.4,
+          "color": "#ffae42",
+          "intensity": 3.3,
+          "range": 12.5,
+          "height": 2.65,
           "mode": "flicker",
-          "speed": 1.6,
-          "min_intensity": 0.62
+          "speed": 1.7,
+          "min_intensity": 0.58
         },
         "light_green": {
-          "color": "#64ff96",
-          "intensity": 2.0,
+          "color": "#4dff7c",
+          "intensity": 3.2,
           "range": 9.5,
-          "height": 1.8,
+          "height": 0.75,
           "mode": "pulse",
           "speed": 1.4,
           "min_intensity": 0.45
         },
         "light_red": {
-          "color": "#ff5b5b",
-          "intensity": 2.5,
+          "color": "#ff3b3b",
+          "intensity": 3.5,
           "range": 12.0,
-          "height": 2.2,
+          "height": 2.3,
           "mode": "strobe",
-          "speed": 1.8,
-          "min_intensity": 0.2
+          "speed": 1.9,
+          "min_intensity": 0.18
+        },
+        "light_flicker_dim": {
+          "color": "#b8d4c8",
+          "intensity": 1.9,
+          "range": 6.8,
+          "height": 1.45,
+          "mode": "flicker",
+          "speed": 4.2,
+          "min_intensity": 0.14
         },
         "exit": {
-          "color": "#ff4d4d",
-          "intensity": 2.4,
-          "range": 10.0,
-          "height": 2.0,
+          "color": "#ff4444",
+          "intensity": 3.0,
+          "range": 10.5,
+          "height": 2.1,
           "mode": "pulse",
           "speed": 2.2,
-          "min_intensity": 0.3
+          "min_intensity": 0.28
         }
       },
       "tactics": {
@@ -2278,6 +2512,35 @@
       },
       "staging": {
         "glyph": "S"
+      },
+      "foundry_floor": {
+        "glyph": "f"
+      },
+      "comp_floor": {
+        "glyph": "m"
+      },
+      "steel_hall": {
+        "glyph": "h"
+      },
+      "wall_steel": {
+        "glyph": "W",
+        "solid": true
+      },
+      "wall_tan": {
+        "glyph": "M",
+        "solid": true
+      },
+      "wall_brown": {
+        "glyph": "K",
+        "solid": true
+      },
+      "wall_comp": {
+        "glyph": "P",
+        "solid": true
+      },
+      "wall_light": {
+        "glyph": "H",
+        "solid": true
       }
     },
     "params": {
@@ -2482,7 +2745,7 @@
         "count": "8",
         "spacing": 8,
         "weight": "1 / (1 + cell.distance.entry * 0.25)",
-        "where": "(cell.is.dais or cell.is.floor or cell.is.atrium) and cell.value.safe_zone == 0 and cell.distance.entry >= 8"
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.value.safe_zone == 0 and cell.distance.entry >= 8"
       },
       {
         "id": "return_shortcut",
@@ -2509,7 +2772,7 @@
         "feature": "light_red",
         "count": "4",
         "spacing": 7,
-        "where": "cell.distance.exit <= 10 and (cell.is.floor or cell.is.atrium)"
+        "where": "cell.distance.exit <= 10 and (cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall)"
       },
       {
         "id": "lights",
@@ -2517,7 +2780,25 @@
         "feature": "light",
         "count": "36",
         "spacing": 6,
-        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct)"
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall)"
+      },
+      {
+        "id": "wall_sconces",
+        "step": "place",
+        "note": "Warm wall-mounted industrial sconces along Mars corridors & room perimeters",
+        "feature": "light_sconce",
+        "count": "30",
+        "spacing": 5,
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and (cell.near.wall >= 1 or cell.near.wall_steel >= 1 or cell.near.wall_tan >= 1 or cell.near.wall_brown >= 1 or cell.near.wall_comp >= 1)"
+      },
+      {
+        "id": "duct_flickers",
+        "step": "place",
+        "note": "Eerie flickering fluorescent lamps inside dark maintenance ducts",
+        "feature": "light_flicker_dim",
+        "count": "5",
+        "spacing": 6,
+        "where": "cell.is.duct"
       },
       {
         "id": "terminals",
@@ -2525,7 +2806,7 @@
         "feature": "uac_terminal",
         "count": "3",
         "spacing": 8,
-        "where": "not cell.is.staging and ((cell.is.floor or cell.is.dais) and cell.distance.entry >= 6)"
+        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.distance.entry >= 6)"
       },
       {
         "id": "rad_suits",
@@ -2552,14 +2833,14 @@
         "feature": "secret_cache",
         "count": "2",
         "spacing": 10,
-        "where": "not cell.is.staging and ((cell.is.duct or cell.is.floor) and cell.distance.entry >= 8)"
+        "where": "not cell.is.staging and ((cell.is.duct or cell.is.floor or cell.is.foundry_floor) and cell.distance.entry >= 8)"
       },
       {
         "id": "hostiles",
         "step": "populate",
         "budget": "86",
         "max_per_region": 7,
-        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.value.safe_zone == 0 and cell.value.block_depth >= 1 and not cell.is.staging and cell.distance.entry >= 11 and cell.los.entry == 0",
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.value.safe_zone == 0 and cell.value.block_depth >= 1 and not cell.is.staging and cell.distance.entry >= 11 and cell.los.entry == 0",
         "pool": [
           {
             "feature": "trooper",
@@ -2621,7 +2902,7 @@
         "feature": "barrel",
         "count": "15",
         "spacing": 3,
-        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.value.safe_zone == 0 and not cell.is.staging and cell.distance.entry >= 10"
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.value.safe_zone == 0 and not cell.is.staging and cell.distance.entry >= 10"
       },
       {
         "id": "zbot_riflemen",
@@ -2629,7 +2910,7 @@
         "feature": "zbot_rifleman",
         "count": "7",
         "spacing": 4,
-        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.duct) and cell.value.safe_zone == 0 and cell.value.block_depth >= 1 and not cell.is.staging and cell.distance.entry >= 11 and cell.los.entry == 0"
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.value.safe_zone == 0 and cell.value.block_depth >= 1 and not cell.is.staging and cell.distance.entry >= 11 and cell.los.entry == 0"
       },
       {
         "id": "zbot_breachers",
@@ -2637,7 +2918,7 @@
         "feature": "zbot_breacher",
         "count": "6",
         "spacing": 5,
-        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.duct) and cell.value.safe_zone == 0 and cell.value.block_depth >= 1 and not cell.is.staging and cell.distance.entry >= 11 and cell.los.entry == 0"
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.value.safe_zone == 0 and cell.value.block_depth >= 1 and not cell.is.staging and cell.distance.entry >= 11 and cell.los.entry == 0"
       },
       {
         "id": "cover_barricades",
@@ -2645,7 +2926,7 @@
         "feature": "barricade",
         "count": "10",
         "spacing": 4,
-        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais) and cell.value.safe_zone == 0 and not cell.is.staging and cell.distance.entry >= 6 and cell.near.wall == 0"
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.value.safe_zone == 0 and not cell.is.staging and cell.distance.entry >= 6 and cell.near.wall == 0"
       },
       {
         "id": "cover_columns",
@@ -2653,7 +2934,7 @@
         "feature": "column",
         "count": "8",
         "spacing": 5,
-        "where": "(cell.is.floor or cell.is.atrium) and cell.value.safe_zone == 0 and not cell.is.staging and cell.distance.entry >= 6 and cell.near.wall == 0"
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.value.safe_zone == 0 and not cell.is.staging and cell.distance.entry >= 6 and cell.near.wall == 0"
       },
       {
         "id": "supply_crates",
@@ -2661,7 +2942,7 @@
         "feature": "crate",
         "count": "10",
         "spacing": 3,
-        "where": "(cell.is.floor or cell.is.atrium or cell.is.duct) and cell.value.safe_zone == 0 and not cell.is.staging and cell.distance.entry >= 6"
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.value.safe_zone == 0 and not cell.is.staging and cell.distance.entry >= 6"
       },
       {
         "id": "weak_bulkheads",
@@ -2669,7 +2950,7 @@
         "feature": "bulkhead",
         "count": "4",
         "spacing": 5,
-        "where": "(cell.is.floor or cell.is.duct) and cell.value.safe_zone == 0 and not cell.is.staging and cell.distance.entry >= 6 and cell.near.wall >= 1"
+        "where": "(cell.is.floor or cell.is.duct or cell.is.foundry_floor or cell.is.steel_hall) and cell.value.safe_zone == 0 and not cell.is.staging and cell.distance.entry >= 6 and cell.near.wall >= 1"
       },
       {
         "id": "stimpacks",
@@ -2677,7 +2958,7 @@
         "feature": "stimpack",
         "count": "9",
         "spacing": 4,
-        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 3)"
+        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.distance.entry >= 3)"
       },
       {
         "id": "medikits",
@@ -2685,7 +2966,7 @@
         "feature": "medikit",
         "count": "6",
         "spacing": 6,
-        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 6)"
+        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.distance.entry >= 6)"
       },
       {
         "id": "clips",
@@ -2693,7 +2974,7 @@
         "feature": "ammo_clip",
         "count": "12",
         "spacing": 4,
-        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 2)"
+        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.distance.entry >= 2)"
       },
       {
         "id": "shells",
@@ -2701,7 +2982,7 @@
         "feature": "shell_pack",
         "count": "8",
         "spacing": 4,
-        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 3)"
+        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.distance.entry >= 3)"
       },
       {
         "id": "shell_boxes",
@@ -2709,7 +2990,7 @@
         "feature": "shell_box",
         "count": "3",
         "spacing": 10,
-        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 10)"
+        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.distance.entry >= 10)"
       },
       {
         "id": "armors",
@@ -2717,7 +2998,7 @@
         "feature": "armor_green",
         "count": "3",
         "spacing": 10,
-        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 5)"
+        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.distance.entry >= 5)"
       },
       {
         "id": "mega_armor",
@@ -2725,7 +3006,7 @@
         "feature": "armor_blue",
         "count": "2",
         "spacing": 12,
-        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 14)"
+        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.distance.entry >= 14)"
       },
       {
         "id": "weapon_crates",
@@ -2733,7 +3014,7 @@
         "feature": "weapon_crate",
         "count": "4",
         "spacing": 8,
-        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 6)"
+        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.distance.entry >= 6)"
       },
       {
         "id": "gadget_lockers",
@@ -2741,7 +3022,7 @@
         "feature": "gadget_locker",
         "count": "3",
         "spacing": 8,
-        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 5)"
+        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.distance.entry >= 5)"
       }
     ],
     "require": [
@@ -2787,12 +3068,12 @@
           "mode": "real_time"
         },
         "lighting": {
-          "ambient": "0.42"
+          "ambient": "0.15"
         },
         "atmosphere": {
           "bloom": {
-            "threshold": 0.78,
-            "intensity": 0.46
+            "threshold": 0.76,
+            "intensity": 0.48
           },
           "precipitation": {
             "drops": 42,
@@ -2899,6 +3180,50 @@
               "floors": "steel_floor",
               "walls": "steel_wall",
               "ceilings": "ceil_light"
+            },
+            "f": {
+              "shape": "open",
+              "floor": 0,
+              "ceiling": 22,
+              "floors": "slate_floor",
+              "walls": "brown_wall",
+              "ceilings": "ceil_dark"
+            },
+            "m": {
+              "shape": "open",
+              "floor": 0,
+              "ceiling": 24,
+              "floors": "cobalt_floor",
+              "walls": "comp_bank",
+              "ceilings": "ceil_light"
+            },
+            "h": {
+              "shape": "open",
+              "floor": 0,
+              "ceiling": 22,
+              "floors": "steel_floor",
+              "walls": "steel_wall",
+              "ceilings": "ceil_dark"
+            },
+            "W": {
+              "shape": "solid",
+              "walls": "steel_wall"
+            },
+            "M": {
+              "shape": "solid",
+              "walls": "tech_tan"
+            },
+            "K": {
+              "shape": "solid",
+              "walls": "brown_wall"
+            },
+            "P": {
+              "shape": "solid",
+              "walls": "comp_bank"
+            },
+            "H": {
+              "shape": "solid",
+              "walls": "light_strip"
             }
           }
         },
@@ -2974,7 +3299,16 @@
           "diag_nw": "a",
           "diag_ne": "b",
           "diag_sw": "c",
-          "diag_se": "d"
+          "diag_se": "d",
+          "staging": "S",
+          "foundry_floor": "f",
+          "comp_floor": "m",
+          "steel_hall": "h",
+          "wall_steel": "W",
+          "wall_tan": "M",
+          "wall_brown": "K",
+          "wall_comp": "P",
+          "wall_light": "H"
         },
         "floor_channel": "elev",
         "floor_scale": 1.4
@@ -3178,56 +3512,73 @@
       },
       "lights": {
         "light": {
-          "color": "#dce6e0",
-          "intensity": 2.0,
+          "color": "#e6efe8",
+          "intensity": 2.9,
           "range": 10.5,
-          "height": 1.9,
+          "height": 2.35,
+          "mode": "steady"
+        },
+        "light_sconce": {
+          "color": "#ffd296",
+          "intensity": 2.4,
+          "range": 8.5,
+          "height": 1.85,
+          "mount": "wall",
           "mode": "steady"
         },
         "light_blue": {
-          "color": "#7ecbff",
-          "intensity": 2.3,
+          "color": "#64c4ff",
+          "intensity": 3.2,
           "range": 11.5,
-          "height": 2.1,
+          "height": 2.25,
           "mode": "pulse",
           "speed": 0.9,
           "min_intensity": 0.72
         },
         "light_amber": {
-          "color": "#ffbe6b",
-          "intensity": 2.2,
-          "range": 11.5,
-          "height": 2.4,
+          "color": "#ffae42",
+          "intensity": 3.3,
+          "range": 12.5,
+          "height": 2.65,
           "mode": "flicker",
-          "speed": 1.6,
-          "min_intensity": 0.62
+          "speed": 1.7,
+          "min_intensity": 0.58
         },
         "light_green": {
-          "color": "#64ff96",
-          "intensity": 2.0,
+          "color": "#4dff7c",
+          "intensity": 3.2,
           "range": 9.5,
-          "height": 1.8,
+          "height": 0.75,
           "mode": "pulse",
           "speed": 1.4,
           "min_intensity": 0.45
         },
         "light_red": {
-          "color": "#ff5b5b",
-          "intensity": 2.5,
+          "color": "#ff3b3b",
+          "intensity": 3.5,
           "range": 12.0,
-          "height": 2.2,
+          "height": 2.3,
           "mode": "strobe",
-          "speed": 1.8,
-          "min_intensity": 0.2
+          "speed": 1.9,
+          "min_intensity": 0.18
+        },
+        "light_flicker_dim": {
+          "color": "#b8d4c8",
+          "intensity": 1.9,
+          "range": 6.8,
+          "height": 1.45,
+          "mode": "flicker",
+          "speed": 4.2,
+          "min_intensity": 0.14
         },
         "exit": {
-          "color": "#ff4d4d",
-          "intensity": 2.4,
-          "range": 10.0,
-          "height": 2.0,
+          "color": "#ff4444",
+          "intensity": 3.0,
+          "range": 10.5,
+          "height": 2.1,
           "mode": "pulse",
           "speed": 2.2,
-          "min_intensity": 0.3
+          "min_intensity": 0.28
         }
       },
       "tactics": {

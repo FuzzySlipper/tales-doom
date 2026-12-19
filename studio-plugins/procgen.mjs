@@ -44,11 +44,13 @@ const FEATURE_STYLE = {
   shell_box:      { bg: '#f97316', fg: '#ffffff', tag: 'SB', shape: 'square',  label: 'Shell Box' },
   shell_pack:     { bg: '#d96b38', fg: '#ffffff', tag: 's',  shape: 'square',  label: 'Shells' },
   ammo_clip:      { bg: '#d9a441', fg: '#171206', tag: 'a',  shape: 'square',  label: '9mm Clip' },
-  light:          { bg: '#7fb3c8', fg: '#0c1519', tag: '☀',  shape: 'square',  label: 'Light' },
-  light_blue:     { bg: '#58b4ff', fg: '#071422', tag: '☀',  shape: 'square',  label: 'Blue Light' },
-  light_amber:    { bg: '#ffb84d', fg: '#1e1204', tag: '☀',  shape: 'square',  label: 'Amber Light' },
-  light_green:    { bg: '#52e67c', fg: '#061a0c', tag: '☀',  shape: 'square',  label: 'Nukage Glow' },
-  light_red:      { bg: '#ff4d4d', fg: '#ffffff', tag: '☀',  shape: 'square',  label: 'Alarm Light' },
+  light:             { bg: '#7fb3c8', fg: '#0c1519', tag: '☀',  shape: 'square',  label: 'Overhead Lamp' },
+  light_sconce:      { bg: '#f6c478', fg: '#1a1104', tag: '☀',  shape: 'square',  label: 'Wall Sconce' },
+  light_blue:        { bg: '#58b4ff', fg: '#071422', tag: '☀',  shape: 'square',  label: 'Blue Beacon' },
+  light_amber:       { bg: '#ffb84d', fg: '#1e1204', tag: '☀',  shape: 'square',  label: 'Foundry Lamp' },
+  light_green:       { bg: '#52e67c', fg: '#061a0c', tag: '☀',  shape: 'square',  label: 'Nukage Glow' },
+  light_red:         { bg: '#ff4d4d', fg: '#ffffff', tag: '☀',  shape: 'square',  label: 'Alarm Strobe' },
+  light_flicker_dim: { bg: '#94a3b8', fg: '#0f172a', tag: '⚡', shape: 'square',  label: 'Duct Flicker' },
 };
 
 const HOSTILE_KINDS = new Set(['trooper', 'breacher', 'imp', 'sergeant', 'stalker', 'zbot_rifleman', 'zbot_breacher']);
@@ -298,7 +300,16 @@ function drawDungeonCanvas(canvasEl, layerCanvas, opts = {}) {
           ctx2d.fillStyle = '#264466';
           ctx2d.fillRect(px, py, cell, cell);
         } else if (glyph === '+') {
-          ctx2d.fillStyle = '#463f34';
+          ctx2d.fillStyle = '#4f4638';
+          ctx2d.fillRect(px, py, cell, cell);
+        } else if (glyph === 'f') {
+          ctx2d.fillStyle = '#47362b';
+          ctx2d.fillRect(px, py, cell, cell);
+        } else if (glyph === 'm') {
+          ctx2d.fillStyle = '#243a52';
+          ctx2d.fillRect(px, py, cell, cell);
+        } else if (glyph === 'h') {
+          ctx2d.fillStyle = '#36414a';
           ctx2d.fillRect(px, py, cell, cell);
         } else if (glyph === ',') {
           ctx2d.fillStyle = '#23282b';
