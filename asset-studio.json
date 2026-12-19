@@ -259,6 +259,26 @@
         "prefix": "/ext/rusty-tales",
         "service": "tales-workbench"
       }
+    },
+    {
+      "id": "tales-fps",
+      "label": "Tales of Rust FPS Studio",
+      "tabLabel": "FPS Studio",
+      "icon": "🎯",
+      "group": "Tales of Rust",
+      "preset": "motion-fps",
+      "uiModule": "studio-plugins/fps-anim.mjs",
+      "slots": ["tab"],
+      "config": {
+        "defaultTab": "fps",
+        "viewportMode": "split",
+        "animations": {
+          "specDir": "modules/tales-rust/source/motion/fps",
+          "includeEmbedded": true,
+          "embeddedPrefix": "FPS_",
+          "default": "FPS_Idle"
+        }
+      }
     }
   ]
 }
