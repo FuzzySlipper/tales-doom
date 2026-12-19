@@ -1,51 +1,296 @@
 [
   {
     "type": "fragment",
-    "id": "nukage_catwalk",
-    "name": "Nukage Catwalk Crossing",
+    "id": "spawn_airlock",
+    "name": "UAC Drop-Pod Staging Airlock (Safe Spawn)",
     "rows": [
       "#########",
-      "#..~~~..#",
-      "#..~=~..#",
-      "#..=B=..#",
-      "#..~=~..#",
-      "#..~~~..#",
+      "#SSSSSSS#",
+      "#SOSSSOS#",
+      "#SSSESSS#",
+      "#SSSLSSS#",
+      "#SSSSSSS#",
       "#########"
     ],
     "legend": {
       "#": "wall",
-      ".": "floor",
-      "~": "nukage",
-      "=": "catwalk",
-      "B": "catwalk"
+      "S": "staging",
+      "O": "pillar",
+      "E": "staging",
+      "L": "staging"
     },
     "features": {
-      "B": "barrel"
+      "E": "entry",
+      "L": "light_blue"
     }
   },
   {
     "type": "fragment",
-    "id": "pillared_arena",
-    "name": "Pillared Column Arena",
+    "id": "grand_foundry_hangar",
+    "name": "Grand Mars Foundry Hangar",
     "rows": [
-      "#########",
-      "#+++++++#",
-      "#+O+++O+#",
-      "#+++++++#",
-      "#+++L+++#",
-      "#+++++++#",
-      "#+O+++O+#",
-      "#+++++++#",
-      "#########"
+      "#################",
+      "#+++++++++++++++#",
+      "#+^^+++===+++^^+#",
+      "#+^O+++=L=+++O^+#",
+      "#++++++===++++++#",
+      "#++O+++++++++O++#",
+      "#++++++===++++++#",
+      "#+^O+++=A=+++O^+#",
+      "#+^^+++===+++^^+#",
+      "#+++++++++++++++#",
+      "#################"
     ],
     "legend": {
       "#": "wall",
+      "+": "atrium",
+      "^": "dais",
+      "=": "catwalk",
+      "O": "pillar",
+      "L": "catwalk",
+      "A": "catwalk"
+    },
+    "features": {
+      "L": "light_blue",
+      "A": "light_amber"
+    }
+  },
+  {
+    "type": "fragment",
+    "id": "zigzag_nukage_refinery",
+    "name": "Zigzag Nukage Refinery (E1M1 Homage)",
+    "rows": [
+      "###############",
+      "#..^^^^^^^^^..#",
+      "#..~~~~~~~~~..#",
+      "#..==~~~~~~~..#",
+      "#..~==~~~B~~..#",
+      "#..~~===L~~~..#",
+      "#..~~~B~===~..#",
+      "#..~~~~~~~==..#",
+      "#..~~~~~~~~~..#",
+      "#.............#",
+      "###############"
+    ],
+    "legend": {
+      "#": "wall",
+      ".": "floor",
+      "^": "dais",
+      "~": "nukage",
+      "=": "catwalk",
+      "B": "catwalk",
+      "L": "catwalk"
+    },
+    "features": {
+      "B": "barrel",
+      "L": "light_green"
+    }
+  },
+  {
+    "type": "fragment",
+    "id": "command_amphitheater",
+    "name": "Two-Tier UAC Command Amphitheater",
+    "rows": [
+      "#############",
+      "#..^^^^^^^..#",
+      "#..^T^^^C^..#",
+      "#..^^^^^^^..#",
+      "#+++++++++++#",
+      "#+O+++++++O+#",
+      "#+++++L+++++#",
+      "#+O+++++++O+#",
+      "#+++++++++++#",
+      "#...........#",
+      "#############"
+    ],
+    "legend": {
+      "#": "wall",
+      ".": "floor",
+      "^": "dais",
+      "+": "atrium",
+      "O": "pillar",
+      "T": "dais",
+      "C": "dais",
+      "L": "atrium"
+    },
+    "features": {
+      "T": "uac_terminal",
+      "C": "light_blue",
+      "L": "light_amber"
+    }
+  },
+  {
+    "type": "fragment",
+    "id": "pillar_colonnade",
+    "name": "Mars Transit Pillar Colonnade",
+    "rows": [
+      "###############",
+      "#.............#",
+      "#..O+++O+++O..#",
+      "#..+++++++++..#",
+      "#..++++L++++..#",
+      "#..+++++++++..#",
+      "#..O+++O+++O..#",
+      "#.............#",
+      "###############"
+    ],
+    "legend": {
+      "#": "wall",
+      ".": "floor",
       "+": "atrium",
       "O": "pillar",
       "L": "atrium"
     },
     "features": {
       "L": "light_amber"
+    }
+  },
+  {
+    "type": "fragment",
+    "id": "reactor_vault",
+    "name": "Mars Brood Reactor Arena",
+    "rows": [
+      "#############",
+      "#...........#",
+      "#.~~=====~~.#",
+      "#.~+O+++O+~.#",
+      "#.~=++^++=~.#",
+      "#.~=+^^^+=~.#",
+      "#.~=+^R^+=~.#",
+      "#.~=+^^^+=~.#",
+      "#.~=++^++=~.#",
+      "#.~+O+++O+~.#",
+      "#.~~=====~~.#",
+      "#...........#",
+      "#############"
+    ],
+    "legend": {
+      "#": "wall",
+      ".": "floor",
+      "~": "nukage",
+      "=": "catwalk",
+      "+": "atrium",
+      "^": "dais",
+      "O": "pillar",
+      "R": "dais"
+    },
+    "features": {
+      "R": "light_red"
+    }
+  },
+  {
+    "type": "fragment",
+    "id": "octagonal_hub",
+    "name": "Octagonal Airlock Hub",
+    "rows": [
+      "###########",
+      "#d+++++++c#",
+      "#+++++++++#",
+      "#++O+++O++#",
+      "#++++L++++#",
+      "#+++++++++#",
+      "#++++T++++#",
+      "#++O+++O++#",
+      "#+++++++++#",
+      "#b+++++++a#",
+      "###########"
+    ],
+    "legend": {
+      "#": "wall",
+      "+": "atrium",
+      "O": "pillar",
+      "a": "diag_nw",
+      "b": "diag_ne",
+      "c": "diag_sw",
+      "d": "diag_se",
+      "L": "atrium",
+      "T": "atrium"
+    },
+    "features": {
+      "L": "light_blue",
+      "T": "uac_terminal"
+    }
+  },
+  {
+    "type": "fragment",
+    "id": "armory_l_bay",
+    "name": "L-Shaped Security Armory Bay",
+    "rows": [
+      "###########",
+      "#...^^^^..#",
+      "#...^L^^..#",
+      "#....###..#",
+      "#....#....#",
+      "#,O..#..O.#",
+      "#,,.......#",
+      "#,,.......#",
+      "###########"
+    ],
+    "legend": {
+      "#": "wall",
+      ".": "floor",
+      "^": "dais",
+      ",": "duct",
+      "O": "pillar",
+      "L": "dais"
+    },
+    "features": {
+      "L": "light_amber"
+    }
+  },
+  {
+    "type": "fragment",
+    "id": "cross_courtyard",
+    "name": "Cruciform Tactical Courtyard",
+    "rows": [
+      "###########",
+      "###+++++###",
+      "###+++++###",
+      "#+++++++++#",
+      "#+++^^^+++#",
+      "#+++^L^+++#",
+      "#+++^^^+++#",
+      "#+++++++++#",
+      "###+++++###",
+      "###+++++###",
+      "###########"
+    ],
+    "legend": {
+      "#": "wall",
+      "+": "atrium",
+      "^": "dais",
+      "L": "dais"
+    },
+    "features": {
+      "L": "light_amber"
+    }
+  },
+  {
+    "type": "fragment",
+    "id": "nukage_catwalk",
+    "name": "Twin-Bridge Acid Vat Crossing",
+    "rows": [
+      "###########",
+      "#..~~~~~..#",
+      "#..=====..#",
+      "#..~~B~~..#",
+      "#..~~L~~..#",
+      "#..~~B~~..#",
+      "#..=====..#",
+      "#..~~~~~..#",
+      "###########"
+    ],
+    "legend": {
+      "#": "wall",
+      ".": "floor",
+      "~": "nukage",
+      "=": "catwalk",
+      "B": "nukage",
+      "L": "nukage"
+    },
+    "features": {
+      "B": "barrel",
+      "L": "light_green"
     }
   },
   {
@@ -57,6 +302,8 @@
       "#.......#",
       "#.^^^^^.#",
       "#.^T^C^.#",
+      "#.^^^^^.#",
+      "#.^...^.#",
       "#.^^^^^.#",
       "#.......#",
       "#########"
@@ -71,36 +318,6 @@
     "features": {
       "T": "uac_terminal",
       "C": "light_blue"
-    }
-  },
-  {
-    "type": "fragment",
-    "id": "octagonal_hub",
-    "name": "Octagonal Airlock Hub",
-    "rows": [
-      "#########",
-      "#d+++++c#",
-      "#+++++++#",
-      "#+++L+++#",
-      "#+++++++#",
-      "#+++T+++#",
-      "#+++++++#",
-      "#b+++++a#",
-      "#########"
-    ],
-    "legend": {
-      "#": "wall",
-      "+": "atrium",
-      "a": "diag_nw",
-      "b": "diag_ne",
-      "c": "diag_sw",
-      "d": "diag_se",
-      "L": "atrium",
-      "T": "atrium"
-    },
-    "features": {
-      "L": "light_blue",
-      "T": "uac_terminal"
     }
   },
   {
@@ -129,30 +346,25 @@
   },
   {
     "type": "fragment",
-    "id": "reactor_vault",
-    "name": "Mars Brood Reactor Vault",
+    "id": "guard_post",
+    "name": "Compact Security Checkpoint",
     "rows": [
-      "###########",
-      "#..~~~~~..#",
-      "#.~+===+~.#",
-      "#.~=O+O=~.#",
-      "#..=+R+=..#",
-      "#.~=O+O=~.#",
-      "#.~+===+~.#",
-      "#..~~~~~..#",
-      "###########"
+      "#######",
+      "#.....#",
+      "#.O.O.#",
+      "#..L..#",
+      "#.....#",
+      "#.....#",
+      "#######"
     ],
     "legend": {
       "#": "wall",
       ".": "floor",
-      "~": "nukage",
-      "+": "atrium",
-      "=": "catwalk",
       "O": "pillar",
-      "R": "atrium"
+      "L": "floor"
     },
     "features": {
-      "R": "light_red"
+      "L": "light_amber"
     }
   }
 ]

@@ -29,8 +29,14 @@ const FEATURE_STYLE = {
   stalker:        { bg: '#ff5500', fg: '#ffffff', tag: 'ST', shape: 'diamond', label: 'Hellion Stalker' },
   imp:            { bg: '#e86a17', fg: '#ffffff', tag: 'I',  shape: 'diamond', label: 'Hellion Imp' },
   breacher:       { bg: '#a62639', fg: '#ffffff', tag: 'B',  shape: 'circle',  label: 'Former Breacher' },
-  trooper:        { bg: '#c84b31', fg: '#ffffff', tag: 'T',  shape: 'circle',  label: 'Trooper Patrol' },
-  barrel:         { bg: '#a4d63c', fg: '#111907', tag: '!',  shape: 'diamond', label: 'Hazard Drum' },
+  trooper:        { bg: '#c84b31', fg: '#ffffff', tag: 'T',  shape: 'circle',  label: 'Acid Skitter' },
+  zbot_rifleman:  { bg: '#65a30d', fg: '#0c1a04', tag: 'ZR', shape: 'diamond', label: 'Infested Rifleman' },
+  zbot_breacher:  { bg: '#84cc16', fg: '#0c1a04', tag: 'ZB', shape: 'diamond', label: 'Infested Breacher' },
+  barricade:      { bg: '#78716c', fg: '#ffffff', tag: 'cv', shape: 'square',  label: 'Barricade' },
+  column:         { bg: '#64748b', fg: '#ffffff', tag: 'cl', shape: 'square',  label: 'Column' },
+  crate:          { bg: '#a16207', fg: '#ffffff', tag: 'cr', shape: 'square',  label: 'Supply Crate' },
+  bulkhead:       { bg: '#57534e', fg: '#ffffff', tag: 'bk', shape: 'square',  label: 'Weak Bulkhead' },
+  barrel:         { bg: '#a4d63c', fg: '#111907', tag: '!',  shape: 'diamond', label: 'Acid Pod' },
   armor_blue:     { bg: '#3b82f6', fg: '#ffffff', tag: 'MA', shape: 'diamond', label: 'MegaArmor' },
   armor_green:    { bg: '#3cb371', fg: '#07170e', tag: 'A',  shape: 'diamond', label: 'Green Armor' },
   medikit:        { bg: '#26b078', fg: '#ffffff', tag: '✚',  shape: 'square',  label: 'Medikit' },
@@ -45,7 +51,7 @@ const FEATURE_STYLE = {
   light_red:      { bg: '#ff4d4d', fg: '#ffffff', tag: '☀',  shape: 'square',  label: 'Alarm Light' },
 };
 
-const HOSTILE_KINDS = new Set(['trooper', 'breacher', 'imp', 'sergeant', 'stalker']);
+const HOSTILE_KINDS = new Set(['trooper', 'breacher', 'imp', 'sergeant', 'stalker', 'zbot_rifleman', 'zbot_breacher']);
 
 const DEFAULT_SEEDS = {
   phobos_sector_1: { seed: 42, instance: 'sector_1' },
@@ -297,6 +303,15 @@ function drawDungeonCanvas(canvasEl, layerCanvas, opts = {}) {
         } else if (glyph === ',') {
           ctx2d.fillStyle = '#23282b';
           ctx2d.fillRect(px, py, cell, cell);
+        } else if (glyph === 'S') {
+          // Safe Drop-Pod Staging Airlock (100% enemy-free spawn zone)
+          ctx2d.fillStyle = '#1e3a4c';
+          ctx2d.fillRect(px, py, cell, cell);
+          if (cell >= 10) {
+            ctx2d.strokeStyle = 'rgba(56, 189, 248, 0.32)';
+            ctx2d.lineWidth = 1;
+            ctx2d.strokeRect(px + 1, py + 1, cell - 2, cell - 2);
+          }
         } else {
           ctx2d.fillStyle = reg > 0 ? '#27312c' : '#1e2524';
           ctx2d.fillRect(px, py, cell, cell);

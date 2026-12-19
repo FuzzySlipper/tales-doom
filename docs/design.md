@@ -123,6 +123,8 @@ An offline pure-.NET tool (`tools/doom-import/`) converts pure geometric & entit
 | **`#11962`** | P3 | **Integrated (`dffdb1fc`)** | Wired condition-driven locomotion clip overrides (`part_leg_actuator_damaged` / `part_chassis_breached` → `Limp`) and blown-limb hiding (`part_left_arm_blown` / `part_right_arm_blown` → `mixamorig:LeftForeArm`/`RightForeArm`) onto all 4 squad bots. |
 | **`#11964`** | P3 | **Integrated (`dffdb1fc`)** | Wired runtime 12.5 cm sub-voxel wall & pillar carving (`carve_voxels` on `tactics.world_hit` and `explosive_barrel` blasts with `preserve_floor: true`, `preserve_perimeter: true`, `scorch_surface: "steel_floor"`) in `modules/tales-rust/scripts/tales_rust.ts`. |
 | **`#11977`** | P2 | **Integrated (`620c2e3b`)** | Turned `fps_bar` right-side utility controls (`Live`/`Look`/`Sheet`/`Bag`/`Menu`) into a single compact horizontal row of icon-only buttons (`▶ | ◎ | 👤 | 🎒 | ≡`) with zero wrapping at 1280×720 in 4-bot squad mode. |
+| **`#11978`** | P2 | **Filed** | Procgen: support variable corridor width (`1–3+` cells / `[min, max]` range) on `connect` & `shortcut` steps so wide squad avenues can coexist with 1-cell tight service vents. |
+| **`#11979`** | P2 | **Filed** | Procgen: port-snapped modular room & dungeon-block assembly step supporting both variable-size FPS setpiece kitbashing (`tales-rust`) and fixed-footprint RDB-style dungeon blocks (`rusty-dagger`) with typed ports, roles, border caps, and block-local embedded markers. |
 
 ---
 
