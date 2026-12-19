@@ -203,14 +203,14 @@ command("tallies", (_words, state) => {
     const snap = computeChassisSnapshot();
     if (state.procgen_sector >= 1) {
         say(
-            `Mars Sector ${state.procgen_sector} — Kills: ${state.kills} | Loot Pickups: ${state.items_collected} | Secrets: ${state.secrets_found} | Barrels Detonated: ${state.barrels_exploded} | Parts Damaged: ${state.parts_damaged_total} | Repaired: ${state.parts_repaired_total} | ${snap.summary}`
+            `Mars Sector ${state.procgen_sector} — Kills: ${state.kills} | Loot Pickups: ${state.items_collected} | Secrets: ${state.secrets_found} | Barrels: ${state.barrels_exploded} | Cover Shredded: ${state.props_shattered} | Parts Damaged: ${state.parts_damaged_total} | Repaired: ${state.parts_repaired_total} | ${snap.summary}`
         );
         return;
     }
     const kPct = state.total_enemies > 0 ? Math.floor((state.kills * 100) / state.total_enemies) : 100;
     const sPct = state.total_secrets > 0 ? Math.floor((state.secrets_found * 100) / state.total_secrets) : 100;
     say(
-        `E1M1: Hangar — Kills: ${state.kills}/${state.total_enemies} (${kPct}%) | Items: ${state.items_collected} | Secrets: ${state.secrets_found}/${state.total_secrets} (${sPct}%) | Barrels: ${state.barrels_exploded} | Parts Damaged: ${state.parts_damaged_total} | Repaired: ${state.parts_repaired_total} | ${snap.summary}`
+        `E1M1: Hangar — Kills: ${state.kills}/${state.total_enemies} (${kPct}%) | Items: ${state.items_collected} | Secrets: ${state.secrets_found}/${state.total_secrets} (${sPct}%) | Barrels: ${state.barrels_exploded} | Cover Shredded: ${state.props_shattered} | Parts Damaged: ${state.parts_damaged_total} | Repaired: ${state.parts_repaired_total} | ${snap.summary}`
     );
 });
 
@@ -458,8 +458,70 @@ command(
 // Tactical Combat Hooks — Modular Part Damage & Diet-Brutal Kill Rupture FX
 // ---------------------------------------------------------------------------
 
+function isDestructibleMonster(monsterId: string): boolean {
+    return (
+        monsterId.endsWith(":destructible_barricade") ||
+        monsterId.endsWith(":destructible_column") ||
+        monsterId.endsWith(":destructible_crate") ||
+        monsterId.endsWith(":destructible_bulkhead") ||
+        monsterId === "destructible_barricade" ||
+        monsterId === "destructible_column" ||
+        monsterId === "destructible_crate" ||
+        monsterId === "destructible_bulkhead"
+    );
+}
+
+function isPropFaction(faction: string): boolean {
+    return faction === "cover" || faction === "hazards";
+}
+
+// Keep Hell-Bugs and Squad Companions focused on real combatants (never aggroing onto cover/crates/barrels),
+// while the player ('party') can freely shoot, kick, and shred any cover prop or explosive barrel.
+hook("tactics.behavior_guard", (q) => {
+    if (!q.by_data) return undefined;
+    if (q.to === "engage" || q.to === "fireball" || q.to === "pursue" || q.to === "rush" || q.to === "fight" || q.to === "support") {
+        const hasRealFoe = q.foes.some(f => !isPropFaction(f.faction));
+        if (!hasRealFoe) return false;
+    }
+    return undefined;
+});
+
+hook("tactics.select_target", (q) => {
+    if (q.body === "party") return undefined;
+    const real = q.candidates.filter(c => !isPropFaction(c.faction));
+    if (real.length === 0) return null;
+    if (real.some(c => c.body === q.by_data)) return undefined;
+    return real[0]?.body ?? null;
+});
+
 on("tactics.member_damaged", (ev, state) => {
-    if (!ev.party || ev.damage <= 0) return;
+    if (ev.damage <= 0) return;
+
+    // Material-aware hit FX: steel/concrete chips on cover props vs acid-green ichor & chitin on Hell-Bugs.
+    if (!ev.party) {
+        const monsterId = `${ev.monster}`;
+        const hitPos = resolveBodyPos(ev.body);
+        if (hitPos) {
+            if (isDestructibleMonster(monsterId)) {
+                op({
+                    op: "spawn_fx",
+                    fx: "tales-rust:fx_cover_chip_debris",
+                    pos: { x: hitPos.x, y: hitPos.y, z: hitPos.z + 0.55 },
+                    duration: 0.6,
+                });
+            } else if (!monsterId.endsWith(":explosive_barrel") && monsterId !== "explosive_barrel") {
+                const heavy = ev.damage >= 9;
+                op({
+                    op: "spawn_fx",
+                    fx: heavy ? "tales-rust:fx_bug_ichor_heavy" : "tales-rust:fx_bug_ichor_burst",
+                    pos: { x: hitPos.x, y: hitPos.y, z: hitPos.z + 0.6 },
+                    duration: heavy ? 0.85 : 0.65,
+                    decal_duration: 0,
+                });
+            }
+        }
+        return;
+    }
 
     const members = slice("party");
     const bot = members.find(m => m.name === ev.member);
@@ -557,9 +619,37 @@ on("tactics.member_down", (ev, state) => {
     );
 });
 
-on("tactics.body_defeated", (ev, _state) => {
+on("tactics.body_defeated", (ev, state) => {
     const pos = ev.pos;
     if (!pos) return;
+
+    const isCrate = ev.monsters.some(m => `${m}`.endsWith(":destructible_crate") || `${m}` === "destructible_crate");
+    if (isCrate) {
+        op({
+            op: "spawn_fx",
+            fx: "tales-rust:fx_crate_splinter",
+            pos: { x: pos.x, y: pos.y, z: pos.z + 0.35 },
+            duration: 0.9,
+            decal_duration: 0,
+        });
+        set("props_shattered", state.props_shattered + 1);
+        say("[CRATE SMASHED] UAC Supply Crate splintered open!");
+        return;
+    }
+
+    const isCover = ev.monsters.some(m => isDestructibleMonster(`${m}`));
+    if (isCover) {
+        op({
+            op: "spawn_fx",
+            fx: "tales-rust:fx_cover_shatter_heavy",
+            pos: { x: pos.x, y: pos.y, z: pos.z + 0.55 },
+            duration: 1.1,
+            decal_duration: 0,
+        });
+        set("props_shattered", state.props_shattered + 1);
+        say("[COVER SHATTERED] Structural cover shredded into rubble — new sightline opened!");
+        return;
+    }
 
     if (ev.faction === "demons") {
         op({

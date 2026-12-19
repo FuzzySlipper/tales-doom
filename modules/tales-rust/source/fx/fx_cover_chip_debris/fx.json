@@ -1,0 +1,185 @@
+{
+  "type": "fx",
+  "id": "fx_cover_chip_debris",
+  "name": "Cover Impact Sparks & Concrete Chips",
+  "duration": 0.55,
+  "particles": [
+    {
+      "mode": "burst",
+      "burst": 14,
+      "max_particles": 20,
+      "sprite": "debris_chunk_tex",
+      "blend": "alpha",
+      "lifetime": [
+        0.22,
+        0.52
+      ],
+      "offset": [
+        0,
+        0.45,
+        0
+      ],
+      "velocity_min": [
+        -2.6,
+        0.6,
+        -2.6
+      ],
+      "velocity_max": [
+        2.6,
+        3.1,
+        2.6
+      ],
+      "acceleration": [
+        0,
+        -10.5,
+        0
+      ],
+      "size_curve": [
+        {
+          "age": 0.0,
+          "value": 0.14
+        },
+        {
+          "age": 0.7,
+          "value": 0.12
+        },
+        {
+          "age": 1.0,
+          "value": 0.04
+        }
+      ],
+      "color_curve": [
+        {
+          "age": 0.0,
+          "color": "#f4eee4ff"
+        },
+        {
+          "age": 0.7,
+          "color": "#b4aca0ee"
+        },
+        {
+          "age": 1.0,
+          "color": "#58524a00"
+        }
+      ]
+    },
+    {
+      "mode": "burst",
+      "burst": 16,
+      "max_particles": 24,
+      "sprite": "spark_streak_tex",
+      "blend": "additive",
+      "lifetime": [
+        0.1,
+        0.26
+      ],
+      "offset": [
+        0,
+        0.5,
+        0
+      ],
+      "velocity_min": [
+        -3.4,
+        0.6,
+        -3.4
+      ],
+      "velocity_max": [
+        3.4,
+        3.6,
+        3.4
+      ],
+      "acceleration": [
+        0,
+        -8.0,
+        0
+      ],
+      "size_curve": [
+        {
+          "age": 0.0,
+          "value": 0.13
+        },
+        {
+          "age": 1.0,
+          "value": 0.02
+        }
+      ],
+      "color_curve": [
+        {
+          "age": 0.0,
+          "color": "#fff8d4ff"
+        },
+        {
+          "age": 0.5,
+          "color": "#ffaa28ee"
+        },
+        {
+          "age": 1.0,
+          "color": "#c8440800"
+        }
+      ]
+    },
+    {
+      "mode": "burst",
+      "burst": 6,
+      "max_particles": 10,
+      "sprite": "gunsmoke_puff_tex",
+      "blend": "alpha",
+      "lifetime": [
+        0.24,
+        0.5
+      ],
+      "offset": [
+        0,
+        0.45,
+        0
+      ],
+      "velocity_min": [
+        -0.9,
+        0.3,
+        -0.9
+      ],
+      "velocity_max": [
+        0.9,
+        1.4,
+        0.9
+      ],
+      "acceleration": [
+        0,
+        0.4,
+        0
+      ],
+      "size_curve": [
+        {
+          "age": 0.0,
+          "value": 0.22
+        },
+        {
+          "age": 1.0,
+          "value": 0.52
+        }
+      ],
+      "color_curve": [
+        {
+          "age": 0.0,
+          "color": "#d8d0c4aa"
+        },
+        {
+          "age": 1.0,
+          "color": "#80787000"
+        }
+      ]
+    }
+  ],
+  "lights": [
+    {
+      "color": "#ffaa38",
+      "intensity": 2.4,
+      "range": 3.5,
+      "offset": [
+        0,
+        0.55,
+        0
+      ]
+    }
+  ]
+}

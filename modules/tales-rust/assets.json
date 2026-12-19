@@ -354,6 +354,103 @@
     "sampling": "nearest"
   },
   {
+    "type": "asset",
+    "id": "debris_chunk_tex",
+    "media": "image",
+    "file": "fx/debris_chunk_tex.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "crate_splinter_tex",
+    "media": "image",
+    "file": "fx/crate_splinter_tex.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "rubble_decal",
+    "media": "image",
+    "file": "fx/rubble_decal.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "prop_barricade_model",
+    "media": "model",
+    "file": "meshes/props/prop_barricade.glb",
+    "tags": ["figure", "prop", "destructible"],
+    "figure": {
+      "kind": "rigged_glb",
+      "height": 1.05,
+      "facing": 0,
+      "clips": {
+        "idle": { "clip": "Idle", "loop": true },
+        "pain": { "clip": "Pain", "loop": false },
+        "hit": { "clip": "Pain", "loop": false },
+        "death": { "clip": "Death", "loop": false },
+        "die": { "clip": "Death", "loop": false }
+      }
+    }
+  },
+  {
+    "type": "asset",
+    "id": "prop_column_model",
+    "media": "model",
+    "file": "meshes/props/prop_column.glb",
+    "tags": ["figure", "prop", "destructible"],
+    "figure": {
+      "kind": "rigged_glb",
+      "height": 2.35,
+      "facing": 0,
+      "clips": {
+        "idle": { "clip": "Idle", "loop": true },
+        "pain": { "clip": "Pain", "loop": false },
+        "hit": { "clip": "Pain", "loop": false },
+        "death": { "clip": "Death", "loop": false },
+        "die": { "clip": "Death", "loop": false }
+      }
+    }
+  },
+  {
+    "type": "asset",
+    "id": "prop_crate_model",
+    "media": "model",
+    "file": "meshes/props/prop_crate.glb",
+    "tags": ["figure", "prop", "destructible"],
+    "figure": {
+      "kind": "rigged_glb",
+      "height": 0.86,
+      "facing": 0,
+      "clips": {
+        "idle": { "clip": "Idle", "loop": true },
+        "pain": { "clip": "Pain", "loop": false },
+        "hit": { "clip": "Pain", "loop": false },
+        "death": { "clip": "Death", "loop": false },
+        "die": { "clip": "Death", "loop": false }
+      }
+    }
+  },
+  {
+    "type": "asset",
+    "id": "prop_bulkhead_model",
+    "media": "model",
+    "file": "meshes/props/prop_bulkhead.glb",
+    "tags": ["figure", "prop", "destructible"],
+    "figure": {
+      "kind": "rigged_glb",
+      "height": 2.20,
+      "facing": 0,
+      "clips": {
+        "idle": { "clip": "Idle", "loop": true },
+        "pain": { "clip": "Pain", "loop": false },
+        "hit": { "clip": "Pain", "loop": false },
+        "death": { "clip": "Death", "loop": false },
+        "die": { "clip": "Death", "loop": false }
+      }
+    }
+  },
+  {
     "type": "surface_set",
     "id": "uac_surfaces",
     "surfaces": {

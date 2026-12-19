@@ -268,6 +268,38 @@
         "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 4"
       },
       {
+        "id": "cover_barricades",
+        "step": "place",
+        "feature": "barricade",
+        "count": "7",
+        "spacing": 4,
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais) and cell.distance.entry >= 3 and cell.near.wall == 0"
+      },
+      {
+        "id": "cover_columns",
+        "step": "place",
+        "feature": "column",
+        "count": "5",
+        "spacing": 5,
+        "where": "(cell.is.floor or cell.is.atrium) and cell.distance.entry >= 4 and cell.near.wall == 0"
+      },
+      {
+        "id": "supply_crates",
+        "step": "place",
+        "feature": "crate",
+        "count": "8",
+        "spacing": 3,
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.duct) and cell.distance.entry >= 3"
+      },
+      {
+        "id": "weak_bulkheads",
+        "step": "place",
+        "feature": "bulkhead",
+        "count": "4",
+        "spacing": 5,
+        "where": "(cell.is.floor or cell.is.duct) and cell.distance.entry >= 4 and cell.near.wall >= 1"
+      },
+      {
         "id": "stimpacks",
         "step": "place",
         "feature": "stimpack",
@@ -368,11 +400,18 @@
           "ambient": "0.52"
         },
         "atmosphere": {
-          "bloom": { "threshold": 0.84, "intensity": 0.38 },
+          "bloom": {
+            "threshold": 0.84,
+            "intensity": 0.38
+          },
           "precipitation": {
             "drops": 30,
             "shape": "flake",
-            "velocity": [0.10, -0.32, 0.06],
+            "velocity": [
+              0.1,
+              -0.32,
+              0.06
+            ],
             "size": 0.026,
             "color": "#c8d0b850",
             "radius": 7.5,
@@ -866,6 +905,45 @@
                 "monster": "doom-rules:explosive_barrel"
               }
             ]
+          },
+          "barricade": {
+            "body": "prop_barricade_body",
+            "name": "UAC Blast Barricade",
+            "on_defeat": "on_cover_shattered",
+            "members": [
+              {
+                "monster": "destructible_barricade"
+              }
+            ]
+          },
+          "column": {
+            "body": "prop_column_body",
+            "name": "Cracked Support Column",
+            "on_defeat": "on_cover_shattered",
+            "members": [
+              {
+                "monster": "destructible_column"
+              }
+            ]
+          },
+          "crate": {
+            "body": "prop_crate_body",
+            "name": "UAC Supply Crate",
+            "members": [
+              {
+                "monster": "destructible_crate"
+              }
+            ]
+          },
+          "bulkhead": {
+            "body": "prop_bulkhead_body",
+            "name": "Weakened Blast Partition",
+            "on_defeat": "on_cover_shattered",
+            "members": [
+              {
+                "monster": "destructible_bulkhead"
+              }
+            ]
           }
         }
       }
@@ -1158,6 +1236,38 @@
         "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 4"
       },
       {
+        "id": "cover_barricades",
+        "step": "place",
+        "feature": "barricade",
+        "count": "7",
+        "spacing": 4,
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais) and cell.distance.entry >= 3 and cell.near.wall == 0"
+      },
+      {
+        "id": "cover_columns",
+        "step": "place",
+        "feature": "column",
+        "count": "5",
+        "spacing": 5,
+        "where": "(cell.is.floor or cell.is.atrium) and cell.distance.entry >= 4 and cell.near.wall == 0"
+      },
+      {
+        "id": "supply_crates",
+        "step": "place",
+        "feature": "crate",
+        "count": "8",
+        "spacing": 3,
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.duct) and cell.distance.entry >= 3"
+      },
+      {
+        "id": "weak_bulkheads",
+        "step": "place",
+        "feature": "bulkhead",
+        "count": "4",
+        "spacing": 5,
+        "where": "(cell.is.floor or cell.is.duct) and cell.distance.entry >= 4 and cell.near.wall >= 1"
+      },
+      {
         "id": "stimpacks",
         "step": "place",
         "feature": "stimpack",
@@ -1267,12 +1377,19 @@
           "ambient": "0.46"
         },
         "atmosphere": {
-          "bloom": { "threshold": 0.80, "intensity": 0.42 },
+          "bloom": {
+            "threshold": 0.8,
+            "intensity": 0.42
+          },
           "precipitation": {
             "drops": 36,
             "shape": "flake",
-            "velocity": [0.08, 0.24, 0.06],
-            "size": 0.030,
+            "velocity": [
+              0.08,
+              0.24,
+              0.06
+            ],
+            "size": 0.03,
             "color": "#88ff5566",
             "additive": true,
             "radius": 7.5,
@@ -1763,6 +1880,45 @@
                 "monster": "doom-rules:explosive_barrel"
               }
             ]
+          },
+          "barricade": {
+            "body": "prop_barricade_body",
+            "name": "UAC Blast Barricade",
+            "on_defeat": "on_cover_shattered",
+            "members": [
+              {
+                "monster": "destructible_barricade"
+              }
+            ]
+          },
+          "column": {
+            "body": "prop_column_body",
+            "name": "Cracked Support Column",
+            "on_defeat": "on_cover_shattered",
+            "members": [
+              {
+                "monster": "destructible_column"
+              }
+            ]
+          },
+          "crate": {
+            "body": "prop_crate_body",
+            "name": "UAC Supply Crate",
+            "members": [
+              {
+                "monster": "destructible_crate"
+              }
+            ]
+          },
+          "bulkhead": {
+            "body": "prop_bulkhead_body",
+            "name": "Weakened Blast Partition",
+            "on_defeat": "on_cover_shattered",
+            "members": [
+              {
+                "monster": "destructible_bulkhead"
+              }
+            ]
           }
         }
       }
@@ -2063,6 +2219,38 @@
         "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.distance.entry >= 4"
       },
       {
+        "id": "cover_barricades",
+        "step": "place",
+        "feature": "barricade",
+        "count": "7",
+        "spacing": 4,
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais) and cell.distance.entry >= 3 and cell.near.wall == 0"
+      },
+      {
+        "id": "cover_columns",
+        "step": "place",
+        "feature": "column",
+        "count": "5",
+        "spacing": 5,
+        "where": "(cell.is.floor or cell.is.atrium) and cell.distance.entry >= 4 and cell.near.wall == 0"
+      },
+      {
+        "id": "supply_crates",
+        "step": "place",
+        "feature": "crate",
+        "count": "8",
+        "spacing": 3,
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.duct) and cell.distance.entry >= 3"
+      },
+      {
+        "id": "weak_bulkheads",
+        "step": "place",
+        "feature": "bulkhead",
+        "count": "4",
+        "spacing": 5,
+        "where": "(cell.is.floor or cell.is.duct) and cell.distance.entry >= 4 and cell.near.wall >= 1"
+      },
+      {
         "id": "stimpacks",
         "step": "place",
         "feature": "stimpack",
@@ -2173,11 +2361,18 @@
           "ambient": "0.42"
         },
         "atmosphere": {
-          "bloom": { "threshold": 0.78, "intensity": 0.46 },
+          "bloom": {
+            "threshold": 0.78,
+            "intensity": 0.46
+          },
           "precipitation": {
             "drops": 42,
             "shape": "flake",
-            "velocity": [0.14, 0.38, -0.08],
+            "velocity": [
+              0.14,
+              0.38,
+              -0.08
+            ],
             "size": 0.032,
             "color": "#ff963877",
             "additive": true,
@@ -2667,6 +2862,45 @@
             "members": [
               {
                 "monster": "doom-rules:explosive_barrel"
+              }
+            ]
+          },
+          "barricade": {
+            "body": "prop_barricade_body",
+            "name": "UAC Blast Barricade",
+            "on_defeat": "on_cover_shattered",
+            "members": [
+              {
+                "monster": "destructible_barricade"
+              }
+            ]
+          },
+          "column": {
+            "body": "prop_column_body",
+            "name": "Cracked Support Column",
+            "on_defeat": "on_cover_shattered",
+            "members": [
+              {
+                "monster": "destructible_column"
+              }
+            ]
+          },
+          "crate": {
+            "body": "prop_crate_body",
+            "name": "UAC Supply Crate",
+            "members": [
+              {
+                "monster": "destructible_crate"
+              }
+            ]
+          },
+          "bulkhead": {
+            "body": "prop_bulkhead_body",
+            "name": "Weakened Blast Partition",
+            "on_defeat": "on_cover_shattered",
+            "members": [
+              {
+                "monster": "destructible_bulkhead"
               }
             ]
           }

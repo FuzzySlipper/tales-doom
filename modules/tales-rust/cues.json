@@ -20,9 +20,7 @@
       "sound": "doom-art:shotgun_fire_bank"
     },
     "hit": {
-      "fx": "fx_bug_ichor_heavy",
       "sound": "doom-art:imp_hit_bank",
-      "decal_duration": 0,
       "hit_stop_ms": 45,
       "shake": 0.34,
       "camera_kick": 0.42,
@@ -43,9 +41,7 @@
       "sound": "doom-art:shotgun_fire_bank"
     },
     "hit": {
-      "fx": "fx_bug_ichor_heavy",
       "sound": "doom-art:imp_hit_bank",
-      "decal_duration": 0,
       "hit_stop_ms": 50,
       "shake": 0.38,
       "camera_kick": 0.48,
@@ -66,9 +62,7 @@
       "sound": "doom-art:shotgun_fire_bank"
     },
     "hit": {
-      "fx": "fx_bug_ichor_heavy",
       "sound": "doom-art:imp_hit_bank",
-      "decal_duration": 0,
       "hit_stop_ms": 48,
       "shake": 0.42,
       "camera_kick": 0.52,
@@ -89,9 +83,7 @@
       "sound": "doom-art:pistol_fire_bank"
     },
     "hit": {
-      "fx": "fx_bug_ichor_burst",
       "sound": "doom-art:imp_hit_bank",
-      "decal_duration": 0,
       "hit_stop_ms": 22,
       "shake": 0.16,
       "camera_kick": 0.18,
@@ -112,9 +104,7 @@
       "sound": "doom-art:pistol_fire_bank"
     },
     "hit": {
-      "fx": "fx_bug_ichor_burst",
       "sound": "doom-art:imp_hit_bank",
-      "decal_duration": 0,
       "hit_stop_ms": 15,
       "shake": 0.11,
       "camera_kick": 0.12,
@@ -135,9 +125,7 @@
       "sound": "doom-art:pistol_fire_bank"
     },
     "hit": {
-      "fx": "fx_bug_ichor_burst",
       "sound": "doom-art:imp_hit_bank",
-      "decal_duration": 0,
       "hit_stop_ms": 20,
       "shake": 0.12,
       "camera_kick": 0.15,
@@ -158,9 +146,7 @@
       "sound": "doom-art:shotgun_fire_bank"
     },
     "hit": {
-      "fx": "fx_bug_ichor_heavy",
       "sound": "doom-art:imp_hit_bank",
-      "decal_duration": 0,
       "hit_stop_ms": 38,
       "shake": 0.28,
       "camera_kick": 0.35,
@@ -226,9 +212,9 @@
       "decal_duration": 0,
       "hit_stop_ms": 42,
       "shake": 0.26,
-      "camera_kick": 0.20,
+      "camera_kick": 0.2,
       "hit_flash_ms": 110,
-      "hit_recoil": 0.80,
+      "hit_recoil": 0.8,
       "hit_marker": true
     }
   },
@@ -242,9 +228,7 @@
       "sound": "doom-art:fist_punch_bank"
     },
     "hit": {
-      "fx": "fx_bug_ichor_heavy",
       "sound": "doom-art:imp_hit_bank",
-      "decal_duration": 0,
       "hit_stop_ms": 55,
       "shake": 0.36,
       "camera_kick": 0.32,
@@ -355,7 +339,7 @@
     "hit": {
       "fx": "fx_bot_sparks_hit",
       "sound": "doom-art:imp_hit_bank",
-      "shake": 0.30,
+      "shake": 0.3,
       "camera_kick": -0.24,
       "hit_flash_ms": 110,
       "hit_recoil": 0.55

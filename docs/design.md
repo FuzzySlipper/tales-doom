@@ -121,6 +121,7 @@ An offline pure-.NET tool (`tools/doom-import/`) converts pure geometric & entit
 | **`#11960`** | P2 | **Filed (`asset-studio`)** | Add headless FPS mode (`headless: true` + `eyeMidpoint` + head-slice strip) and FPS camera-staged weapon clip packs to `@asset-studio/parabot`. |
 | **`#11961`** | P2 | **Filed** | Support unified 3D headless first-person character body and socket-held weapon viewmodel for `rigged_glb` / `parahuman` actors (replacing 2D sprite viewmodels when opted in). |
 | **`#11962`** | P3 | **Filed** | Support condition-driven locomotion clip overrides (`Limp`/`Crawl`) and runtime `_PARABOT_PART_ID` part-slice hiding on `RiggedGlbFigure`. |
+| **`#11964`** | P3 | **Filed** | Support runtime sub-voxel wall/column/door carving (`carve_voxels` op + `tactics.world_hit` wall impact event) in `VoxelAreaRenderer`, protecting floors and outer perimeter walls. |
 
 ---
 

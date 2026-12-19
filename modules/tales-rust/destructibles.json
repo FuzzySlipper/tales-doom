@@ -1,0 +1,130 @@
+[
+  {
+    "type": "loot-table",
+    "id": "loot_supply_crate",
+    "name": "Shattered UAC Supply Crate",
+    "rolls": "1",
+    "entries": [
+      { "weight": 35, "item": "doom-rules:ammo_shells_pack", "count": "1" },
+      { "weight": 30, "item": "doom-rules:ammo_clip", "count": "1" },
+      { "weight": 20, "item": "doom-rules:stimpack", "count": "1" },
+      { "weight": 15, "item": "servo_patch_kit", "count": "1" }
+    ]
+  },
+  {
+    "type": "monster",
+    "id": "destructible_barricade",
+    "name": "UAC Blast Barricade",
+    "xp": 0,
+    "stats": { "grit": 10, "reflex": 1, "tech": 1, "nerve": 1 },
+    "tracks": { "doom-rules:hp": "32", "doom-rules:armor": "12", "doom-rules:ammo_bullets": "0", "doom-rules:ammo_shells": "0" },
+    "actions": []
+  },
+  {
+    "type": "monster",
+    "id": "destructible_column",
+    "name": "Cracked Support Column",
+    "xp": 0,
+    "stats": { "grit": 12, "reflex": 1, "tech": 1, "nerve": 1 },
+    "tracks": { "doom-rules:hp": "45", "doom-rules:armor": "15", "doom-rules:ammo_bullets": "0", "doom-rules:ammo_shells": "0" },
+    "actions": []
+  },
+  {
+    "type": "monster",
+    "id": "destructible_crate",
+    "name": "UAC Supply Crate",
+    "xp": 0,
+    "stats": { "grit": 6, "reflex": 1, "tech": 1, "nerve": 1 },
+    "tracks": { "doom-rules:hp": "18", "doom-rules:armor": "0", "doom-rules:ammo_bullets": "0", "doom-rules:ammo_shells": "0" },
+    "loot_table": "loot_supply_crate",
+    "actions": []
+  },
+  {
+    "type": "monster",
+    "id": "destructible_bulkhead",
+    "name": "Weakened Blast Partition",
+    "xp": 0,
+    "stats": { "grit": 11, "reflex": 1, "tech": 1, "nerve": 1 },
+    "tracks": { "doom-rules:hp": "40", "doom-rules:armor": "10", "doom-rules:ammo_bullets": "0", "doom-rules:ammo_shells": "0" },
+    "actions": []
+  },
+  {
+    "type": "body",
+    "id": "prop_barricade_body",
+    "name": "UAC Blast Barricade",
+    "faction": "demons",
+    "step_ms": 1000,
+    "move_speed": 0.1,
+    "radius": 0.44,
+    "height": 1.42,
+    "corpse": false,
+    "actions": [],
+    "pain": {
+      "chance": 1.0,
+      "interrupt": false,
+      "condition": "doom-rules:pained",
+      "duration_ms": 220
+    }
+  },
+  {
+    "type": "body",
+    "id": "prop_column_body",
+    "name": "Cracked Support Column",
+    "faction": "demons",
+    "step_ms": 1000,
+    "move_speed": 0.1,
+    "radius": 0.36,
+    "height": 2.35,
+    "corpse": false,
+    "actions": [],
+    "pain": {
+      "chance": 1.0,
+      "interrupt": false,
+      "condition": "doom-rules:pained",
+      "duration_ms": 240
+    }
+  },
+  {
+    "type": "body",
+    "id": "prop_crate_body",
+    "name": "UAC Supply Crate",
+    "faction": "demons",
+    "step_ms": 1000,
+    "move_speed": 0.1,
+    "radius": 0.38,
+    "height": 1.38,
+    "corpse": false,
+    "actions": [],
+    "pain": {
+      "chance": 1.0,
+      "interrupt": false,
+      "condition": "doom-rules:pained",
+      "duration_ms": 200
+    }
+  },
+  {
+    "type": "body",
+    "id": "prop_bulkhead_body",
+    "name": "Weakened Blast Partition",
+    "faction": "demons",
+    "step_ms": 1000,
+    "move_speed": 0.1,
+    "radius": 0.46,
+    "height": 2.20,
+    "corpse": false,
+    "actions": [],
+    "pain": {
+      "chance": 1.0,
+      "interrupt": false,
+      "condition": "doom-rules:pained",
+      "duration_ms": 240
+    }
+  },
+  {
+    "type": "event",
+    "id": "on_cover_shattered",
+    "kind": "text",
+    "text": "Structural cover shattered into jagged debris!",
+    "sound": "doom-art:sfx_barrel_explode"
+  }
+]

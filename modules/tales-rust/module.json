@@ -22,6 +22,7 @@
       "secret_3": false,
       "armor_tier": "green (33%)",
       "barrels_exploded": 0,
+      "props_shattered": 0,
       "e1m1_completed": false,
       "procgen_sector": 0,
       "parts_damaged_total": 0,

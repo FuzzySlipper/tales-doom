@@ -1,0 +1,204 @@
+{
+  "type": "fx",
+  "id": "fx_cover_shatter_heavy",
+  "name": "Heavy Cover & Column Shatter Collapse",
+  "duration": 1.05,
+  "particles": [
+    {
+      "mode": "burst",
+      "burst": 36,
+      "max_particles": 48,
+      "sprite": "debris_chunk_tex",
+      "blend": "alpha",
+      "lifetime": [
+        0.38,
+        0.98
+      ],
+      "offset": [
+        0,
+        0.65,
+        0
+      ],
+      "velocity_min": [
+        -4.2,
+        1.2,
+        -4.2
+      ],
+      "velocity_max": [
+        4.2,
+        5.4,
+        4.2
+      ],
+      "acceleration": [
+        0,
+        -11.5,
+        0
+      ],
+      "size_curve": [
+        {
+          "age": 0.0,
+          "value": 0.24
+        },
+        {
+          "age": 0.65,
+          "value": 0.2
+        },
+        {
+          "age": 1.0,
+          "value": 0.08
+        }
+      ],
+      "color_curve": [
+        {
+          "age": 0.0,
+          "color": "#fff8eeff"
+        },
+        {
+          "age": 0.75,
+          "color": "#b8b0a4ee"
+        },
+        {
+          "age": 1.0,
+          "color": "#4e484200"
+        }
+      ]
+    },
+    {
+      "mode": "burst",
+      "burst": 32,
+      "max_particles": 40,
+      "sprite": "spark_streak_tex",
+      "blend": "additive",
+      "lifetime": [
+        0.16,
+        0.45
+      ],
+      "offset": [
+        0,
+        0.65,
+        0
+      ],
+      "velocity_min": [
+        -5.2,
+        1.0,
+        -5.2
+      ],
+      "velocity_max": [
+        5.2,
+        5.2,
+        5.2
+      ],
+      "acceleration": [
+        0,
+        -8.5,
+        0
+      ],
+      "size_curve": [
+        {
+          "age": 0.0,
+          "value": 0.19
+        },
+        {
+          "age": 1.0,
+          "value": 0.02
+        }
+      ],
+      "color_curve": [
+        {
+          "age": 0.0,
+          "color": "#fffce0ff"
+        },
+        {
+          "age": 0.45,
+          "color": "#ff9e24ee"
+        },
+        {
+          "age": 1.0,
+          "color": "#aa320400"
+        }
+      ]
+    },
+    {
+      "mode": "burst",
+      "burst": 16,
+      "max_particles": 24,
+      "sprite": "gunsmoke_puff_tex",
+      "blend": "alpha",
+      "lifetime": [
+        0.45,
+        1.02
+      ],
+      "offset": [
+        0,
+        0.55,
+        0
+      ],
+      "velocity_min": [
+        -1.8,
+        0.4,
+        -1.8
+      ],
+      "velocity_max": [
+        1.8,
+        2.2,
+        1.8
+      ],
+      "acceleration": [
+        0,
+        0.5,
+        0
+      ],
+      "size_curve": [
+        {
+          "age": 0.0,
+          "value": 0.42
+        },
+        {
+          "age": 0.5,
+          "value": 0.85
+        },
+        {
+          "age": 1.0,
+          "value": 1.15
+        }
+      ],
+      "color_curve": [
+        {
+          "age": 0.0,
+          "color": "#d8cfc2cc"
+        },
+        {
+          "age": 0.55,
+          "color": "#8e867c99"
+        },
+        {
+          "age": 1.0,
+          "color": "#4a464200"
+        }
+      ]
+    }
+  ],
+  "lights": [
+    {
+      "color": "#ff9828",
+      "intensity": 4.8,
+      "range": 5.8,
+      "offset": [
+        0,
+        0.75,
+        0
+      ]
+    }
+  ],
+  "decals": [
+    {
+      "asset": "rubble_decal",
+      "size": [
+        1.75,
+        0.5,
+        1.75
+      ],
+      "color": "#e8e2d8f0"
+    }
+  ]
+}

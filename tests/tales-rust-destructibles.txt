@@ -1,0 +1,17 @@
+# Tales of Rust — Destructible 3D Cover, Crates & Barricades Test (Task #21)
+# Verifies shooting breakaway 3D cover triggers real RPG damage, pain recoil,
+# debris chip FX, structural shatter collapse, and zero-refusal determinism.
+tallies
+# Turn west down Sector 1 corridor toward UAC Blast Barricade (barricade_7 at [6, 6])
+turn -90
+hotbar 1
+forward
+forward
+forward
+# Blast UAC Blast Barricade with Pump Scattergun (chips -> shatters!)
+act fire_shotgun
+wait 1100ms
+act fire_shotgun
+wait 1100ms
+tallies
+status
