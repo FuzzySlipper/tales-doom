@@ -115,6 +115,8 @@ An offline pure-.NET tool (`tools/doom-import/`) converts pure geometric & entit
 | **`#11917`** | P2 | **Integrated (`df8ee1d4`)** | Persisted `FoesOnly` on continuous flying projectiles (`units_per_sec`) so thrown frag grenades honor `target.hits: "foes"` and skip allied squadmates cleanly. |
 | **`#11949`** | P2 | **Filed** | Support runtime zone-masked palette recoloring (`palette` + `value_map` + 4-channel RGBA `zone_mask`) on `rigged_glb` figures and socket attachments so modular robot squads and swappable parts can be tinted live at runtime. |
 | **`#11952`** | P2 | **Filed** | Render companion `SocketAttachments` (`dress.MountedAttachments`, e.g., `hand_r` held weapon GLBs) on `TacticalFigures` bodies in continuous-3D areas, respecting active hotbar weapon slots. |
+| **`#11954`** | P2 | **Filed** | Add declarative `quick_starts` direct mode launch buttons (e.g. `Start Mars Procgen`, `Start E1M1 Hangar`) and full keyboard navigation (auto-focus, `W`/`S`/arrows/`Enter`/modal nav) to `campaign.title_screen`. |
+| **`#11955`** | P2 | **Filed** | Prevent companion spawn stacking onto `leaderPos` in `TacticalWorld.SyncCompanions` / `FindPassableRegroupPoint` and enforce spaced diamond formation fallback with the player on the forward tip. |
 
 ---
 

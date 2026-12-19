@@ -133,7 +133,7 @@
         "id": "entry",
         "step": "place",
         "feature": "entry",
-        "where": "cell.is.floor"
+        "where": "cell.is.floor and cell.near.wall == 0 and cell.near.pillar == 0 and cell.near.nukage == 0"
       },
       {
         "id": "exit",
@@ -496,16 +496,16 @@
             "body": "fireteam_marine_body",
             "slots": [
               [
-                -0.85,
-                1.35
+                -1.05,
+                1.4
               ],
               [
-                0.85,
-                1.35
+                1.05,
+                1.4
               ],
               [
                 0.0,
-                2.2
+                2.35
               ]
             ]
           }
@@ -996,7 +996,7 @@
         "id": "entry",
         "step": "place",
         "feature": "entry",
-        "where": "cell.is.floor"
+        "where": "cell.is.floor and cell.near.wall == 0 and cell.near.pillar == 0 and cell.near.nukage == 0"
       },
       {
         "id": "exit",
@@ -1382,16 +1382,16 @@
             "body": "fireteam_marine_body",
             "slots": [
               [
-                -0.85,
-                1.35
+                -1.05,
+                1.4
               ],
               [
-                0.85,
-                1.35
+                1.05,
+                1.4
               ],
               [
                 0.0,
-                2.2
+                2.35
               ]
             ]
           }
@@ -1879,7 +1879,7 @@
         "id": "entry",
         "step": "place",
         "feature": "entry",
-        "where": "cell.is.floor"
+        "where": "cell.is.floor and cell.near.wall == 0 and cell.near.pillar == 0 and cell.near.nukage == 0"
       },
       {
         "id": "exit",
@@ -2274,16 +2274,16 @@
             "body": "fireteam_marine_body",
             "slots": [
               [
-                -0.85,
-                1.35
+                -1.05,
+                1.4
               ],
               [
-                0.85,
-                1.35
+                1.05,
+                1.4
               ],
               [
                 0.0,
-                2.2
+                2.35
               ]
             ]
           }

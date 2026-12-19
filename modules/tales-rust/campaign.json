@@ -31,6 +31,43 @@
   "starting_party": ["marine_vance", "marine_kowalski", "marine_chen", "marine_reyes"],
   "intro": "intro_hangar",
   "skin": "doom-art:uac_steel",
+  "title_screen": {
+    "title": "TALES OF RUST",
+    "subtitle": "MARS BOT SQUAD",
+    "tagline": "4-BOT TACTICAL ROGUELIKE · BOTS VS. HELL-BUGS",
+    "backdrop": "title_backdrop",
+    "music": "doom-art:music_e1m1_cover",
+    "layout": "left",
+    "party_mode": "skip",
+    "labels": {
+      "continue": "RESUME DEPLOYMENT",
+      "new_game": "NEW DEPLOYMENT",
+      "load_game": "LOAD MISSION",
+      "options": "OPTIONS",
+      "credits": "CREDITS",
+      "back": "CAMPAIGNS",
+      "start_game": "DEPLOY SQUAD"
+    },
+    "credits": "Tales of Rust — a Rusty Tales 4-bot squad roguelike cover honoring classic 1993 Martian corridor shooters, built with original VGA pixel-art-in-3D parabot rigs, Motion Builder animations, and full RPG mechanics under the hood.",
+    "new_game": {
+      "title": "DEPLOY MARS BOT SQUAD",
+      "allow_seed": true,
+      "options": [
+        {
+          "id": "mission_mode",
+          "label": "Deployment Target",
+          "description": "Default deploys straight into 3 escalating procedural Mars techbase sectors. Classic Hangar launches the 4-bot proving ground.",
+          "kind": "select",
+          "default": "procgen",
+          "variable": "start_mode",
+          "choices": [
+            { "value": "procgen", "label": "Start Mars Procgen (3-Sector Roguelike)" },
+            { "value": "hangar", "label": "Start E1M1 Hangar (Proving Ground)" }
+          ]
+        }
+      ]
+    }
+  },
   "hud": [
     { "id": "hud_kills", "label": "KILLS", "value": "campaign.var.kills", "slot": "top" },
     { "id": "hud_sector", "label": "SECTOR", "value": "campaign.var.sector_depth", "slot": "context" }

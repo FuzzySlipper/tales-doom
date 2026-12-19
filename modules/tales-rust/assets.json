@@ -298,6 +298,13 @@
     "sampling": "nearest"
   },
   {
+    "type": "asset",
+    "id": "title_backdrop",
+    "media": "image",
+    "file": "ui/title_backdrop.png",
+    "sampling": "nearest"
+  },
+  {
     "type": "surface_set",
     "id": "uac_surfaces",
     "surfaces": {

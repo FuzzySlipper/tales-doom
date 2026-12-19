@@ -373,24 +373,20 @@
   {
     "type": "event",
     "id": "intro_hangar",
-    "kind": "menu",
-    "text": "TALES OF RUST \u2014 MARS BOT SQUAD (Vance-01, Kowalski-02, Chen-03, Reyes-04). Weathered modular combat bots vs. Martian hell-bugs. F1\u2013F4 swaps pointbot, 1/2/3 switches Main/Sidearm/Melee, Q Quick-Kicks, G triggers Equipment, Z/X/C/V directs squad.",
-    "options": [
+    "kind": "branch",
+    "branches": [
       {
-        "label": "Deploy to Procedural Mars Sector 1 (Tales of Rust \u2014 3 Escalating Sectors)",
-        "next": "deploy_sector_1"
-      },
-      {
-        "label": "Deploy to Classic Hangar Proving Ground (4-Bot Squad)",
+        "when": "campaign.var.start_mode == 'hangar'",
         "next": "deploy_classic"
       }
-    ]
+    ],
+    "otherwise": "deploy_sector_1"
   },
   {
     "type": "event",
     "id": "deploy_classic",
     "kind": "text",
-    "text": "Deploying Fireteam Alpha onto the E1M1 Hangar arrival pad. Watch your corners \u2014 turn around to check your squad behind you."
+    "text": "TALES OF RUST — E1M1 HANGAR PROVING GROUND. Vance-01 leads Kowalski-02, Chen-03, and Reyes-04 in diamond formation behind you. F1–F4 swaps pointbot, 1/2/3 switches arms, Q Quick-Kicks, G uses Equipment, Z/X/C/V directs squad."
   },
   {
     "type": "event",

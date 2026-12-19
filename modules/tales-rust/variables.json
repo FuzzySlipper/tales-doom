@@ -69,5 +69,12 @@
     "value_type": "boolean",
     "initial": false,
     "scope": "campaign"
+  },
+  {
+    "type": "variable",
+    "id": "start_mode",
+    "value_type": "text",
+    "initial": "'procgen'",
+    "scope": "campaign"
   }
 ]
