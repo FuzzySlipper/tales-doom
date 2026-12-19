@@ -1,0 +1,127 @@
+{
+  "schema": "asset-studio.weapon-rig/1",
+  "id": "weapon_crowbar",
+  "weapon": "weapon_crowbar.glb",
+  "recipe": "sword",
+  "side": "R",
+  "handBone": "mixamorig:RightHand",
+  "socket": {
+    "position": [
+      0.0,
+      0.06,
+      0.02
+    ],
+    "quaternion": [
+      -0.35237,
+      -0.36079,
+      -0.73902,
+      0.44668
+    ]
+  },
+  "palmFrame": {
+    "gripOffset": [
+      0.0165,
+      -0.3614,
+      -0.1529
+    ],
+    "gripRotationDeg": [
+      -75.05,
+      0,
+      0
+    ],
+    "offHandSocket": [
+      0,
+      -0.0555,
+      0.4058
+    ],
+    "tipOffset": [
+      0.016,
+      -0.1054,
+      0.5545
+    ]
+  },
+  "aim": {
+    "origin": [
+      0,
+      -0.0589,
+      0.4336
+    ],
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "up": [
+      0,
+      1,
+      0
+    ],
+    "muzzle": [
+      0.016,
+      -0.1054,
+      0.5545
+    ]
+  },
+  "offHandSocket": [
+    0,
+    -0.0555,
+    0.4058
+  ],
+  "fingerQuaternions": {},
+  "fit": {
+    "score": 96,
+    "touchingCount": 0,
+    "maxPenetrationMm": 0,
+    "missedFingers": [],
+    "repairsTried": 0,
+    "palmGapMm": 1.2
+  },
+  "handle": {
+    "source": "pca-auto",
+    "confidence": 0.92,
+    "center": [
+      0,
+      -0.0589,
+      0.4336
+    ],
+    "axis": [
+      0,
+      -0.1228,
+      0.9924
+    ],
+    "forwardAxis": [
+      0,
+      -0.9924,
+      -0.1228
+    ],
+    "aimAxis": [
+      0,
+      0,
+      1
+    ],
+    "aimUp": [
+      0,
+      -1,
+      0
+    ],
+    "lengthM": 0.117,
+    "radiusM": 0.0274,
+    "crossSectionM": [
+      0.0173,
+      0.0375
+    ],
+    "guardOffsetM": 0.045,
+    "buttOffsetM": 0.04,
+    "overallLengthM": 0.804,
+    "tipLocal": [
+      0.016,
+      -0.1054,
+      0.5545
+    ],
+    "offHandLocal": [
+      0,
+      -0.0555,
+      0.4058
+    ]
+  }
+}

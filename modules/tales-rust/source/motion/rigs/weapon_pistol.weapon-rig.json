@@ -1,0 +1,128 @@
+{
+  "schema": "asset-studio.weapon-rig/1",
+  "id": "weapon_pistol",
+  "weapon": "weapon_pistol.glb",
+  "recipe": "pistol",
+  "side": "R",
+  "handBone": "mixamorig:RightHand",
+  "socket": {
+    "position": [
+      0.0,
+      0.06,
+      0.02
+    ],
+    "quaternion": [
+      -0.35237,
+      -0.36079,
+      -0.73902,
+      0.44668
+    ]
+  },
+  "palmFrame": {
+    "gripOffset": [
+      0.0185,
+      0.0205,
+      0.031
+    ],
+    "gripRotationDeg": [
+      7.17,
+      0,
+      0
+    ],
+    "offHandSocket": [
+      0,
+      -0.0499,
+      -0.0009
+    ],
+    "tipOffset": [
+      0.0055,
+      0.1015,
+      0.243
+    ]
+  },
+  "aim": {
+    "origin": [
+      0,
+      -0.0299,
+      -0.0356
+    ],
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "up": [
+      0,
+      1,
+      0
+    ],
+    "muzzle": [
+      0.0055,
+      0.1015,
+      0.243
+    ]
+  },
+  "offHandSocket": [
+    0,
+    -0.0499,
+    -0.0009
+  ],
+  "fingerQuaternions": {},
+  "fit": {
+    "score": 96,
+    "touchingCount": 0,
+    "maxPenetrationMm": 0,
+    "missedFingers": [],
+    "repairsTried": 0,
+    "palmGapMm": 0
+  },
+  "handle": {
+    "source": "pca-auto",
+    "confidence": 0.94,
+    "center": [
+      0,
+      -0.0299,
+      -0.0356
+    ],
+    "axis": [
+      0,
+      0.9999,
+      0.0144
+    ],
+    "forwardAxis": [
+      0,
+      -0.0144,
+      0.9999
+    ],
+    "aimAxis": [
+      0,
+      0,
+      1
+    ],
+    "aimUp": [
+      0,
+      1,
+      0
+    ],
+    "lengthM": 0.097,
+    "radiusM": 0.0172,
+    "crossSectionM": [
+      0.0163,
+      0.0181
+    ],
+    "guardOffsetM": 0.046,
+    "buttOffsetM": 0.047,
+    "overallLengthM": 0.289,
+    "tipLocal": [
+      0.0055,
+      0.1015,
+      0.243
+    ],
+    "offHandLocal": [
+      0,
+      -0.0499,
+      -0.0009
+    ],
+    "hasPistolGrip": true
+  }
+}

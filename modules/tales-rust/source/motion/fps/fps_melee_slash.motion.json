@@ -3,310 +3,38 @@
   "rig": "parahuman-mpfb-123-v1",
   "id": "fps_melee_slash",
   "name": "FPS_Melee_Slash",
-  "description": "First-person aggressive diagonal melee cleave sweeping across the reticle from upper-right to lower-left.",
+  "description": "Anticipation windup -> whipIn/snapOut diagonal bayonet/crowbar cleave across viewport -> spring follow-through.",
   "fps": 30,
-  "duration": 0.56,
+  "duration": 0.65,
   "loop": false,
-  "stance": {
-    "from": "relaxed",
-    "values": {
-      "spine.bend": -2.0,
-      "spine.lean": 1.0,
-      "spine.twist": 10.0,
-      "head.nod": 0.0,
-      "head.tilt": 0.0,
-      "head.turn": 0.0,
-      "L.shrug": -8.0,
-      "R.shrug": -8.0,
-      "L.shoulder.reach": 16.0,
-      "R.shoulder.reach": 12.0,
-      "R.arm.raise": 54.0,
-      "R.arm.direction": 78.0,
-      "R.arm.twist": -18.0,
-      "R.elbow.bend": 72.0,
-      "R.forearm.turn": 26.0,
-      "R.wrist.bend": -46.0,
-      "R.wrist.tilt": -22.0,
-      "R.hand.curl": 0.86,
-      "R.hand.spread": -0.4,
-      "R.hand.trigger": -0.55,
-      "R.hand.thumb": 0.55,
-      "L.arm.raise": 34.0,
-      "L.arm.direction": 108.0,
-      "L.arm.twist": -14.0,
-      "L.elbow.bend": 82.0,
-      "L.forearm.turn": 74.0,
-      "L.wrist.bend": -8.0,
-      "L.wrist.tilt": -14.0,
-      "L.hand.curl": 0.58,
-      "L.hand.spread": -0.25,
-      "L.hand.trigger": -0.15,
-      "L.hand.thumb": 0.3,
-      "L.leg.out": 6.0,
-      "R.leg.out": 6.0,
-      "L.leg.raise": 8.0,
-      "R.leg.raise": 4.0,
-      "L.knee.bend": 12.0,
-      "R.knee.bend": 10.0,
-      "L.ankle.bend": 4.0,
-      "R.ankle.bend": 4.0
-    }
-  },
-  "layers": [
-    {
-      "track": "R.arm.raise",
-      "mode": "set",
-      "keys": [
-        [
-          0.0,
-          54.0,
-          "in"
-        ],
-        [
-          0.11,
-          96.0,
-          "in"
-        ],
-        [
-          0.21,
-          46.0,
-          "out"
-        ],
-        [
-          0.28,
-          40.0,
-          "inOut"
-        ],
-        [
-          0.46,
-          56.0,
-          "inOut"
-        ],
-        [
-          0.56,
-          54.0,
-          "inOut"
-        ]
-      ]
-    },
-    {
-      "track": "R.arm.direction",
-      "mode": "set",
-      "keys": [
-        [
-          0.0,
-          78.0,
-          "in"
-        ],
-        [
-          0.11,
-          30.0,
-          "in"
-        ],
-        [
-          0.21,
-          118.0,
-          "out"
-        ],
-        [
-          0.28,
-          122.0,
-          "inOut"
-        ],
-        [
-          0.46,
-          74.0,
-          "inOut"
-        ],
-        [
-          0.56,
-          78.0,
-          "inOut"
-        ]
-      ]
-    },
-    {
-      "track": "R.elbow.bend",
-      "mode": "set",
-      "keys": [
-        [
-          0.0,
-          72.0,
-          "in"
-        ],
-        [
-          0.11,
-          90.0,
-          "in"
-        ],
-        [
-          0.21,
-          34.0,
-          "out"
-        ],
-        [
-          0.28,
-          48.0,
-          "inOut"
-        ],
-        [
-          0.56,
-          72.0,
-          "inOut"
-        ]
-      ]
-    },
-    {
-      "track": "R.forearm.turn",
-      "mode": "set",
-      "keys": [
-        [
-          0.0,
-          26.0,
-          "in"
-        ],
-        [
-          0.11,
-          52.0,
-          "in"
-        ],
-        [
-          0.21,
-          -24.0,
-          "out"
-        ],
-        [
-          0.28,
-          -28.0,
-          "inOut"
-        ],
-        [
-          0.56,
-          26.0,
-          "inOut"
-        ]
-      ]
-    },
-    {
-      "track": "R.wrist.bend",
-      "mode": "set",
-      "keys": [
-        [
-          0.0,
-          -46.0,
-          "in"
-        ],
-        [
-          0.11,
-          -16.0,
-          "in"
-        ],
-        [
-          0.21,
-          -50.0,
-          "out"
-        ],
-        [
-          0.56,
-          -46.0,
-          "inOut"
-        ]
-      ]
-    },
-    {
-      "track": "L.arm.raise",
-      "mode": "set",
-      "keys": [
-        [
-          0.0,
-          34.0,
-          "inOut"
-        ],
-        [
-          0.14,
-          28.0,
-          "inOut"
-        ],
-        [
-          0.34,
-          30.0,
-          "inOut"
-        ],
-        [
-          0.56,
-          34.0,
-          "inOut"
-        ]
-      ]
-    },
-    {
-      "track": "L.arm.direction",
-      "mode": "set",
-      "keys": [
-        [
-          0.0,
-          108.0,
-          "inOut"
-        ],
-        [
-          0.14,
-          62.0,
-          "inOut"
-        ],
-        [
-          0.34,
-          66.0,
-          "inOut"
-        ],
-        [
-          0.56,
-          108.0,
-          "inOut"
-        ]
-      ]
-    },
-    {
-      "track": "spine.twist",
-      "mode": "set",
-      "keys": [
-        [
-          0.0,
-          10.0,
-          "in"
-        ],
-        [
-          0.11,
-          -10.0,
-          "in"
-        ],
-        [
-          0.21,
-          26.0,
-          "out"
-        ],
-        [
-          0.3,
-          24.0,
-          "inOut"
-        ],
-        [
-          0.56,
-          10.0,
-          "inOut"
-        ]
-      ]
-    }
-  ],
+  "stance": "relaxed",
+  "anchor": "./fps_melee_ready.pose.json",
   "marks": {
-    "start": 0.0,
-    "strike": 0.2,
-    "recover": 0.34,
-    "end": 0.56
+    "start": 0,
+    "strike": 0.24,
+    "recover": 0.44,
+    "end": 0.65
   },
   "events": [
+    { "time": 0.15, "name": "SwingStart" },
+    { "time": 0.24, "name": "Hit" },
+    { "time": 0.44, "name": "Recover" }
+  ],
+  "cameraImpulses": [
+    { "time": 0.24, "pitchDeg": -1.4, "yawDeg": -2.2, "rollDeg": 2.5, "fovKickDeg": 1.5, "decaySec": 0.18 }
+  ],
+  "layers": [
     {
-      "time": 0.2,
-      "name": "Hit"
+      "weaponIk": "R",
+      "mode": "add",
+      "label": "Diagonal Cleave Arc",
+      "keys": [
+        { "t": 0.0, "pos": [0, 0, 0], "aim": [0, 0], "rollDeg": 0, "ease": "anticipation" },
+        { "t": 0.15, "pos": [12, 12, -0.06], "aim": [20, 18], "rollDeg": 32, "ease": "whipIn" },
+        { "t": 0.24, "pos": [-12, -2, 0.09], "aim": [-24, -10], "rollDeg": -46, "ease": "snapOut" },
+        { "t": 0.34, "pos": [-18, -12, 0.03], "aim": [-32, -20], "rollDeg": -56, "ease": "spring" },
+        { "t": 0.65, "pos": [0, 0, 0], "aim": [0, 0], "rollDeg": 0 }
+      ]
     }
   ]
 }

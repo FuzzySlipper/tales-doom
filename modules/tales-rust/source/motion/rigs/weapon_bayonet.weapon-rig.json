@@ -1,0 +1,127 @@
+{
+  "schema": "asset-studio.weapon-rig/1",
+  "id": "weapon_bayonet",
+  "weapon": "weapon_bayonet.glb",
+  "recipe": "dagger",
+  "side": "R",
+  "handBone": "mixamorig:RightHand",
+  "socket": {
+    "position": [
+      0.0,
+      0.06,
+      0.02
+    ],
+    "quaternion": [
+      -0.35237,
+      -0.36079,
+      -0.73902,
+      0.44668
+    ]
+  },
+  "palmFrame": {
+    "gripOffset": [
+      0.0185,
+      0.0904,
+      0.0163
+    ],
+    "gripRotationDeg": [
+      -66.3,
+      0,
+      0
+    ],
+    "offHandSocket": [
+      0,
+      -0.0186,
+      -0.0863
+    ],
+    "tipOffset": [
+      0,
+      0.024,
+      0.348
+    ]
+  },
+  "aim": {
+    "origin": [
+      0,
+      -0.0168,
+      -0.0583
+    ],
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "up": [
+      0,
+      1,
+      0
+    ],
+    "muzzle": [
+      0,
+      0.024,
+      0.348
+    ]
+  },
+  "offHandSocket": [
+    0,
+    -0.0186,
+    -0.0863
+  ],
+  "fingerQuaternions": {},
+  "fit": {
+    "score": 96,
+    "touchingCount": 0,
+    "maxPenetrationMm": 0,
+    "missedFingers": [],
+    "repairsTried": 0,
+    "palmGapMm": 0.4
+  },
+  "handle": {
+    "source": "pca-auto",
+    "confidence": 0.9,
+    "center": [
+      0,
+      -0.0168,
+      -0.0583
+    ],
+    "axis": [
+      0,
+      0.0646,
+      0.9979
+    ],
+    "forwardAxis": [
+      0,
+      -0.9979,
+      0.0646
+    ],
+    "aimAxis": [
+      0,
+      0,
+      1
+    ],
+    "aimUp": [
+      0,
+      -1,
+      0
+    ],
+    "lengthM": 0.106,
+    "radiusM": 0.0305,
+    "crossSectionM": [
+      0.0202,
+      0.0408
+    ],
+    "guardOffsetM": 0.058,
+    "buttOffsetM": 0.04,
+    "overallLengthM": 0.461,
+    "tipLocal": [
+      0,
+      0.024,
+      0.348
+    ],
+    "offHandLocal": [
+      0,
+      -0.0186,
+      -0.0863
+    ]
+  }
+}

@@ -59,7 +59,9 @@ export async function mount(container, ctx) {
             const fpsOffset = Array.isArray(entry.figure.fps_offset) && entry.figure.fps_offset.length === 3
               ? entry.figure.fps_offset
               : [0, -0.4, -0.28];
-            const handR = entry.figure.sockets && entry.figure.sockets.hand_r ? entry.figure.sockets.hand_r : undefined;
+            const handR = entry.figure.sockets && entry.figure.sockets.hand_r
+              ? { ...entry.figure.sockets.hand_r, eulerOrder: 'YXZ' }
+              : undefined;
             discoveredBots.push({
               id: entry.id,
               label: prettyLabel(entry.id),
@@ -70,17 +72,19 @@ export async function mount(container, ctx) {
                 fpsOffset,
               },
               ...(handR ? { socket: handR } : {}),
-              default: entry.id.includes('kowalski'),
+              default: entry.id.includes('vance'),
             });
           } else if (tags.includes('weapon') && /\.glb$/i.test(entry.file)) {
+            const stem = String(entry.file).split('/').pop().replace(/\.glb$/i, '');
             discoveredWeapons.push({
               id: entry.id,
               label: prettyLabel(entry.id),
               glb: `${MODULE_ROOT}/${entry.file}`,
+              weaponRig: `${MODULE_ROOT}/source/motion/rigs/${stem}.weapon-rig.json`,
               muzzleAxis: '+Z',
               recipe: defaultRecipeForWeapon(entry.id),
               defaultAnimation: defaultAnimForWeapon(entry.id),
-              default: entry.id.includes('carbine'),
+              default: entry.id.includes('shotgun'),
             });
           }
         }
@@ -100,12 +104,13 @@ export async function mount(container, ctx) {
   return ctx.mountMotionWorkspace(container, {
     defaultTab: 'fps',
     viewportMode: 'split',
+    fpsContext: `${MODULE_ROOT}/source/motion/fps/fps-context.json`,
     camera: {
       fovDeg: 90,
       nearM: 0.05,
       aspect: 16 / 9,
       eyeHeightM: 1.32,
-      fpsOffset: [0, -0.4, -0.28],
+      fpsOffset: [0, -0.3, -0.26],
       crosshair: true,
       safeZone: true,
     },
