@@ -1,0 +1,206 @@
+{
+  "type": "fx",
+  "id": "fx_bug_ichor_burst",
+  "name": "Hell-Bug Acid Ichor & Chitin Burst",
+  "duration": 0.65,
+  "particles": [
+    {
+      "mode": "burst",
+      "burst": 24,
+      "max_particles": 32,
+      "sprite": "acid_glob_tex",
+      "blend": "alpha",
+      "lifetime": [
+        0.22,
+        0.56
+      ],
+      "offset": [
+        0,
+        0.15,
+        0
+      ],
+      "velocity_min": [
+        -2.2,
+        0.4,
+        -2.2
+      ],
+      "velocity_max": [
+        2.2,
+        2.8,
+        2.2
+      ],
+      "acceleration": [
+        0,
+        -6.5,
+        0
+      ],
+      "size_curve": [
+        {
+          "age": 0.0,
+          "value": 0.14
+        },
+        {
+          "age": 0.5,
+          "value": 0.11
+        },
+        {
+          "age": 1.0,
+          "value": 0.03
+        }
+      ],
+      "color_curve": [
+        {
+          "age": 0.0,
+          "color": "#d8ff88ff"
+        },
+        {
+          "age": 0.45,
+          "color": "#74e832ff"
+        },
+        {
+          "age": 1.0,
+          "color": "#28661400"
+        }
+      ]
+    },
+    {
+      "mode": "burst",
+      "burst": 12,
+      "max_particles": 18,
+      "sprite": "chitin_shard_tex",
+      "blend": "alpha",
+      "lifetime": [
+        0.28,
+        0.64
+      ],
+      "offset": [
+        0,
+        0.18,
+        0
+      ],
+      "velocity_min": [
+        -2.6,
+        0.8,
+        -2.6
+      ],
+      "velocity_max": [
+        2.6,
+        3.2,
+        2.6
+      ],
+      "acceleration": [
+        0,
+        -9.2,
+        0
+      ],
+      "size_curve": [
+        {
+          "age": 0.0,
+          "value": 0.16
+        },
+        {
+          "age": 0.7,
+          "value": 0.14
+        },
+        {
+          "age": 1.0,
+          "value": 0.05
+        }
+      ],
+      "color_curve": [
+        {
+          "age": 0.0,
+          "color": "#ffffffff"
+        },
+        {
+          "age": 0.75,
+          "color": "#e0d8d8ee"
+        },
+        {
+          "age": 1.0,
+          "color": "#70404000"
+        }
+      ]
+    },
+    {
+      "mode": "burst",
+      "burst": 8,
+      "max_particles": 12,
+      "blend": "additive",
+      "sampling": "nearest",
+      "lifetime": [
+        0.1,
+        0.24
+      ],
+      "offset": [
+        0,
+        0.15,
+        0
+      ],
+      "velocity_min": [
+        -1.4,
+        0.1,
+        -1.4
+      ],
+      "velocity_max": [
+        1.4,
+        1.4,
+        1.4
+      ],
+      "acceleration": [
+        0,
+        -2.0,
+        0
+      ],
+      "size_curve": [
+        {
+          "age": 0.0,
+          "value": 0.09
+        },
+        {
+          "age": 1.0,
+          "value": 0.01
+        }
+      ],
+      "color_curve": [
+        {
+          "age": 0.0,
+          "color": "#eeffbbff"
+        },
+        {
+          "age": 0.5,
+          "color": "#88ff44ee"
+        },
+        {
+          "age": 1.0,
+          "color": "#22660800"
+        }
+      ]
+    }
+  ],
+  "lights": [
+    {
+      "color": "#7cff38",
+      "intensity": 3.4,
+      "range": 4.2,
+      "offset": [
+        0,
+        0.35,
+        0
+      ]
+    }
+  ],
+  "decals": [
+    {
+      "asset": "ichor_splat_decal",
+      "size": [
+        1.05,
+        0.5,
+        1.05
+      ],
+      "color": "#e4ffbbe8",
+      "emission": "#58e024",
+      "emission_intensity": 0.45
+    }
+  ]
+}

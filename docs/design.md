@@ -117,6 +117,7 @@ An offline pure-.NET tool (`tools/doom-import/`) converts pure geometric & entit
 | **`#11952`** | P2 | **Filed** | Render companion `SocketAttachments` (`dress.MountedAttachments`, e.g., `hand_r` held weapon GLBs) on `TacticalFigures` bodies in continuous-3D areas, respecting active hotbar weapon slots. |
 | **`#11954`** | P2 | **Filed** | Add declarative `quick_starts` direct mode launch buttons (e.g. `Start Mars Procgen`, `Start E1M1 Hangar`) and full keyboard navigation (auto-focus, `W`/`S`/arrows/`Enter`/modal nav) to `campaign.title_screen`. |
 | **`#11955`** | P2 | **Filed** | Prevent companion spawn stacking onto `leaderPos` in `TacticalWorld.SyncCompanions` / `FindPassableRegroupPoint` and enforce spaced diamond formation fallback with the player on the forward tip. |
+| **`#11956`** | P2 | **Filed** | Implement `RiggedGlbFigure.SetHitFlash(bool active)` for 3D hit-flash feedback and add an optional `world_hit` beat on `timed_action` `fx_cue` for distinct wall-ricochet sparks vs body impacts. |
 
 ---
 

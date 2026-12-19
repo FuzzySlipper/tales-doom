@@ -155,6 +155,19 @@
         }
       ]
     },
+    "atmosphere": {
+      "bloom": { "threshold": 0.85, "intensity": 0.36 },
+      "precipitation": {
+        "drops": 28,
+        "shape": "flake",
+        "velocity": [0.12, -0.35, 0.08],
+        "size": 0.028,
+        "color": "#d8c4a055",
+        "radius": 8.0,
+        "height": 4.2,
+        "pixel_size": 2
+      }
+    },
     "place_mesh": {
       "eye_height": 1.35,
       "mesh": "meshes/hangar.prmesh",

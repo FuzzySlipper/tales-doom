@@ -367,6 +367,19 @@
         "lighting": {
           "ambient": "0.52"
         },
+        "atmosphere": {
+          "bloom": { "threshold": 0.84, "intensity": 0.38 },
+          "precipitation": {
+            "drops": 30,
+            "shape": "flake",
+            "velocity": [0.10, -0.32, 0.06],
+            "size": 0.026,
+            "color": "#c8d0b850",
+            "radius": 7.5,
+            "height": 3.8,
+            "pixel_size": 2
+          }
+        },
         "voxels": {
           "surfaces": "uac_surfaces",
           "walls": "green_tech",
@@ -1252,6 +1265,20 @@
         },
         "lighting": {
           "ambient": "0.46"
+        },
+        "atmosphere": {
+          "bloom": { "threshold": 0.80, "intensity": 0.42 },
+          "precipitation": {
+            "drops": 36,
+            "shape": "flake",
+            "velocity": [0.08, 0.24, 0.06],
+            "size": 0.030,
+            "color": "#88ff5566",
+            "additive": true,
+            "radius": 7.5,
+            "height": 3.8,
+            "pixel_size": 2
+          }
         },
         "voxels": {
           "surfaces": "uac_surfaces",
@@ -2144,6 +2171,20 @@
         },
         "lighting": {
           "ambient": "0.42"
+        },
+        "atmosphere": {
+          "bloom": { "threshold": 0.78, "intensity": 0.46 },
+          "precipitation": {
+            "drops": 42,
+            "shape": "flake",
+            "velocity": [0.14, 0.38, -0.08],
+            "size": 0.032,
+            "color": "#ff963877",
+            "additive": true,
+            "radius": 7.5,
+            "height": 3.8,
+            "pixel_size": 2
+          }
         },
         "voxels": {
           "surfaces": "uac_surfaces",

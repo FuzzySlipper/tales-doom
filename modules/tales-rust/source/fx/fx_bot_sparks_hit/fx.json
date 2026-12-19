@@ -1,0 +1,194 @@
+{
+  "type": "fx",
+  "id": "fx_bot_sparks_hit",
+  "name": "Bot Chassis Spark & Short-Circuit Shower",
+  "duration": 0.55,
+  "particles": [
+    {
+      "mode": "burst",
+      "burst": 28,
+      "max_particles": 36,
+      "sprite": "spark_streak_tex",
+      "blend": "additive",
+      "lifetime": [
+        0.14,
+        0.42
+      ],
+      "offset": [
+        0,
+        0.22,
+        0
+      ],
+      "velocity_min": [
+        -2.8,
+        0.5,
+        -2.8
+      ],
+      "velocity_max": [
+        2.8,
+        3.2,
+        2.8
+      ],
+      "acceleration": [
+        0,
+        -8.5,
+        0
+      ],
+      "size_curve": [
+        {
+          "age": 0.0,
+          "value": 0.11
+        },
+        {
+          "age": 0.5,
+          "value": 0.07
+        },
+        {
+          "age": 1.0,
+          "value": 0.01
+        }
+      ],
+      "color_curve": [
+        {
+          "age": 0.0,
+          "color": "#ffffffff"
+        },
+        {
+          "age": 0.35,
+          "color": "#ffbb38ff"
+        },
+        {
+          "age": 0.75,
+          "color": "#ff6214dd"
+        },
+        {
+          "age": 1.0,
+          "color": "#88180000"
+        }
+      ]
+    },
+    {
+      "mode": "burst",
+      "burst": 14,
+      "max_particles": 20,
+      "blend": "additive",
+      "sampling": "nearest",
+      "lifetime": [
+        0.08,
+        0.22
+      ],
+      "offset": [
+        0,
+        0.24,
+        0
+      ],
+      "velocity_min": [
+        -1.8,
+        0.2,
+        -1.8
+      ],
+      "velocity_max": [
+        1.8,
+        1.8,
+        1.8
+      ],
+      "acceleration": [
+        0,
+        -2.0,
+        0
+      ],
+      "size_curve": [
+        {
+          "age": 0.0,
+          "value": 0.08
+        },
+        {
+          "age": 1.0,
+          "value": 0.01
+        }
+      ],
+      "color_curve": [
+        {
+          "age": 0.0,
+          "color": "#e0fffffe"
+        },
+        {
+          "age": 0.5,
+          "color": "#38d8ffee"
+        },
+        {
+          "age": 1.0,
+          "color": "#0844aa00"
+        }
+      ]
+    },
+    {
+      "mode": "burst",
+      "burst": 8,
+      "max_particles": 12,
+      "visual": "cube",
+      "sampling": "nearest",
+      "blend": "alpha",
+      "lifetime": [
+        0.28,
+        0.56
+      ],
+      "offset": [
+        0,
+        0.22,
+        0
+      ],
+      "velocity_min": [
+        -2.1,
+        0.8,
+        -2.1
+      ],
+      "velocity_max": [
+        2.1,
+        2.8,
+        2.1
+      ],
+      "acceleration": [
+        0,
+        -9.8,
+        0
+      ],
+      "size_curve": [
+        {
+          "age": 0.0,
+          "value": 0.06
+        },
+        {
+          "age": 1.0,
+          "value": 0.04
+        }
+      ],
+      "color_curve": [
+        {
+          "age": 0.0,
+          "color": "#8c9298ff"
+        },
+        {
+          "age": 0.8,
+          "color": "#484c52ff"
+        },
+        {
+          "age": 1.0,
+          "color": "#282a2e00"
+        }
+      ]
+    }
+  ],
+  "lights": [
+    {
+      "color": "#58dcff",
+      "intensity": 4.2,
+      "range": 4.5,
+      "offset": [
+        0,
+        0.35,
+        0
+      ]
+    }
+  ]
+}

@@ -305,6 +305,55 @@
     "sampling": "nearest"
   },
   {
+    "type": "asset",
+    "id": "ichor_splat_decal",
+    "media": "image",
+    "file": "fx/ichor_splat_decal.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "scorch_crater_decal",
+    "media": "image",
+    "file": "fx/scorch_crater_decal.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "muzzle_blast_tex",
+    "media": "image",
+    "file": "fx/muzzle_blast_tex.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "chitin_shard_tex",
+    "media": "image",
+    "file": "fx/chitin_shard_tex.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "acid_glob_tex",
+    "media": "image",
+    "file": "fx/acid_glob_tex.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "spark_streak_tex",
+    "media": "image",
+    "file": "fx/spark_streak_tex.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "gunsmoke_puff_tex",
+    "media": "image",
+    "file": "fx/gunsmoke_puff_tex.png",
+    "sampling": "nearest"
+  },
+  {
     "type": "surface_set",
     "id": "uac_surfaces",
     "surfaces": {

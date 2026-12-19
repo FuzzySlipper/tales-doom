@@ -1,0 +1,136 @@
+{
+  "type": "fx",
+  "id": "fx_muzzle_shotgun",
+  "name": "12-Gauge Shotgun Muzzle Blast",
+  "duration": 0.45,
+  "particles": [
+    {
+      "mode": "burst",
+      "burst": 24,
+      "max_particles": 32,
+      "sprite": "spark_streak_tex",
+      "blend": "additive",
+      "lifetime": [
+        0.08,
+        0.24
+      ],
+      "velocity_min": [
+        -1.2,
+        -0.35,
+        -1.2
+      ],
+      "velocity_max": [
+        1.2,
+        0.95,
+        1.2
+      ],
+      "acceleration": [
+        0,
+        -3.5,
+        0
+      ],
+      "size_curve": [
+        {
+          "age": 0.0,
+          "value": 0.11
+        },
+        {
+          "age": 0.5,
+          "value": 0.06
+        },
+        {
+          "age": 1.0,
+          "value": 0.01
+        }
+      ],
+      "color_curve": [
+        {
+          "age": 0.0,
+          "color": "#fffce0ff"
+        },
+        {
+          "age": 0.4,
+          "color": "#ffaa2cff"
+        },
+        {
+          "age": 1.0,
+          "color": "#cc2e0800"
+        }
+      ]
+    },
+    {
+      "mode": "burst",
+      "burst": 10,
+      "max_particles": 14,
+      "sprite": "gunsmoke_puff_tex",
+      "blend": "alpha",
+      "softness": 0.25,
+      "lifetime": [
+        0.22,
+        0.48
+      ],
+      "velocity_min": [
+        -0.45,
+        0.08,
+        -0.45
+      ],
+      "velocity_max": [
+        0.45,
+        0.48,
+        0.45
+      ],
+      "acceleration": [
+        0,
+        0.18,
+        0
+      ],
+      "size_curve": [
+        {
+          "age": 0.0,
+          "value": 0.14
+        },
+        {
+          "age": 1.0,
+          "value": 0.52
+        }
+      ],
+      "color_curve": [
+        {
+          "age": 0.0,
+          "color": "#ddd4c4b8"
+        },
+        {
+          "age": 0.6,
+          "color": "#8e8c8e66"
+        },
+        {
+          "age": 1.0,
+          "color": "#44464c00"
+        }
+      ]
+    }
+  ],
+  "sprites": [
+    {
+      "asset": "muzzle_blast_tex",
+      "height": 0.56,
+      "billboard": "spherical",
+      "blend": "additive",
+      "tint": "#fff2ccff",
+      "emission_color": "#ffb438",
+      "emission_intensity": 3.2
+    }
+  ],
+  "lights": [
+    {
+      "color": "#ffca66",
+      "intensity": 8.0,
+      "range": 8.5,
+      "offset": [
+        0,
+        0.05,
+        0
+      ]
+    }
+  ]
+}

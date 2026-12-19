@@ -10,58 +10,375 @@
   },
   {
     "type": "fx_cue",
-    "id": "cue_punch",
-    "name": "Armored Fist Punch",
-    "timed_action": "doom-rules:punch",
-    "commit": { "sound": "doom-art:fist_punch_bank" },
-    "hit": { "sound": "doom-art:imp_hit_bank" }
+    "id": "cue_fire_shotgun",
+    "name": "12-Gauge Pump Scattergun (Diet Brutal)",
+    "timed_action": "doom-rules:fire_shotgun",
+    "commit": {
+      "fx": "fx_muzzle_shotgun",
+      "socket": "hand_r",
+      "forward": 0.45,
+      "sound": "doom-art:shotgun_fire_bank"
+    },
+    "hit": {
+      "fx": "fx_bug_ichor_heavy",
+      "sound": "doom-art:imp_hit_bank",
+      "decal_duration": 0,
+      "hit_stop_ms": 45,
+      "shake": 0.34,
+      "camera_kick": 0.42,
+      "hit_flash_ms": 115,
+      "hit_recoil": 0.85,
+      "hit_marker": true
+    }
+  },
+  {
+    "type": "fx_cue",
+    "id": "cue_fire_combat_shotgun",
+    "name": "Breacher-12 Combat Shotgun (Diet Brutal)",
+    "timed_action": "doom-rules:fire_combat_shotgun",
+    "commit": {
+      "fx": "fx_muzzle_shotgun",
+      "socket": "hand_r",
+      "forward": 0.45,
+      "sound": "doom-art:shotgun_fire_bank"
+    },
+    "hit": {
+      "fx": "fx_bug_ichor_heavy",
+      "sound": "doom-art:imp_hit_bank",
+      "decal_duration": 0,
+      "hit_stop_ms": 50,
+      "shake": 0.38,
+      "camera_kick": 0.48,
+      "hit_flash_ms": 120,
+      "hit_recoil": 0.92,
+      "hit_marker": true
+    }
+  },
+  {
+    "type": "fx_cue",
+    "id": "cue_fire_sawed_off",
+    "name": "Sawed-Off Coach Gun (Diet Brutal)",
+    "timed_action": "doom-rules:fire_sawed_off",
+    "commit": {
+      "fx": "fx_muzzle_shotgun",
+      "socket": "hand_r",
+      "forward": 0.4,
+      "sound": "doom-art:shotgun_fire_bank"
+    },
+    "hit": {
+      "fx": "fx_bug_ichor_heavy",
+      "sound": "doom-art:imp_hit_bank",
+      "decal_duration": 0,
+      "hit_stop_ms": 48,
+      "shake": 0.42,
+      "camera_kick": 0.52,
+      "hit_flash_ms": 120,
+      "hit_recoil": 0.95,
+      "hit_marker": true
+    }
+  },
+  {
+    "type": "fx_cue",
+    "id": "cue_fire_carbine",
+    "name": "UAC Pulse Carbine",
+    "timed_action": "doom-rules:fire_carbine",
+    "commit": {
+      "fx": "fx_muzzle_carbine",
+      "socket": "hand_r",
+      "forward": 0.42,
+      "sound": "doom-art:pistol_fire_bank"
+    },
+    "hit": {
+      "fx": "fx_bug_ichor_burst",
+      "sound": "doom-art:imp_hit_bank",
+      "decal_duration": 0,
+      "hit_stop_ms": 22,
+      "shake": 0.16,
+      "camera_kick": 0.18,
+      "hit_flash_ms": 85,
+      "hit_recoil": 0.52,
+      "hit_marker": true
+    }
+  },
+  {
+    "type": "fx_cue",
+    "id": "cue_fire_smg",
+    "name": "UAC Rapid SMG",
+    "timed_action": "doom-rules:fire_smg",
+    "commit": {
+      "fx": "fx_muzzle_carbine",
+      "socket": "hand_r",
+      "forward": 0.36,
+      "sound": "doom-art:pistol_fire_bank"
+    },
+    "hit": {
+      "fx": "fx_bug_ichor_burst",
+      "sound": "doom-art:imp_hit_bank",
+      "decal_duration": 0,
+      "hit_stop_ms": 15,
+      "shake": 0.11,
+      "camera_kick": 0.12,
+      "hit_flash_ms": 70,
+      "hit_recoil": 0.38,
+      "hit_marker": true
+    }
   },
   {
     "type": "fx_cue",
     "id": "cue_fire_pistol",
     "name": "9mm Service Pistol",
     "timed_action": "doom-rules:fire_pistol",
-    "commit": { "sound": "doom-art:pistol_fire_bank" },
-    "hit": { "sound": "doom-art:imp_hit_bank" }
+    "commit": {
+      "fx": "fx_muzzle_pistol",
+      "socket": "hand_r",
+      "forward": 0.34,
+      "sound": "doom-art:pistol_fire_bank"
+    },
+    "hit": {
+      "fx": "fx_bug_ichor_burst",
+      "sound": "doom-art:imp_hit_bank",
+      "decal_duration": 0,
+      "hit_stop_ms": 20,
+      "shake": 0.12,
+      "camera_kick": 0.15,
+      "hit_flash_ms": 80,
+      "hit_recoil": 0.45,
+      "hit_marker": true
+    }
   },
   {
     "type": "fx_cue",
-    "id": "cue_fire_shotgun",
-    "name": "12-Gauge Pump Shotgun",
-    "timed_action": "doom-rules:fire_shotgun",
-    "commit": { "sound": "doom-art:shotgun_fire_bank" },
-    "hit": { "sound": "doom-art:imp_hit_bank" }
+    "id": "cue_fire_magnum",
+    "name": "Mars .44 Heavy Sidearm",
+    "timed_action": "doom-rules:fire_magnum",
+    "commit": {
+      "fx": "fx_muzzle_pistol",
+      "socket": "hand_r",
+      "forward": 0.38,
+      "sound": "doom-art:shotgun_fire_bank"
+    },
+    "hit": {
+      "fx": "fx_bug_ichor_heavy",
+      "sound": "doom-art:imp_hit_bank",
+      "decal_duration": 0,
+      "hit_stop_ms": 38,
+      "shake": 0.28,
+      "camera_kick": 0.35,
+      "hit_flash_ms": 105,
+      "hit_recoil": 0.78,
+      "hit_marker": true
+    }
+  },
+  {
+    "type": "fx_cue",
+    "id": "cue_punch",
+    "name": "Armored Servo Punch",
+    "timed_action": "doom-rules:punch",
+    "commit": {
+      "lunge": 0.22,
+      "sound": "doom-art:fist_punch_bank"
+    },
+    "hit": {
+      "fx": "fx_melee_vibro_slash",
+      "sound": "doom-art:imp_hit_bank",
+      "decal_duration": 0,
+      "hit_stop_ms": 35,
+      "shake": 0.24,
+      "camera_kick": 0.22,
+      "hit_flash_ms": 100,
+      "hit_recoil": 0.75,
+      "hit_marker": true
+    }
+  },
+  {
+    "type": "fx_cue",
+    "id": "cue_quick_kick",
+    "name": "Hydraulic Boot Kick",
+    "timed_action": "doom-rules:quick_kick",
+    "commit": {
+      "lunge": 0.26,
+      "sound": "doom-art:fist_punch_bank"
+    },
+    "hit": {
+      "fx": "fx_melee_vibro_slash",
+      "sound": "doom-art:imp_hit_bank",
+      "decal_duration": 0,
+      "hit_stop_ms": 48,
+      "shake": 0.32,
+      "camera_kick": 0.28,
+      "hit_flash_ms": 115,
+      "hit_recoil": 0.95,
+      "hit_marker": true
+    }
+  },
+  {
+    "type": "fx_cue",
+    "id": "cue_slash_bayonet",
+    "name": "Vibro-Bayonet Slash",
+    "timed_action": "doom-rules:slash_bayonet",
+    "commit": {
+      "lunge": 0.24,
+      "sound": "doom-art:fist_punch_bank"
+    },
+    "hit": {
+      "fx": "fx_melee_vibro_slash",
+      "sound": "doom-art:imp_hit_bank",
+      "decal_duration": 0,
+      "hit_stop_ms": 42,
+      "shake": 0.26,
+      "camera_kick": 0.20,
+      "hit_flash_ms": 110,
+      "hit_recoil": 0.80,
+      "hit_marker": true
+    }
+  },
+  {
+    "type": "fx_cue",
+    "id": "cue_swing_crowbar",
+    "name": "Salvage Crowbar Smash",
+    "timed_action": "doom-rules:swing_crowbar",
+    "commit": {
+      "lunge": 0.28,
+      "sound": "doom-art:fist_punch_bank"
+    },
+    "hit": {
+      "fx": "fx_bug_ichor_heavy",
+      "sound": "doom-art:imp_hit_bank",
+      "decal_duration": 0,
+      "hit_stop_ms": 55,
+      "shake": 0.36,
+      "camera_kick": 0.32,
+      "hit_flash_ms": 130,
+      "hit_recoil": 0.96,
+      "hit_marker": true
+    }
+  },
+  {
+    "type": "fx_cue",
+    "id": "cue_throw_frag",
+    "name": "M-84 Frag Grenade Detonation",
+    "timed_action": "doom-rules:throw_frag",
+    "commit": {
+      "sound": "doom-art:fist_punch_bank"
+    },
+    "hit": {
+      "fx": "fx_frag_explosion",
+      "sound": "doom-art:barrel_explode_bank",
+      "decal_duration": 0,
+      "hit_stop_ms": 65,
+      "shake": 0.65,
+      "camera_kick": 0.55,
+      "hit_flash_ms": 160,
+      "hit_recoil": 1.0,
+      "hit_marker": true
+    }
+  },
+  {
+    "type": "fx_cue",
+    "id": "cue_use_med_injector",
+    "name": "Nano-Repair Injector Pulse",
+    "timed_action": "doom-rules:use_med_injector",
+    "effect": {
+      "fx": "fx_gadget_field_pulse",
+      "sound": "doom-art:item_pickup_bank"
+    }
+  },
+  {
+    "type": "fx_cue",
+    "id": "cue_use_shield_cell",
+    "name": "Armor Patch Cell Surge",
+    "timed_action": "doom-rules:use_shield_cell",
+    "effect": {
+      "fx": "fx_gadget_field_pulse",
+      "sound": "doom-art:item_pickup_bank"
+    }
+  },
+  {
+    "type": "fx_cue",
+    "id": "cue_use_stim_booster",
+    "name": "Overclock Adrenaline Rig",
+    "timed_action": "doom-rules:use_stim_booster",
+    "effect": {
+      "fx": "fx_gadget_field_pulse",
+      "sound": "doom-art:switch_use_bank"
+    }
   },
   {
     "type": "fx_cue",
     "id": "cue_trooper_shot",
-    "name": "Former Trooper Rifle Burst",
+    "name": "Skitter Acid Spit",
     "timed_action": "doom-rules:trooper_shot",
-    "effect": { "sound": "doom-art:pistol_fire_bank" },
-    "hit": { "sound": "doom-art:imp_hit_bank" }
+    "effect": {
+      "fx": "fx_acid_plasma_blast",
+      "socket": "head",
+      "forward": 0.35,
+      "sound": "doom-art:pistol_fire_bank"
+    },
+    "hit": {
+      "fx": "fx_bot_sparks_hit",
+      "sound": "doom-art:imp_hit_bank",
+      "shake": 0.22,
+      "camera_kick": -0.18,
+      "hit_flash_ms": 95,
+      "hit_recoil": 0.42
+    }
   },
   {
     "type": "fx_cue",
     "id": "cue_breacher_blast",
-    "name": "Former Breacher Scattergun",
+    "name": "Breacher / Goliath Bio-Scatter",
     "timed_action": "doom-rules:breacher_blast",
-    "effect": { "sound": "doom-art:shotgun_fire_bank" },
-    "hit": { "sound": "doom-art:imp_hit_bank" }
+    "effect": {
+      "fx": "fx_acid_plasma_blast",
+      "socket": "hand_r",
+      "forward": 0.4,
+      "sound": "doom-art:shotgun_fire_bank"
+    },
+    "hit": {
+      "fx": "fx_bot_sparks_hit",
+      "sound": "doom-art:imp_hit_bank",
+      "shake": 0.34,
+      "camera_kick": -0.28,
+      "hit_flash_ms": 115,
+      "hit_recoil": 0.62
+    }
   },
   {
     "type": "fx_cue",
     "id": "cue_imp_claw",
-    "name": "Hellion Imp Claw",
+    "name": "Mantis Scythe Rend",
     "timed_action": "doom-rules:imp_claw",
-    "effect": { "sound": "doom-art:fist_punch_bank" },
-    "hit": { "sound": "doom-art:imp_hit_bank" }
+    "effect": {
+      "lunge": 0.35,
+      "sound": "doom-art:fist_punch_bank"
+    },
+    "hit": {
+      "fx": "fx_bot_sparks_hit",
+      "sound": "doom-art:imp_hit_bank",
+      "shake": 0.30,
+      "camera_kick": -0.24,
+      "hit_flash_ms": 110,
+      "hit_recoil": 0.55
+    }
   },
   {
     "type": "fx_cue",
     "id": "cue_imp_fireball",
-    "name": "Hellion Imp Fireball",
+    "name": "Hell-Bug Acid Plasma Bolt",
     "timed_action": "doom-rules:imp_fireball",
-    "effect": { "sound": "doom-art:imp_fireball_bank" },
-    "hit": { "sound": "doom-art:imp_hit_bank" }
+    "effect": {
+      "fx": "fx_acid_plasma_blast",
+      "socket": "hand_r",
+      "forward": 0.4,
+      "sound": "doom-art:imp_fireball_bank"
+    },
+    "hit": {
+      "fx": "fx_bot_sparks_hit",
+      "sound": "doom-art:imp_hit_bank",
+      "shake": 0.28,
+      "camera_kick": -0.22,
+      "hit_flash_ms": 105,
+      "hit_recoil": 0.52
+    }
   }
 ]

@@ -1,0 +1,194 @@
+{
+  "type": "fx",
+  "id": "fx_melee_vibro_slash",
+  "name": "Vibro-Blade & Crowbar Kinetic Impact",
+  "duration": 0.58,
+  "particles": [
+    {
+      "mode": "burst",
+      "burst": 20,
+      "max_particles": 28,
+      "sprite": "spark_streak_tex",
+      "blend": "additive",
+      "lifetime": [
+        0.12,
+        0.34
+      ],
+      "offset": [
+        0,
+        0.16,
+        0
+      ],
+      "velocity_min": [
+        -2.6,
+        0.4,
+        -2.6
+      ],
+      "velocity_max": [
+        2.6,
+        2.8,
+        2.6
+      ],
+      "acceleration": [
+        0,
+        -6.5,
+        0
+      ],
+      "size_curve": [
+        {
+          "age": 0.0,
+          "value": 0.11
+        },
+        {
+          "age": 1.0,
+          "value": 0.012
+        }
+      ],
+      "color_curve": [
+        {
+          "age": 0.0,
+          "color": "#fffbe0ff"
+        },
+        {
+          "age": 0.4,
+          "color": "#ff8e1eff"
+        },
+        {
+          "age": 1.0,
+          "color": "#aa180000"
+        }
+      ]
+    },
+    {
+      "mode": "burst",
+      "burst": 18,
+      "max_particles": 24,
+      "sprite": "acid_glob_tex",
+      "blend": "alpha",
+      "lifetime": [
+        0.22,
+        0.55
+      ],
+      "offset": [
+        0,
+        0.16,
+        0
+      ],
+      "velocity_min": [
+        -2.2,
+        0.3,
+        -2.2
+      ],
+      "velocity_max": [
+        2.2,
+        2.6,
+        2.2
+      ],
+      "acceleration": [
+        0,
+        -6.8,
+        0
+      ],
+      "size_curve": [
+        {
+          "age": 0.0,
+          "value": 0.15
+        },
+        {
+          "age": 1.0,
+          "value": 0.03
+        }
+      ],
+      "color_curve": [
+        {
+          "age": 0.0,
+          "color": "#d8ff88ff"
+        },
+        {
+          "age": 0.5,
+          "color": "#6ce02eff"
+        },
+        {
+          "age": 1.0,
+          "color": "#20581000"
+        }
+      ]
+    },
+    {
+      "mode": "burst",
+      "burst": 10,
+      "max_particles": 14,
+      "sprite": "chitin_shard_tex",
+      "blend": "alpha",
+      "lifetime": [
+        0.26,
+        0.58
+      ],
+      "offset": [
+        0,
+        0.18,
+        0
+      ],
+      "velocity_min": [
+        -2.4,
+        0.9,
+        -2.4
+      ],
+      "velocity_max": [
+        2.4,
+        3.1,
+        2.4
+      ],
+      "acceleration": [
+        0,
+        -9.0,
+        0
+      ],
+      "size_curve": [
+        {
+          "age": 0.0,
+          "value": 0.16
+        },
+        {
+          "age": 1.0,
+          "value": 0.05
+        }
+      ],
+      "color_curve": [
+        {
+          "age": 0.0,
+          "color": "#ffffffff"
+        },
+        {
+          "age": 1.0,
+          "color": "#66282800"
+        }
+      ]
+    }
+  ],
+  "lights": [
+    {
+      "color": "#ff9e2c",
+      "intensity": 4.2,
+      "range": 4.8,
+      "offset": [
+        0,
+        0.3,
+        0
+      ]
+    }
+  ],
+  "decals": [
+    {
+      "asset": "ichor_splat_decal",
+      "size": [
+        0.95,
+        0.5,
+        0.95
+      ],
+      "color": "#dcffaae0",
+      "emission": "#54d820",
+      "emission_intensity": 0.42
+    }
+  ]
+}
