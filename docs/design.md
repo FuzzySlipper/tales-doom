@@ -114,6 +114,7 @@ An offline pure-.NET tool (`tools/doom-import/`) converts pure geometric & entit
 | **`#11913`** | P1 | **Integrated (`df8ee1d4`)** | Fixed `Doors.cs:206` to name required key (`requires UAC Blue Security Keycard`), preserved party-side facing in `OpenEdge`, clarified `Locked (requires <Key>)` in `WorldInteraction`, and distinguished aim-cone vs reach refusals. |
 | **`#11917`** | P2 | **Integrated (`df8ee1d4`)** | Persisted `FoesOnly` on continuous flying projectiles (`units_per_sec`) so thrown frag grenades honor `target.hits: "foes"` and skip allied squadmates cleanly. |
 | **`#11949`** | P2 | **Filed** | Support runtime zone-masked palette recoloring (`palette` + `value_map` + 4-channel RGBA `zone_mask`) on `rigged_glb` figures and socket attachments so modular robot squads and swappable parts can be tinted live at runtime. |
+| **`#11952`** | P2 | **Filed** | Render companion `SocketAttachments` (`dress.MountedAttachments`, e.g., `hand_r` held weapon GLBs) on `TacticalFigures` bodies in continuous-3D areas, respecting active hotbar weapon slots. |
 
 ---
 

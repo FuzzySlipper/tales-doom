@@ -1,0 +1,68 @@
+[
+  {
+    "type": "attachment",
+    "id": "weapon_shotgun_att",
+    "name": "Combat Shotgun (Held)",
+    "socket": "hand_r",
+    "mesh": "meshes/weapons/weapon_shotgun.glb",
+    "offset": [0.0, 0.0, 0.0],
+    "rotation": [0, 0, 0],
+    "scale": 1.0,
+    "fx_offset": [0.0, 0.06, 0.65]
+  },
+  {
+    "type": "attachment",
+    "id": "weapon_carbine_att",
+    "name": "Pulse Carbine (Held)",
+    "socket": "hand_r",
+    "mesh": "meshes/weapons/weapon_carbine.glb",
+    "offset": [0.0, 0.0, 0.0],
+    "rotation": [0, 0, 0],
+    "scale": 1.0,
+    "fx_offset": [0.0, 0.06, 0.62]
+  },
+  {
+    "type": "attachment",
+    "id": "weapon_smg_att",
+    "name": "Compact SMG (Held)",
+    "socket": "hand_r",
+    "mesh": "meshes/weapons/weapon_smg.glb",
+    "offset": [0.0, 0.0, 0.0],
+    "rotation": [0, 0, 0],
+    "scale": 1.0,
+    "fx_offset": [0.0, 0.05, 0.42]
+  },
+  {
+    "type": "attachment",
+    "id": "weapon_pistol_att",
+    "name": "Sidearm Pistol (Held)",
+    "socket": "hand_r",
+    "mesh": "meshes/weapons/weapon_pistol.glb",
+    "offset": [0.0, 0.0, 0.0],
+    "rotation": [0, 0, 0],
+    "scale": 1.0,
+    "fx_offset": [0.0, 0.05, 0.25]
+  },
+  {
+    "type": "attachment",
+    "id": "weapon_bayonet_att",
+    "name": "Vibro-Bayonet (Held)",
+    "socket": "hand_r",
+    "mesh": "meshes/weapons/weapon_bayonet.glb",
+    "offset": [0.0, 0.0, 0.0],
+    "rotation": [0, 0, 0],
+    "scale": 1.0,
+    "fx_offset": [0.0, 0.0, 0.34]
+  },
+  {
+    "type": "attachment",
+    "id": "weapon_crowbar_att",
+    "name": "Salvage Crowbar (Held)",
+    "socket": "hand_r",
+    "mesh": "meshes/weapons/weapon_crowbar.glb",
+    "offset": [0.0, 0.0, 0.0],
+    "rotation": [0, 0, 0],
+    "scale": 1.0,
+    "fx_offset": [0.0, -0.04, 0.54]
+  }
+]

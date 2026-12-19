@@ -1934,23 +1934,43 @@
     "manifestSchema": "embedded-glb"
   },
   "clips": {
-    "standing-idle": {
-      "seconds": 8,
+    "idle": {
+      "seconds": 1.917,
       "loops": true,
       "plantsFeet": true
     },
     "walk": {
-      "seconds": 1.067,
+      "seconds": 1.292,
       "loops": true,
       "plantsFeet": true
     },
-    "wave": {
-      "seconds": 3,
+    "attack": {
+      "seconds": 1.208,
       "loops": false,
       "plantsFeet": true
     },
-    "point": {
-      "seconds": 2.2,
+    "pistol_attack": {
+      "seconds": 0.958,
+      "loops": false,
+      "plantsFeet": true
+    },
+    "pain": {
+      "seconds": 0.333,
+      "loops": false,
+      "plantsFeet": true
+    },
+    "death": {
+      "seconds": 2,
+      "loops": false,
+      "plantsFeet": true
+    },
+    "limp": {
+      "seconds": 1.625,
+      "loops": false,
+      "plantsFeet": true
+    },
+    "crawl": {
+      "seconds": 1.667,
       "loops": false,
       "plantsFeet": true
     }

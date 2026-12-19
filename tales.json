@@ -8,7 +8,8 @@
       "modules/doom-rules",
       "modules/doom-art",
       "modules/doom-e1m1",
-      "modules/doom-fireteam"
+      "modules/doom-fireteam",
+      "modules/tales-rust"
     ],
     "staging": ".tales/staged",
     "exports": "exports"

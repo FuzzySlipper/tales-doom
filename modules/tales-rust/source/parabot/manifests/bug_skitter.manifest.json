@@ -2569,9 +2569,9 @@
     "manifestSchema": "embedded-glb"
   },
   "clips": {
-    "threat": {
-      "seconds": 2.958,
-      "loops": false,
+    "idle": {
+      "seconds": 3.208,
+      "loops": true,
       "plantsFeet": true
     },
     "walk": {
@@ -2579,13 +2579,38 @@
       "loops": true,
       "plantsFeet": true
     },
+    "threat": {
+      "seconds": 2.958,
+      "loops": false,
+      "plantsFeet": true
+    },
     "attack": {
       "seconds": 1.208,
       "loops": false,
       "plantsFeet": true
     },
-    "bite": {
+    "pain": {
+      "seconds": 0.667,
+      "loops": false,
+      "plantsFeet": true
+    },
+    "death": {
       "seconds": 1.208,
+      "loops": false,
+      "plantsFeet": true
+    },
+    "limp": {
+      "seconds": 1.35,
+      "loops": false,
+      "plantsFeet": true
+    },
+    "drag_rear": {
+      "seconds": 1.3,
+      "loops": false,
+      "plantsFeet": true
+    },
+    "crawl": {
+      "seconds": 1.55,
       "loops": false,
       "plantsFeet": true
     }

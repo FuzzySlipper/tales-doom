@@ -1,95 +1,280 @@
 [
   {
     "type": "asset",
-    "id": "sprite_pointman",
-    "media": "sheet",
-    "file": "sprites/sprite_pointman.png",
-    "sampling": "nearest",
-    "frame_size": [96, 96],
-    "faces": "right",
-    "height": 1.75,
+    "id": "bot_vance_model",
+    "media": "model",
+    "file": "meshes/bots/bot_vance_pointman.glb",
+    "tags": ["figure", "bot", "squad"],
     "figure": {
-      "kind": "directional_stills",
-      "views": 8,
-      "view_frames": 5,
-      "mirror": { "5": 3, "6": 2, "7": 1 }
-    },
-    "animations": {
-      "idle": { "frames": [0], "fps": 2, "loop": true },
-      "walk": { "frames": [0, 1], "fps": 6, "loop": true },
-      "attack": { "frames": [2], "fps": 6, "loop": false },
-      "pain": { "frames": [15], "fps": 6, "loop": false, "directional": false },
-      "death": { "frames": [15, 16, 17], "fps": 6, "loop": false, "directional": false }
+      "kind": "rigged_glb",
+      "height": 1.75,
+      "facing": 0,
+      "clips": {
+        "idle": { "clip": "Idle", "loop": true },
+        "walk": { "clip": "Walk", "loop": true },
+        "attack": { "clip": "Attack", "loop": false },
+        "windup": { "clip": "Attack", "loop": false },
+        "effect": { "clip": "Attack", "loop": false },
+        "pain": { "clip": "Pain", "loop": false },
+        "hit": { "clip": "Pain", "loop": false },
+        "death": { "clip": "Death", "loop": false },
+        "die": { "clip": "Death", "loop": false },
+        "limp": { "clip": "Limp", "loop": true },
+        "crawl": { "clip": "Crawl", "loop": true }
+      },
+      "sockets": {
+        "hand_r": { "joint": "mixamorig:RightHand", "offset": [0.0, 0.06, 0.02], "rotation": [-58.0, 22.0, -130.0] },
+        "hand_l": { "joint": "mixamorig:LeftHand", "offset": [0.0, 0.06, 0.02], "rotation": [-58.0, -22.0, 130.0] },
+        "head": { "joint": "mixamorig:Head" }
+      }
     }
   },
   {
     "type": "asset",
-    "id": "sprite_heavy",
-    "media": "sheet",
-    "file": "sprites/sprite_heavy.png",
-    "sampling": "nearest",
-    "frame_size": [96, 96],
-    "faces": "right",
-    "height": 1.82,
+    "id": "bot_kowalski_model",
+    "media": "model",
+    "file": "meshes/bots/bot_kowalski_heavy.glb",
+    "tags": ["figure", "bot", "squad"],
     "figure": {
-      "kind": "directional_stills",
-      "views": 8,
-      "view_frames": 5,
-      "mirror": { "5": 3, "6": 2, "7": 1 }
-    },
-    "animations": {
-      "idle": { "frames": [0], "fps": 2, "loop": true },
-      "walk": { "frames": [0, 1], "fps": 6, "loop": true },
-      "attack": { "frames": [2], "fps": 6, "loop": false },
-      "pain": { "frames": [15], "fps": 6, "loop": false, "directional": false },
-      "death": { "frames": [15, 16, 17], "fps": 6, "loop": false, "directional": false }
+      "kind": "rigged_glb",
+      "height": 1.88,
+      "facing": 0,
+      "clips": {
+        "idle": { "clip": "Idle", "loop": true },
+        "walk": { "clip": "Walk", "loop": true },
+        "attack": { "clip": "Attack", "loop": false },
+        "windup": { "clip": "Attack", "loop": false },
+        "effect": { "clip": "Attack", "loop": false },
+        "pain": { "clip": "Pain", "loop": false },
+        "hit": { "clip": "Pain", "loop": false },
+        "death": { "clip": "Death", "loop": false },
+        "die": { "clip": "Death", "loop": false },
+        "limp": { "clip": "Limp", "loop": true },
+        "crawl": { "clip": "Crawl", "loop": true }
+      },
+      "sockets": {
+        "hand_r": { "joint": "mixamorig:RightHand", "offset": [0.0, 0.07, 0.02], "rotation": [-58.0, 22.0, -130.0] },
+        "hand_l": { "joint": "mixamorig:LeftHand", "offset": [0.0, 0.07, 0.02], "rotation": [-58.0, -22.0, 130.0] },
+        "head": { "joint": "mixamorig:Head" }
+      }
     }
   },
   {
     "type": "asset",
-    "id": "sprite_medic",
-    "media": "sheet",
-    "file": "sprites/sprite_medic.png",
-    "sampling": "nearest",
-    "frame_size": [96, 96],
-    "faces": "right",
-    "height": 1.72,
+    "id": "bot_chen_model",
+    "media": "model",
+    "file": "meshes/bots/bot_chen_medic.glb",
+    "tags": ["figure", "bot", "squad"],
     "figure": {
-      "kind": "directional_stills",
-      "views": 8,
-      "view_frames": 5,
-      "mirror": { "5": 3, "6": 2, "7": 1 }
-    },
-    "animations": {
-      "idle": { "frames": [0], "fps": 2, "loop": true },
-      "walk": { "frames": [0, 1], "fps": 6, "loop": true },
-      "attack": { "frames": [2], "fps": 6, "loop": false },
-      "pain": { "frames": [15], "fps": 6, "loop": false, "directional": false },
-      "death": { "frames": [15, 16, 17], "fps": 6, "loop": false, "directional": false }
+      "kind": "rigged_glb",
+      "height": 1.68,
+      "facing": 0,
+      "clips": {
+        "idle": { "clip": "Idle", "loop": true },
+        "walk": { "clip": "Walk", "loop": true },
+        "attack": { "clip": "Attack", "loop": false },
+        "windup": { "clip": "Attack", "loop": false },
+        "effect": { "clip": "Attack", "loop": false },
+        "pain": { "clip": "Pain", "loop": false },
+        "hit": { "clip": "Pain", "loop": false },
+        "death": { "clip": "Death", "loop": false },
+        "die": { "clip": "Death", "loop": false },
+        "limp": { "clip": "Limp", "loop": true },
+        "crawl": { "clip": "Crawl", "loop": true }
+      },
+      "sockets": {
+        "hand_r": { "joint": "mixamorig:RightHand", "offset": [0.0, 0.06, 0.02], "rotation": [-58.0, 22.0, -130.0] },
+        "hand_l": { "joint": "mixamorig:LeftHand", "offset": [0.0, 0.06, 0.02], "rotation": [-58.0, -22.0, 130.0] },
+        "head": { "joint": "mixamorig:Head" }
+      }
     }
   },
   {
     "type": "asset",
-    "id": "sprite_tech",
-    "media": "sheet",
-    "file": "sprites/sprite_tech.png",
-    "sampling": "nearest",
-    "frame_size": [96, 96],
-    "faces": "right",
-    "height": 1.72,
+    "id": "bot_reyes_model",
+    "media": "model",
+    "file": "meshes/bots/bot_reyes_tech.glb",
+    "tags": ["figure", "bot", "squad"],
     "figure": {
-      "kind": "directional_stills",
-      "views": 8,
-      "view_frames": 5,
-      "mirror": { "5": 3, "6": 2, "7": 1 }
-    },
-    "animations": {
-      "idle": { "frames": [0], "fps": 2, "loop": true },
-      "walk": { "frames": [0, 1], "fps": 6, "loop": true },
-      "attack": { "frames": [2], "fps": 6, "loop": false },
-      "pain": { "frames": [15], "fps": 6, "loop": false, "directional": false },
-      "death": { "frames": [15, 16, 17], "fps": 6, "loop": false, "directional": false }
+      "kind": "rigged_glb",
+      "height": 1.72,
+      "facing": 0,
+      "clips": {
+        "idle": { "clip": "Idle", "loop": true },
+        "walk": { "clip": "Walk", "loop": true },
+        "attack": { "clip": "Attack", "loop": false },
+        "windup": { "clip": "Attack", "loop": false },
+        "effect": { "clip": "Attack", "loop": false },
+        "pain": { "clip": "Pain", "loop": false },
+        "hit": { "clip": "Pain", "loop": false },
+        "death": { "clip": "Death", "loop": false },
+        "die": { "clip": "Death", "loop": false },
+        "limp": { "clip": "Limp", "loop": true },
+        "crawl": { "clip": "Crawl", "loop": true }
+      },
+      "sockets": {
+        "hand_r": { "joint": "mixamorig:RightHand", "offset": [0.0, 0.06, 0.02], "rotation": [-58.0, 22.0, -130.0] },
+        "hand_l": { "joint": "mixamorig:LeftHand", "offset": [0.0, 0.06, 0.02], "rotation": [-58.0, -22.0, 130.0] },
+        "head": { "joint": "mixamorig:Head" }
+      }
     }
+  },
+  {
+    "type": "asset",
+    "id": "bug_skitter_model",
+    "media": "model",
+    "file": "meshes/bugs/bug_skitter.glb",
+    "tags": ["figure", "hellbug"],
+    "figure": {
+      "kind": "rigged_glb",
+      "height": 0.72,
+      "facing": 0,
+      "clips": {
+        "idle": { "clip": "Idle", "loop": true },
+        "walk": { "clip": "Walk", "loop": true },
+        "attack": { "clip": "Attack", "loop": false },
+        "windup": { "clip": "Threat", "loop": false },
+        "effect": { "clip": "Attack", "loop": false },
+        "pain": { "clip": "Pain", "loop": false },
+        "hit": { "clip": "Pain", "loop": false },
+        "death": { "clip": "Death", "loop": false },
+        "die": { "clip": "Death", "loop": false },
+        "limp": { "clip": "Limp", "loop": true },
+        "crawl": { "clip": "Crawl", "loop": true }
+      },
+      "sockets": {
+        "head": { "joint": "head" }
+      }
+    }
+  },
+  {
+    "type": "asset",
+    "id": "bug_breacher_model",
+    "media": "model",
+    "file": "meshes/bugs/bug_breacher.glb",
+    "tags": ["figure", "hellbug"],
+    "figure": {
+      "kind": "rigged_glb",
+      "height": 1.75,
+      "facing": 0,
+      "clips": {
+        "idle": { "clip": "Idle", "loop": true },
+        "walk": { "clip": "Walk", "loop": true },
+        "attack": { "clip": "Shoot", "loop": false },
+        "windup": { "clip": "Shoot", "loop": false },
+        "effect": { "clip": "Shoot", "loop": false },
+        "pain": { "clip": "Pain", "loop": false },
+        "hit": { "clip": "Pain", "loop": false },
+        "death": { "clip": "Death", "loop": false },
+        "die": { "clip": "Death", "loop": false },
+        "limp": { "clip": "Limp", "loop": true },
+        "crawl": { "clip": "Crawl", "loop": true }
+      },
+      "sockets": {
+        "hand_r": { "joint": "mixamorig:RightHand" },
+        "head": { "joint": "mixamorig:Head" }
+      }
+    }
+  },
+  {
+    "type": "asset",
+    "id": "bug_mantis_model",
+    "media": "model",
+    "file": "meshes/bugs/bug_mantis.glb",
+    "tags": ["figure", "hellbug"],
+    "figure": {
+      "kind": "rigged_glb",
+      "height": 1.88,
+      "facing": 0,
+      "clips": {
+        "idle": { "clip": "Idle", "loop": true },
+        "walk": { "clip": "Walk", "loop": true },
+        "attack": { "clip": "Attack", "loop": false },
+        "windup": { "clip": "Attack", "loop": false },
+        "effect": { "clip": "Attack", "loop": false },
+        "pain": { "clip": "Pain", "loop": false },
+        "hit": { "clip": "Pain", "loop": false },
+        "death": { "clip": "Death", "loop": false },
+        "die": { "clip": "Death", "loop": false },
+        "limp": { "clip": "Limp", "loop": true },
+        "crawl": { "clip": "Crawl", "loop": true }
+      },
+      "sockets": {
+        "hand_r": { "joint": "mixamorig:RightHand" },
+        "head": { "joint": "mixamorig:Head" }
+      }
+    }
+  },
+  {
+    "type": "asset",
+    "id": "bug_goliath_model",
+    "media": "model",
+    "file": "meshes/bugs/bug_goliath.glb",
+    "tags": ["figure", "hellbug"],
+    "figure": {
+      "kind": "rigged_glb",
+      "height": 2.15,
+      "facing": 0,
+      "clips": {
+        "idle": { "clip": "Idle", "loop": true },
+        "walk": { "clip": "Walk", "loop": true },
+        "attack": { "clip": "Shoot", "loop": false },
+        "windup": { "clip": "Shoot", "loop": false },
+        "effect": { "clip": "Shoot", "loop": false },
+        "pain": { "clip": "Pain", "loop": false },
+        "hit": { "clip": "Pain", "loop": false },
+        "death": { "clip": "Death", "loop": false },
+        "die": { "clip": "Death", "loop": false },
+        "limp": { "clip": "Limp", "loop": true },
+        "crawl": { "clip": "Crawl", "loop": true }
+      },
+      "sockets": {
+        "hand_r": { "joint": "mixamorig:RightHand" },
+        "head": { "joint": "mixamorig:Head" }
+      }
+    }
+  },
+  {
+    "type": "asset",
+    "id": "weapon_shotgun_model",
+    "media": "mesh",
+    "file": "meshes/weapons/weapon_shotgun.glb",
+    "tags": ["weapon"]
+  },
+  {
+    "type": "asset",
+    "id": "weapon_carbine_model",
+    "media": "mesh",
+    "file": "meshes/weapons/weapon_carbine.glb",
+    "tags": ["weapon"]
+  },
+  {
+    "type": "asset",
+    "id": "weapon_smg_model",
+    "media": "mesh",
+    "file": "meshes/weapons/weapon_smg.glb",
+    "tags": ["weapon"]
+  },
+  {
+    "type": "asset",
+    "id": "weapon_pistol_model",
+    "media": "mesh",
+    "file": "meshes/weapons/weapon_pistol.glb",
+    "tags": ["weapon"]
+  },
+  {
+    "type": "asset",
+    "id": "weapon_bayonet_model",
+    "media": "mesh",
+    "file": "meshes/weapons/weapon_bayonet.glb",
+    "tags": ["weapon"]
+  },
+  {
+    "type": "asset",
+    "id": "weapon_crowbar_model",
+    "media": "mesh",
+    "file": "meshes/weapons/weapon_crowbar.glb",
+    "tags": ["weapon"]
   },
   {
     "type": "asset",
