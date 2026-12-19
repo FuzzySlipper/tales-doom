@@ -73,7 +73,7 @@ def parse_args():
     else:
         argv = []
     p = argparse.ArgumentParser()
-    p.add_argument("--mode", required=True, choices=["render-clay", "bake-paint", "render-proof"])
+    p.add_argument("--mode", required=True, choices=["render-clay", "bake-paint", "render-proof", "palette-demo"])
     p.add_argument("--preset", default="biped", choices=["biped", "hexapod"])
     p.add_argument("--glb", required=True)
     p.add_argument("--out-dir", default=".")
@@ -83,6 +83,8 @@ def parse_args():
     p.add_argument("--painted", default="")
     p.add_argument("--out-glb", default="")
     p.add_argument("--proof", default="")
+    p.add_argument("--export-recolor-dir", default="",
+                   help="Optional dir to write <name>_value.png + <name>_mask.png for runtime palette recoloring")
     p.add_argument("--res", type=int, default=384)
     p.add_argument("--roughness", type=float, default=0.80)
     p.add_argument("--metallic", type=float, default=0.14)
@@ -919,8 +921,53 @@ def bake_pixel_art_atlas(mesh_records, views_data, bvh, atlas_res, fallback_colo
     painted_pct = 100.0 * float(painted.sum()) / max(1.0, float(valid.sum()))
     atlas, n_grown = synthesize_unpainted_texels(atlas, valid, painted, wp_map, wn_map, part_zone_map, zone_map)
     print(f"[bake-paint] UV coverage: {coverage:.1f}% | direct NB3 paint: {painted_pct:.1f}% | 3D scripted growth filled: {n_grown} texels -> dilating gutters...")
+
+    # Build crisp per-zone RGBA mask (R=primaryArmor/zone0, G=secondaryTrim/zone1, B=frameJoints/zone2-3, A=emissive/mesh1)
+    # and normalized neutral grayscale value/detail map for runtime squad recoloring!
+    mask_rgba = np.zeros((atlas_res, atlas_res, 4), dtype=np.float32)
+    val_map = np.full((atlas_res, atlas_res), 0.72, dtype=np.float32)
+
+    lum = atlas[..., 0] * 0.299 + atlas[..., 1] * 0.587 + atlas[..., 2] * 0.114
+    z_only = np.where(zone_map >= 0, zone_map % 32, -1)
+    m_only = np.where(zone_map >= 0, zone_map // 32, -1)
+
+    # Assign zone channels strictly on valid mesh texels
+    is_emissive = valid & ((m_only == 1) | (z_only >= 8))
+    is_primary  = valid & (~is_emissive) & (z_only == 0)
+    is_second   = valid & (~is_emissive) & (z_only == 1)
+    is_joints   = valid & (~is_emissive) & (~is_primary) & (~is_second)
+
+    mask_rgba[is_primary, 0] = 1.0
+    mask_rgba[is_second, 1] = 1.0
+    mask_rgba[is_joints, 2] = 1.0
+    mask_rgba[is_emissive, 3] = 1.0
+
+    # Normalize each zone's luminance cleanly around 0.72 (0.82 for emissive) so painted panel seams,
+    # rivets, scuffs, and highlight bevels transfer identically onto ANY player-chosen color!
+    for zmask, target_mid in [(is_primary, 0.72), (is_second, 0.72), (is_joints, 0.72), (is_emissive, 0.82)]:
+        if int(zmask.sum()) > 16:
+            z_lums = lum[zmask]
+            med = float(np.median(z_lums))
+            if med > 1e-4:
+                # Preserve pixel-art contrast ratio while centering zone median at target_mid
+                norm = np.clip((z_lums / med) * target_mid, 0.08, 1.0)
+                val_map[zmask] = norm
+
+    # Dilate color atlas, grayscale value map, and zone mask identically so UV gutters match 100%
     atlas, _ = dilate_atlas(atlas, valid, passes=10)
-    return atlas
+    val_rgb = np.repeat(val_map[..., None], 3, axis=-1)
+    val_rgb, _ = dilate_atlas(val_rgb, valid, passes=10)
+    # Dilate mask with nearest-neighbor (argmax after dilation keeps crisp binary zone channels)
+    m_rgb, _ = dilate_atlas(mask_rgba[..., :3], valid, passes=10)
+    m_a, _ = dilate_atlas(np.repeat(mask_rgba[..., 3:4], 3, axis=-1), valid, passes=10)
+    m_full = np.concatenate([m_rgb, m_a[..., :1]], axis=-1)
+    # Snap each dilated pixel cleanly to its dominant zone so gutters never mix zones
+    dom = np.argmax(m_full, axis=-1)
+    mask_clean = np.zeros_like(mask_rgba)
+    for ch in range(4):
+        mask_clean[..., ch] = (dom == ch).astype(np.float32)
+
+    return atlas, val_rgb[..., 0], mask_clean
 
 
 def extract_lut_fallback_colors(gltf, bin_data, mesh_records, tmp_dir):
@@ -1193,13 +1240,26 @@ def mode_bake_paint(args):
         v_off += len(pos_b)
     bvh = BVHTree.FromPolygons(all_verts, all_polys)
 
-    # 5. Back-project crisp nearest-neighbor pixel-art atlas
-    atlas_rgb = bake_pixel_art_atlas(mesh_records, views_data, bvh, args.res, fallback_colors)
+    # 5. Back-project crisp nearest-neighbor pixel-art atlas (+ neutral grayscale value & RGBA zone mask)
+    atlas_rgb, value_gray, mask_rgba = bake_pixel_art_atlas(mesh_records, views_data, bvh, args.res, fallback_colors)
     atlas_rgba = np.ones((args.res, args.res, 4), dtype=np.float32)
     atlas_rgba[..., :3] = atlas_rgb
     atlas_path = os.path.join(args.work_dir, f"{args.name}_atlas_{args.res}.png")
     save_image_rgba(atlas_path, atlas_rgba)
     print(f"[bake-paint] Saved pixel-art atlas -> {atlas_path}")
+
+    if args.export_recolor_dir:
+        os.makedirs(args.export_recolor_dir, exist_ok=True)
+        out_base = os.path.splitext(os.path.basename(args.out_glb or args.name))[0]
+        val_rgba = np.ones((args.res, args.res, 4), dtype=np.float32)
+        val_rgba[..., 0] = value_gray
+        val_rgba[..., 1] = value_gray
+        val_rgba[..., 2] = value_gray
+        val_path = os.path.join(args.export_recolor_dir, f"{out_base}_value.png")
+        mask_path = os.path.join(args.export_recolor_dir, f"{out_base}_mask.png")
+        save_image_rgba(val_path, val_rgba)
+        save_image_rgba(mask_path, mask_rgba)
+        print(f"[bake-paint] Saved recolorable pack -> {val_path} + {mask_path}")
 
     # 6. Patch raw GLB in place
     out_glb = args.out_glb or os.path.join(args.work_dir, f"{args.name}_pixel3d.glb")
@@ -1215,6 +1275,109 @@ def mode_bake_paint(args):
         render_turntable_proof(out_glb, args.proof, tile_px=512)
 
 
+def _hex_to_srgb_vec(hex_str):
+    h = hex_str.lstrip("#")
+    return np.array([int(h[0:2], 16) / 255.0, int(h[2:4], 16) / 255.0, int(h[4:6], 16) / 255.0], dtype=np.float32)
+
+
+def compose_recolored_atlas(value_gray, mask_rgba, palette_hex):
+    """
+    Runtime-equivalent zone-masked pixel-art palette compositor:
+      tint = R*primary + G*secondary + B*joints + A*emissive
+      V <= 0.72: tint * (V / 0.72)  (rich shadow seams, rivets, and battle scuffs)
+      V >  0.72: lift toward bright highlight so dark armors still have crisp pixel bevels!
+    """
+    c_pri = _hex_to_srgb_vec(palette_hex["primary"])
+    c_sec = _hex_to_srgb_vec(palette_hex["secondary"])
+    c_jnt = _hex_to_srgb_vec(palette_hex["joints"])
+    c_emi = _hex_to_srgb_vec(palette_hex["emissive"])
+
+    tint = (
+        mask_rgba[..., 0:1] * c_pri[None, None, :]
+        + mask_rgba[..., 1:2] * c_sec[None, None, :]
+        + mask_rgba[..., 2:3] * c_jnt[None, None, :]
+        + mask_rgba[..., 3:4] * c_emi[None, None, :]
+    )
+    v = value_gray[..., None]
+    is_em = mask_rgba[..., 3:4] > 0.5
+    mid = np.where(is_em, 0.82, 0.72)
+    out = np.where(
+        v <= mid,
+        tint * (v / np.maximum(1e-4, mid)),
+        tint + (1.0 - tint) * ((v - mid) / np.maximum(1e-4, 1.0 - mid)) * 0.62,
+    )
+    return np.clip(out, 0.0, 1.0)
+
+
+def mode_palette_demo(args):
+    """Render a 2x2 live palette-swap proof from ONE grayscale value + zone mask pack."""
+    out_base = os.path.splitext(os.path.basename(args.glb))[0]
+    val_path = os.path.join(args.work_dir, f"{out_base}_value.png")
+    mask_path = os.path.join(args.work_dir, f"{out_base}_mask.png")
+    val_gray = load_image_rgba(val_path)[..., 0]
+    mask_rgba = load_image_rgba(mask_path)
+
+    palettes = [
+        ("olive_marine",   {"primary": "#5f6e44", "secondary": "#384034", "joints": "#454b52", "emissive": "#ffaa22"}),
+        ("hazard_siege",   {"primary": "#d69422", "secondary": "#2c3138", "joints": "#424852", "emissive": "#44ff99"}),
+        ("cobalt_medic",   {"primary": "#2f62ab", "secondary": "#dce2e8", "joints": "#404852", "emissive": "#3ee8ff"}),
+        ("crimson_recon",  {"primary": "#9c302c", "secondary": "#2a3038", "joints": "#4a5058", "emissive": "#ff8c24"}),
+    ]
+
+    tile_px = 512
+    sheet = np.zeros((tile_px * 2, tile_px * 2, 4), dtype=np.float32)
+
+    for idx, (pname, pal) in enumerate(palettes):
+        col, row = idx % 2, idx // 2
+        recol_rgb = compose_recolored_atlas(val_gray, mask_rgba, pal)
+        recol_rgba = np.ones((val_gray.shape[0], val_gray.shape[1], 4), dtype=np.float32)
+        recol_rgba[..., :3] = recol_rgb
+        tmp_atlas = os.path.join(args.out_dir, f"_pal_{pname}_atlas.png")
+        save_image_rgba(tmp_atlas, recol_rgba)
+
+        # Load the ALREADY-UV-mapped GLB and swap ONLY its embedded image to prove runtime tinting!
+        clear_scene()
+        _, meshes = import_parabot_glb(args.glb)
+        img = bpy.data.images.load(os.path.abspath(tmp_atlas), check_existing=False)
+        for mat in bpy.data.materials:
+            if not mat.use_nodes:
+                continue
+            for node in mat.node_tree.nodes:
+                if node.type == "TEX_IMAGE":
+                    node.image = img
+                    node.interpolation = "Closest"
+
+        _, _, center, extent = compute_world_bounds(meshes)
+        span = max(extent.x, extent.y, extent.z)
+        scene = bpy.context.scene
+        setup_render_engine(scene, samples=28, bg_rgb=(0.22, 0.22, 0.22), transparent=False)
+        add_studio_lights(center, span, bright=True)
+        scene.render.resolution_x = tile_px
+        scene.render.resolution_y = tile_px
+        scene.render.resolution_percentage = 100
+
+        cam_data = bpy.data.cameras.new(f"PalCam_{pname}")
+        cam_data.type = "PERSP"
+        cam_data.lens = 46.0
+        cam_obj = bpy.data.objects.new(f"PalCam_{pname}", cam_data)
+        bpy.context.collection.objects.link(cam_obj)
+        cam_obj.location = center + Vector((-0.55, -0.84, 0.22)).normalized() * (span * 1.48)
+        cam_obj.rotation_euler = (center - cam_obj.location).normalized().to_track_quat("-Z", "Y").to_euler()
+        scene.camera = cam_obj
+
+        tmp_tile = os.path.join(args.out_dir, f"_pal_{pname}_tile.png")
+        scene.render.filepath = os.path.abspath(tmp_tile)
+        bpy.ops.render.render(write_still=True)
+        rgba = load_image_rgba(tmp_tile)
+        sheet[row * tile_px:(row + 1) * tile_px, col * tile_px:(col + 1) * tile_px] = rgba
+        os.remove(tmp_tile)
+        os.remove(tmp_atlas)
+
+    proof_out = args.proof or os.path.join(args.out_dir, f"{out_base}_palette_demo.png")
+    save_image_rgba(proof_out, sheet)
+    print(f"[palette-demo] Wrote 4-scheme runtime recolor proof -> {proof_out}")
+
+
 def main():
     args = parse_args()
     if args.mode == "render-clay":
@@ -1223,6 +1386,8 @@ def main():
         mode_bake_paint(args)
     elif args.mode == "render-proof":
         render_turntable_proof(args.glb, args.proof, tile_px=512)
+    elif args.mode == "palette-demo":
+        mode_palette_demo(args)
 
 
 if __name__ == "__main__":
