@@ -3,6 +3,9 @@
     "type": "fragment",
     "id": "spawn_airlock",
     "name": "UAC Drop-Pod Staging Airlock (Safe Spawn)",
+    "role": "start",
+    "safe_zone": true,
+    "tags": ["safe", "airlock"],
     "rows": [
       "#########",
       "#SSSSSSS#",
@@ -22,12 +25,107 @@
     "features": {
       "E": "entry",
       "L": "light_blue"
-    }
+    },
+    "ports": [
+      { "edge": "south", "offset": 3, "width": 3, "kind": "avenue", "door": "door" },
+      { "edge": "east",  "offset": 3, "width": 2, "kind": "hall",   "door": "door" },
+      { "edge": "west",  "offset": 3, "width": 2, "kind": "hall",   "door": "door" }
+    ]
+  },
+  {
+    "type": "fragment",
+    "id": "exit_airlock",
+    "name": "Fortified Sector Exit Bulkhead",
+    "role": "exit",
+    "tags": ["exit", "airlock"],
+    "rows": [
+      "#########",
+      "#+++++++#",
+      "#+O+++O+#",
+      "#+++X+++#",
+      "#+++R+++#",
+      "#+++++++#",
+      "#########"
+    ],
+    "legend": {
+      "#": "wall",
+      "+": "atrium",
+      "O": "pillar",
+      "X": "atrium",
+      "R": "atrium"
+    },
+    "features": {
+      "X": "exit",
+      "R": "light_red"
+    },
+    "ports": [
+      { "edge": "north", "offset": 3, "width": 3, "kind": "avenue", "door": "auto" }
+    ]
+  },
+  {
+    "type": "fragment",
+    "id": "avenue_junction",
+    "name": "Mars Transit Concourse Junction (3-Cell Avenue <-> 2-Cell Hall)",
+    "role": "interior",
+    "tags": ["concourse", "adapter"],
+    "rows": [
+      "#########",
+      "#+++++++#",
+      "#+O+++O+#",
+      "#+++++++#",
+      "#+++L+++#",
+      "#+++++++#",
+      "#+O+++O+#",
+      "#+++++++#",
+      "#########"
+    ],
+    "legend": {
+      "#": "wall",
+      "+": "atrium",
+      "O": "pillar",
+      "L": "atrium"
+    },
+    "features": {
+      "L": "light_amber"
+    },
+    "ports": [
+      { "edge": "north", "offset": 3, "width": 3, "kind": "avenue", "door": "open" },
+      { "edge": "south", "offset": 3, "width": 3, "kind": "avenue", "door": "open" },
+      { "edge": "east",  "offset": 3, "width": 2, "kind": "hall",   "door": "auto" },
+      { "edge": "west",  "offset": 3, "width": 2, "kind": "hall",   "door": "auto" }
+    ]
+  },
+  {
+    "type": "fragment",
+    "id": "service_corridor",
+    "name": "Industrial Maintenance Corridor & Vent Link",
+    "role": "interior",
+    "tags": ["corridor", "vent"],
+    "rows": [
+      "#########",
+      "#..,,,..#",
+      "#.......#",
+      "#..,,,..#",
+      "#########"
+    ],
+    "legend": {
+      "#": "wall",
+      ".": "floor",
+      ",": "duct"
+    },
+    "ports": [
+      { "edge": "west",  "offset": 1, "width": 2, "kind": "hall", "door": "auto" },
+      { "edge": "east",  "offset": 1, "width": 2, "kind": "hall", "door": "auto" },
+      { "edge": "north", "offset": 4, "width": 1, "kind": "vent", "door": "auto" },
+      { "edge": "south", "offset": 4, "width": 1, "kind": "vent", "door": "auto" }
+    ]
   },
   {
     "type": "fragment",
     "id": "grand_foundry_hangar",
     "name": "Grand Mars Foundry Hangar",
+    "role": "interior",
+    "tags": ["hero", "arena", "hangar"],
     "rows": [
       "#################",
       "#+++++++++++++++#",
@@ -53,12 +151,21 @@
     "features": {
       "L": "light_blue",
       "A": "light_amber"
-    }
+    },
+    "ports": [
+      { "edge": "north", "offset": 7, "width": 3, "kind": "avenue", "door": "open" },
+      { "edge": "south", "offset": 7, "width": 3, "kind": "avenue", "door": "open" },
+      { "edge": "west",  "offset": 4, "width": 3, "kind": "avenue", "door": "auto" },
+      { "edge": "east",  "offset": 4, "width": 3, "kind": "avenue", "door": "auto" },
+      { "edge": "east",  "offset": 9, "width": 1, "kind": "vent",   "door": "auto" }
+    ]
   },
   {
     "type": "fragment",
     "id": "zigzag_nukage_refinery",
     "name": "Zigzag Nukage Refinery (E1M1 Homage)",
+    "role": "hazard",
+    "tags": ["hero", "nukage", "refinery"],
     "rows": [
       "###############",
       "#..^^^^^^^^^..#",
@@ -84,12 +191,20 @@
     "features": {
       "B": "barrel",
       "L": "light_green"
-    }
+    },
+    "ports": [
+      { "edge": "west",  "offset": 4, "width": 3, "kind": "avenue", "door": "open" },
+      { "edge": "east",  "offset": 4, "width": 3, "kind": "avenue", "door": "open" },
+      { "edge": "north", "offset": 6, "width": 2, "kind": "hall",   "door": "auto" },
+      { "edge": "south", "offset": 6, "width": 2, "kind": "hall",   "door": "auto" }
+    ]
   },
   {
     "type": "fragment",
     "id": "command_amphitheater",
     "name": "Two-Tier UAC Command Amphitheater",
+    "role": "objective",
+    "tags": ["hero", "command"],
     "rows": [
       "#############",
       "#..^^^^^^^..#",
@@ -117,12 +232,20 @@
       "T": "uac_terminal",
       "C": "light_blue",
       "L": "light_amber"
-    }
+    },
+    "ports": [
+      { "edge": "south", "offset": 5, "width": 3, "kind": "avenue", "door": "open" },
+      { "edge": "west",  "offset": 5, "width": 2, "kind": "hall",   "door": "auto" },
+      { "edge": "east",  "offset": 5, "width": 2, "kind": "hall",   "door": "auto" },
+      { "edge": "north", "offset": 6, "width": 1, "kind": "vent",   "door": "auto" }
+    ]
   },
   {
     "type": "fragment",
     "id": "pillar_colonnade",
     "name": "Mars Transit Pillar Colonnade",
+    "role": "interior",
+    "tags": ["hero", "colonnade"],
     "rows": [
       "###############",
       "#.............#",
@@ -143,12 +266,20 @@
     },
     "features": {
       "L": "light_amber"
-    }
+    },
+    "ports": [
+      { "edge": "west",  "offset": 3, "width": 3, "kind": "avenue", "door": "open" },
+      { "edge": "east",  "offset": 3, "width": 3, "kind": "avenue", "door": "open" },
+      { "edge": "north", "offset": 6, "width": 3, "kind": "avenue", "door": "auto" },
+      { "edge": "south", "offset": 6, "width": 3, "kind": "avenue", "door": "auto" }
+    ]
   },
   {
     "type": "fragment",
     "id": "reactor_vault",
     "name": "Mars Brood Reactor Arena",
+    "role": "boss",
+    "tags": ["hero", "reactor", "boss"],
     "rows": [
       "#############",
       "#...........#",
@@ -176,15 +307,23 @@
     },
     "features": {
       "R": "light_red"
-    }
+    },
+    "ports": [
+      { "edge": "north", "offset": 5, "width": 3, "kind": "avenue", "door": "auto" },
+      { "edge": "south", "offset": 5, "width": 3, "kind": "avenue", "door": "auto" },
+      { "edge": "west",  "offset": 5, "width": 3, "kind": "avenue", "door": "auto" },
+      { "edge": "east",  "offset": 5, "width": 3, "kind": "avenue", "door": "auto" }
+    ]
   },
   {
     "type": "fragment",
     "id": "octagonal_hub",
     "name": "Octagonal Airlock Hub",
+    "role": "interior",
+    "tags": ["hub", "octagonal"],
     "rows": [
       "###########",
-      "#d+++++++c#",
+      "##+++++++##",
       "#+++++++++#",
       "#++O+++O++#",
       "#++++L++++#",
@@ -192,29 +331,33 @@
       "#++++T++++#",
       "#++O+++O++#",
       "#+++++++++#",
-      "#b+++++++a#",
+      "##+++++++##",
       "###########"
     ],
     "legend": {
       "#": "wall",
       "+": "atrium",
       "O": "pillar",
-      "a": "diag_nw",
-      "b": "diag_ne",
-      "c": "diag_sw",
-      "d": "diag_se",
       "L": "atrium",
       "T": "atrium"
     },
     "features": {
       "L": "light_blue",
       "T": "uac_terminal"
-    }
+    },
+    "ports": [
+      { "edge": "north", "offset": 4, "width": 3, "kind": "avenue", "door": "open" },
+      { "edge": "south", "offset": 4, "width": 3, "kind": "avenue", "door": "open" },
+      { "edge": "east",  "offset": 4, "width": 2, "kind": "hall",   "door": "auto" },
+      { "edge": "west",  "offset": 4, "width": 2, "kind": "hall",   "door": "auto" }
+    ]
   },
   {
     "type": "fragment",
     "id": "armory_l_bay",
     "name": "L-Shaped Security Armory Bay",
+    "role": "interior",
+    "tags": ["armory", "flank"],
     "rows": [
       "###########",
       "#...^^^^..#",
@@ -236,12 +379,20 @@
     },
     "features": {
       "L": "light_amber"
-    }
+    },
+    "ports": [
+      { "edge": "north", "offset": 4, "width": 2, "kind": "hall", "door": "auto" },
+      { "edge": "south", "offset": 5, "width": 2, "kind": "hall", "door": "auto" },
+      { "edge": "east",  "offset": 5, "width": 2, "kind": "hall", "door": "auto" },
+      { "edge": "west",  "offset": 6, "width": 1, "kind": "vent", "door": "auto" }
+    ]
   },
   {
     "type": "fragment",
     "id": "cross_courtyard",
     "name": "Cruciform Tactical Courtyard",
+    "role": "interior",
+    "tags": ["courtyard", "arena"],
     "rows": [
       "###########",
       "###+++++###",
@@ -263,12 +414,20 @@
     },
     "features": {
       "L": "light_amber"
-    }
+    },
+    "ports": [
+      { "edge": "north", "offset": 4, "width": 3, "kind": "avenue", "door": "open" },
+      { "edge": "south", "offset": 4, "width": 3, "kind": "avenue", "door": "open" },
+      { "edge": "west",  "offset": 4, "width": 3, "kind": "avenue", "door": "open" },
+      { "edge": "east",  "offset": 4, "width": 3, "kind": "avenue", "door": "open" }
+    ]
   },
   {
     "type": "fragment",
     "id": "nukage_catwalk",
     "name": "Twin-Bridge Acid Vat Crossing",
+    "role": "hazard",
+    "tags": ["nukage", "catwalk"],
     "rows": [
       "###########",
       "#..~~~~~..#",
@@ -291,12 +450,20 @@
     "features": {
       "B": "barrel",
       "L": "light_green"
-    }
+    },
+    "ports": [
+      { "edge": "west",  "offset": 3, "width": 2, "kind": "hall", "door": "auto" },
+      { "edge": "east",  "offset": 3, "width": 2, "kind": "hall", "door": "auto" },
+      { "edge": "north", "offset": 1, "width": 2, "kind": "hall", "door": "auto" },
+      { "edge": "south", "offset": 8, "width": 2, "kind": "hall", "door": "auto" }
+    ]
   },
   {
     "type": "fragment",
     "id": "mainframe_core",
     "name": "UAC Mainframe Control Room",
+    "role": "objective",
+    "tags": ["mainframe", "terminal"],
     "rows": [
       "#########",
       "#.......#",
@@ -318,12 +485,20 @@
     "features": {
       "T": "uac_terminal",
       "C": "light_blue"
-    }
+    },
+    "ports": [
+      { "edge": "north", "offset": 3, "width": 2, "kind": "hall", "door": "auto" },
+      { "edge": "south", "offset": 3, "width": 2, "kind": "hall", "door": "auto" },
+      { "edge": "west",  "offset": 3, "width": 2, "kind": "hall", "door": "auto" },
+      { "edge": "east",  "offset": 3, "width": 2, "kind": "hall", "door": "auto" }
+    ]
   },
   {
     "type": "fragment",
     "id": "killbox_barracks",
     "name": "Security Killbox Barracks",
+    "role": "interior",
+    "tags": ["barracks", "compact"],
     "rows": [
       "#########",
       "#,,...,,#",
@@ -342,12 +517,20 @@
     },
     "features": {
       "B": "barrel"
-    }
+    },
+    "ports": [
+      { "edge": "north", "offset": 3, "width": 2, "kind": "hall", "door": "auto" },
+      { "edge": "south", "offset": 3, "width": 2, "kind": "hall", "door": "auto" },
+      { "edge": "west",  "offset": 3, "width": 1, "kind": "vent", "door": "auto" },
+      { "edge": "east",  "offset": 3, "width": 1, "kind": "vent", "door": "auto" }
+    ]
   },
   {
     "type": "fragment",
     "id": "guard_post",
     "name": "Compact Security Checkpoint",
+    "role": "interior",
+    "tags": ["checkpoint", "compact"],
     "rows": [
       "#######",
       "#.....#",
@@ -365,6 +548,12 @@
     },
     "features": {
       "L": "light_amber"
-    }
+    },
+    "ports": [
+      { "edge": "north", "offset": 2, "width": 2, "kind": "hall", "door": "auto" },
+      { "edge": "south", "offset": 2, "width": 2, "kind": "hall", "door": "auto" },
+      { "edge": "west",  "offset": 3, "width": 1, "kind": "vent", "door": "auto" },
+      { "edge": "east",  "offset": 3, "width": 1, "kind": "vent", "door": "auto" }
+    ]
   }
 ]

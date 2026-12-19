@@ -4,8 +4,8 @@
     "id": "phobos_sector_1",
     "name": "Sector 1 \u2014 Mars Outer Foundry (Blue Keycard)",
     "size": [
-      48,
-      38
+      56,
+      44
     ],
     "terrain": {
       "wall": {
@@ -53,7 +53,7 @@
     "params": {
       "depth": 1
     },
-    "attempts": 96,
+    "attempts": 64,
     "layers": [
       {
         "id": "elev",
@@ -65,114 +65,158 @@
         }
       },
       {
-        "id": "spawn_bay",
-        "step": "stamp",
-        "note": "Dedicated UAC Drop-Pod Staging Airlock (safe 4-bot diamond spawn with zero enemies or LOS)",
+        "id": "complex_blocks",
+        "step": "assemble_blocks",
+        "note": "SnapMap-style port-snapped Mars complex: 3-cell grand avenues, 2-cell halls, 1-cell vents, flush loops, and full-span locked exit wing (#11979)",
+        "mode": "snap",
+        "start": "spawn_airlock",
+        "count": "10",
+        "margin": 2,
+        "rotate": true,
+        "connect_loops": true,
+        "wall": "wall",
+        "floor": "floor",
+        "doors": 0.3,
+        "locked_doors": "1",
+        "locked_door_fields": {
+          "id": "blue_security_door",
+          "key": "blue_keycard",
+          "surface": "exit_door",
+          "jamb_surface": "cobalt_floor"
+        },
         "fragments": [
           {
             "fragment": "spawn_airlock",
-            "weight": 1
-          }
-        ],
-        "count": "1",
-        "rotate": false,
-        "where": "cell.is.wall and cell.border >= 2"
-      },
-      {
-        "id": "hero_arenas",
-        "step": "stamp",
-        "note": "Large & Grand Mars/Doom setpiece arenas (13x11 to 17x11)",
-        "fragments": [
+            "role": "start",
+            "min": "1",
+            "max": "1",
+            "weight": "1"
+          },
+          {
+            "fragment": "exit_airlock",
+            "role": "exit",
+            "min": "1",
+            "max": "1",
+            "min_depth": 3,
+            "weight": "4"
+          },
           {
             "fragment": "grand_foundry_hangar",
-            "weight": 3
+            "role": "interior",
+            "min": "1",
+            "max": "2",
+            "min_depth": 1,
+            "weight": "4"
           },
           {
             "fragment": "zigzag_nukage_refinery",
-            "weight": 3
+            "role": "hazard",
+            "min": "1",
+            "max": "1",
+            "min_depth": 1,
+            "weight": "3"
           },
           {
             "fragment": "command_amphitheater",
-            "weight": 2
+            "role": "objective",
+            "min": "0",
+            "max": "1",
+            "min_depth": 1,
+            "weight": "3"
           },
           {
             "fragment": "pillar_colonnade",
-            "weight": 3
-          }
-        ],
-        "count": "2",
-        "rotate": true,
-        "where": "cell.is.wall and cell.border >= 2"
-      },
-      {
-        "id": "hub_stamp",
-        "step": "stamp",
-        "note": "45-degree chamfered Octagonal Central Hub (non-rotated for diagonal tiles)",
-        "fragments": [
+            "role": "interior",
+            "min": "0",
+            "max": "2",
+            "min_depth": 1,
+            "weight": "3"
+          },
           {
             "fragment": "octagonal_hub",
-            "weight": 1
-          }
-        ],
-        "count": "1",
-        "rotate": false,
-        "where": "cell.is.wall and cell.border >= 2"
-      },
-      {
-        "id": "medium_rooms",
-        "step": "stamp",
-        "note": "Varied medium tactical setpieces (9x9 to 11x11)",
-        "fragments": [
+            "role": "interior",
+            "min": "1",
+            "max": "2",
+            "min_depth": 1,
+            "weight": "4"
+          },
           {
-            "fragment": "armory_l_bay",
-            "weight": 3
+            "fragment": "avenue_junction",
+            "role": "interior",
+            "min": "1",
+            "max": "2",
+            "min_depth": 1,
+            "weight": "4"
           },
           {
             "fragment": "cross_courtyard",
-            "weight": 3
+            "role": "interior",
+            "min": "0",
+            "max": "2",
+            "min_depth": 1,
+            "weight": "3"
           },
           {
-            "fragment": "nukage_catwalk",
-            "weight": 2
+            "fragment": "armory_l_bay",
+            "role": "interior",
+            "min": "0",
+            "max": "2",
+            "min_depth": 1,
+            "weight": "3"
           },
           {
             "fragment": "mainframe_core",
-            "weight": 3
-          }
-        ],
-        "count": "3",
-        "rotate": true,
-        "where": "cell.is.wall and cell.border >= 1"
-      },
-      {
-        "id": "compact_rooms",
-        "step": "stamp",
-        "note": "Compact contrast guardrooms & killboxes (7x7 to 9x7)",
-        "fragments": [
+            "role": "objective",
+            "min": "0",
+            "max": "1",
+            "min_depth": 1,
+            "weight": "3"
+          },
+          {
+            "fragment": "nukage_catwalk",
+            "role": "hazard",
+            "min": "0",
+            "max": "1",
+            "min_depth": 1,
+            "weight": "2"
+          },
+          {
+            "fragment": "service_corridor",
+            "role": "interior",
+            "min": "0",
+            "max": "2",
+            "min_depth": 1,
+            "weight": "2"
+          },
           {
             "fragment": "killbox_barracks",
-            "weight": 2
+            "role": "interior",
+            "min": "0",
+            "max": "2",
+            "min_depth": 1,
+            "weight": "2"
           },
           {
             "fragment": "guard_post",
-            "weight": 3
+            "role": "interior",
+            "min": "0",
+            "max": "2",
+            "min_depth": 1,
+            "weight": "2"
           }
-        ],
-        "count": "2",
-        "rotate": true,
-        "where": "cell.is.wall and cell.border >= 1"
+        ]
       },
       {
-        "id": "rooms",
+        "id": "aux_rooms",
         "step": "rooms",
-        "note": "Light scatter of breathable medium/large connector halls (never tiny 4x4 closets)",
-        "count": "3",
+        "note": "Optional auxiliary Mars annex bays linked via wide 2-cell corridors (#11978)",
+        "count": "2",
         "width": [
-          6,
+          7,
           10
         ],
         "height": [
-          6,
+          7,
           9
         ],
         "spacing": 2,
@@ -182,34 +226,22 @@
       {
         "id": "halls",
         "step": "connect",
+        "note": "Connect any auxiliary bays with 2-cell wide squad avenues (no bypass loops across locked exit port)",
         "terrain": "floor",
-        "loops": 0.14,
-        "doors": 0.24,
-        "door_fields": {
-          "id": "blue_security_door",
-          "key": "blue_keycard",
-          "surface": "exit_door",
-          "jamb_surface": "cobalt_floor"
-        },
-        "loop_doors": 0.65,
-        "loop_edge": "door",
+        "width": 2,
+        "loop_width": 1,
+        "wide_doors": "open",
+        "loops": 0.0,
+        "doors": 0.35,
         "min_corridor_length": 2,
         "no_double_doors": true
-      },
-      {
-        "id": "exit",
-        "step": "place",
-        "feature": "exit",
-        "pick": "best",
-        "weight": "cell.distance.entry",
-        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais) and not cell.is.staging and cell.distance.entry >= 16"
       },
       {
         "id": "blue_keycard",
         "step": "place",
         "feature": "blue_keycard",
-        "weight": "1 / (1 + cell.distance.entry * 0.45)",
-        "where": "(cell.is.dais or cell.is.floor or cell.is.atrium) and not cell.is.staging and cell.distance.entry >= 7"
+        "weight": "1 / (1 + cell.distance.entry * 0.35)",
+        "where": "(cell.is.dais or cell.is.floor or cell.is.atrium) and cell.value.safe_zone == 0 and cell.distance.entry >= 8"
       },
       {
         "id": "return_shortcut",
@@ -219,7 +251,8 @@
         "terrain": "duct",
         "edge": "one_way",
         "count": "1",
-        "max_dig": 10
+        "max_dig": 10,
+        "width": 1
       },
       {
         "id": "nukage_lights",
@@ -233,8 +266,8 @@
         "id": "lights",
         "step": "place",
         "feature": "light",
-        "count": "22",
-        "spacing": 5,
+        "count": "24",
+        "spacing": 6,
         "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct)"
       },
       {
@@ -261,7 +294,8 @@
         "terrain": "duct",
         "edge": "secret",
         "count": "1",
-        "max_dig": 12
+        "max_dig": 12,
+        "width": 1
       },
       {
         "id": "secret_caches",
@@ -275,7 +309,7 @@
         "step": "populate",
         "budget": "42",
         "max_per_region": 7,
-        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and not cell.is.staging and cell.distance.entry >= 12 and cell.los.entry == 0",
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.value.safe_zone == 0 and cell.value.block_depth >= 1 and not cell.is.staging and cell.distance.entry >= 11 and cell.los.entry == 0",
         "pool": [
           {
             "feature": "trooper",
@@ -326,7 +360,7 @@
         "feature": "barrel",
         "count": "10",
         "spacing": 3,
-        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and not cell.is.staging and cell.distance.entry >= 10"
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.value.safe_zone == 0 and not cell.is.staging and cell.distance.entry >= 10"
       },
       {
         "id": "zbot_riflemen",
@@ -334,7 +368,7 @@
         "feature": "zbot_rifleman",
         "count": "5",
         "spacing": 4,
-        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.duct) and not cell.is.staging and cell.distance.entry >= 12 and cell.los.entry == 0"
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.duct) and cell.value.safe_zone == 0 and cell.value.block_depth >= 1 and not cell.is.staging and cell.distance.entry >= 11 and cell.los.entry == 0"
       },
       {
         "id": "zbot_breachers",
@@ -342,7 +376,7 @@
         "feature": "zbot_breacher",
         "count": "4",
         "spacing": 5,
-        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.duct) and not cell.is.staging and cell.distance.entry >= 12 and cell.los.entry == 0"
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.duct) and cell.value.safe_zone == 0 and cell.value.block_depth >= 1 and not cell.is.staging and cell.distance.entry >= 11 and cell.los.entry == 0"
       },
       {
         "id": "cover_barricades",
@@ -350,7 +384,7 @@
         "feature": "barricade",
         "count": "10",
         "spacing": 4,
-        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais) and not cell.is.staging and cell.distance.entry >= 5 and cell.near.wall == 0"
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais) and cell.value.safe_zone == 0 and not cell.is.staging and cell.distance.entry >= 6 and cell.near.wall == 0"
       },
       {
         "id": "cover_columns",
@@ -358,7 +392,7 @@
         "feature": "column",
         "count": "8",
         "spacing": 5,
-        "where": "(cell.is.floor or cell.is.atrium) and not cell.is.staging and cell.distance.entry >= 5 and cell.near.wall == 0"
+        "where": "(cell.is.floor or cell.is.atrium) and cell.value.safe_zone == 0 and not cell.is.staging and cell.distance.entry >= 6 and cell.near.wall == 0"
       },
       {
         "id": "supply_crates",
@@ -366,7 +400,7 @@
         "feature": "crate",
         "count": "10",
         "spacing": 3,
-        "where": "(cell.is.floor or cell.is.atrium or cell.is.duct) and not cell.is.staging and cell.distance.entry >= 5"
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.duct) and cell.value.safe_zone == 0 and not cell.is.staging and cell.distance.entry >= 6"
       },
       {
         "id": "weak_bulkheads",
@@ -374,7 +408,7 @@
         "feature": "bulkhead",
         "count": "4",
         "spacing": 5,
-        "where": "(cell.is.floor or cell.is.duct) and not cell.is.staging and cell.distance.entry >= 5 and cell.near.wall >= 1"
+        "where": "(cell.is.floor or cell.is.duct) and cell.value.safe_zone == 0 and not cell.is.staging and cell.distance.entry >= 6 and cell.near.wall >= 1"
       },
       {
         "id": "stimpacks",
@@ -443,11 +477,15 @@
     "require": [
       {
         "holds": "gen.count.entry >= 1",
-        "message": "phobos_sector_1 must stamp the safe UAC Drop-Pod Staging Airlock"
+        "message": "phobos_sector_1 must place spawn_airlock entry"
       },
       {
-        "holds": "gen.cells.atrium >= 100",
-        "message": "phobos_sector_1 must include large vaulted hero arenas (atrium >= 100 cells)"
+        "holds": "gen.count.exit >= 1",
+        "message": "phobos_sector_1 must place fortified exit_airlock"
+      },
+      {
+        "holds": "gen.cells.atrium >= 140",
+        "message": "phobos_sector_1 must include large vaulted hero arenas (atrium >= 140 cells)"
       },
       {
         "holds": "gen.locked_doors >= 1",
@@ -1066,8 +1104,8 @@
     "id": "phobos_sector_2",
     "name": "Sector 2 \u2014 Acid Processing Works (2 Relays)",
     "size": [
-      54,
-      42
+      62,
+      50
     ],
     "terrain": {
       "wall": {
@@ -1115,7 +1153,7 @@
     "params": {
       "depth": 2
     },
-    "attempts": 96,
+    "attempts": 64,
     "layers": [
       {
         "id": "elev",
@@ -1127,118 +1165,167 @@
         }
       },
       {
-        "id": "spawn_bay",
-        "step": "stamp",
-        "note": "Dedicated UAC Drop-Pod Staging Airlock (safe 4-bot diamond spawn with zero enemies or LOS)",
+        "id": "complex_blocks",
+        "step": "assemble_blocks",
+        "note": "SnapMap-style port-snapped Mars complex: 3-cell grand avenues, 2-cell halls, 1-cell vents, flush loops, and full-span locked exit wing (#11979)",
+        "mode": "snap",
+        "start": "spawn_airlock",
+        "count": "13",
+        "margin": 2,
+        "rotate": true,
+        "connect_loops": true,
+        "wall": "wall",
+        "floor": "floor",
+        "doors": 0.3,
+        "locked_doors": "1",
+        "locked_door_fields": {
+          "id": "relay_security_door",
+          "locked": true,
+          "open_when": "has_group('security_relay', 2)",
+          "surface": "exit_door",
+          "jamb_surface": "cobalt_floor"
+        },
         "fragments": [
           {
             "fragment": "spawn_airlock",
-            "weight": 1
-          }
-        ],
-        "count": "1",
-        "rotate": false,
-        "where": "cell.is.wall and cell.border >= 2"
-      },
-      {
-        "id": "hero_arenas",
-        "step": "stamp",
-        "note": "Large & Grand Mars/Doom setpiece arenas (13x11 to 17x11)",
-        "fragments": [
+            "role": "start",
+            "min": "1",
+            "max": "1",
+            "weight": "1"
+          },
+          {
+            "fragment": "exit_airlock",
+            "role": "exit",
+            "min": "1",
+            "max": "1",
+            "min_depth": 4,
+            "weight": "4"
+          },
           {
             "fragment": "grand_foundry_hangar",
-            "weight": 3
+            "role": "interior",
+            "min": "1",
+            "max": "2",
+            "min_depth": 1,
+            "weight": "4"
           },
           {
             "fragment": "zigzag_nukage_refinery",
-            "weight": 4
+            "role": "hazard",
+            "min": "1",
+            "max": "2",
+            "min_depth": 1,
+            "weight": "4"
           },
           {
             "fragment": "command_amphitheater",
-            "weight": 3
+            "role": "objective",
+            "min": "1",
+            "max": "2",
+            "min_depth": 1,
+            "weight": "3"
           },
           {
             "fragment": "pillar_colonnade",
-            "weight": 3
+            "role": "interior",
+            "min": "1",
+            "max": "2",
+            "min_depth": 1,
+            "weight": "3"
           },
           {
             "fragment": "reactor_vault",
-            "weight": 2
-          }
-        ],
-        "count": "3",
-        "rotate": true,
-        "where": "cell.is.wall and cell.border >= 2"
-      },
-      {
-        "id": "hub_stamp",
-        "step": "stamp",
-        "note": "45-degree chamfered Octagonal Central Hub (non-rotated for diagonal tiles)",
-        "fragments": [
+            "role": "boss",
+            "min": "0",
+            "max": "1",
+            "min_depth": 2,
+            "weight": "2"
+          },
           {
             "fragment": "octagonal_hub",
-            "weight": 1
-          }
-        ],
-        "count": "1",
-        "rotate": false,
-        "where": "cell.is.wall and cell.border >= 2"
-      },
-      {
-        "id": "medium_rooms",
-        "step": "stamp",
-        "note": "Varied medium tactical setpieces (9x9 to 11x11)",
-        "fragments": [
+            "role": "interior",
+            "min": "1",
+            "max": "2",
+            "min_depth": 1,
+            "weight": "4"
+          },
           {
-            "fragment": "armory_l_bay",
-            "weight": 3
+            "fragment": "avenue_junction",
+            "role": "interior",
+            "min": "1",
+            "max": "3",
+            "min_depth": 1,
+            "weight": "4"
           },
           {
             "fragment": "cross_courtyard",
-            "weight": 3
+            "role": "interior",
+            "min": "0",
+            "max": "2",
+            "min_depth": 1,
+            "weight": "3"
           },
           {
-            "fragment": "nukage_catwalk",
-            "weight": 2
+            "fragment": "armory_l_bay",
+            "role": "interior",
+            "min": "0",
+            "max": "2",
+            "min_depth": 1,
+            "weight": "3"
           },
           {
             "fragment": "mainframe_core",
-            "weight": 3
-          }
-        ],
-        "count": "4",
-        "rotate": true,
-        "where": "cell.is.wall and cell.border >= 1"
-      },
-      {
-        "id": "compact_rooms",
-        "step": "stamp",
-        "note": "Compact contrast guardrooms & killboxes (7x7 to 9x7)",
-        "fragments": [
+            "role": "objective",
+            "min": "0",
+            "max": "2",
+            "min_depth": 1,
+            "weight": "3"
+          },
+          {
+            "fragment": "nukage_catwalk",
+            "role": "hazard",
+            "min": "0",
+            "max": "2",
+            "min_depth": 1,
+            "weight": "3"
+          },
+          {
+            "fragment": "service_corridor",
+            "role": "interior",
+            "min": "0",
+            "max": "2",
+            "min_depth": 1,
+            "weight": "2"
+          },
           {
             "fragment": "killbox_barracks",
-            "weight": 2
+            "role": "interior",
+            "min": "0",
+            "max": "2",
+            "min_depth": 1,
+            "weight": "2"
           },
           {
             "fragment": "guard_post",
-            "weight": 3
+            "role": "interior",
+            "min": "0",
+            "max": "2",
+            "min_depth": 1,
+            "weight": "2"
           }
-        ],
-        "count": "2",
-        "rotate": true,
-        "where": "cell.is.wall and cell.border >= 1"
+        ]
       },
       {
-        "id": "rooms",
+        "id": "aux_rooms",
         "step": "rooms",
-        "note": "Light scatter of breathable medium/large connector halls (never tiny 4x4 closets)",
-        "count": "4",
+        "note": "Optional auxiliary Mars annex bays linked via wide 2-cell corridors (#11978)",
+        "count": "2",
         "width": [
-          6,
+          7,
           10
         ],
         "height": [
-          6,
+          7,
           9
         ],
         "spacing": 2,
@@ -1248,36 +1335,24 @@
       {
         "id": "halls",
         "step": "connect",
+        "note": "Connect any auxiliary bays with 2-cell wide squad avenues (no bypass loops across locked exit port)",
         "terrain": "floor",
-        "loops": 0.15,
-        "doors": 0.24,
-        "door_fields": {
-          "id": "reactor_security_door",
-          "key": "blue_keycard",
-          "surface": "exit_door",
-          "jamb_surface": "cobalt_floor"
-        },
-        "loop_doors": 0.7,
-        "loop_edge": "door",
+        "width": 2,
+        "loop_width": 1,
+        "wide_doors": "open",
+        "loops": 0.0,
+        "doors": 0.35,
         "min_corridor_length": 2,
         "no_double_doors": true
-      },
-      {
-        "id": "exit",
-        "step": "place",
-        "feature": "exit",
-        "pick": "best",
-        "weight": "cell.distance.entry",
-        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais) and not cell.is.staging and cell.distance.entry >= 16"
       },
       {
         "id": "security_relays",
         "step": "place",
         "feature": "security_relay",
-        "count": "4",
-        "spacing": 9,
-        "weight": "1 / (1 + cell.distance.entry * 0.45)",
-        "where": "(cell.is.dais or cell.is.floor or cell.is.atrium) and not cell.is.staging and cell.distance.entry >= 7"
+        "count": "6",
+        "spacing": 8,
+        "weight": "1 / (1 + cell.distance.entry * 0.25)",
+        "where": "(cell.is.dais or cell.is.floor or cell.is.atrium) and cell.value.safe_zone == 0 and cell.distance.entry >= 8"
       },
       {
         "id": "return_shortcut",
@@ -1287,7 +1362,8 @@
         "terrain": "duct",
         "edge": "one_way",
         "count": "2",
-        "max_dig": 12
+        "max_dig": 12,
+        "width": 1
       },
       {
         "id": "nukage_lights",
@@ -1301,8 +1377,8 @@
         "id": "lights",
         "step": "place",
         "feature": "light",
-        "count": "28",
-        "spacing": 5,
+        "count": "30",
+        "spacing": 6,
         "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct)"
       },
       {
@@ -1329,7 +1405,8 @@
         "terrain": "duct",
         "edge": "secret",
         "count": "1",
-        "max_dig": 14
+        "max_dig": 14,
+        "width": 1
       },
       {
         "id": "secret_caches",
@@ -1344,7 +1421,7 @@
         "step": "populate",
         "budget": "62",
         "max_per_region": 7,
-        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and not cell.is.staging and cell.distance.entry >= 12 and cell.los.entry == 0",
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.value.safe_zone == 0 and cell.value.block_depth >= 1 and not cell.is.staging and cell.distance.entry >= 11 and cell.los.entry == 0",
         "pool": [
           {
             "feature": "trooper",
@@ -1406,7 +1483,7 @@
         "feature": "barrel",
         "count": "12",
         "spacing": 3,
-        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and not cell.is.staging and cell.distance.entry >= 10"
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.value.safe_zone == 0 and not cell.is.staging and cell.distance.entry >= 10"
       },
       {
         "id": "zbot_riflemen",
@@ -1414,7 +1491,7 @@
         "feature": "zbot_rifleman",
         "count": "6",
         "spacing": 4,
-        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.duct) and not cell.is.staging and cell.distance.entry >= 12 and cell.los.entry == 0"
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.duct) and cell.value.safe_zone == 0 and cell.value.block_depth >= 1 and not cell.is.staging and cell.distance.entry >= 11 and cell.los.entry == 0"
       },
       {
         "id": "zbot_breachers",
@@ -1422,7 +1499,7 @@
         "feature": "zbot_breacher",
         "count": "5",
         "spacing": 5,
-        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.duct) and not cell.is.staging and cell.distance.entry >= 12 and cell.los.entry == 0"
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.duct) and cell.value.safe_zone == 0 and cell.value.block_depth >= 1 and not cell.is.staging and cell.distance.entry >= 11 and cell.los.entry == 0"
       },
       {
         "id": "cover_barricades",
@@ -1430,7 +1507,7 @@
         "feature": "barricade",
         "count": "10",
         "spacing": 4,
-        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais) and not cell.is.staging and cell.distance.entry >= 5 and cell.near.wall == 0"
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais) and cell.value.safe_zone == 0 and not cell.is.staging and cell.distance.entry >= 6 and cell.near.wall == 0"
       },
       {
         "id": "cover_columns",
@@ -1438,7 +1515,7 @@
         "feature": "column",
         "count": "8",
         "spacing": 5,
-        "where": "(cell.is.floor or cell.is.atrium) and not cell.is.staging and cell.distance.entry >= 5 and cell.near.wall == 0"
+        "where": "(cell.is.floor or cell.is.atrium) and cell.value.safe_zone == 0 and not cell.is.staging and cell.distance.entry >= 6 and cell.near.wall == 0"
       },
       {
         "id": "supply_crates",
@@ -1446,7 +1523,7 @@
         "feature": "crate",
         "count": "10",
         "spacing": 3,
-        "where": "(cell.is.floor or cell.is.atrium or cell.is.duct) and not cell.is.staging and cell.distance.entry >= 5"
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.duct) and cell.value.safe_zone == 0 and not cell.is.staging and cell.distance.entry >= 6"
       },
       {
         "id": "weak_bulkheads",
@@ -1454,7 +1531,7 @@
         "feature": "bulkhead",
         "count": "4",
         "spacing": 5,
-        "where": "(cell.is.floor or cell.is.duct) and not cell.is.staging and cell.distance.entry >= 5 and cell.near.wall >= 1"
+        "where": "(cell.is.floor or cell.is.duct) and cell.value.safe_zone == 0 and not cell.is.staging and cell.distance.entry >= 6 and cell.near.wall >= 1"
       },
       {
         "id": "stimpacks",
@@ -1531,11 +1608,15 @@
     "require": [
       {
         "holds": "gen.count.entry >= 1",
-        "message": "phobos_sector_2 must stamp the safe UAC Drop-Pod Staging Airlock"
+        "message": "phobos_sector_2 must place spawn_airlock entry"
       },
       {
-        "holds": "gen.cells.atrium >= 150",
-        "message": "phobos_sector_2 must include large vaulted hero arenas (atrium >= 150 cells)"
+        "holds": "gen.count.exit >= 1",
+        "message": "phobos_sector_2 must place fortified exit_airlock"
+      },
+      {
+        "holds": "gen.cells.atrium >= 200",
+        "message": "phobos_sector_2 must include large vaulted hero arenas (atrium >= 200 cells)"
       },
       {
         "holds": "gen.locked_doors >= 1",
@@ -2153,8 +2234,8 @@
     "id": "phobos_sector_3",
     "name": "Sector 3 \u2014 Mars Brood Reactor Core (3 Relays)",
     "size": [
-      60,
-      46
+      68,
+      54
     ],
     "terrain": {
       "wall": {
@@ -2202,7 +2283,7 @@
     "params": {
       "depth": 3
     },
-    "attempts": 96,
+    "attempts": 64,
     "layers": [
       {
         "id": "elev",
@@ -2214,118 +2295,167 @@
         }
       },
       {
-        "id": "spawn_bay",
-        "step": "stamp",
-        "note": "Dedicated UAC Drop-Pod Staging Airlock (safe 4-bot diamond spawn with zero enemies or LOS)",
+        "id": "complex_blocks",
+        "step": "assemble_blocks",
+        "note": "SnapMap-style port-snapped Mars complex: 3-cell grand avenues, 2-cell halls, 1-cell vents, flush loops, and full-span locked exit wing (#11979)",
+        "mode": "snap",
+        "start": "spawn_airlock",
+        "count": "16",
+        "margin": 2,
+        "rotate": true,
+        "connect_loops": true,
+        "wall": "wall",
+        "floor": "floor",
+        "doors": 0.3,
+        "locked_doors": "1",
+        "locked_door_fields": {
+          "id": "core_vault_door",
+          "locked": true,
+          "open_when": "has_group('security_relay', 3)",
+          "surface": "exit_door",
+          "jamb_surface": "cobalt_floor"
+        },
         "fragments": [
           {
             "fragment": "spawn_airlock",
-            "weight": 1
-          }
-        ],
-        "count": "1",
-        "rotate": false,
-        "where": "cell.is.wall and cell.border >= 2"
-      },
-      {
-        "id": "hero_arenas",
-        "step": "stamp",
-        "note": "Large & Grand Mars/Doom setpiece arenas (13x11 to 17x11)",
-        "fragments": [
+            "role": "start",
+            "min": "1",
+            "max": "1",
+            "weight": "1"
+          },
+          {
+            "fragment": "exit_airlock",
+            "role": "exit",
+            "min": "1",
+            "max": "1",
+            "min_depth": 4,
+            "weight": "4"
+          },
           {
             "fragment": "reactor_vault",
-            "weight": 4
+            "role": "boss",
+            "min": "1",
+            "max": "1",
+            "min_depth": 2,
+            "weight": "4"
           },
           {
             "fragment": "grand_foundry_hangar",
-            "weight": 3
+            "role": "interior",
+            "min": "1",
+            "max": "2",
+            "min_depth": 1,
+            "weight": "4"
           },
           {
             "fragment": "zigzag_nukage_refinery",
-            "weight": 3
+            "role": "hazard",
+            "min": "1",
+            "max": "2",
+            "min_depth": 1,
+            "weight": "3"
           },
           {
             "fragment": "command_amphitheater",
-            "weight": 3
+            "role": "objective",
+            "min": "1",
+            "max": "2",
+            "min_depth": 1,
+            "weight": "3"
           },
           {
             "fragment": "pillar_colonnade",
-            "weight": 3
-          }
-        ],
-        "count": "4",
-        "rotate": true,
-        "where": "cell.is.wall and cell.border >= 2"
-      },
-      {
-        "id": "hub_stamp",
-        "step": "stamp",
-        "note": "45-degree chamfered Octagonal Central Hub (non-rotated for diagonal tiles)",
-        "fragments": [
+            "role": "interior",
+            "min": "1",
+            "max": "2",
+            "min_depth": 1,
+            "weight": "3"
+          },
           {
             "fragment": "octagonal_hub",
-            "weight": 1
-          }
-        ],
-        "count": "1",
-        "rotate": false,
-        "where": "cell.is.wall and cell.border >= 2"
-      },
-      {
-        "id": "medium_rooms",
-        "step": "stamp",
-        "note": "Varied medium tactical setpieces (9x9 to 11x11)",
-        "fragments": [
+            "role": "interior",
+            "min": "1",
+            "max": "2",
+            "min_depth": 1,
+            "weight": "4"
+          },
           {
-            "fragment": "armory_l_bay",
-            "weight": 3
+            "fragment": "avenue_junction",
+            "role": "interior",
+            "min": "2",
+            "max": "3",
+            "min_depth": 1,
+            "weight": "4"
           },
           {
             "fragment": "cross_courtyard",
-            "weight": 3
+            "role": "interior",
+            "min": "0",
+            "max": "2",
+            "min_depth": 1,
+            "weight": "3"
           },
           {
-            "fragment": "nukage_catwalk",
-            "weight": 2
+            "fragment": "armory_l_bay",
+            "role": "interior",
+            "min": "0",
+            "max": "2",
+            "min_depth": 1,
+            "weight": "3"
           },
           {
             "fragment": "mainframe_core",
-            "weight": 3
-          }
-        ],
-        "count": "5",
-        "rotate": true,
-        "where": "cell.is.wall and cell.border >= 1"
-      },
-      {
-        "id": "compact_rooms",
-        "step": "stamp",
-        "note": "Compact contrast guardrooms & killboxes (7x7 to 9x7)",
-        "fragments": [
+            "role": "objective",
+            "min": "1",
+            "max": "2",
+            "min_depth": 1,
+            "weight": "3"
+          },
+          {
+            "fragment": "nukage_catwalk",
+            "role": "hazard",
+            "min": "0",
+            "max": "2",
+            "min_depth": 1,
+            "weight": "3"
+          },
+          {
+            "fragment": "service_corridor",
+            "role": "interior",
+            "min": "0",
+            "max": "2",
+            "min_depth": 1,
+            "weight": "2"
+          },
           {
             "fragment": "killbox_barracks",
-            "weight": 2
+            "role": "interior",
+            "min": "0",
+            "max": "2",
+            "min_depth": 1,
+            "weight": "2"
           },
           {
             "fragment": "guard_post",
-            "weight": 3
+            "role": "interior",
+            "min": "0",
+            "max": "2",
+            "min_depth": 1,
+            "weight": "2"
           }
-        ],
-        "count": "3",
-        "rotate": true,
-        "where": "cell.is.wall and cell.border >= 1"
+        ]
       },
       {
-        "id": "rooms",
+        "id": "aux_rooms",
         "step": "rooms",
-        "note": "Light scatter of breathable medium/large connector halls (never tiny 4x4 closets)",
-        "count": "4",
+        "note": "Optional auxiliary Mars annex bays linked via wide 2-cell corridors (#11978)",
+        "count": "2",
         "width": [
-          6,
+          7,
           10
         ],
         "height": [
-          6,
+          7,
           9
         ],
         "spacing": 2,
@@ -2335,36 +2465,24 @@
       {
         "id": "halls",
         "step": "connect",
+        "note": "Connect any auxiliary bays with 2-cell wide squad avenues (no bypass loops across locked exit port)",
         "terrain": "floor",
-        "loops": 0.16,
-        "doors": 0.24,
-        "door_fields": {
-          "id": "core_vault_door",
-          "key": "blue_keycard",
-          "surface": "exit_door",
-          "jamb_surface": "cobalt_floor"
-        },
-        "loop_doors": 0.72,
-        "loop_edge": "door",
+        "width": 2,
+        "loop_width": 1,
+        "wide_doors": "open",
+        "loops": 0.0,
+        "doors": 0.35,
         "min_corridor_length": 2,
         "no_double_doors": true
-      },
-      {
-        "id": "exit",
-        "step": "place",
-        "feature": "exit",
-        "pick": "best",
-        "weight": "cell.distance.entry",
-        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais) and not cell.is.staging and cell.distance.entry >= 16"
       },
       {
         "id": "security_relays",
         "step": "place",
         "feature": "security_relay",
-        "count": "7",
-        "spacing": 7,
-        "weight": "1 / (1 + cell.distance.entry * 0.45)",
-        "where": "(cell.is.dais or cell.is.floor or cell.is.atrium) and not cell.is.staging and cell.distance.entry >= 7"
+        "count": "8",
+        "spacing": 8,
+        "weight": "1 / (1 + cell.distance.entry * 0.25)",
+        "where": "(cell.is.dais or cell.is.floor or cell.is.atrium) and cell.value.safe_zone == 0 and cell.distance.entry >= 8"
       },
       {
         "id": "return_shortcut",
@@ -2374,7 +2492,8 @@
         "terrain": "duct",
         "edge": "one_way",
         "count": "2",
-        "max_dig": 14
+        "max_dig": 14,
+        "width": 1
       },
       {
         "id": "nukage_lights",
@@ -2396,8 +2515,8 @@
         "id": "lights",
         "step": "place",
         "feature": "light",
-        "count": "34",
-        "spacing": 5,
+        "count": "36",
+        "spacing": 6,
         "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct)"
       },
       {
@@ -2424,7 +2543,8 @@
         "terrain": "duct",
         "edge": "secret",
         "count": "2",
-        "max_dig": 16
+        "max_dig": 16,
+        "width": 1
       },
       {
         "id": "secret_caches",
@@ -2439,7 +2559,7 @@
         "step": "populate",
         "budget": "86",
         "max_per_region": 7,
-        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and not cell.is.staging and cell.distance.entry >= 12 and cell.los.entry == 0",
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.value.safe_zone == 0 and cell.value.block_depth >= 1 and not cell.is.staging and cell.distance.entry >= 11 and cell.los.entry == 0",
         "pool": [
           {
             "feature": "trooper",
@@ -2501,7 +2621,7 @@
         "feature": "barrel",
         "count": "15",
         "spacing": 3,
-        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and not cell.is.staging and cell.distance.entry >= 10"
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.catwalk or cell.is.duct) and cell.value.safe_zone == 0 and not cell.is.staging and cell.distance.entry >= 10"
       },
       {
         "id": "zbot_riflemen",
@@ -2509,7 +2629,7 @@
         "feature": "zbot_rifleman",
         "count": "7",
         "spacing": 4,
-        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.duct) and not cell.is.staging and cell.distance.entry >= 12 and cell.los.entry == 0"
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.duct) and cell.value.safe_zone == 0 and cell.value.block_depth >= 1 and not cell.is.staging and cell.distance.entry >= 11 and cell.los.entry == 0"
       },
       {
         "id": "zbot_breachers",
@@ -2517,7 +2637,7 @@
         "feature": "zbot_breacher",
         "count": "6",
         "spacing": 5,
-        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.duct) and not cell.is.staging and cell.distance.entry >= 12 and cell.los.entry == 0"
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.duct) and cell.value.safe_zone == 0 and cell.value.block_depth >= 1 and not cell.is.staging and cell.distance.entry >= 11 and cell.los.entry == 0"
       },
       {
         "id": "cover_barricades",
@@ -2525,7 +2645,7 @@
         "feature": "barricade",
         "count": "10",
         "spacing": 4,
-        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais) and not cell.is.staging and cell.distance.entry >= 5 and cell.near.wall == 0"
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais) and cell.value.safe_zone == 0 and not cell.is.staging and cell.distance.entry >= 6 and cell.near.wall == 0"
       },
       {
         "id": "cover_columns",
@@ -2533,7 +2653,7 @@
         "feature": "column",
         "count": "8",
         "spacing": 5,
-        "where": "(cell.is.floor or cell.is.atrium) and not cell.is.staging and cell.distance.entry >= 5 and cell.near.wall == 0"
+        "where": "(cell.is.floor or cell.is.atrium) and cell.value.safe_zone == 0 and not cell.is.staging and cell.distance.entry >= 6 and cell.near.wall == 0"
       },
       {
         "id": "supply_crates",
@@ -2541,7 +2661,7 @@
         "feature": "crate",
         "count": "10",
         "spacing": 3,
-        "where": "(cell.is.floor or cell.is.atrium or cell.is.duct) and not cell.is.staging and cell.distance.entry >= 5"
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.duct) and cell.value.safe_zone == 0 and not cell.is.staging and cell.distance.entry >= 6"
       },
       {
         "id": "weak_bulkheads",
@@ -2549,7 +2669,7 @@
         "feature": "bulkhead",
         "count": "4",
         "spacing": 5,
-        "where": "(cell.is.floor or cell.is.duct) and not cell.is.staging and cell.distance.entry >= 5 and cell.near.wall >= 1"
+        "where": "(cell.is.floor or cell.is.duct) and cell.value.safe_zone == 0 and not cell.is.staging and cell.distance.entry >= 6 and cell.near.wall >= 1"
       },
       {
         "id": "stimpacks",
@@ -2627,11 +2747,15 @@
     "require": [
       {
         "holds": "gen.count.entry >= 1",
-        "message": "phobos_sector_3 must stamp the safe UAC Drop-Pod Staging Airlock"
+        "message": "phobos_sector_3 must place spawn_airlock entry"
       },
       {
-        "holds": "gen.cells.atrium >= 200",
-        "message": "phobos_sector_3 must include large vaulted hero arenas (atrium >= 200 cells)"
+        "holds": "gen.count.exit >= 1",
+        "message": "phobos_sector_3 must place fortified exit_airlock"
+      },
+      {
+        "holds": "gen.cells.atrium >= 260",
+        "message": "phobos_sector_3 must include large vaulted hero arenas (atrium >= 260 cells)"
       },
       {
         "holds": "gen.locked_doors >= 1",
