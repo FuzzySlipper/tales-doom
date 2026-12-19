@@ -719,7 +719,9 @@
               "shape": "solid",
               "walls": "light_strip"
             }
-          }
+          },
+          "surface_mode": "dual_contouring",
+          "vertex_occlusion": 0.42
         },
         "continuous": {
           "controls": "fps",
@@ -1969,7 +1971,9 @@
               "shape": "solid",
               "walls": "light_strip"
             }
-          }
+          },
+          "surface_mode": "dual_contouring",
+          "vertex_occlusion": 0.42
         },
         "continuous": {
           "controls": "fps",
@@ -3225,7 +3229,9 @@
               "shape": "solid",
               "walls": "light_strip"
             }
-          }
+          },
+          "surface_mode": "dual_contouring",
+          "vertex_occlusion": 0.42
         },
         "continuous": {
           "controls": "fps",

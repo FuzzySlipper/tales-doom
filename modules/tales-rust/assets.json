@@ -1486,61 +1486,190 @@
     "id": "uac_surfaces",
     "surfaces": {
       "green_tech": {
-        "texture": "doom-art:tex_green_tech"
+        "texture": "doom-art:tex_green_tech",
+        "size": [4.0, 4.0],
+        "projection": "triplanar",
+        "triplanar_sharpness": 8,
+        "roughness": 0.82,
+        "surface_mode": "dual_contouring",
+        "placement": "sharp",
+        "crease_angle": 35
       },
       "steel_wall": {
-        "texture": "doom-art:tex_steel_wall"
+        "texture": "doom-art:tex_steel_wall",
+        "size": [3.8, 3.8],
+        "projection": "triplanar",
+        "triplanar_sharpness": 8,
+        "roughness": 0.68,
+        "surface_mode": "dual_contouring",
+        "placement": "sharp",
+        "crease_angle": 35
       },
       "brown_wall": {
-        "texture": "doom-art:tex_brown_wall"
+        "texture": "doom-art:tex_brown_wall",
+        "size": [4.2, 4.2],
+        "projection": "triplanar",
+        "triplanar_sharpness": 6,
+        "roughness": 0.88,
+        "surface_mode": "dual_contouring",
+        "placement": "sharp",
+        "crease_angle": 50,
+        "vertex_roughness": 0.05
       },
       "tech_tan": {
-        "texture": "doom-art:tex_tech_tan"
+        "texture": "doom-art:tex_tech_tan",
+        "size": [4.2, 4.2],
+        "projection": "triplanar",
+        "triplanar_sharpness": 8,
+        "roughness": 0.78,
+        "surface_mode": "dual_contouring",
+        "placement": "sharp",
+        "crease_angle": 35
       },
       "comp_bank": {
-        "texture": "doom-art:tex_comp_bank"
+        "texture": "doom-art:tex_comp_bank",
+        "size": [3.4, 3.4],
+        "projection": "triplanar",
+        "triplanar_sharpness": 8,
+        "roughness": 0.58,
+        "glow": "#183e5c",
+        "surface_mode": "dual_contouring",
+        "placement": "sharp",
+        "crease_angle": 30
       },
       "support_strut": {
-        "texture": "doom-art:tex_support_strut"
+        "texture": "doom-art:tex_support_strut",
+        "size": [3.0, 4.5],
+        "projection": "triplanar",
+        "triplanar_sharpness": 8,
+        "roughness": 0.74,
+        "surface_mode": "dual_contouring",
+        "placement": "sharp",
+        "crease_angle": 40,
+        "vertex_roughness": 0.03
       },
       "steel_floor": {
-        "texture": "doom-art:tex_floor_steel"
+        "texture": "doom-art:tex_floor_steel",
+        "size": [2.6, 2.6],
+        "projection": "triplanar",
+        "triplanar_sharpness": 8,
+        "roughness": 0.72,
+        "surface_mode": "dual_contouring",
+        "placement": "sharp",
+        "crease_angle": 30
       },
       "slate_floor": {
-        "texture": "doom-art:tex_floor_slate"
+        "texture": "doom-art:tex_floor_slate",
+        "size": [3.2, 3.2],
+        "projection": "triplanar",
+        "triplanar_sharpness": 8,
+        "roughness": 0.82,
+        "surface_mode": "dual_contouring",
+        "placement": "sharp",
+        "crease_angle": 30
       },
       "cobalt_floor": {
-        "texture": "doom-art:tex_floor_cobalt"
+        "texture": "doom-art:tex_floor_cobalt",
+        "size": [2.8, 2.8],
+        "projection": "triplanar",
+        "triplanar_sharpness": 8,
+        "roughness": 0.65,
+        "surface_mode": "dual_contouring",
+        "placement": "sharp",
+        "crease_angle": 30
       },
       "ceil_dark": {
-        "texture": "doom-art:tex_ceil_dark"
+        "texture": "doom-art:tex_ceil_dark",
+        "size": [3.6, 3.6],
+        "projection": "triplanar",
+        "triplanar_sharpness": 8,
+        "roughness": 0.9,
+        "surface_mode": "dual_contouring",
+        "placement": "sharp",
+        "crease_angle": 30
       },
       "ceil_light": {
-        "texture": "doom-art:tex_ceil_light"
+        "texture": "doom-art:tex_ceil_light",
+        "size": [3.2, 3.2],
+        "projection": "triplanar",
+        "triplanar_sharpness": 8,
+        "roughness": 0.65,
+        "glow": "#283436",
+        "surface_mode": "dual_contouring",
+        "placement": "sharp",
+        "crease_angle": 30
       },
       "blast_door": {
-        "texture": "doom-art:tex_door_blast"
+        "texture": "doom-art:tex_door_blast",
+        "size": [3.0, 4.2],
+        "roughness": 0.62
       },
       "exit_door": {
-        "texture": "doom-art:tex_door_exit"
+        "texture": "doom-art:tex_door_exit",
+        "size": [3.0, 4.2],
+        "roughness": 0.6,
+        "glow": "#1f2e42"
       },
       "door_track": {
-        "texture": "doom-art:tex_door_track"
+        "texture": "doom-art:tex_door_track",
+        "size": [1.8, 3.8],
+        "roughness": 0.72
       },
       "exit_sign": {
-        "texture": "doom-art:tex_exit_sign"
+        "texture": "doom-art:tex_exit_sign",
+        "size": [2.8, 2.8],
+        "roughness": 0.5,
+        "glow": "#d83030"
       },
       "switch_wall": {
-        "texture": "doom-art:tex_switch_wall"
+        "texture": "doom-art:tex_switch_wall",
+        "size": [3.0, 3.6],
+        "roughness": 0.72
       },
       "step_trim": {
-        "texture": "doom-art:tex_step_trim"
+        "texture": "doom-art:tex_step_trim",
+        "size": [2.8, 2.2],
+        "projection": "triplanar",
+        "triplanar_sharpness": 8,
+        "roughness": 0.74,
+        "surface_mode": "dual_contouring",
+        "placement": "sharp",
+        "crease_angle": 35
       },
       "light_strip": {
-        "texture": "doom-art:tex_light_strip"
+        "texture": "doom-art:tex_light_strip",
+        "size": [2.4, 3.8],
+        "projection": "triplanar",
+        "triplanar_sharpness": 8,
+        "roughness": 0.4,
+        "glow": "#7ad6ff",
+        "surface_mode": "dual_contouring",
+        "placement": "sharp",
+        "crease_angle": 30
       },
       "nukage": {
-        "texture": "doom-art:tex_nukage_slime"
+        "texture": "doom-art:tex_nukage_slime",
+        "size": [3.4, 3.4],
+        "projection": "triplanar",
+        "triplanar_sharpness": 5,
+        "roughness": 0.35,
+        "glow": "#22d945",
+        "surface_mode": "dual_contouring",
+        "placement": "smooth",
+        "crease_angle": 140,
+        "vertex_roughness": 0.06
+      },
+      "scorch_crater": {
+        "texture": "doom-art:tex_floor_steel",
+        "size": [2.4, 2.4],
+        "color": "#4a423e",
+        "projection": "triplanar",
+        "triplanar_sharpness": 4,
+        "roughness": 0.96,
+        "surface_mode": "dual_contouring",
+        "placement": "smooth",
+        "crease_angle": 120,
+        "vertex_roughness": 0.24
       }
     }
   }

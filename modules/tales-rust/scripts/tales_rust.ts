@@ -521,7 +521,8 @@ on("tactics.world_hit", (ev, _state) => {
         min_z_voxel: 2,
         preserve_floor: true,
         preserve_perimeter: true,
-        scorch_surface: "steel_floor",
+        smooth: true,
+        scorch_surface: "scorch_crater",
     });
 });
 
@@ -744,7 +745,8 @@ on("tactics.body_defeated", (ev, state) => {
             min_z_voxel: 2,
             preserve_floor: true,
             preserve_perimeter: true,
-            scorch_surface: "steel_floor",
+            smooth: true,
+            scorch_surface: "scorch_crater",
         });
     }
 });
