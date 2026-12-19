@@ -571,8 +571,48 @@
       {
         "label": "Download Tactical Telemetry (+50 squad XP)",
         "next": "terminal_intel"
+      },
+      {
+        "label": "Chassis Servo Repair Bay (Reyes Tech check — repair ALL bot parts +35 Armor)",
+        "next": "terminal_repair_check"
       }
     ]
+  },
+  {
+    "type": "event",
+    "id": "terminal_repair_check",
+    "kind": "check",
+    "check": "chassis_jury_rig_check",
+    "member": 4,
+    "on_success": "terminal_repair_ok",
+    "on_failure": "terminal_repair_fail"
+  },
+  {
+    "type": "event",
+    "id": "terminal_repair_ok",
+    "kind": "effect",
+    "operations": [
+      { "op": "remove_condition", "condition": "part_optics_cracked" },
+      { "op": "remove_condition", "condition": "part_right_arm_blown" },
+      { "op": "remove_condition", "condition": "part_left_arm_blown" },
+      { "op": "remove_condition", "condition": "part_leg_actuator_damaged" },
+      { "op": "remove_condition", "condition": "part_chassis_breached" },
+      { "op": "heal", "track": "doom-rules:hp", "amount": "25" },
+      { "op": "heal", "track": "doom-rules:armor", "amount": "35" }
+    ],
+    "next": "terminal_repair_ok_msg"
+  },
+  {
+    "type": "event",
+    "id": "terminal_repair_ok_msg",
+    "kind": "text",
+    "text": "Reyes routes the terminal's diagnostic welding gantry over Fireteam Alpha — all damaged bot actuators, optics, and chassis plates are restored (+25 HP, +35 Armor)!"
+  },
+  {
+    "type": "event",
+    "id": "terminal_repair_fail",
+    "kind": "text",
+    "text": "The diagnostic welder faults out mid-cycle. Use a Chassis Repair Kit or 'fieldrepair' to patch damaged bot limbs."
   },
   {
     "type": "event",

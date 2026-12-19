@@ -63,7 +63,9 @@
       { "weight": 3, "item": "doom-rules:equip_frag_grenade" },
       { "weight": 3, "item": "doom-rules:equip_med_injector" },
       { "weight": 3, "item": "doom-rules:equip_shield_cell" },
-      { "weight": 2, "item": "doom-rules:equip_stim_booster" }
+      { "weight": 2, "item": "doom-rules:equip_stim_booster" },
+      { "weight": 3, "item": "field_repair_kit" },
+      { "weight": 3, "item": "servo_patch_kit" }
     ]
   },
   {
@@ -76,7 +78,8 @@
       { "weight": 2, "item": "doom-rules:weapon_magnum" },
       { "weight": 2, "item": "doom-rules:blue_armor" },
       { "weight": 3, "item": "doom-rules:equip_frag_grenade" },
-      { "weight": 2, "item": "doom-rules:equip_shield_cell" }
+      { "weight": 2, "item": "doom-rules:equip_shield_cell" },
+      { "weight": 2, "item": "field_repair_kit" }
     ]
   },
   {
@@ -88,7 +91,8 @@
       { "weight": 3, "item": "doom-rules:weapon_bayonet" },
       { "weight": 2, "item": "doom-rules:recon_rig" },
       { "weight": 3, "item": "doom-rules:equip_stim_booster" },
-      { "weight": 2, "item": "doom-rules:equip_med_injector" }
+      { "weight": 2, "item": "doom-rules:equip_med_injector" },
+      { "weight": 2, "item": "servo_patch_kit" }
     ]
   },
   {

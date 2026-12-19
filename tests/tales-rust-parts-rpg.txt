@@ -1,0 +1,14 @@
+# Tales of Rust — Modular Bot Part Damage & Field Repair RPG Test
+# Verifies real Core RPG part-damage conditions, chassis diagnostics,
+# field repair kit consumption/restoration, and zero-refusal determinism.
+chassis
+tallies
+# Let nearby Sector 1 Hell-Bugs engage the squad and land heavy hits
+wait 3000ms
+wait 3000ms
+chassis
+# Auto-target the damaged bot and apply a Field Repair Kit / Servo Splint
+fieldrepair
+chassis
+tallies
+status

@@ -1,6 +1,138 @@
-// Tales Doom — Fireteam Campaign Script
-// Tracks mission tallies for both Classic E1M1: Hangar (Fireteam) and
-// Procedural Phobos Sectors 1–3, keeping modules/doom-rules campaign-agnostic.
+// Tales of Rust — Mars Bot Squad Campaign Script
+// Owns mission tallies, modular bot part-damage RPG resolution, field repair
+// commands, and kill-rupture / detonation FX cues, keeping modules/doom-rules
+// completely campaign-agnostic.
+
+interface BotPartSpec {
+    readonly id: Ids["condition"];
+    readonly localId: string;
+    readonly shortTag: string;
+    readonly label: string;
+    readonly penalty: string;
+    readonly isLimb: boolean;
+}
+
+const BOT_PARTS: readonly BotPartSpec[] = [
+    {
+        id: "tales-rust:part_optics_cracked",
+        localId: "part_optics_cracked",
+        shortTag: "OPTICS",
+        label: "Cracked Optics Array",
+        penalty: "-3 Nerve, -1 Reflex",
+        isLimb: false,
+    },
+    {
+        id: "tales-rust:part_right_arm_blown",
+        localId: "part_right_arm_blown",
+        shortTag: "R-ARM",
+        label: "Sheared Weapon Arm Actuator",
+        penalty: "-3 Reflex, -2 Grit",
+        isLimb: true,
+    },
+    {
+        id: "tales-rust:part_left_arm_blown",
+        localId: "part_left_arm_blown",
+        shortTag: "L-ARM",
+        label: "Damaged Stabilizer Arm",
+        penalty: "-2 Reflex, -2 Tech",
+        isLimb: true,
+    },
+    {
+        id: "tales-rust:part_leg_actuator_damaged",
+        localId: "part_leg_actuator_damaged",
+        shortTag: "LEGS",
+        label: "Blown Leg Servo",
+        penalty: "-3 Reflex, -1 Grit",
+        isLimb: true,
+    },
+    {
+        id: "tales-rust:part_chassis_breached",
+        localId: "part_chassis_breached",
+        shortTag: "CORE",
+        label: "Breached Core Chassis",
+        penalty: "-3 Grit, -2 Nerve",
+        isLimb: false,
+    },
+];
+
+function hasPartCondition(conditions: readonly string[], part: BotPartSpec): boolean {
+    for (const c of conditions) {
+        if (c === part.id || c === part.localId || c.endsWith(":" + part.localId) || c === part.label) {
+            return true;
+        }
+    }
+    return false;
+}
+
+function activePartsOf(
+    member: PartySlice[number],
+    added?: BotPartSpec,
+    cleared?: readonly BotPartSpec[]
+): BotPartSpec[] {
+    const out: BotPartSpec[] = [];
+    for (const part of BOT_PARTS) {
+        if (cleared && cleared.indexOf(part) >= 0) continue;
+        if (hasPartCondition(member.conditions, part) || (added && added.id === part.id)) {
+            out.push(part);
+        }
+    }
+    return out;
+}
+
+function readTrack(
+    tracks: Record<string, { current: number; max: number }>,
+    qualified: string,
+    shortKey: string
+): { current: number; max: number } {
+    return tracks[qualified] ?? tracks[shortKey] ?? { current: 0, max: 0 };
+}
+
+function readDerivedNum(
+    derived: Record<string, number | boolean | string | null>,
+    qualified: string,
+    shortKey: string
+): number {
+    const v = derived[qualified] ?? derived[shortKey];
+    return typeof v === "number" ? v : 0;
+}
+
+function countPackItem(pack: PackSlice, qualifiedId: string, localId: string): number {
+    let count = 0;
+    for (const it of pack.items) {
+        if (it.id === qualifiedId || it.local_id === localId) {
+            count++;
+        }
+    }
+    return count;
+}
+
+function computeChassisSnapshot(
+    pendingAdd?: { readonly name: string; readonly part: BotPartSpec },
+    pendingClear?: { readonly name: string; readonly parts: readonly BotPartSpec[] }
+): { readonly intact: number; readonly total: number; readonly summary: string } {
+    const members = slice("party");
+    const total = members.length;
+    let intact = 0;
+    const segments: string[] = [];
+
+    for (const m of members) {
+        const addPart = pendingAdd && pendingAdd.name === m.name ? pendingAdd.part : undefined;
+        const clearParts = pendingClear && pendingClear.name === m.name ? pendingClear.parts : undefined;
+        const damaged = activePartsOf(m, addPart, clearParts);
+
+        if (m.down) {
+            segments.push(`${m.name}: DOWN${damaged.length > 0 ? "[" + damaged.map(p => p.shortTag).join(",") + "]" : ""}`);
+        } else if (damaged.length === 0) {
+            intact++;
+            segments.push(`${m.name}: OK`);
+        } else {
+            segments.push(`${m.name}: DMG[${damaged.map(p => p.shortTag).join(",")}]`);
+        }
+    }
+
+    const summary = `CHASSIS ${intact}/${total} INTACT — ${segments.join(" | ")}`;
+    return { intact, total, summary };
+}
 
 function refreshStatus(
     procgenSector: number,
@@ -10,31 +142,482 @@ function refreshStatus(
     secrets: number,
     totalSecrets: number,
     armorTier: string,
-    completed: boolean
+    completed: boolean,
+    pendingAdd?: { readonly name: string; readonly part: BotPartSpec },
+    pendingClear?: { readonly name: string; readonly parts: readonly BotPartSpec[] }
 ): void {
+    const snap = computeChassisSnapshot(pendingAdd, pendingClear);
+    set("chassis_summary", snap.summary);
+
     if (procgenSector >= 1) {
         set(
             "status_line",
-            `PHOBOS SECTOR ${procgenSector} — KILLS ${kills} | LOOT ${items} | SECRETS ${secrets} | ARMOR: ${armorTier.toUpperCase()}`
+            `MARS SECTOR ${procgenSector} — KILLS ${kills} | LOOT ${items} | SECRETS ${secrets} | CHASSIS ${snap.intact}/${snap.total} INTACT`
         );
         return;
     }
     const tag = completed ? "E1M1: HANGAR [CLEARED]" : "E1M1: HANGAR";
     set(
         "status_line",
-        `${tag} — KILLS ${kills}/${totalEnemies} | ITEMS ${items} | SECRETS ${secrets}/${totalSecrets} | ARMOR: ${armorTier.toUpperCase()}`
+        `${tag} — KILLS ${kills}/${totalEnemies} | ITEMS ${items} | SECRETS ${secrets}/${totalSecrets} | CHASSIS ${snap.intact}/${snap.total} | ARMOR: ${armorTier.toUpperCase()}`
     );
 }
 
+function resolveBodyPos(bodyId: string): Point3D | null {
+    const tac = tactics();
+    if (!tac) return null;
+    for (const b of tac.bodies) {
+        if (b.id === bodyId && b.pos) {
+            return b.pos;
+        }
+    }
+    return tac.party_pos;
+}
+
+function resolveBotPos(botName: string): Point3D | null {
+    const tac = tactics();
+    if (!tac) return null;
+    for (const b of tac.bodies) {
+        if (b.name === botName && b.pos) {
+            return b.pos;
+        }
+    }
+    return tac.party_pos;
+}
+
+function spawnSparkBurstAt(pos: Point3D | null): void {
+    if (!pos) return;
+    op({
+        op: "spawn_fx",
+        fx: "tales-rust:fx_bot_sparks_hit",
+        pos: { x: pos.x, y: pos.y, z: pos.z + 0.9 },
+        duration: 0.7,
+    });
+}
+
+// ---------------------------------------------------------------------------
+// Deterministic Player / Console Commands
+// ---------------------------------------------------------------------------
+
 command("tallies", (_words, state) => {
+    const snap = computeChassisSnapshot();
     if (state.procgen_sector >= 1) {
-        say(`Phobos Sector ${state.procgen_sector} — Kills: ${state.kills} | Loot Pickups: ${state.items_collected} | Secrets: ${state.secrets_found} | Barrels Detonated: ${state.barrels_exploded}`);
+        say(
+            `Mars Sector ${state.procgen_sector} — Kills: ${state.kills} | Loot Pickups: ${state.items_collected} | Secrets: ${state.secrets_found} | Barrels Detonated: ${state.barrels_exploded} | Parts Damaged: ${state.parts_damaged_total} | Repaired: ${state.parts_repaired_total} | ${snap.summary}`
+        );
         return;
     }
     const kPct = state.total_enemies > 0 ? Math.floor((state.kills * 100) / state.total_enemies) : 100;
     const sPct = state.total_secrets > 0 ? Math.floor((state.secrets_found * 100) / state.total_secrets) : 100;
-    say(`E1M1: Hangar — Kills: ${state.kills}/${state.total_enemies} (${kPct}%) | Items: ${state.items_collected} | Secrets: ${state.secrets_found}/${state.total_secrets} (${sPct}%) | Barrels Detonated: ${state.barrels_exploded} | Armor Tier: ${state.armor_tier}`);
+    say(
+        `E1M1: Hangar — Kills: ${state.kills}/${state.total_enemies} (${kPct}%) | Items: ${state.items_collected} | Secrets: ${state.secrets_found}/${state.total_secrets} (${sPct}%) | Barrels: ${state.barrels_exploded} | Parts Damaged: ${state.parts_damaged_total} | Repaired: ${state.parts_repaired_total} | ${snap.summary}`
+    );
 });
+
+command(
+    "chassis",
+    (_words, state) => {
+        const members = slice("party");
+        const pack = slice("pack");
+        const fullKits = countPackItem(pack, "tales-rust:field_repair_kit", "field_repair_kit");
+        const splints = countPackItem(pack, "tales-rust:servo_patch_kit", "servo_patch_kit");
+        const juryReady = state.jury_rig_used_sector !== state.procgen_sector;
+
+        const lines: string[] = [];
+        let intactCount = 0;
+        for (const m of members) {
+            const hp = readTrack(m.tracks, "doom-rules:hp", "hp");
+            const armor = readTrack(m.tracks, "doom-rules:armor", "armor");
+            const damaged = activePartsOf(m);
+            if (!m.down && damaged.length === 0) intactCount++;
+
+            const dmgList = damaged.map(p => `${p.label} (${p.penalty})`).join("; ");
+            const statusStr = m.down
+                ? damaged.length > 0
+                    ? `OFFLINE/DOWN — ${dmgList}`
+                    : "OFFLINE/DOWN"
+                : damaged.length === 0
+                  ? "INTACT"
+                  : dmgList;
+            lines.push(`  [${m.index}] ${m.name} (${hp.current}/${hp.max} HP, ${armor.current} ARM): ${statusStr}`);
+        }
+
+        say(
+            `=== SQUAD CHASSIS DIAGNOSTICS (${intactCount}/${members.length} INTACT) ===\n` +
+                lines.join("\n") +
+                `\nSupplies: ${fullKits}x UAC Chassis Repair Kit | ${splints}x Emergency Servo Splint | Reyes Field Jury-Rig: ${juryReady ? "READY" : "USED THIS SECTOR"} (run 'fieldrepair [1-4]')`
+        );
+    },
+    {
+        costs_time: false,
+        usage: "chassis",
+        description: "Inspect 4-bot modular chassis status, damaged parts, stat penalties, and available repair supplies.",
+    }
+);
+
+command(
+    "fieldrepair",
+    (words, state) => {
+        const members = slice("party");
+        if (members.length === 0) {
+            return "No active squad bots to repair.";
+        }
+
+        // Resolve target bot (explicit 1-4 / name, or auto-select most damaged).
+        let target: PartySlice[number] | undefined;
+        const argRaw = words[1];
+        if (argRaw !== undefined) {
+            const arg = argRaw.trim().toLowerCase();
+            const parsed = Number(arg);
+            if (!isNaN(parsed) && parsed >= 1 && parsed <= members.length) {
+                target = members[Math.floor(parsed) - 1];
+            } else {
+                for (const m of members) {
+                    if (m.name.toLowerCase().startsWith(arg)) {
+                        target = m;
+                        break;
+                    }
+                }
+            }
+            if (!target) {
+                return `Unknown squad bot '${argRaw}'. Use 1-${members.length} or a bot callsign (Vance, Kowalski, Chen, Reyes).`;
+            }
+        } else {
+            let bestScore = -1;
+            for (const m of members) {
+                const damaged = activePartsOf(m);
+                const hp = readTrack(m.tracks, "doom-rules:hp", "hp");
+                const armor = readTrack(m.tracks, "doom-rules:armor", "armor");
+                const missingHp = Math.max(0, hp.max - hp.current);
+                const missingArmor = Math.max(0, 60 - armor.current);
+                const score = damaged.length * 1000 + missingHp * 3 + missingArmor;
+                if (score > bestScore && (damaged.length > 0 || missingHp > 0 || missingArmor > 0)) {
+                    bestScore = score;
+                    target = m;
+                }
+            }
+            if (!target) {
+                return "All 4 squad bots have intact chassis and full service plating — no field repair needed.";
+            }
+        }
+
+        const damaged = activePartsOf(target);
+        const hp = readTrack(target.tracks, "doom-rules:hp", "hp");
+        const armor = readTrack(target.tracks, "doom-rules:armor", "armor");
+        if (damaged.length === 0 && hp.current >= hp.max && armor.current >= 60) {
+            return `${target.name}'s chassis is already 100% intact (${hp.current}/${hp.max} HP, ${armor.current} ARM).`;
+        }
+
+        const pack = slice("pack");
+        const fullKits = countPackItem(pack, "tales-rust:field_repair_kit", "field_repair_kit");
+        const splints = countPackItem(pack, "tales-rust:servo_patch_kit", "servo_patch_kit");
+        const hasCoreOrOptics = damaged.some(p => !p.isLimb);
+        const hasLimbDamage = damaged.some(p => p.isLimb);
+        const targetPos = resolveBotPos(target.name);
+
+        // 1) Prefer Emergency Servo Splint when only limbs are damaged (or when out of full kits & limbs/HP need patching).
+        const useSplint =
+            splints > 0 &&
+            ((!hasCoreOrOptics && hasLimbDamage) || (fullKits === 0 && (hasLimbDamage || damaged.length === 0)));
+
+        if (useSplint) {
+            const cleared = BOT_PARTS.filter(p => p.isLimb);
+            op({
+                op: "apply",
+                creature: target.name,
+                operations: [
+                    { op: "take_item", item: "tales-rust:servo_patch_kit", count: "1" },
+                    { op: "remove_condition", condition: "tales-rust:part_right_arm_blown" },
+                    { op: "remove_condition", condition: "tales-rust:part_left_arm_blown" },
+                    { op: "remove_condition", condition: "tales-rust:part_leg_actuator_damaged" },
+                    { op: "heal", track: "doom-rules:hp", amount: "15" },
+                    { op: "heal", track: "doom-rules:armor", amount: "10" },
+                ],
+            });
+            if (targetPos) {
+                op({ op: "spawn_fx", fx: "tales-rust:fx_gadget_field_pulse", pos: { x: targetPos.x, y: targetPos.y, z: targetPos.z + 0.85 }, duration: 0.9 });
+            }
+            const fixedCount = damaged.filter(p => p.isLimb).length;
+            set("parts_repaired_total", state.parts_repaired_total + fixedCount);
+            refreshStatus(
+                state.procgen_sector,
+                state.kills,
+                state.total_enemies,
+                state.items_collected,
+                state.secrets_found,
+                state.total_secrets,
+                state.armor_tier,
+                state.e1m1_completed,
+                undefined,
+                { name: target.name, parts: cleared }
+            );
+            say(
+                `[FIELD REPAIR] Applied Emergency Servo Splint to ${target.name} — restored ${fixedCount > 0 ? fixedCount + " damaged limb actuator(s)" : "servo frame"} (+15 HP, +10 Armor).`
+            );
+            return undefined;
+        }
+
+        // 2) Full UAC Chassis Repair Kit — clears all 5 localized part conditions + restores +35 HP / +25 Armor.
+        if (fullKits > 0) {
+            op({
+                op: "apply",
+                creature: target.name,
+                operations: [
+                    { op: "take_item", item: "tales-rust:field_repair_kit", count: "1" },
+                    { op: "remove_condition", condition: "tales-rust:part_optics_cracked" },
+                    { op: "remove_condition", condition: "tales-rust:part_right_arm_blown" },
+                    { op: "remove_condition", condition: "tales-rust:part_left_arm_blown" },
+                    { op: "remove_condition", condition: "tales-rust:part_leg_actuator_damaged" },
+                    { op: "remove_condition", condition: "tales-rust:part_chassis_breached" },
+                    { op: "heal", track: "doom-rules:hp", amount: "35" },
+                    { op: "heal", track: "doom-rules:armor", amount: "25" },
+                ],
+            });
+            if (targetPos) {
+                op({ op: "spawn_fx", fx: "tales-rust:fx_gadget_field_pulse", pos: { x: targetPos.x, y: targetPos.y, z: targetPos.z + 0.85 }, duration: 0.95 });
+            }
+            set("parts_repaired_total", state.parts_repaired_total + damaged.length);
+            refreshStatus(
+                state.procgen_sector,
+                state.kills,
+                state.total_enemies,
+                state.items_collected,
+                state.secrets_found,
+                state.total_secrets,
+                state.armor_tier,
+                state.e1m1_completed,
+                undefined,
+                { name: target.name, parts: BOT_PARTS }
+            );
+            say(
+                `[FIELD REPAIR] Welded UAC Chassis Repair Kit onto ${target.name} — ${damaged.length > 0 ? "all " + damaged.length + " damaged module(s) restored" : "frame reinforcement complete"} (+35 HP, +25 Armor).`
+            );
+            return undefined;
+        }
+
+        // 3) Emergency Fallback — Reyes Field Jury-Rig (1/sector, 1d20 + tech_mod + 2 vs DC 12).
+        const reyes = members.find(m => m.name === "Reyes" && m.alive && !m.down);
+        if (!reyes) {
+            return "No repair kits in squad pack, and Tech Bot Reyes is offline for a Field Jury-Rig.";
+        }
+        if (state.jury_rig_used_sector === state.procgen_sector) {
+            return "No repair kits left and Reyes already used Field Jury-Rig in this sector — locate a UAC Field Terminal or supply locker.";
+        }
+
+        set("jury_rig_used_sector", state.procgen_sector);
+        const techMod = readDerivedNum(reyes.derived, "doom-rules:tech_mod", "tech_mod");
+        const d20 = roll(20);
+        const total = d20 + techMod + 2;
+
+        if (total >= 12) {
+            const firstPart = damaged[0];
+            const ops: InlineOp[] = [{ op: "heal", track: "doom-rules:hp", amount: "15" }];
+            if (firstPart) {
+                ops.unshift({ op: "remove_condition", condition: firstPart.id });
+            }
+            op({ op: "apply", creature: target.name, operations: ops });
+            if (targetPos) {
+                op({ op: "spawn_fx", fx: "tales-rust:fx_gadget_field_pulse", pos: { x: targetPos.x, y: targetPos.y, z: targetPos.z + 0.85 }, duration: 0.9 });
+            }
+            set("parts_repaired_total", state.parts_repaired_total + (firstPart ? 1 : 0));
+            refreshStatus(
+                state.procgen_sector,
+                state.kills,
+                state.total_enemies,
+                state.items_collected,
+                state.secrets_found,
+                state.total_secrets,
+                state.armor_tier,
+                state.e1m1_completed,
+                undefined,
+                firstPart ? { name: target.name, parts: [firstPart] } : undefined
+            );
+            say(
+                `[JURY-RIG SUCCESS] Reyes rolled ${d20}+${techMod + 2}=${total} vs DC 12 — bypassed ${target.name}'s ${firstPart ? firstPart.label : "power bus"} (+15 HP).`
+            );
+            return undefined;
+        }
+
+        op({
+            op: "apply",
+            creature: target.name,
+            operations: [{ op: "heal", track: "doom-rules:hp", amount: "5" }],
+        });
+        say(
+            `[JURY-RIG PARTIAL] Reyes rolled ${d20}+${techMod + 2}=${total} vs DC 12 — arcing harness resisted full bypass (+5 HP emergency patch only; find a UAC Terminal or Repair Kit).`
+        );
+        return undefined;
+    },
+    {
+        usage: "fieldrepair [1-4|name]",
+        description: "Field-repair damaged bot chassis parts using a UAC Chassis Repair Kit, Emergency Servo Splint, or Reyes's Field Jury-Rig.",
+    }
+);
+
+// ---------------------------------------------------------------------------
+// Tactical Combat Hooks — Modular Part Damage & Diet-Brutal Kill Rupture FX
+// ---------------------------------------------------------------------------
+
+on("tactics.member_damaged", (ev, state) => {
+    if (!ev.party || ev.damage <= 0) return;
+
+    const members = slice("party");
+    const bot = members.find(m => m.name === ev.member);
+    if (!bot) return;
+
+    const already = activePartsOf(bot);
+    const undamaged = BOT_PARTS.filter(p => already.indexOf(p) < 0);
+    if (undamaged.length === 0) return;
+
+    const hp = readTrack(bot.tracks, "doom-rules:hp", "hp");
+    const armor = readTrack(bot.tracks, "doom-rules:armor", "armor");
+    const lowHp = hp.max > 0 && hp.current <= hp.max * 0.55;
+    const heavyHit = ev.damage >= 10 || (armor.current <= 20 && ev.damage >= 7) || (lowHp && ev.damage >= 6);
+    if (!heavyHit) return;
+
+    const gritMod = readDerivedNum(bot.derived, "doom-rules:grit_mod", "grit_mod");
+    const dc = 10 + (ev.damage >= 18 ? 5 : ev.damage >= 13 ? 3 : 1) + (armor.current <= 10 ? 2 : 0);
+    const save = roll(20) + gritMod;
+    if (save >= dc) return;
+
+    const chosen = undamaged[roll(undamaged.length) - 1];
+    if (!chosen) return;
+
+    op({
+        op: "apply",
+        creature: bot.name,
+        operations: [{ op: "apply_condition", condition: chosen.id }],
+    });
+    spawnSparkBurstAt(resolveBodyPos(ev.body));
+
+    set("parts_damaged_total", state.parts_damaged_total + 1);
+    refreshStatus(
+        state.procgen_sector,
+        state.kills,
+        state.total_enemies,
+        state.items_collected,
+        state.secrets_found,
+        state.total_secrets,
+        state.armor_tier,
+        state.e1m1_completed,
+        { name: bot.name, part: chosen }
+    );
+    say(
+        `[CHASSIS DAMAGE] ${bot.name} failed integrity save (${save} vs DC ${dc}) — ${chosen.label} (${chosen.penalty})! Use a Repair Kit or 'fieldrepair ${bot.index}'.`
+    );
+});
+
+on("tactics.member_down", (ev, state) => {
+    if (!ev.party) return;
+
+    const members = slice("party");
+    const bot = members.find(m => m.name === ev.member);
+    if (!bot) return;
+
+    const already = activePartsOf(bot);
+    const undamaged = BOT_PARTS.filter(p => already.indexOf(p) < 0);
+    if (already.length >= 2 || undamaged.length === 0) {
+        refreshStatus(
+            state.procgen_sector,
+            state.kills,
+            state.total_enemies,
+            state.items_collected,
+            state.secrets_found,
+            state.total_secrets,
+            state.armor_tier,
+            state.e1m1_completed
+        );
+        return;
+    }
+
+    const chosen = undamaged[roll(undamaged.length) - 1];
+    if (!chosen) return;
+
+    op({
+        op: "apply",
+        creature: bot.name,
+        operations: [{ op: "apply_condition", condition: chosen.id }],
+    });
+    spawnSparkBurstAt(resolveBodyPos(ev.body));
+
+    set("parts_damaged_total", state.parts_damaged_total + 1);
+    refreshStatus(
+        state.procgen_sector,
+        state.kills,
+        state.total_enemies,
+        state.items_collected,
+        state.secrets_found,
+        state.total_secrets,
+        state.armor_tier,
+        state.e1m1_completed,
+        { name: bot.name, part: chosen }
+    );
+    say(
+        `[CRITICAL CHASSIS BREACH] ${bot.name} went offline with ${chosen.label} (${chosen.penalty})!`
+    );
+});
+
+on("tactics.body_defeated", (ev, _state) => {
+    const pos = ev.pos;
+    if (!pos) return;
+
+    if (ev.faction === "demons") {
+        op({
+            op: "spawn_fx",
+            fx: "tales-rust:fx_bug_kill_rupture",
+            pos: { x: pos.x, y: pos.y, z: pos.z + 0.65 },
+            duration: 1.0,
+            decal_duration: 0,
+        });
+        return;
+    }
+
+    const isBarrel =
+        ev.faction === "hazards" ||
+        ev.monsters.some(m => m === "doom-rules:explosive_barrel" || m.endsWith(":explosive_barrel"));
+    if (isBarrel) {
+        op({
+            op: "spawn_fx",
+            fx: "tales-rust:fx_frag_explosion",
+            pos: { x: pos.x, y: pos.y, z: pos.z + 0.55 },
+            duration: 1.25,
+            decal_duration: 0,
+        });
+    }
+});
+
+// Keep HUD chassis summary synced whenever the player uses a repair kit directly via `use <member> field_repair_kit` or changes areas.
+on("turn.after", (ev, state) => {
+    if (ev.verb === "use" || ev.verb === "rest") {
+        refreshStatus(
+            state.procgen_sector,
+            state.kills,
+            state.total_enemies,
+            state.items_collected,
+            state.secrets_found,
+            state.total_secrets,
+            state.armor_tier,
+            state.e1m1_completed
+        );
+    }
+});
+
+on("area.entered", (_ev, state) => {
+    refreshStatus(
+        state.procgen_sector,
+        state.kills,
+        state.total_enemies,
+        state.items_collected,
+        state.secrets_found,
+        state.total_secrets,
+        state.armor_tier,
+        state.e1m1_completed
+    );
+});
+
+// ---------------------------------------------------------------------------
+// Campaign Event Tracking (Sectors, Kills, Loot, Secrets, Terminal Repair)
+// ---------------------------------------------------------------------------
 
 on("campaign.event", (ev, state) => {
     const id: string = `${ev.event}`;
@@ -52,6 +635,15 @@ on("campaign.event", (ev, state) => {
     if (id.endsWith(":deploy_sector_3") || id === "deploy_sector_3") {
         set("procgen_sector", 3);
         refreshStatus(3, state.kills, state.total_enemies, state.items_collected, state.secrets_found, state.total_secrets, state.armor_tier, false);
+        return;
+    }
+
+    if (id.endsWith(":terminal_repair_ok") || id === "terminal_repair_ok") {
+        const tacPos = tactics()?.party_pos ?? null;
+        if (tacPos) {
+            op({ op: "spawn_fx", fx: "tales-rust:fx_gadget_field_pulse", pos: { x: tacPos.x, y: tacPos.y, z: tacPos.z + 0.6 }, duration: 1.0 });
+        }
+        refreshStatus(state.procgen_sector, state.kills, state.total_enemies, state.items_collected, state.secrets_found, state.total_secrets, state.armor_tier, state.e1m1_completed);
         return;
     }
 

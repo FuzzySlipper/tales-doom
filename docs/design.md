@@ -118,6 +118,9 @@ An offline pure-.NET tool (`tools/doom-import/`) converts pure geometric & entit
 | **`#11954`** | P2 | **Filed** | Add declarative `quick_starts` direct mode launch buttons (e.g. `Start Mars Procgen`, `Start E1M1 Hangar`) and full keyboard navigation (auto-focus, `W`/`S`/arrows/`Enter`/modal nav) to `campaign.title_screen`. |
 | **`#11955`** | P2 | **Filed** | Prevent companion spawn stacking onto `leaderPos` in `TacticalWorld.SyncCompanions` / `FindPassableRegroupPoint` and enforce spaced diamond formation fallback with the player on the forward tip. |
 | **`#11956`** | P2 | **Filed** | Implement `RiggedGlbFigure.SetHitFlash(bool active)` for 3D hit-flash feedback and add an optional `world_hit` beat on `timed_action` `fx_cue` for distinct wall-ricochet sparks vs body impacts. |
+| **`#11960`** | P2 | **Filed (`asset-studio`)** | Add headless FPS mode (`headless: true` + `eyeMidpoint` + head-slice strip) and FPS camera-staged weapon clip packs to `@asset-studio/parabot`. |
+| **`#11961`** | P2 | **Filed** | Support unified 3D headless first-person character body and socket-held weapon viewmodel for `rigged_glb` / `parahuman` actors (replacing 2D sprite viewmodels when opted in). |
+| **`#11962`** | P3 | **Filed** | Support condition-driven locomotion clip overrides (`Limp`/`Crawl`) and runtime `_PARABOT_PART_ID` part-slice hiding on `RiggedGlbFigure`. |
 
 ---
 

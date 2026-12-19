@@ -107,7 +107,8 @@
       ],
       "pack": [
         { "item": "doom-rules:stimpack" },
-        { "item": "doom-rules:medikit" }
+        { "item": "doom-rules:medikit" },
+        { "item": "field_repair_kit" }
       ],
       "conditions": []
     }
@@ -145,7 +146,9 @@
         "doom-rules:equip_stim_booster"
       ],
       "pack": [
-        { "item": "doom-rules:ammo_shells_pack" }
+        { "item": "doom-rules:ammo_shells_pack" },
+        { "item": "field_repair_kit" },
+        { "item": "servo_patch_kit" }
       ],
       "conditions": []
     }
