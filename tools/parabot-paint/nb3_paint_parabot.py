@@ -598,15 +598,168 @@ def dilate_atlas(atlas_rgb, valid_mask, passes=8):
     return out, mask
 
 
+def _hash_3d_cells(coords_xyz, cell_size, seed_offset=0):
+    """Deterministic coherent 3D integer-grid hash in [0, 1) for crisp pixel-art clustering."""
+    q = np.floor(coords_xyz / cell_size).astype(np.int64)
+    # Fast avalanche integer bit-mix (pure NumPy, zero external deps)
+    h = (q[:, 0] * 73856093) ^ (q[:, 1] * 19349663) ^ (q[:, 2] * 83492791) ^ np.int64(seed_offset * 2654435761)
+    h = (h ^ (h >> 16)) * np.int64(0x45d9f3b)
+    h = (h ^ (h >> 16)) * np.int64(0x45d9f3b)
+    h = h ^ (h >> 16)
+    return ((h & np.int64(0xFFFF)).astype(np.float32)) / 65536.0
+
+
+def synthesize_unpainted_texels(atlas, valid, painted, wp_map, wn_map, part_zone_map, zone_map):
+    """
+    3D world-space scripted pixel-art texture growth from painted regions into unpainted
+    blind-angle surfaces (e.g. top of head/shoulders/carapace, undersides, armpits).
+
+    Partitions strictly by (mesh_idx, part_id, lut_zone) — falling back to (mesh_idx, lut_zone)
+    only if a part+zone has too few painted seeds — so zones never bleed across seams.
+    Samples REAL NB3 painted exemplar colors from the K nearest 3D rim neighbors, sorted by
+    luminance and indexed by 2-octave coherent 3D pixel-art cluster blocks + normal shading,
+    eliminating flat solid patches while preserving razor-sharp pixel-art texels.
+    """
+    unpainted = valid & (~painted)
+    n_unp = int(unpainted.sum())
+    n_pnt = int(painted.sum())
+    if n_unp == 0 or n_pnt == 0:
+        return atlas, 0
+
+    uy, ux = np.where(unpainted)
+    u_wp = wp_map[uy, ux]           # (U, 3)
+    u_wn = wn_map[uy, ux]           # (U, 3)
+    u_pz = part_zone_map[uy, ux]    # (U,)
+    u_zn = zone_map[uy, ux]         # (U,)
+
+    py, px = np.where(painted)
+    p_wp = wp_map[py, px]           # (P, 3)
+    p_col = atlas[py, px]           # (P, 3)
+    p_pz = part_zone_map[py, px]    # (P,)
+    p_zn = zone_map[py, px]         # (P,)
+
+    # Pre-index painted seeds by part+zone and by global zone
+    pz_seeds = {}
+    for key in np.unique(p_pz):
+        m = (p_pz == key)
+        pz_seeds[int(key)] = (p_wp[m], p_col[m])
+
+    zn_seeds = {}
+    for key in np.unique(p_zn):
+        m = (p_zn == key)
+        zn_seeds[int(key)] = (p_wp[m], p_col[m])
+
+    out = atlas.copy()
+    filled = 0
+
+    # Process each unique unpainted (part_zone) group cleanly
+    for pz_key in np.unique(u_pz):
+        pz_i = int(pz_key)
+        um = (u_pz == pz_key)
+        g_uy = uy[um]
+        g_ux = ux[um]
+        g_wp = u_wp[um]
+        g_wn = u_wn[um]
+        zn_i = int(u_zn[um][0])
+
+        # Choose painted seed pool: same (part, zone) if >= 16 seeds, else same global zone
+        if pz_i in pz_seeds and len(pz_seeds[pz_i][0]) >= 16:
+            s_wp, s_col = pz_seeds[pz_i]
+        elif zn_i in zn_seeds and len(zn_seeds[zn_i][0]) >= 4:
+            s_wp, s_col = zn_seeds[zn_i]
+        else:
+            continue
+
+        # Subsample huge seed pools deterministically to keep 3D NN super fast (< 0.2s)
+        if len(s_wp) > 2500:
+            step = max(1, len(s_wp) // 2500)
+            s_wp = s_wp[::step]
+            s_col = s_col[::step]
+
+        n_seeds = len(s_wp)
+        K = min(48, n_seeds)
+
+        # Coherent 3-octave 3D pixel-art cluster field (macro weathering patches + mid plates + crisp texels)
+        h_macro = _hash_3d_cells(g_wp, 0.056, seed_offset=11)
+        h_mid   = _hash_3d_cells(g_wp, 0.025, seed_offset=37)
+        h_fine  = _hash_3d_cells(g_wp, 0.013, seed_offset=73)
+        # Mild S-curve stretch so top caps retain the full light-to-dark pixel-art contrast of painted rims
+        raw_u = 0.44 * h_macro + 0.34 * h_mid + 0.22 * h_fine
+        cluster_u = np.clip((raw_u - 0.5) * 1.45 + 0.5, 0.0, 0.999)
+
+        # Normal-guided luminance bias: crown caps read slightly brighter, undersides/crevices darker
+        nz = np.clip(g_wn[:, 2], -1.0, 1.0)
+        shade_bias = np.where(nz > 0.5, (nz - 0.5) * 0.22, np.where(nz < -0.35, (nz + 0.35) * 0.45, 0.0))
+
+        # Chunked vectorized 3D nearest-neighbor search
+        n_q = len(g_wp)
+        chunk = 512
+        synth_cols = np.empty((n_q, 3), dtype=np.float32)
+
+        for start in range(0, n_q, chunk):
+            end = min(n_q, start + chunk)
+            q_wp = g_wp[start:end]  # (C, 3)
+            # Squared Euclidean distance (C, S)
+            diff = q_wp[:, None, :] - s_wp[None, :, :]
+            d2 = np.sum(diff * diff, axis=-1)
+
+            if n_seeds > K:
+                part_idx = np.argpartition(d2, K - 1, axis=1)[:, :K]
+                part_d2 = np.take_along_axis(d2, part_idx, axis=1)
+                order = np.argsort(part_d2, axis=1)
+                nn_idx = np.take_along_axis(part_idx, order, axis=1)
+                nn_d = np.sqrt(np.maximum(0.0, np.take_along_axis(part_d2, order, axis=1)))
+            else:
+                order = np.argsort(d2, axis=1)
+                nn_idx = order
+                nn_d = np.sqrt(np.maximum(0.0, np.take_along_axis(d2, order, axis=1)))
+
+            # Gather K candidate real NB3 colors (C, K, 3)
+            cand_cols = s_col[nn_idx]
+            d_min = nn_d[:, 0]
+
+            # Near the painted boundary (< 0.025m), tighten pool to closest 4..K rim neighbors
+            # so painted panel seams & rust edges grow smoothly off the rim; farther inward,
+            # use full K exemplars sorted by luminance so macro clusters look like hand-painted mottling!
+            t_in = np.clip((d_min - 0.010) / 0.045, 0.0, 1.0)  # 0 at rim -> 1 deep inside cap
+            k_eff = np.maximum(3, np.round(3.0 + t_in * (K - 3.0)).astype(np.int32))  # (C,)
+
+            # Compute luminance of each candidate (C, K)
+            lum = cand_cols[..., 0] * 0.299 + cand_cols[..., 1] * 0.587 + cand_cols[..., 2] * 0.114
+
+            cu = cluster_u[start:end]
+            sb = shade_bias[start:end]
+            for i in range(end - start):
+                ke = int(k_eff[i])
+                c_sub = cand_cols[i, :ke]
+                l_sub = lum[i, :ke]
+                l_ord = np.argsort(l_sub)
+                # Map coherent cluster value + normal shading bias to an EXACT painted exemplar!
+                u_val = float(np.clip(cu[i] + sb[i], 0.0, 0.999))
+                pick = int(l_ord[min(ke - 1, max(0, int(u_val * ke)))])
+                synth_cols[start + i] = c_sub[pick]
+
+        out[g_uy, g_ux] = synth_cols
+        filled += n_q
+
+    return out, filled
+
+
 def bake_pixel_art_atlas(mesh_records, views_data, bvh, atlas_res, fallback_colors):
     """
     Rasterize every triangle into an (atlas_res x atlas_res) crisp pixel-art atlas.
     Uses dominant-view unoccluded nearest-neighbor projection from the aligned 4-view
-    painted sheet so pixel-art blocks and painted panel lines stay razor-sharp.
+    painted sheet, followed by 3D world-space scripted pixel-art texture growth into
+    unpainted blind angles (top caps, undersides, crevices) before UV gutter dilation.
     """
     atlas = np.zeros((atlas_res, atlas_res, 3), dtype=np.float32)
     valid = np.zeros((atlas_res, atlas_res), dtype=bool)
+    painted = np.zeros((atlas_res, atlas_res), dtype=bool)
     best_score = np.full((atlas_res, atlas_res), -1e9, dtype=np.float32)
+    wp_map = np.zeros((atlas_res, atlas_res, 3), dtype=np.float32)
+    wn_map = np.zeros((atlas_res, atlas_res, 3), dtype=np.float32)
+    part_zone_map = np.full((atlas_res, atlas_res), -1, dtype=np.int32)
+    zone_map = np.full((atlas_res, atlas_res), -1, dtype=np.int32)
 
     # Pre-unpack view structs for tight inner loop
     vlist = []
@@ -625,6 +778,7 @@ def bake_pixel_art_atlas(mesh_records, views_data, bvh, atlas_res, fallback_colo
     def sample_world_point(wp, wn, fallback_rgb):
         best_c = None
         best_w = -1.0
+        best_facing = 0.0
         best_occ_c = None
         best_occ_w = -1.0
 
@@ -640,7 +794,7 @@ def bake_pixel_art_atlas(mesh_records, views_data, bvh, atlas_res, fallback_colo
         for _, cam_pos, v_right, v_up, v_fwd, oscale, rgb_img, fg_mask in vlist:
             # Camera looks along v_fwd; surface faces camera when dot(wn, -v_fwd) > 0
             facing = float(np.dot(wn_u, -v_fwd))
-            if facing <= 0.02:
+            if facing <= 0.14:
                 continue
 
             rel = wp - cam_pos
@@ -666,18 +820,19 @@ def bake_pixel_art_atlas(mesh_records, views_data, bvh, atlas_res, fallback_colo
                 if w > best_w:
                     best_w = w
                     best_c = col
+                    best_facing = facing
             else:
                 if is_fg and w > best_occ_w:
                     best_occ_w = w
                     best_occ_c = col
 
         if best_c is not None:
-            return best_c, best_w + 10.0
+            return best_c, best_w + 10.0, True, wn_u
         if best_occ_c is not None:
-            # Occluded crevice (e.g. armpit / inner thigh): blend softly toward dark crevice shade
-            return best_occ_c * 0.65 + fallback_rgb * 0.15, best_occ_w
-        # Completely hidden interior (e.g. recessed detachment stump): use raw parabot base color
-        return fallback_rgb * 0.85, 0.0
+            # Occluded crevice: mark unpainted so 3D scripted growth fills cleanly with zone-locked shade
+            return best_occ_c * 0.65 + fallback_rgb * 0.15, best_occ_w, False, wn_u
+        # Blind angle (e.g. top of head/shoulders/carapace) or hidden stump: mark unpainted for 3D growth
+        return fallback_rgb * 0.85, 0.0, False, wn_u
 
     # Rasterize every triangle in UV space (top-down image coordinates: y = (1 - v_blender) * (res - 1))
     total_tris = sum(len(r["indices"]) // 3 for r in mesh_records)
@@ -687,14 +842,27 @@ def bake_pixel_art_atlas(mesh_records, views_data, bvh, atlas_res, fallback_colo
         pos_b = rec["pos_b"]
         nrm_b = rec["nrm_b"]
         uvs = rec["uv_blender"]
+        pids = rec["part_ids"]
+        orig_uv = rec["orig_uv"]
         idx = rec["indices"]
         fb_arr = fallback_colors[mi]
         n_tris = len(idx) // 3
+
+        # Derive integer LUT zone index (0..15) per vertex from original 16x1 LUT U coord
+        if orig_uv is not None:
+            z_ids = np.clip(np.floor(orig_uv[:, 0] * 16.0).astype(np.int32), 0, 15)
+        else:
+            z_ids = np.zeros(len(pos_b), dtype=np.int32)
 
         for t in range(n_tris):
             i0, i1, i2 = int(idx[3 * t]), int(idx[3 * t + 1]), int(idx[3 * t + 2])
             p0, p1, p2 = pos_b[i0], pos_b[i1], pos_b[i2]
             n0, n1, n2 = nrm_b[i0], nrm_b[i1], nrm_b[i2]
+            pid = int(round(float(pids[i0])))
+            zid = int(z_ids[i0])
+            pz_key = mi * 100000 + pid * 32 + zid
+            zn_key = mi * 32 + zid
+
             # UV -> pixel coords (row 0 = top -> v_blender = 1.0)
             x0, y0 = uvs[i0, 0] * (atlas_res - 1), (1.0 - uvs[i0, 1]) * (atlas_res - 1)
             x1, y1 = uvs[i1, 0] * (atlas_res - 1), (1.0 - uvs[i1, 1]) * (atlas_res - 1)
@@ -708,17 +876,22 @@ def bake_pixel_art_atlas(mesh_records, views_data, bvh, atlas_res, fallback_colo
             denom = (y1 - y2) * (x0 - x2) + (x2 - x1) * (y0 - y2)
             fb_tri = (fb_arr[i0] + fb_arr[i1] + fb_arr[i2]) / 3.0
 
+            def write_texel(py_i, px_i, wp_i, wn_i):
+                col, sc, is_p, wn_u = sample_world_point(wp_i, wn_i, fb_tri)
+                if sc >= best_score[py_i, px_i]:
+                    atlas[py_i, px_i] = col
+                    valid[py_i, px_i] = True
+                    painted[py_i, px_i] = is_p
+                    best_score[py_i, px_i] = sc
+                    wp_map[py_i, px_i] = wp_i
+                    wn_map[py_i, px_i] = wn_u
+                    part_zone_map[py_i, px_i] = pz_key
+                    zone_map[py_i, px_i] = zn_key
+
             if abs(denom) < 1e-8:
-                # Tiny degenerate UV tri: paint its centroid pixel
                 cx = min(atlas_res - 1, max(0, int(round((x0 + x1 + x2) / 3.0))))
                 cy = min(atlas_res - 1, max(0, int(round((y0 + y1 + y2) / 3.0))))
-                wp = (p0 + p1 + p2) / 3.0
-                wn = (n0 + n1 + n2) / 3.0
-                col, sc = sample_world_point(wp, wn, fb_tri)
-                if sc >= best_score[cy, cx]:
-                    atlas[cy, cx] = col
-                    valid[cy, cx] = True
-                    best_score[cy, cx] = sc
+                write_texel(cy, cx, (p0 + p1 + p2) / 3.0, (n0 + n1 + n2) / 3.0)
                 continue
 
             inv_denom = 1.0 / denom
@@ -729,33 +902,23 @@ def bake_pixel_art_atlas(mesh_records, views_data, bvh, atlas_res, fallback_colo
                     w1 = ((y2 - y0) * (px - x2) + (x0 - x2) * (py - y2)) * inv_denom
                     w2 = 1.0 - w0 - w1
                     if w0 >= -0.05 and w1 >= -0.05 and w2 >= -0.05:
-                        # Clamp barycentrics to triangle interior
                         c0, c1, c2 = max(0.0, w0), max(0.0, w1), max(0.0, w2)
                         cs = c0 + c1 + c2
                         c0, c1, c2 = c0 / cs, c1 / cs, c2 / cs
                         wp = p0 * c0 + p1 * c1 + p2 * c2
                         wn = n0 * c0 + n1 * c1 + n2 * c2
-                        col, sc = sample_world_point(wp, wn, fb_tri)
-                        if sc >= best_score[py, px]:
-                            atlas[py, px] = col
-                            valid[py, px] = True
-                            best_score[py, px] = sc
-                            wrote_any = True
+                        write_texel(py, px, wp, wn)
+                        wrote_any = True
 
             if not wrote_any:
-                # Guarantee even sub-pixel triangles get at least 1 valid texel
                 cx = min(atlas_res - 1, max(0, int(round((x0 + x1 + x2) / 3.0))))
                 cy = min(atlas_res - 1, max(0, int(round((y0 + y1 + y2) / 3.0))))
-                wp = (p0 + p1 + p2) / 3.0
-                wn = (n0 + n1 + n2) / 3.0
-                col, sc = sample_world_point(wp, wn, fb_tri)
-                if sc >= best_score[cy, cx]:
-                    atlas[cy, cx] = col
-                    valid[cy, cx] = True
-                    best_score[cy, cx] = sc
+                write_texel(cy, cx, (p0 + p1 + p2) / 3.0, (n0 + n1 + n2) / 3.0)
 
     coverage = 100.0 * float(valid.sum()) / float(atlas_res * atlas_res)
-    print(f"[bake-paint] Raw UV island coverage: {coverage:.1f}% -> dilating gutters...")
+    painted_pct = 100.0 * float(painted.sum()) / max(1.0, float(valid.sum()))
+    atlas, n_grown = synthesize_unpainted_texels(atlas, valid, painted, wp_map, wn_map, part_zone_map, zone_map)
+    print(f"[bake-paint] UV coverage: {coverage:.1f}% | direct NB3 paint: {painted_pct:.1f}% | 3D scripted growth filled: {n_grown} texels -> dilating gutters...")
     atlas, _ = dilate_atlas(atlas, valid, passes=10)
     return atlas
 
@@ -911,12 +1074,12 @@ def render_turntable_proof(glb_path, proof_path, tile_px=512):
     scene.render.resolution_y = tile_px
     scene.render.resolution_percentage = 100
 
-    # 4 angles: Front 3/4 Left, Front 3/4 Right, Back 3/4 Right, Close-Up Hero Bust
+    # 4 angles: Front 3/4 Left, High Overhead Top-Down, Back 3/4 Right, Close-Up Hero Bust
     proof_views = [
-        ("front_34_l", 0, 0, Vector((-0.62, -0.82, 0.24)), 44.0, center, dist),
-        ("front_34_r", 1, 0, Vector(( 0.62, -0.82, 0.24)), 44.0, center, dist),
-        ("back_34",    0, 1, Vector(( 0.65,  0.80, 0.26)), 44.0, center, dist),
-        ("hero_bust",  1, 1, Vector((-0.48, -0.88, 0.14)), 55.0, center + Vector((0.0, 0.0, extent.z * 0.20)), span * 1.05),
+        ("front_34_l",   0, 0, Vector((-0.62, -0.82, 0.24)), 44.0, center, dist),
+        ("top_overhead", 1, 0, Vector(( 0.08, -0.45, 0.92)), 48.0, center + Vector((0.0, 0.0, extent.z * 0.22)), span * 1.15),
+        ("back_34",      0, 1, Vector(( 0.65,  0.80, 0.26)), 44.0, center, dist),
+        ("hero_bust",    1, 1, Vector((-0.48, -0.88, 0.14)), 55.0, center + Vector((0.0, 0.0, extent.z * 0.20)), span * 1.05),
     ]
 
     sheet = np.zeros((tile_px * 2, tile_px * 2, 4), dtype=np.float32)
