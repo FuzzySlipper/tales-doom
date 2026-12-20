@@ -4,28 +4,32 @@
   "name": "FPS_Pistol_Ready",
   "stance": "relaxed",
   "values": {
-    "spine.twist": -14,
-    "head.turn": 14,
+    "spine.twist": -18,
+    "head.turn": 18,
     "spine.bend": 6,
     "head.nod": -6,
-    "L.shoulder.reach": 20,
-    "R.shoulder.reach": 14,
+    "L.shoulder.reach": 24,
+    "R.shoulder.reach": 15,
     "R.hand.curl": 0.92,
     "R.hand.trigger": 0.2,
     "R.hand.thumb": 0.75,
-    "L.hand.curl": 0.8,
-    "L.hand.thumb": 0.65
+    "L.hand.curl": 0.78,
+    "L.hand.thumb": 0.62
   },
   "weaponIk": {
     "R": {
       "pos": [
-        16,
-        -18,
-        0.4
+        17,
+        -21,
+        0.36
       ],
-      "aim": "crosshair",
+      "aim": [
+        3.4,
+        3.4
+      ],
       "rollDeg": -7,
-      "elbowDrop": 0.55
+      "elbowDrop": 0.55,
+      "lockOffHand": true
     }
   }
 }

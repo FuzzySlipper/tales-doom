@@ -110,7 +110,7 @@ export async function mount(container, ctx) {
       nearM: 0.05,
       aspect: 16 / 9,
       eyeHeightM: 1.32,
-      fpsOffset: [0, -0.3, -0.26],
+      fpsOffset: [0, -0.32, -0.2],
       crosshair: true,
       safeZone: true,
     },

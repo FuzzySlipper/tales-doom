@@ -3,7 +3,7 @@
   "rig": "parahuman-mpfb-123-v1",
   "id": "fps_shotgun_fire",
   "name": "FPS_Shotgun_Fire",
-  "description": "Heavy shotgun blast kick, dramatic muzzle rise, pump-rack settle impulse, and synced camera punch.",
+  "description": "Heavy shotgun blast kick, dramatic muzzle rise, animated pump-rack cycle (offHandPart pump + partPhases), and synced camera punch.",
   "fps": 30,
   "duration": 0.85,
   "loop": false,
@@ -29,14 +29,16 @@
     {
       "weaponIk": "R",
       "mode": "add",
+      "lockOffHand": true,
+      "offHandPart": "pump",
       "label": "Shotgun Blast & Pump Cycle",
       "keys": [
-        { "t": 0.0, "pos": [0, 0, 0], "aim": [0, 0], "rollDeg": 0, "ease": "snapOut" },
-        { "t": 0.055, "pos": [1.0, 3.0, -0.055], "aim": [-0.8, 10.5], "rollDeg": -4.5, "ease": "backOut" },
-        { "t": 0.26, "pos": [0.3, 1.0, -0.015], "aim": [0, 2.8], "rollDeg": -3.0, "ease": "inOut" },
-        { "t": 0.38, "pos": [-0.8, -0.8, -0.025], "aim": [-1.8, 5.5], "rollDeg": -9.0, "ease": "snapOut" },
-        { "t": 0.54, "pos": [0.4, 0.6, 0.015], "aim": [0.5, -1.0], "rollDeg": 2.0, "ease": "backOut" },
-        { "t": 0.85, "pos": [0, 0, 0], "aim": [0, 0], "rollDeg": 0 }
+        { "t": 0.0, "pos": [0, 0, 0], "aim": [0, 0], "rollDeg": 0, "partPhases": { "pump": 0.0 }, "ease": "snapOut" },
+        { "t": 0.055, "pos": [1.8, 1.0, -0.045], "aim": [-0.8, 7.2], "rollDeg": -4.0, "partPhases": { "pump": 0.0 }, "ease": "backOut" },
+        { "t": 0.24, "pos": [0.5, 0.3, -0.015], "aim": [0, 1.8], "rollDeg": -3.0, "partPhases": { "pump": 0.05 }, "ease": "inOut" },
+        { "t": 0.38, "pos": [-0.4, -1.6, -0.02], "aim": [-1.2, 3.6], "rollDeg": -8.0, "partPhases": { "pump": 1.0 }, "ease": "snapOut" },
+        { "t": 0.54, "pos": [0.4, 0.2, 0.012], "aim": [0.4, -0.6], "rollDeg": 1.8, "partPhases": { "pump": 0.0 }, "ease": "backOut" },
+        { "t": 0.85, "pos": [0, 0, 0], "aim": [0, 0], "rollDeg": 0, "partPhases": { "pump": 0.0 } }
       ]
     },
     {

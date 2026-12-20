@@ -29,9 +29,9 @@
       "label": "Overhand Frag Throw",
       "keys": [
         { "t": 0.0, "pos": [0, 0, 0], "aim": [0, 0], "rollDeg": 0, "ease": "anticipation" },
-        { "t": 0.2, "pos": [11, 14, -0.04], "aim": [12, 24], "rollDeg": 18, "ease": "whipIn" },
+        { "t": 0.2, "pos": [11, 13, -0.02], "aim": [12, 22], "rollDeg": 18, "ease": "whipIn" },
         { "t": 0.3, "pos": [-6, 4, 0.09], "aim": [-10, -8], "rollDeg": -20, "ease": "snapOut" },
-        { "t": 0.44, "pos": [-10, -10, 0.05], "aim": [-14, -20], "rollDeg": -24, "ease": "backOut" },
+        { "t": 0.44, "pos": [-10, -9, 0.05], "aim": [-14, -18], "rollDeg": -24, "ease": "backOut" },
         { "t": 0.72, "pos": [0, 0, 0], "aim": [0, 0], "rollDeg": 0 }
       ]
     },

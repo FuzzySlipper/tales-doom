@@ -25,11 +25,12 @@
     {
       "weaponIk": "R",
       "mode": "add",
+      "lockOffHand": true,
       "label": "Weapon Brace Up-Right",
       "keys": [
         { "t": 0.0, "pos": [0, 0, 0], "aim": [0, 0], "rollDeg": 0, "ease": "anticipation" },
-        { "t": 0.19, "pos": [10, 3, -0.02], "aim": [10, 8], "rollDeg": 12, "ease": "snapOut" },
-        { "t": 0.32, "pos": [5, 1.5, -0.01], "aim": [5, 4], "rollDeg": 6, "ease": "backOut" },
+        { "t": 0.19, "pos": [7, 2.5, -0.015], "aim": [7, 6], "rollDeg": 9, "ease": "snapOut" },
+        { "t": 0.32, "pos": [3.5, 1.2, -0.008], "aim": [3.5, 3], "rollDeg": 4.5, "ease": "backOut" },
         { "t": 0.54, "pos": [0, 0, 0], "aim": [0, 0], "rollDeg": 0 }
       ]
     },
@@ -38,8 +39,8 @@
       "mode": "set",
       "keys": [
         [0.0, 0.0, "in"],
-        [0.19, -14.0, "snapOut"],
-        [0.3, -10.0, "inOut"],
+        [0.19, -12.0, "snapOut"],
+        [0.3, -8.0, "inOut"],
         [0.54, 0.0, "inOut"]
       ]
     },

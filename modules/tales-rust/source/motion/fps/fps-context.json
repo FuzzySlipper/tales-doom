@@ -7,7 +7,7 @@
     "aspect": 1.777778,
     "nearM": 0.05,
     "eyeHeightM": 1.32,
-    "fpsOffset": [0, -0.3, -0.26]
+    "fpsOffset": [0, -0.32, -0.2]
   },
   "characterGlb": "../../../meshes/bots/bot_vance_pointman.glb",
   "roster": [

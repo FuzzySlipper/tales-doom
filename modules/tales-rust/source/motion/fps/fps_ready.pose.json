@@ -4,26 +4,29 @@
   "name": "FPS_Ready",
   "stance": "relaxed",
   "values": {
-    "spine.twist": -24,
-    "head.turn": 24,
+    "spine.twist": -26,
+    "head.turn": 26,
     "spine.bend": 7,
     "head.nod": -7,
-    "L.shoulder.reach": 26,
+    "L.shoulder.reach": 25,
     "R.shoulder.reach": 16,
     "R.hand.curl": 0.9,
     "R.hand.trigger": 0.22,
     "R.hand.thumb": 0.72,
-    "L.hand.curl": 0.8,
-    "L.hand.thumb": 0.58
+    "L.hand.curl": 0.62,
+    "L.hand.thumb": 0.44
   },
   "weaponIk": {
     "R": {
       "pos": [
-        18,
-        -19.5,
-        0.37
+        21.5,
+        -25.5,
+        0.35
       ],
-      "aim": "crosshair",
+      "aim": [
+        3.4,
+        3.4
+      ],
       "rollDeg": -7,
       "elbowDrop": 0.56,
       "lockOffHand": true
