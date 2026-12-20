@@ -125,6 +125,7 @@ An offline pure-.NET tool (`tools/doom-import/`) converts pure geometric & entit
 | **`#11977`** | P2 | **Integrated (`620c2e3b`)** | Turned `fps_bar` right-side utility controls (`Live`/`Look`/`Sheet`/`Bag`/`Menu`) into a single compact horizontal row of icon-only buttons (`▶ | ◎ | 👤 | 🎒 | ≡`) with zero wrapping at 1280×720 in 4-bot squad mode. |
 | **`#11978`** | P2 | **Integrated (`3de40c08`)** | Procgen: variable corridor width (`width: 2`, `loop_width: 1`, `wide_doors: "open"`) on `connect` & `shortcut` steps wired across Mars Sectors 1–3 so wide squad avenues coexist with 1-cell tight service vents. |
 | **`#11979`** | P2 | **Integrated (`3de40c08`)** | Procgen: `assemble_blocks` (`mode: "snap"`) port-snapped modular room assembly wired across all 16 Mars Doom fragments (`ports[]` with 3-cell `avenue`, 2-cell `hall`, 1-cell `vent`; `role`; `safe_zone: true`; `block_depth`; `connect_loops: true`; full-span `locked_doors`). |
+| **`#12001`** | P2 | **Planned** | Camera-driven `fps_viewmodel: "rigged_body"`: extend `FigurePose` with full orientation (`Pitch`/`Roll` or `Quaternion`) and rigidly anchor `ShowFpsBody` to the live FPS camera eye pivot so looking up/down keeps the held weapon glued to the exact same screen coordinates & crosshair. |
 
 ---
 
