@@ -3,8 +3,8 @@
   "rig": "parahuman-mpfb-123-v1",
   "id": "fps_melee_slash",
   "name": "FPS_Melee_Slash",
-  "description": "Edge-leading anticipation windup -> whipIn/snapOut diagonal bayonet/crowbar cleave across viewport -> spring follow-through.",
-  "fps": 30,
+  "description": "Edge-leading windup -> diagonal bayonet/crowbar cleave carried through the strike -> follow-through and return.",
+  "fps": 60,
   "duration": 0.65,
   "loop": false,
   "stance": "relaxed",
@@ -26,14 +26,15 @@
   "layers": [
     {
       "weaponIk": "R",
+      "curve": "flow",
       "mode": "add",
       "leadWith": "cuttingEdge",
       "label": "Edge-Leading Diagonal Cleave Arc",
       "keys": [
-        { "t": 0.0, "pos": [0, 0, 0], "aim": [0, 0], "edgeDir": [-0.38, -0.32, 0.87], "ease": "anticipation" },
-        { "t": 0.15, "pos": [12, 11, -0.02], "aim": [18, 16], "edgeDir": [-0.62, -0.52, 0.59], "ease": "whipIn" },
-        { "t": 0.24, "pos": [-11, -2, 0.09], "aim": [-22, -10], "edgeDir": [-0.72, -0.45, 0.53], "ease": "snapOut" },
-        { "t": 0.34, "pos": [-16, -10, 0.04], "aim": [-28, -18], "edgeDir": [-0.55, -0.68, 0.48], "ease": "spring" },
+        { "t": 0.0, "pos": [0, 0, 0], "aim": [0, 0], "edgeDir": [-0.38, -0.32, 0.87] },
+        { "t": 0.15, "pos": [12, 11, -0.02], "aim": [18, 16], "edgeDir": [-0.62, -0.52, 0.59] },
+        { "t": 0.24, "pos": [-11, -2, 0.09], "aim": [-22, -10], "edgeDir": [-0.72, -0.45, 0.53], "speed": 1.6 },
+        { "t": 0.34, "pos": [-16, -10, 0.04], "aim": [-28, -18], "edgeDir": [-0.55, -0.68, 0.48] },
         { "t": 0.65, "pos": [0, 0, 0], "aim": [0, 0], "edgeDir": [-0.38, -0.32, 0.87] }
       ]
     }
