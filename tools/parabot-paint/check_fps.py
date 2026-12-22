@@ -11,7 +11,7 @@ What it holds to, for every bot:
   - a long gun is held close: the support arm is bent, and its elbow is below the view;
   - no shoulder shows in any idle;
   - a kick goes straight out with no twist in the foot, shows the leg from the knee, and stays out for a beat;
-  - a slash cocks, snaps across in a frame or two, and holds its finish in view;
+  - a slash or punch cocks, snaps across in a frame or two, and holds its finish in view;
   - a held gun points roughly where its ready pose says, so the clips aren't stale, and that is loosely ahead, not at the crosshair;
   - muzzle sockets, which the shot effects use, sit at the muzzle of the weapon as it's held.
 
@@ -55,6 +55,9 @@ SLASHES = {"FPS_Melee_Slash": "weapon_crowbar", "FPS_Knife_Slash": "weapon_bayon
 COCKED = 35  # Degrees a slash's wind-up turns the weapon from where it idles. Less, and nobody sees it coming.
 CUT = 0.05  # The longest a slash may take from cocked to finished, in seconds: it snaps, with a frame or two between.
 STILL = 15  # Degrees a weapon may drift while it's cocked, or held at the finish.
+PUNCHES = ("FPS_Punch",)
+FIST_COCKED = 12  # The same two for a punch: degrees the fist moves across the view, since it has no blade to turn.
+FIST_STILL = 6
 FINISH = 0.3  # The least of the whole action a slash holds its finish for, with the weapon in view. The hold sells the hit.
 STANCE_MOVES = ("fps_idle", "fps_walk", "fps_quick_kick", "fps_throw_frag")
 
@@ -145,16 +148,24 @@ def check_kick(bot, view, title):
     return faults
 
 
-def check_slash(bot, view, rig, title, strike):
-    """A slash is two poses with a snap between them: cocked, clearly not the idle, then a finish that is held in view."""
-    socket = rig["socket"]
-    hold = place(socket["position"], socket["quaternion"], [socket["scale"]] * 3)
-    grip, tip = (at(hold, rig["parts"][part]["point"]) for part in ("primaryGrip", "tip"))
+def check_strike(bot, view, title, strike, rig=None):
+    """A strike is two poses with a snap between them: cocked, clearly not the idle, then a finish that is held in view.
+
+    A weapon (`rig`) is followed by where its blade points, a bare fist by where it is in the view."""
     end = bot.times(title)[-1]
     times = np.arange(0, end + FRAME / 2, FRAME)
     hands = [bot.joint(title, t, "mixamorig:RightHand") for t in times]
-    tips = np.array([at(h, tip) for h in hands])
-    points = tips - [at(h, grip) for h in hands]
+    if rig:
+        what, moves, cocked, still = "weapon", "turns", COCKED, STILL
+        socket = rig["socket"]
+        hold = place(socket["position"], socket["quaternion"], [socket["scale"]] * 3)
+        grip, tip = (at(hold, rig["parts"][part]["point"]) for part in ("primaryGrip", "tip"))
+        shown = np.array([at(h, tip) for h in hands])
+        points = shown - [at(h, grip) for h in hands]
+    else:
+        what, moves, cocked, still = "fist", "moves", FIST_COCKED, FIST_STILL
+        shown = np.array([h[:3, 3] for h in hands])
+        points = view.see(shown)
     points /= np.linalg.norm(points, axis=1, keepdims=True)
 
     def turned(i):
@@ -162,22 +173,24 @@ def check_slash(bot, view, rig, title, strike):
 
     before = int(np.flatnonzero(times < strike - FRAME / 4)[-1])
     middle = int(np.argmin(abs(times - (strike + FINISH / 2 * end))))
-    finish = turned(middle) < STILL
+    finish = turned(middle) < still
     first = last = middle
     while first > 0 and finish[first - 1]:
         first -= 1
     while last + 1 < len(times) and finish[last + 1]:
         last += 1
     faults = []
-    if turned(0)[before] < COCKED:
-        faults.append(f"{title}: the wind-up turns the weapon only {turned(0)[before]:.0f} degrees from the idle: cock it further")
+    if turned(0)[before] < cocked:
+        faults.append(f"{title}: the wind-up {moves} the {what} only {turned(0)[before]:.0f} degrees from the idle: cock it further")
     if times[first] - times[before] > CUT + FRAME / 4:
         faults.append(f"{title}: the cut takes {times[first] - times[before]:.2f} s: snap from cocked to finished in a frame or two")
+    if turned(before)[middle] < cocked:
+        faults.append(f"{title}: the {what} {moves} only {turned(before)[middle]:.0f} degrees in the cut: finish further across")
     if times[last] - times[first] < FINISH * end:
         faults.append(f"{title}: the finish is held for {times[last] - times[first]:.2f} s of {end:.2f}: hold it longer and come back faster")
-    seen = view.screen(tips[first:last + 1])
-    if (view.see(tips[first:last + 1])[:, 2] < view.near).any() or (np.abs(seen) > 1.05).any():
-        faults.append(f"{title}: the weapon leaves the view while its finish is held, so the screen is empty when the hit should show")
+    seen = view.screen(shown[first:last + 1])
+    if (view.see(shown[first:last + 1])[:, 2] < view.near).any() or (np.abs(seen) > 1.05).any():
+        faults.append(f"{title}: the {what} leaves the view while its finish is held, so the screen is empty when the hit should show")
     return faults
 
 
@@ -226,7 +239,7 @@ def check_bot(name):
         for side in ("Left", "Right"):
             elbow = np.array([spot(title, t, f"{side}ForeArm")[:3, 3] for t in times])
             jump = np.linalg.norm(np.diff(elbow, axis=0), axis=1)
-            if title in SLASHES and side == "Right":  # The snap itself: the arm goes from one pose to the next in two frames.
+            if (title in SLASHES or title in PUNCHES) and side == "Right":  # The snap itself: the arm goes from one pose to the next in two frames.
                 strike = spec_of(clip)["marks"]["strike"]
                 jump = jump[abs(times[1:] - FRAME / 2 - strike) > 1.5 * FRAME]
             if len(jump) and jump.max() > ELBOW_JUMP:
@@ -259,9 +272,10 @@ def check_bot(name):
         if title.startswith("FPS_Kick"):
             faults += check_kick(bot, view, title)
     names = by_clip_name()
-    for title, weapon in SLASHES.items():
+    for title in (*SLASHES, *PUNCHES):
         if title in bot.clips:
-            faults += check_slash(bot, view, held_rig(weapon, whole), title, spec_of(names[title][1])["marks"]["strike"])
+            rig = held_rig(SLASHES[title], whole) if title in SLASHES else None
+            faults += check_strike(bot, view, title, spec_of(names[title][1])["marks"]["strike"], rig)
 
     for gun in STANCES:
         if gun == "fist":
