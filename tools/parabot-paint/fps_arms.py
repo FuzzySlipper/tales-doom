@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Write each bot's first-person arms: its forearms, hands and kicking leg on the whole skeleton,
-with only its FPS clips.
+Write each bot's first-person arms: its arms, hands and kicking leg on the whole skeleton,
+with only its FPS clips. Arms keep their real length and width: a hold the arm can't reach is a hold to bring closer.
 
 The game draws this model instead of the whole bot in first person (figure.headless_model in assets.json). With no
 chest or shoulders to get in the way, the figure's fps_offset can bring the arms far enough forward to reach a long
@@ -23,13 +23,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bot_pose import DTYPE, WIDTH  # noqa: E402
 from merge_clip_pack import extract_accessor_bytes, read_glb, write_glb  # noqa: E402
 
-FOREARMS = {"mixamorig:LeftForeArm": "mixamorig:LeftHand", "mixamorig:RightForeArm": "mixamorig:RightHand"}
-# Forearms are drawn this much longer, backwards from the wrist, so they leave the view instead of ending in it.
-FOREARM_STRETCH = 3.2
-# ... and this much slimmer: at full width a forearm beside the eye is a wide tube that hides its own hand.
-FOREARM_WIDTH = 0.68
-# Hands are drawn this much larger, about the middle of the grip, so they show round a fore-end and at a fist's distance.
-HAND_SIZE = {"mixamorig:LeftHand": 1.4, "mixamorig:RightHand": 1.15}
+ARMS = [f"mixamorig:{side}{part}" for side in ("Left", "Right") for part in ("Arm", "ForeArm", "Hand")]
+# Arms are drawn this much slimmer, never longer: a bot's gauntlet is wider than its hand and would hide it.
+ARM_WIDTH = 0.8
+# Shoulder pads are left out, or they'd fill the lower left of the view: pieces at the shoulder end of an upper arm that
+# reach further from the bone than this, in upper arm lengths.
+PAD_REACH = 0.42
+# Hands are drawn this much larger, about the middle of the grip, to match the oversized weapons.
+HAND_SIZE = {"mixamorig:LeftHand": 1.3, "mixamorig:RightHand": 1.15}
 GRIP = (0, 0.06, 0.02)
 # The kicking leg is drawn this much thicker: at a leg's length from the eye a boot in proportion looks like a stick.
 KICKING_LEG = {"mixamorig:RightUpLeg": 1.3, "mixamorig:RightLeg": 1.7, "mixamorig:RightFoot": 1.9, "mixamorig:RightToeBase": 1.9}
@@ -40,6 +41,19 @@ FEET = ("mixamorig:RightFoot", "mixamorig:RightToeBase")
 
 def arms_path(bot_glb):
     return bot_glb.parent / "fps" / f"{bot_glb.stem}_arms.glb"
+
+
+def pieces(points, corners):
+    """Which connected piece each triangle is in. Corners at one spot are joined, whatever their normals."""
+    _, spot = np.unique(points.round(4), axis=0, return_inverse=True)
+    spots = spot.reshape(-1)[corners]
+    piece = np.arange(spots.max() + 1)
+    while True:
+        lowest = piece.copy()
+        np.minimum.at(lowest, spots, piece[spots].min(1, keepdims=True).repeat(3, 1))
+        if (lowest == piece).all():
+            return piece[spots[:, 0]]
+        piece = lowest
 
 
 def write_arms(bot_glb, out_glb=None):
@@ -75,17 +89,14 @@ def write_arms(bot_glb, out_glb=None):
 
     def reshape(owner):
         """Move the forearms', hands' and leg's corners, each in its own joint's space, where +Y runs along the bone."""
-        def longer(forearm):
-            wrist = by_name[FOREARMS[forearm]]["translation"][1]
-            return lambda p: np.stack([p[:, 0] * FOREARM_WIDTH, wrist - (wrist - p[:, 1]) * FOREARM_STRETCH, p[:, 2] * FOREARM_WIDTH], 1)
-
-        def thicker(part):
-            return lambda p: p * [KICKING_LEG[part], 1, KICKING_LEG[part]]
+        def wider(by):
+            return lambda p: p * [by, 1, by]
 
         def bigger(hand):
             return lambda p: (p - GRIP) * HAND_SIZE[hand] + GRIP
 
-        moves = {**{f: longer(f) for f in FOREARMS}, **{h: bigger(h) for h in HAND_SIZE}, **{p: thicker(p) for p in KICKING_LEG if p in joints}}
+        moves = {**{a: wider(ARM_WIDTH) for a in ARMS if a not in HAND_SIZE}, **{h: bigger(h) for h in HAND_SIZE},
+                 **{p: wider(by) for p, by in KICKING_LEG.items() if p in joints}}
 
         def change(values):
             values = values.copy()
@@ -101,6 +112,23 @@ def write_arms(bot_glb, out_glb=None):
                 values[foot, 1] -= min(0, values[foot, 1].min())  # the thicker sole still stands on the floor
             return values
         return change
+
+    def without_pads(points, owner, corners):
+        keep_row = np.ones(len(corners), bool)
+        for side in ("Left", "Right"):
+            j = joints.index(f"mixamorig:{side}Arm")
+            rows = np.flatnonzero((owner[corners] == j).all(1))
+            if not len(rows):
+                continue
+            length = by_name[f"mixamorig:{side}ForeArm"]["translation"][1]
+            p = points @ to_joint[j, :3, :3].T + to_joint[j, :3, 3]
+            piece = pieces(points, corners[rows])
+            for k in np.unique(piece):
+                own = p[corners[rows[piece == k]].ravel()]
+                low, high = own.min(0), own.max(0)
+                if low[1] + high[1] < 1.2 * length and np.abs([low, high])[:, [0, 2]].max() > PAD_REACH * length:
+                    keep_row[rows[piece == k]] = False
+        return corners[keep_row]
 
     def specks():
         """Two 1 mm triangles, on the floor and at HEIGHT, half a metre behind the body and tied to its hips."""
@@ -127,9 +155,9 @@ def write_arms(bot_glb, out_glb=None):
         for prim in mesh["primitives"]:
             owner = read(prim["attributes"]["JOINTS_0"])
             owner = owner[np.arange(len(owner)), read(prim["attributes"]["WEIGHTS_0"]).argmax(1)]
-            arm = np.isin(owner, [i for i, n in enumerate(joints) if n in {*FOREARMS, *FOREARMS.values(), *KICKING_LEG}])
+            arm = np.isin(owner, [i for i, n in enumerate(joints) if n in {*ARMS, *KICKING_LEG}])
             corners = read(prim["indices"])[:, 0].reshape(-1, 3) if "indices" in prim else np.arange(len(owner)).reshape(-1, 3)
-            corners = corners[arm[corners].all(1)]
+            corners = without_pads(read(prim["attributes"]["POSITION"]), owner, corners[arm[corners].all(1)])
             if len(corners):
                 rows, order = np.unique(corners, return_inverse=True)
                 new = {**prim, "attributes": {

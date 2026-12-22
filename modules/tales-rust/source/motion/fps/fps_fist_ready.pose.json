@@ -4,8 +4,8 @@
   "name": "FPS_Fist_Ready",
   "stance": "relaxed",
   "values": {
-    "spine.twist": -26,
-    "head.turn": 26,
+    "spine.twist": -14.0,
+    "head.turn": 14.0,
     "spine.bend": 7,
     "head.nod": -7,
     "R.shoulder.reach": 16,

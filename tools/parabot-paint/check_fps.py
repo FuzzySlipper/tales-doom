@@ -8,6 +8,8 @@ What it holds to, for every bot:
   - an action's clip, played over the whole action as the game does, strikes at the end of the windup;
   - a clip starts and ends in its stance's idle, so nothing jumps when it begins or hands back;
   - the off hand stays on a long gun's fore-end, and the elbow never flips from one frame to the next;
+  - a long gun is held close: the support arm is bent, and its elbow is below the view;
+  - no shoulder shows in any idle;
   - muzzle sockets, which the shot effects use, sit at the muzzle of the weapon as it's held.
 
 How a pose looks is for eyes: play it in the game, and show the frames to someone who hasn't been told what changed.
@@ -25,7 +27,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from bot_pose import Bot, at, place  # noqa: E402
+from bot_pose import Bot, View, at, place  # noqa: E402
 from fps_arms import HEIGHT, arms_path, write_arms  # noqa: E402
 from merge_clip_pack import read_glb  # noqa: E402
 from rebake_fps_clip import BOTS, CLIPS, FPS_DIR, LONG_GUNS, MODULE, STANCES, figure_for, held_rig  # noqa: E402
@@ -37,6 +39,8 @@ HANDOVER = 0.03  # Metres a hand may be from where the idle has it when a clip s
 SUPPORT_SLACK = 0.035  # Metres the off hand may drift along a long gun from where the hold puts it.
 ELBOW_JUMP = 0.15  # Metres an elbow may move in a 60th of a second. A thrown arm comes near it; a flipped elbow is well past it.
 MUZZLE_SLACK = 0.03
+SHOULDER = 0.055  # Radius of the ball at the top of an upper arm.
+STRAIGHT_ARM = 0.93  # How much of its full length a support arm may span. Past this, bring the gun or the off hand closer.
 STANCE_MOVES = ("fps_idle", "fps_walk", "fps_quick_kick", "fps_throw_frag")
 
 
@@ -136,6 +140,22 @@ def check_bot(name):
                                     - rig["offHandGrip"]["surfacePoint"]) * socket["scale"] for t in times]
             if max(reach) - min(reach) > SUPPORT_SLACK:
                 faults.append(f"{title}: the off hand slides {(max(reach) - min(reach)) * 100:.0f} cm on the gun")
+
+    view = View(load(FPS_DIR / "fps-context.json"), whole["fps_offset"])
+    for gun in LONG_GUNS:
+        title = f"FPS_Idle_{STANCES[gun]}"
+        shoulder, elbow, wrist = (spot(title, 0, f"Left{part}")[:3, 3] for part in ("Arm", "ForeArm", "Hand"))
+        span = np.linalg.norm(wrist - shoulder) / (np.linalg.norm(elbow - shoulder) + np.linalg.norm(wrist - elbow))
+        if span > STRAIGHT_ARM:
+            faults.append(f"{title}: the support arm is {span:.0%} straight: bring the gun or its off hand closer")
+        if view.see(elbow)[2] > view.near and view.screen(elbow)[1] > -1:
+            faults.append(f"{title}: the support elbow is in view")
+    for title in ["FPS_Idle", *(f"FPS_Idle_{label}" for label in STANCES.values())]:
+        for side in ("Left", "Right"):
+            joint = spot(title, 0, f"{side}Arm")[:3, 3]
+            tops = [joint + SHOULDER * np.array([x, 1, z]) / np.sqrt(x * x + 1 + z * z) for x in (-1, 0, 1) for z in (0, 1, 2)]
+            if any(view.see(p)[2] > view.near and (np.abs(view.screen(p)) < 1).all() for p in tops):
+                faults.append(f"{title}: the {side.lower()} shoulder is in view")
 
     for gun in STANCES:
         if gun == "fist":

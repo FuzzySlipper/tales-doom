@@ -65,37 +65,37 @@
   },
   "offHandSocket": [
     0,
-    0.015,
-    0.255
+    0.06,
+    0.1
   ],
   "offHandGrip": {
-    "mode": "wrap",
+    "mode": "cradle",
     "center": [
       0,
-      0.015,
-      0.255
+      0.06,
+      0.1
     ],
     "surfacePoint": [
-      0,
-      0.015,
-      0.255
+      0.042,
+      0.02,
+      0.1
     ],
     "axis": [
-      0,
-      1,
-      0
-    ],
-    "normal": [
       0,
       0,
       1
     ],
-    "halfWidthM": 0.016,
-    "halfHeightM": 0.018,
+    "normal": [
+      0.7071,
+      -0.7071,
+      0
+    ],
+    "halfWidthM": 0.028,
+    "halfHeightM": 0.034,
     "fingerControls": {
-      "curl": 0.64,
-      "thumb": 0.45,
-      "spread": -0.22
+      "curl": 0.57,
+      "thumb": 0.39,
+      "spread": -0.19
     }
   },
   "sightLine": {
@@ -167,26 +167,26 @@
     "offHand": {
       "axis": [
         0,
-        1,
-        0
-      ],
-      "halfHeightM": 0.018,
-      "halfWidthM": 0.016,
-      "mode": "wrap",
-      "normal": [
-        0,
         0,
         1
       ],
+      "halfHeightM": 0.034,
+      "halfWidthM": 0.028,
+      "mode": "cradle",
+      "normal": [
+        0.7071,
+        -0.7071,
+        0
+      ],
       "point": [
         0,
-        0.015,
-        0.255
+        0.06,
+        0.1
       ],
       "surfacePoint": [
-        0,
-        0.015,
-        0.255
+        0.042,
+        0.02,
+        0.1
       ]
     },
     "primaryGrip": {

@@ -4,8 +4,8 @@
   "name": "FPS_Melee_Ready",
   "stance": "relaxed",
   "values": {
-    "spine.twist": -26,
-    "head.turn": 26,
+    "spine.twist": -10.0,
+    "head.turn": 10.0,
     "spine.bend": 7,
     "head.nod": -7,
     "R.shoulder.reach": 16,

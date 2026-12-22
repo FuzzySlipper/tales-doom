@@ -346,6 +346,32 @@
           42
         ]
       ]
+    },
+    {
+      "track": "pelvis.tilt",
+      "mode": "set",
+      "label": "Hips Rock Back",
+      "keys": [
+        [
+          0,
+          0,
+          "inOut"
+        ],
+        [
+          0.095,
+          -10,
+          "out"
+        ],
+        [
+          0.2,
+          -10,
+          "inOut"
+        ],
+        [
+          0.38,
+          0
+        ]
+      ]
     }
   ]
 }

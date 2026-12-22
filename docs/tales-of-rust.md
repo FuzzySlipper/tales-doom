@@ -53,8 +53,10 @@ Built directly on Rusty Tales Core RPG primitives (`slot`, `item`, `item_state`,
 
 ## First-Person Arms, Holds & Clips
 
-In first person the game draws a bot's `headless_model`: its arms sheet (`bot_<name>_arms` in `modules/tales-rust/assets.json`, models in `meshes/bots/fps/`). The arms are the bot's own forearms, hands and kicking leg on its whole skeleton, drawn for the camera rather than to scale: longer, slimmer forearms so they leave the view and don't hide the hand, a larger left hand, a thicker boot. `tools/parabot-paint/fps_arms.py` makes them.
+In first person the game draws a bot's `headless_model`: its arms sheet (`bot_<name>_arms` in `modules/tales-rust/assets.json`, models in `meshes/bots/fps/`). The arms are the bot's own arms, hands and kicking leg on its whole skeleton, at their real length. Only widths change: arms a fifth slimmer, a larger left hand, a thicker boot. Shoulder pads are left out. `tools/parabot-paint/fps_arms.py` makes them.
 
+- **Holds.** Long guns are held close, with the muzzle right of centre and the stock behind the camera. The support hand rests just ahead of the trigger guard, by the magazine (`offHandGrip` in the weapon's rig), on the left side of the gun so it shows. Further forward, perspective puts it at the muzzle and the arm looks stretched. If it can't reach, bring the gun or the hand closer; never lengthen the arm.
+- **Body.** `fps_offset` seats the body low enough that shoulders and support elbows stay below the view. An elbow on screen in a hold means the hand is too far out.
 - **Clips.** Specs are in `modules/tales-rust/source/motion/fps/`. `rebake_fps_clip.py` solves each for every bot and writes the bots and their arms.
 - **Stances.** Guns and fists have their own idle, walk, kick and throw (`fps_idle_shotgun`, `fps_throw_frag_pistol` …). `readyWeapons` in `tales_rust.ts` points the plain names at them when a member readies a weapon. Blades use the plain ones. A new weapon joins `STANCES` in the script and `STANCES` in the bake tool, with a `fps_<stance>_ready` pose.
 - **Timing.** The game plays an action's clip over the whole action, so the strike must sit where the windup ends.
@@ -65,7 +67,7 @@ After changing a pose, clip, rig, attachment or bot:
 
 ```bash
 python3 tools/parabot-paint/rebake_fps_clip.py all   # or only the clips that changed
-python3 tools/parabot-paint/check_fps.py             # seconds: arms up to date, timing, jumps, off hand, muzzles
+python3 tools/parabot-paint/check_fps.py             # seconds: arms up to date, timing, jumps, off hand, shoulders, muzzles
 ```
 
 Then look at it in the game. If a module doesn't validate, the running game keeps its last good copy without saying so, so validate before trusting a screenshot. Show the frames to someone who hasn't been told what changed.
