@@ -25,7 +25,7 @@ from pathlib import Path
 from typing import NamedTuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from fps_arms import write_arms  # noqa: E402
+from fps_arms import figure_for, write_arms  # noqa: E402
 from merge_clip_pack import extract_accessor_bytes, read_glb, write_glb  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -101,13 +101,6 @@ def held_rig(weapon, figure):
         "scale": att["scale"],
     }
     return rig
-
-
-def figure_for(assets, bot):
-    for entry in assets:
-        if bot in json.dumps(entry) and "fps_offset" in entry.get("figure", {}):
-            return entry["figure"]
-    raise SystemExit(f"assets.json has no FPS figure for {bot}")
 
 
 def write_rig_sockets(figure):

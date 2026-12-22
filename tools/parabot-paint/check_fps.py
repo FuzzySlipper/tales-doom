@@ -10,6 +10,7 @@ What it holds to, for every bot:
   - the off hand stays on a long gun's fore-end, and the elbow never flips from one frame to the next;
   - a long gun is held close: the support arm is bent, and its elbow is below the view;
   - no shoulder shows in any idle;
+  - a kick goes straight out with no twist in the foot, shows the leg from the knee, and stays out for a beat;
   - a held gun points roughly where its ready pose says, so the clips aren't stale, and that is loosely ahead, not at the crosshair;
   - muzzle sockets, which the shot effects use, sit at the muzzle of the weapon as it's held.
 
@@ -29,9 +30,9 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bot_pose import Bot, View, at, place  # noqa: E402
-from fps_arms import HEIGHT, arms_path, write_arms  # noqa: E402
+from fps_arms import HEIGHT, arms_path, figure_for, write_arms  # noqa: E402
 from merge_clip_pack import read_glb  # noqa: E402
-from rebake_fps_clip import BOTS, CLIPS, FPS_DIR, LONG_GUNS, MODULE, STANCES, figure_for, held_rig  # noqa: E402
+from rebake_fps_clip import BOTS, CLIPS, FPS_DIR, LONG_GUNS, MODULE, STANCES, held_rig  # noqa: E402
 
 RULES = MODULE.parent / "doom-rules"
 FRAME = 1 / 60
@@ -44,9 +45,11 @@ SHOULDER = 0.055  # Radius of the ball at the top of an upper arm.
 STRAIGHT_ARM = 0.93  # How much of its full length a support arm may span. Past this, bring the gun or the off hand closer.
 AIM_SLACK = 18  # Degrees a held gun may point from where its ready pose says. A wrist often stops some way short.
 CROSSHAIR = 7  # A barrel this close to the view direction, in degrees, points at the crosshair. The shot is a raycast: nothing needs it to.
-KICK_HITS = 0.12  # Seconds into a kick, when the boot is out.
+KICK_OUT = (0.1, 0.24)  # Seconds into a kick between which the boot is out: it hits at once, then stays out there to sell the hit.
 BOOT_TALL = 0.2  # The least of the view's height it fills then.
-SOLE_AWAY = 30  # Degrees its sole may face away from the eye then. Past that the tread is out of sight.
+BOOT_TURN = 20  # Degrees the boot may turn or lean from straight ahead then.
+KNEE_BELOW = -1.2  # The knee is no lower than this then (-1 is the bottom of the view), or only a stub of the leg shows.
+KICK_REACH = 0.93  # How much of the foot's furthest reach it keeps then.
 STANCE_MOVES = ("fps_idle", "fps_walk", "fps_quick_kick", "fps_throw_frag")
 
 
@@ -110,23 +113,30 @@ def check_loads(gltf):
 
 
 def check_kick(bot, view, title):
-    """The boot has to read as a boot while it hits: big in the view, with the edge of its sole turned to the eye."""
-    mesh = next(m for m in bot.gltf["meshes"] if m["name"] == "boot_foot")
+    """A kick goes straight out, with no twist in the foot, shows the whole leg from the knee, and stays out for a beat."""
+    points = np.concatenate([bot.read(p["attributes"]["POSITION"]) for m in bot.gltf["meshes"] if m["name"] == "boot_foot" for p in m["primitives"]])
     skin = bot.gltf["skins"][0]
     joint = [bot.nodes[j].get("name") for j in skin["joints"]].index("mixamorig:RightFoot")
     rest = bot.read(skin["inverseBindMatrices"])[joint].reshape(4, 4).T
-    pose = bot.joint(title, KICK_HITS, "mixamorig:RightFoot") @ rest
-    points = at(pose, np.concatenate([bot.read(p["attributes"]["POSITION"]) for p in mesh["primitives"]]))
-    seen = view.screen(points)
-    tall = (min(1, seen[:, 1].max()) - max(-1, seen[:, 1].min())) / 2
-    from_eye = points.mean(0) - view.eye
-    away = np.degrees(np.arcsin(pose[:3, 1] @ -from_eye / np.linalg.norm(from_eye) / np.linalg.norm(pose[:3, 1])))
-    if tall < BOOT_TALL:
-        return [f"{title}: the boot fills only {tall:.0%} of the view's height as it hits: raise the leg"]
-    if away > SOLE_AWAY:
-        return [f"{title}: the sole faces {away:.0f} degrees away from the eye as it hits, so the boot looks like a stump: "
-                "turn it with R.leg.twist and R.ankle.tilt"]
-    return []
+    reach = {t: view.see(bot.joint(title, t, "mixamorig:RightFoot")[:3, 3])[2] for t in np.arange(0, bot.times(title)[-1], FRAME)}
+    faults = []
+    for t in KICK_OUT:
+        pose = bot.joint(title, t, "mixamorig:RightFoot") @ rest
+        seen = view.screen(at(pose, points))
+        tall = (min(1, seen[:, 1].max()) - max(-1, seen[:, 1].min())) / 2
+        side = pose[:3, 0] / np.linalg.norm(pose[:3, 0])  # Across the boot. Level and square to the view when the foot is straight.
+        turn = np.degrees(np.arccos(min(1, abs(side[0]))))
+        knee = view.screen(bot.joint(title, t, "mixamorig:RightLeg")[:3, 3])[1]
+        kept = view.see(bot.joint(title, t, "mixamorig:RightFoot")[:3, 3])[2] / max(reach.values())
+        if tall < BOOT_TALL:
+            faults.append(f"{title}: the boot fills only {tall:.0%} of the view's height at {t} s: raise the leg")
+        if turn > BOOT_TURN:
+            faults.append(f"{title}: the boot is turned {turn:.0f} degrees at {t} s: a kick goes straight ahead")
+        if knee < KNEE_BELOW:
+            faults.append(f"{title}: the knee is far below the view at {t} s, so only a stub of the leg shows: see KICK_HIP in fps_arms.py")
+        if kept < KICK_REACH:
+            faults.append(f"{title}: the foot is only {kept:.0%} of the way out at {t} s: it should be out there for a beat")
+    return faults
 
 
 def check_bot(name):

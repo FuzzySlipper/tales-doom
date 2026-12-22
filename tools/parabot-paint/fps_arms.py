@@ -40,8 +40,12 @@ PAD_REACH = 0.42
 HAND_SIZE = {"mixamorig:LeftHand": 1.3, "mixamorig:RightHand": 1.15}
 GRIP = (0, 0.06, 0.02)
 # The kicking leg: the bot's own thigh, drawn this much thicker, and the squad boot from the knee down.
-THIGH = {"mixamorig:RightUpLeg": 1.3}
+THIGH = {"mixamorig:RightUpLeg": 1.0}
 BOOT_JOINTS = {"boot_shin": "mixamorig:RightLeg", "boot_foot": "mixamorig:RightFoot"}
+# The kicking leg hangs from here, not from the bot's hip: right, up and ahead of the eye, in lengths of its own leg, so it
+# looks the same on every bot. From the real hip the knee stays below the view and only a stub shows; a kick needs the whole
+# leg, knee to toe, reaching away from the player.
+KICK_HIP = (.15, -.52, -.02)
 FOOT_SIZE = 1.55  # Larger than life, like the guns: grown from the floor up, so the sole still stands on it.
 PLATES = {  # The boot's plates on each bot, sRGB.
     "bot_vance_pointman": (118, 128, 82), "bot_kowalski_heavy": (150, 92, 58),
@@ -56,6 +60,13 @@ FRAG_SIZE = 1.5  # Larger than life, like the guns.
 FRAG_SHOWS = .05  # Seconds into a throw. The hand is moving fast and low.
 GONE = .001  # A joint's scale when what it carries is out of sight. Nothing divides by zero.
 HEIGHT = 2.0
+
+
+def figure_for(assets, bot):
+    for entry in assets:
+        if bot in json.dumps(entry) and "fps_offset" in entry.get("figure", {}):
+            return entry["figure"]
+    raise SystemExit(f"assets.json has no FPS figure for {bot}")
 
 
 def arms_path(bot_glb):
@@ -209,6 +220,17 @@ def write_arms(bot_glb, out_glb=None):
             out["nodes"].append({"name": f"{mesh['name']}_mesh", "mesh": len(out["meshes"]) - 1, "skin": 0})
             out["scenes"][out.get("scene", 0)]["nodes"].append(len(out["nodes"]) - 1)
 
+    def raise_leg():
+        """Hang the kicking leg from KICK_HIP. The body has no hips here for it to come away from."""
+        figure = figure_for(json.loads((MODULE / "assets.json").read_text()), bot_glb.stem)
+        camera = json.loads((MODULE / "source/motion/fps/fps-context.json").read_text())["camera"]
+        eye = np.array(camera["eyeAnchorM"]) - figure["fps_offset"]
+        rest = {j: np.linalg.inv(to_joint[joints.index(f"mixamorig:{j}")])[:3, 3] for j in ("RightUpLeg", "RightLeg", "RightFoot")}
+        leg = np.linalg.norm(rest["RightUpLeg"] - rest["RightLeg"]) + np.linalg.norm(rest["RightLeg"] - rest["RightFoot"])
+        hip = eye + np.array(KICK_HIP) * [-leg, leg, leg]
+        node = next(n for n in out["nodes"] if n.get("name") == "mixamorig:RightUpLeg")
+        node["translation"] = at(to_joint[joints.index("mixamorig:Hips")], hip).tolist()
+
     def boot():
         """The squad boot, sized to this bot's shin and standing where its right leg does."""
         ankle, knee = (np.linalg.inv(to_joint[joints.index(BOOT_JOINTS[m])])[:3, 3] for m in ("boot_foot", "boot_shin"))
@@ -282,6 +304,7 @@ def write_arms(bot_glb, out_glb=None):
             s["input"], s["output"] = keep(s["input"]), keep(s["output"])
     for skin in out["skins"]:
         skin["inverseBindMatrices"] = keep(skin["inverseBindMatrices"])
+    raise_leg()
     boot()
     frag()
     data.extend(b"\0" * (-len(data) % 4))

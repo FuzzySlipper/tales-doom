@@ -3,7 +3,8 @@
 Build the squad's kicking boot: modules/tales-rust/meshes/bots/fps/squad_boot.glb.
 
 First person draws this in place of the bot's own right shin and foot (see fps_arms.py), because a kick is over in a few
-frames and has to read as a boot at once: a thick treaded sole, a steel toe cap, a thick strapped shin and coloured plates.
+frames and has to read as a boot at once. The player sees it from above and behind, so its front is what matters: a steel
+toe cap, brown leather with buckled straps, a narrow ankle, then a wide shin guard in the bot's colour.
 Two meshes: boot_foot turns with the ankle and boot_shin with the knee. Sizes are for a leg with its ankle ANKLE and its
 knee KNEE above the floor, standing at x = z = 0 with the toes toward +Z; fps_arms.py scales it to each bot. The plates
 are painted light grey, for each bot's own colour to tint.
@@ -25,7 +26,7 @@ SHIN_THICK = 1.3
 # The game's light is flat and its walls are dark: faces that turn away from the top have a darker paint of their own, and
 # the tread is pale, or the sole is lost and the boot with it.
 PAINT = {
-    "rubber": ((70, 68, 70), 7), "tread": ((138, 132, 122), 9), "welt": ((150, 116, 70), 8), "shade": ((82, 86, 92), 6), "plate_shade": ((132, 132, 132), 10), "under": ((92, 90, 94), 9), "steel": ((156, 160, 166), 7),
+    "rubber": ((70, 68, 70), 7), "tread": ((138, 132, 122), 9), "welt": ((150, 116, 70), 8), "shade": ((82, 86, 92), 6), "plate_shade": ((132, 132, 132), 10), "under": ((92, 90, 94), 9), "leather": ((124, 92, 64), 11), "leather_shade": ((88, 64, 46), 9), "steel": ((156, 160, 166), 7),
     "dark": ((30, 31, 34), 5), "plate": ((205, 205, 205), 12), "glow": ((255, 140, 36), 10),
 }
 
@@ -63,54 +64,55 @@ def round_leg(y, half, deep, back=0.0):
 
 def foot():
     m = Model(PAINT)
-    soles = [(-.132, .050), (-.112, .064), (-.050, .066), (.020, .060), (.080, .072), (.150, .082), (.205, .078), (.250, .060), (.272, .036)]
+    soles = [(-.132, .050), (-.112, .064), (-.050, .066), (.020, .056), (.080, .074), (.150, .092), (.205, .088), (.250, .068), (.272, .040)]
     for low, high, grow, paint in ((.022, .046, 1, "rubber"), (.046, .056, 1.05, "welt")):
         rings = [slab(z, half * grow, low + max(0, z - .2) * .25, high + max(0, z - .2) * .25) for z, half in soles]
         loft(m, rings, lambda r, i: paint)
         cap(m, rings[0][::-1], paint)
         cap(m, rings[-1], paint)
     # Tread: a heel block's worth, a gap under the arch, then the ball and toe.
-    for z, half in ((-.110, .060), (-.074, .064), (-.038, .064), (.060, .068), (.098, .074), (.136, .080), (.174, .080), (.212, .072), (.246, .054)):
+    for z, half in ((-.110, .060), (-.074, .064), (-.038, .064), (.060, .068), (.098, .078), (.136, .090), (.174, .090), (.212, .080), (.246, .060)):
         rise = max(0, z - .2) * .25
         for side in (-1, 1):
             m.box([side * (half - .014), .015 + rise, z], [.036, .022, .032], "tread")
         m.box([0, .015 + rise, z + .012], [.044, .020, .018], "tread")
-    tops = [(-.120, .046, .115), (-.095, .058, .170), (-.030, .060, .190), (.035, .060, .168), (.090, .066, .138), (.140, .074, .122),
-            (.190, .072, .112), (.232, .058, .094), (.258, .036, .074)]
+    tops = [(-.120, .046, .115), (-.095, .054, .170), (-.030, .048, .190), (.035, .048, .168), (.090, .064, .138), (.140, .084, .126),
+            (.190, .084, .120), (.232, .068, .102), (.258, .040, .076)]
     rings = [upper(z, half, .054 + max(0, z - .2) * .2, high) for z, half, high in tops]
-    loft(m, rings, lambda r, i: ("steel" if i in (2, 3, 4) else "shade") if r >= 5 else "plate" if r < 2 and i in (0, 1, 5, 6) else "under")
+    loft(m, rings, lambda r, i: ("steel" if i in (2, 3, 4) else "shade") if r >= 6 else "plate" if r < 2 and i in (0, 1, 5, 6) else "leather" if i in (2, 3, 4) else "leather_shade")
     cap(m, rings[0][::-1], "plate")
     cap(m, rings[-1], "shade")
-    m.box([0, .128, .150], [.120, .010, .012], "dark", tilt=.2)  # the cap's rolled edge
-    # Two plates lapped over the instep, bolted to the welt on both sides.
-    for z, y, wide, deep, tilt in ((.098, .152, .128, .070, .50), (.040, .188, .124, .072, .50)):
-        m.box([0, y, z], [wide * .62, .018, deep], "plate", tilt=tilt)
+    m.box([0, .124, .190], [.112, .010, .012], "dark", tilt=.2)  # the cap's rolled edge
+    # Three straps over the instep, buckled on top, where a kick shows them.
+    for z, y, wide, tilt in ((.138, .130, .128, .25), (.084, .150, .116, .50), (.030, .177, .098, .50)):
+        m.box([0, y, z], [wide * .62, .014, .024], "dark", tilt=tilt)
         for side in (-1, 1):
-            m.box([side * wide * .40, y - .013, z], [wide * .24, .016, deep], "plate_shade", tilt=tilt)
-            m.box([side * wide * .53, y - .046, z - .006], [.012, .060, .034], "steel", tilt=tilt)
+            m.box([side * wide * .40, y - .024, z], [wide * .20, .044, .024], "dark", tilt=tilt)
+        m.box([.018, y + .007, z], [.034, .012, .032], "steel", tilt=tilt)
     return m
 
 
 def shin():
     m = Model(PAINT)
     rings = [round_leg(y, half, deep, back) for y, half, deep, back in (
-        (.130, .058, .068, -.022), (.200, .062, .070, -.016), (.290, .078, .086, -.014), (.390, .084, .092, -.012), (.440, .080, .088, -.008))]
-    loft(m, rings, lambda r, i: "under")
+        (.130, .046, .062, -.022), (.200, .046, .060, -.016), (.235, .060, .070, -.014), (.290, .078, .086, -.014), (.390, .084, .092, -.012), (.440, .080, .088, -.008))]
+    loft(m, rings, lambda r, i: "leather" if r < 2 else "under")
     cuff = [round_leg(y, half, deep, -.008) for y, half, deep in ((.425, .084, .092), (.432, .098, .106), (.475, .100, .108), (.482, .086, .094))]
     loft(m, cuff, lambda r, i: "plate" if r == 1 else "dark")
     cap(m, cuff[-1], "dark")
     # The greave down the front, with a ridge, and a plate on the calf.
     front = [np.array([[.050, y, z - .020], [.018, y, z], [-.018, y, z], [-.050, y, z - .020], [-.040, y, z - .042], [.040, y, z - .042]])
-             for y, z in ((.185, .066), (.205, .078), (.300, .094), (.400, .100), (.418, .092))]
+             for y, z in ((.262, .076), (.276, .090), (.310, .094), (.400, .100), (.418, .092))]
     front = [ring[::-1] for ring in front]
     loft(m, front, lambda r, i: "plate" if i == 3 else "plate_shade")
     cap(m, front[0][::-1], "plate")
     cap(m, front[-1], "plate")
-    for y, half, deep in ((.228, .072, .080), (.345, .088, .096)):  # straps, buckled on both sides
+    for y, half, deep in ((.200, .054, .070), (.345, .088, .096)):  # straps, buckled on both sides
         band = [round_leg(y + dy, half, deep, -.014) for dy in (-.012, .012)]
         loft(m, band, lambda r, i: "dark")
         for side in (-1, 1):
             m.box([side * half * .96, y, -.004], [.012, .034, .038], "steel")
+    m.box([.012, .200, .054], [.034, .036, .012], "steel")  # the ankle strap's buckle, in front
     for side in (-1, 1):  # the ankle's pivots, lit
         m.box([side * .062, .142, -.020], [.018, .052, .052], "steel")
         m.box([side * .072, .142, -.020], [.006, .022, .022], "glow")
