@@ -434,10 +434,29 @@ def mode_bake_paint(args):
         export_materials="EXPORT",
     )
     patch_nearest_sampler_in_glb(out_glb)
+    tint_glow_in_glb(out_glb)
     print(f"[weapon-bake] Exported NEAREST pixel-art GLB -> {out_glb} ({os.path.getsize(out_glb):,} bytes)")
 
     if args.proof:
         render_weapon_proof(out_glb, args.proof, tile_px=512)
+
+
+def tint_glow_in_glb(path, factor=(1.0, 0.58, 0.12)):
+    """Give the glow material an amber factor. With the exporter's white one the game lights the whole part white."""
+    with open(path, "rb") as fh:
+        data = fh.read()
+    size = struct.unpack("<I", data[12:16])[0]
+    doc = json.loads(data[20:20 + size])
+    for mat in doc.get("materials", []):
+        if "emissiveFactor" in mat:
+            mat["emissiveFactor"] = list(factor)
+            mat.get("extensions", {}).pop("KHR_materials_emissive_strength", None)
+    text = json.dumps(doc, separators=(",", ":")).encode()
+    text += b" " * (-len(text) % 4)
+    rest = data[20 + size:]
+    with open(path, "wb") as fh:
+        fh.write(struct.pack("<4sII", b"glTF", 2, 20 + len(text) + len(rest)))
+        fh.write(struct.pack("<I4s", len(text), b"JSON") + text + rest)
 
 
 def main():

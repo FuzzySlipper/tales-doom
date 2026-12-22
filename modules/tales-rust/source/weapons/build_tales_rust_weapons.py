@@ -360,17 +360,17 @@ def build_smg(out_dir):
     s3d.at(sight_glow, y=-0.08, z=0.132)
     parts.append(tag(sight_glow, "weapon_emissive", mats))
 
-    # Compact folding dual-rod skeleton stock
-    rod_hi = s3d.cylinder("smg_stock_hi", 0.016, 0.16)
+    # Dual-rod skeleton stock, folded: extended, the rods point into the camera in first person
+    rod_hi = s3d.cylinder("smg_stock_hi", 0.016, 0.035)
     s3d.at(rod_hi, y=0.045, z=0.105, rx=-90)
     parts.append(tag(rod_hi, "weapon_metal", mats))
 
-    rod_lo = s3d.cylinder("smg_stock_lo", 0.016, 0.16)
+    rod_lo = s3d.cylinder("smg_stock_lo", 0.016, 0.035)
     s3d.at(rod_lo, y=0.045, z=0.055, rx=-90)
     parts.append(tag(rod_lo, "weapon_metal", mats))
 
     pad = s3d.chamfer(s3d.box("smg_pad", 0.042, 0.024, 0.095), 0.005)
-    s3d.at(pad, y=0.205, z=0.032)
+    s3d.at(pad, y=0.080, z=0.032)
     parts.append(tag(pad, "weapon_grip", mats))
 
     export_weapon("weapon_smg", parts, out_dir)
