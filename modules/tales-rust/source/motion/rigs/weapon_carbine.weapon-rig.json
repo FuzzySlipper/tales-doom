@@ -7,16 +7,17 @@
   "handBone": "mixamorig:RightHand",
   "socket": {
     "position": [
-      0.0,
-      0.06,
-      0.02
+      0.00359,
+      0.07978,
+      0.02023
     ],
     "quaternion": [
       -0.35237,
       -0.36079,
       -0.73902,
       0.44668
-    ]
+    ],
+    "scale": 1.12
   },
   "palmFrame": {
     "gripOffset": [

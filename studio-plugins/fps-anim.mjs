@@ -1,8 +1,8 @@
 // Tales of Rust — Preconfigured FPS Animation Studio Plugin for Asset Studio Hub.
 //
 // Demonstrates Asset Studio's prefab `ctx.mountMotionWorkspace(container, config)` helper:
-// dynamically reads bots, weapons, hand sockets, and `fps_offset` directly from
-// `modules/tales-rust/assets.json`, wires up `modules/tales-rust/source/motion/fps/*.motion.json`,
+// dynamically reads bots, weapons and `fps_offset` directly from `modules/tales-rust/assets.json`, takes each weapon's
+// hold and size from its weapon-rig (kept in step with attachments.json by tools/parabot-paint/rebake_fps_clip.py), wires up `modules/tales-rust/source/motion/fps/*.motion.json`,
 // and drops straight into the pre-configured Motion / FPS Studio jam bar with zero editor boilerplate.
 //
 // (Note: for static lists with zero JS, you can also omit `uiModule` and just use
@@ -59,19 +59,15 @@ export async function mount(container, ctx) {
             const fpsOffset = Array.isArray(entry.figure.fps_offset) && entry.figure.fps_offset.length === 3
               ? entry.figure.fps_offset
               : [0, -0.4, -0.28];
-            const handR = entry.figure.sockets && entry.figure.sockets.hand_r
-              ? { ...entry.figure.sockets.hand_r, eulerOrder: 'YXZ' }
-              : undefined;
             discoveredBots.push({
               id: entry.id,
               label: prettyLabel(entry.id),
               glb: `${MODULE_ROOT}/${entry.file}`,
               camera: {
                 fovDeg: 90,
-                eyeHeightM: 1.32,
+                eyeAnchorM: [0, 1.32, 0],
                 fpsOffset,
               },
-              ...(handR ? { socket: handR } : {}),
               default: entry.id.includes('vance'),
             });
           } else if (tags.includes('weapon') && /\.glb$/i.test(entry.file)) {
@@ -109,7 +105,7 @@ export async function mount(container, ctx) {
       fovDeg: 90,
       nearM: 0.05,
       aspect: 16 / 9,
-      eyeHeightM: 1.32,
+      eyeAnchorM: [0, 1.32, 0],
       fpsOffset: [0, -0.32, -0.2],
       crosshair: true,
       safeZone: true,

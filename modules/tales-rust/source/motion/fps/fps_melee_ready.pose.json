@@ -4,34 +4,27 @@
   "name": "FPS_Melee_Ready",
   "stance": "relaxed",
   "values": {
-    "spine.twist": -14,
-    "head.turn": 14,
-    "spine.bend": 5,
-    "head.nod": -5,
-    "R.shoulder.reach": 14,
-    "R.hand.curl": 0.96,
-    "R.hand.thumb": 0.85,
-    "L.hand.curl": 0.68,
-    "L.hand.thumb": 0.48
+    "spine.twist": -26,
+    "head.turn": 26,
+    "spine.bend": 7,
+    "head.nod": -7,
+    "R.shoulder.reach": 16,
+    "R.hand.curl": 0.9,
+    "R.hand.trigger": 0.22,
+    "R.hand.thumb": 0.72,
+    "L.hand.curl": 0.62,
+    "L.hand.thumb": 0.44,
+    "L.arm.raise": -30,
+    "L.arm.direction": -16,
+    "L.elbow.bend": 10
   },
   "weaponIk": {
     "R": {
-      "pos": [
-        22,
-        -21,
-        0.36
-      ],
-      "aim": [
-        8,
-        18
-      ],
+      "pos": [30, -31, 0.4],
+      "aim": [-3, 74],
       "leadWith": "cuttingEdge",
-      "edgeDir": [
-        -0.38,
-        -0.32,
-        0.87
-      ],
-      "elbowDrop": 0.52
+      "edgeDir": [0, -0.27, 0.96],
+      "elbowDrop": 1
     }
   }
 }

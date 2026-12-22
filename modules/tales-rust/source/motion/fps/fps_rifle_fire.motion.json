@@ -16,12 +16,28 @@
     "end": 0.42
   },
   "events": [
-    { "time": 0.045, "name": "Fire" },
-    { "time": 0.06, "name": "BrassEject" },
-    { "time": 0.2, "name": "Reset" }
+    {
+      "time": 0.045,
+      "name": "Fire"
+    },
+    {
+      "time": 0.06,
+      "name": "BrassEject"
+    },
+    {
+      "time": 0.2,
+      "name": "Reset"
+    }
   ],
   "cameraImpulses": [
-    { "time": 0.045, "pitchDeg": 1.8, "yawDeg": -0.25, "rollDeg": -0.6, "fovKickDeg": 0.9, "decaySec": 0.16 }
+    {
+      "time": 0.045,
+      "pitchDeg": 1.8,
+      "yawDeg": -0.25,
+      "rollDeg": -0.6,
+      "fovKickDeg": 0.9,
+      "decaySec": 0.16
+    }
   ],
   "layers": [
     {
@@ -29,10 +45,33 @@
       "mode": "add",
       "label": "Rifle Recoil Kick",
       "keys": [
-        { "t": 0.0, "pos": [0, 0, 0], "aim": [0, 0], "rollDeg": 0, "ease": "snapOut" },
-        { "t": 0.045, "pos": [0.4, 2.6, -0.05], "aim": [-0.5, 6.0], "rollDeg": -2.6, "ease": "backOut" },
-        { "t": 0.2, "pos": [-0.04, -0.26, 0.003], "aim": [0, -0.6], "rollDeg": 0.16, "ease": "out" },
-        { "t": 0.42, "pos": [0, 0, 0], "aim": [0, 0], "rollDeg": 0 }
+        {
+          "t": 0.0,
+          "pos": [0, 0, 0],
+          "aim": [0, 0],
+          "rollDeg": 0,
+          "ease": "snapOut"
+        },
+        {
+          "t": 0.045,
+          "pos": [0.4, 2.6, -0.05],
+          "aim": [-0.5, 6.0],
+          "rollDeg": -2.6,
+          "ease": "backOut"
+        },
+        {
+          "t": 0.2,
+          "pos": [-0.04, -0.26, 0.003],
+          "aim": [0, -0.6],
+          "rollDeg": 0.16,
+          "ease": "out"
+        },
+        {
+          "t": 0.42,
+          "pos": [0, 0, 0],
+          "aim": [0, 0],
+          "rollDeg": 0
+        }
       ]
     },
     {

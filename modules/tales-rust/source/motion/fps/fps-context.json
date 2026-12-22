@@ -1,12 +1,12 @@
 {
   "schema": "asset-studio.fps-context/1",
-  "name": "Tales of Rust — Squad Bot FPS Context (Vance-01 / Shotgun)",
+  "name": "Tales of Rust \u2014 Squad Bot FPS Context (Vance-01 / Shotgun)",
   "rig": "mixamo-22",
   "camera": {
     "fovDeg": 90,
     "aspect": 1.777778,
     "nearM": 0.05,
-    "eyeHeightM": 1.32,
+    "eyeAnchorM": [0, 1.32, 0],
     "fpsOffset": [0, -0.32, -0.2]
   },
   "characterGlb": "../../../meshes/bots/bot_vance_pointman.glb",

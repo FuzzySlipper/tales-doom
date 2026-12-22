@@ -8,28 +8,23 @@
     "head.turn": 26,
     "spine.bend": 7,
     "head.nod": -7,
-    "L.shoulder.reach": 25,
     "R.shoulder.reach": 16,
     "R.hand.curl": 0.9,
     "R.hand.trigger": 0.22,
     "R.hand.thumb": 0.72,
     "L.hand.curl": 0.62,
-    "L.hand.thumb": 0.44
+    "L.hand.thumb": 0.44,
+    "L.arm.raise": -30,
+    "L.arm.direction": -16,
+    "L.elbow.bend": 10
   },
   "weaponIk": {
     "R": {
-      "pos": [
-        21.5,
-        -25.5,
-        0.35
-      ],
-      "aim": [
-        3.4,
-        3.4
-      ],
-      "rollDeg": -7,
-      "elbowDrop": 0.56,
-      "lockOffHand": true
+      "pos": [30, -31, 0.4],
+      "aim": [-3, 4],
+      "rollDeg": 0,
+      "elbowDrop": 1,
+      "lockOffHand": false
     }
   }
 }

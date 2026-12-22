@@ -16,11 +16,24 @@
     "end": 0.32
   },
   "events": [
-    { "time": 0.038, "name": "Fire" },
-    { "time": 0.05, "name": "BrassEject" }
+    {
+      "time": 0.038,
+      "name": "Fire"
+    },
+    {
+      "time": 0.05,
+      "name": "BrassEject"
+    }
   ],
   "cameraImpulses": [
-    { "time": 0.038, "pitchDeg": 1.4, "yawDeg": -0.2, "rollDeg": -0.5, "fovKickDeg": 0.6, "decaySec": 0.12 }
+    {
+      "time": 0.038,
+      "pitchDeg": 1.4,
+      "yawDeg": -0.2,
+      "rollDeg": -0.5,
+      "fovKickDeg": 0.6,
+      "decaySec": 0.12
+    }
   ],
   "layers": [
     {
@@ -28,10 +41,33 @@
       "mode": "add",
       "label": "Pistol Flip Recoil",
       "keys": [
-        { "t": 0.0, "pos": [0, 0, 0], "aim": [0, 0], "rollDeg": 0, "ease": "snapOut" },
-        { "t": 0.038, "pos": [0.3, 2.8, -0.04], "aim": [-0.4, 9.5], "rollDeg": -2.2, "ease": "backOut" },
-        { "t": 0.16, "pos": [-0.03, -0.28, 0.002], "aim": [0, -0.95], "rollDeg": 0.13, "ease": "out" },
-        { "t": 0.32, "pos": [0, 0, 0], "aim": [0, 0], "rollDeg": 0 }
+        {
+          "t": 0.0,
+          "pos": [0, 0, 0],
+          "aim": [0, 0],
+          "rollDeg": 0,
+          "ease": "snapOut"
+        },
+        {
+          "t": 0.038,
+          "pos": [0.3, 2.8, -0.04],
+          "aim": [-0.4, 9.5],
+          "rollDeg": -2.2,
+          "ease": "backOut"
+        },
+        {
+          "t": 0.16,
+          "pos": [-0.03, -0.28, 0.002],
+          "aim": [0, -0.95],
+          "rollDeg": 0.13,
+          "ease": "out"
+        },
+        {
+          "t": 0.32,
+          "pos": [0, 0, 0],
+          "aim": [0, 0],
+          "rollDeg": 0
+        }
       ]
     },
     {
