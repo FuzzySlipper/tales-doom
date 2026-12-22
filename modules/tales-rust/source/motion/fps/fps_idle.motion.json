@@ -3,7 +3,7 @@
   "rig": "parahuman-mpfb-123-v1",
   "id": "fps_idle",
   "name": "FPS_Idle",
-  "description": "Crosshair-aligned squad-bot combat ready idle with loop-exact figure-8 breathing sway.",
+  "description": "Squad-bot combat ready idle with loop-exact figure-8 breathing sway.",
   "fps": 30,
   "duration": 2.4,
   "loop": true,

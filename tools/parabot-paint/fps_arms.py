@@ -7,20 +7,25 @@ The game draws this model instead of the whole bot in first person (figure.headl
 chest or shoulders to get in the way, the figure's fps_offset can bring the arms far enough forward to reach a long
 gun's fore-end. The game sizes a figure by its mesh's height and stands it on the mesh's lowest corner, so every arms
 model carries two specks behind the camera that make it exactly HEIGHT tall from the floor: with "height": 2.0 in
-assets.json it's drawn at the size it was baked at. rebake_fps_clip.py runs this after every bake; run it by hand after repainting or re-exporting a bot.
+assets.json it's drawn at the size it was baked at.
+
+The left hand also holds a frag grenade (build_frag_grenade.py), on a joint of its own that is shrunk to nothing except in
+a throw, from when the hand has left the gun until it lets go.
+ rebake_fps_clip.py runs this after every bake; run it by hand after repainting or re-exporting a bot.
 
 Usage:
   python3 tools/parabot-paint/fps_arms.py [--bots-dir DIR]
 """
 import argparse
 import copy
+import json
 import sys
 from pathlib import Path
 
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from bot_pose import DTYPE, WIDTH  # noqa: E402
+from bot_pose import DTYPE, WIDTH, at, place  # noqa: E402
 from merge_clip_pack import extract_accessor_bytes, read_glb, write_glb  # noqa: E402
 
 ARMS = [f"mixamorig:{side}{part}" for side in ("Left", "Right") for part in ("Arm", "ForeArm", "Hand")]
@@ -35,6 +40,12 @@ GRIP = (0, 0.06, 0.02)
 # The kicking leg is drawn this much thicker: at a leg's length from the eye a boot in proportion looks like a stick.
 KICKING_LEG = {"mixamorig:RightUpLeg": 1.3, "mixamorig:RightLeg": 1.7, "mixamorig:RightFoot": 1.9, "mixamorig:RightToeBase": 1.9}
 
+MODULE = Path(__file__).resolve().parents[2] / "modules/tales-rust"
+FRAG = MODULE / "meshes/weapons/weapon_frag.glb"
+FRAG_HOLD = {"move": (0, .085, .045), "quat": (0, 0, .7071, .7071)}  # In the left hand's space: across the palm.
+FRAG_SIZE = 1.5  # Larger than life, like the guns.
+FRAG_SHOWS = .05  # Seconds into a throw. The hand is moving fast and low.
+GONE = .001  # A joint's scale when what it carries is out of sight. Nothing divides by zero.
 HEIGHT = 2.0
 FEET = ("mixamorig:RightFoot", "mixamorig:RightToeBase")
 
@@ -149,6 +160,66 @@ def write_arms(bot_glb, out_glb=None):
             "WEIGHTS_0": add(np.tile(np.array([1, 0, 0, 0], "<f4"), (6, 1)), "VEC4", 5126),
         }}
 
+    def frag():
+        """The grenade's faces, on a joint in the left hand, and the joint's scale through each throw."""
+        hand = "mixamorig:LeftHand"
+        model, model_blob = read_glb(FRAG)
+        joint = len(out["nodes"])
+        out["nodes"].append({"name": "frag_grenade", "translation": list(FRAG_HOLD["move"]), "rotation": list(FRAG_HOLD["quat"]),
+                             "scale": [GONE] * 3})
+        by_name_out = {n.get("name"): n for n in out["nodes"]}
+        by_name_out[hand].setdefault("children", []).append(joint)
+        out["skins"][0]["joints"].append(joint)
+        rest = np.linalg.inv(to_joint[joints.index(hand)]) @ place(FRAG_HOLD["move"], FRAG_HOLD["quat"])
+
+        def add(rows, kind, component=5126, **more):
+            out["accessors"].append({"bufferView": view(rows.tobytes()), "componentType": component, "count": len(rows), "type": kind, **more})
+            return len(out["accessors"]) - 1
+
+        def rows_of(index):
+            acc, raw = extract_accessor_bytes(model, model_blob, index)
+            return np.frombuffer(raw, DTYPE[acc["componentType"]]).reshape(acc["count"], WIDTH[acc["type"]])
+
+        first = {k: len(out.setdefault(k, [])) for k in ("samplers", "images", "textures", "materials")}
+        out["samplers"] += model["samplers"]
+        for image in model["images"]:
+            src = model["bufferViews"][image["bufferView"]]
+            start = src["byteOffset"]
+            out["images"].append({**image, "bufferView": view(model_blob[start:start + src["byteLength"]])})
+        out["textures"] += [{"sampler": x["sampler"] + first["samplers"], "source": x["source"] + first["images"]} for x in model["textures"]]
+        for material in copy.deepcopy(model["materials"]):
+            for use in (material["pbrMetallicRoughness"].get("baseColorTexture"), material.get("emissiveTexture")):
+                if use:
+                    use["index"] += first["textures"]
+            out["materials"].append(material)
+        prims = []
+        for prim in model["meshes"][0]["primitives"]:
+            points = at(rest, rows_of(prim["attributes"]["POSITION"]) * FRAG_SIZE).astype("<f4")
+            count = len(points)
+            prims.append({"material": prim["material"] + first["materials"], "attributes": {
+                "POSITION": add(points, "VEC3", min=points.min(0).tolist(), max=points.max(0).tolist()),
+                "NORMAL": add((rows_of(prim["attributes"]["NORMAL"]) @ rest[:3, :3].T).astype("<f4"), "VEC3"),
+                "TEXCOORD_0": add(rows_of(prim["attributes"]["TEXCOORD_0"]), "VEC2"),
+                "JOINTS_0": add(np.tile(np.array([len(joints), 0, 0, 0], "<u2"), (count, 1)), "VEC4", 5123),
+                "WEIGHTS_0": add(np.tile(np.array([1, 0, 0, 0], "<f4"), (count, 1)), "VEC4"),
+            }})
+        out["meshes"].append({"name": "frag_grenade", "primitives": prims})
+        out["nodes"].append({"name": "frag_grenade_mesh", "mesh": len(out["meshes"]) - 1, "skin": 0})
+        out["scenes"][out.get("scene", 0)]["nodes"].append(len(out["nodes"]) - 1)
+        # The joint's own inverse bind matrix, after the skeleton's.
+        poses = np.concatenate([to_joint, np.linalg.inv(rest)[None]]).transpose(0, 2, 1).reshape(-1, 16).astype("<f4")
+        out["skins"][0]["inverseBindMatrices"] = add(poses, "MAT4")
+
+        spec = json.loads((MODULE / "source/motion/fps/fps_throw.motion.json").read_text())
+        gone, held, go = [GONE] * 3, [1.0] * 3, spec["marks"]["strike"]
+        times = np.array([[0], [FRAG_SHOWS], [FRAG_SHOWS + .01], [go - .01], [go], [spec["duration"]]], "<f4")
+        scales = np.array([gone, gone, held, held, gone, gone], "<f4")
+        for a in out["animations"]:
+            if a["name"].startswith("FPS_Throw"):
+                a["samplers"].append({"input": add(times, "SCALAR", min=[0.0], max=[float(times[-1, 0])]),
+                                      "output": add(scales, "VEC3"), "interpolation": "LINEAR"})
+                a["channels"].append({"sampler": len(a["samplers"]) - 1, "target": {"node": joint, "path": "scale"}})
+
     kept = {}
     for m, mesh in enumerate(g["meshes"]):
         prims = []
@@ -178,8 +249,6 @@ def write_arms(bot_glb, out_glb=None):
             else:
                 del node["mesh"]
                 node.pop("skin", None)
-    for skin in out["skins"]:
-        skin["inverseBindMatrices"] = keep(skin["inverseBindMatrices"])
     for image in out.get("images", []):
         src = g["bufferViews"][image["bufferView"]]
         start = src.get("byteOffset", 0)
@@ -188,6 +257,9 @@ def write_arms(bot_glb, out_glb=None):
     for a in out["animations"]:
         for s in a["samplers"]:
             s["input"], s["output"] = keep(s["input"]), keep(s["output"])
+    for skin in out["skins"]:
+        skin["inverseBindMatrices"] = keep(skin["inverseBindMatrices"])
+    frag()
     data.extend(b"\0" * (-len(data) % 4))
     out["buffers"][0]["byteLength"] = len(data)
     out_glb = out_glb or arms_path(bot_glb)
@@ -198,7 +270,7 @@ def write_arms(bot_glb, out_glb=None):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--bots-dir", type=Path, default=Path(__file__).resolve().parents[2] / "modules/tales-rust/meshes/bots")
+    ap.add_argument("--bots-dir", type=Path, default=MODULE / "meshes/bots")
     for bot in sorted(ap.parse_args().bots_dir.glob("bot_*.glb")):
         out = write_arms(bot)
         print(f"{out}: {out.stat().st_size / 1e6:.1f} MB")

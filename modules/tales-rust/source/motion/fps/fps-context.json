@@ -26,9 +26,9 @@
     "eulerOrder": "YXZ"
   },
   "alignment": {
-    "maxAimYawDeg": 10,
-    "maxAimPitchDeg": 10,
-    "maxAimErrorDeg": 12,
+    "maxAimYawDeg": 3,
+    "maxAimPitchDeg": 3,
+    "maxAimErrorDeg": 4,
     "maxRollDeg": 18,
     "maxScreenCoveragePct": 38,
     "checkCrosshairOcclusion": true,
