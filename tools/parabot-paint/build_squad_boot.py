@@ -3,8 +3,8 @@
 Build the squad's kicking boot: modules/tales-rust/meshes/bots/fps/squad_boot.glb.
 
 First person draws this in place of the bot's own right shin and foot (see fps_arms.py), because a kick is over in a few
-frames and has to read as a boot at once. The player sees it from above and behind, so its front is what matters: a steel
-toe cap, brown leather with buckled straps, a narrow ankle, then a wide shin guard in the bot's colour.
+frames and has to read as a boot at once. The player sees it from above and behind, so its front is what matters: brown
+leather with pale laces, a big toe on the inner side, a strapped narrow ankle, then a wide shin guard in the bot's colour.
 Two meshes: boot_foot turns with the ankle and boot_shin with the knee. Sizes are for a leg with its ankle ANKLE and its
 knee KNEE above the floor, standing at x = z = 0 with the toes toward +Z; fps_arms.py scales it to each bot. The plates
 are painted light grey, for each bot's own colour to tint.
@@ -27,7 +27,7 @@ SHIN_THICK = 1.3
 # the tread is pale, or the sole is lost and the boot with it.
 PAINT = {
     "rubber": ((70, 68, 70), 7), "tread": ((138, 132, 122), 9), "welt": ((150, 116, 70), 8), "shade": ((82, 86, 92), 6), "plate_shade": ((132, 132, 132), 10), "under": ((92, 90, 94), 9), "leather": ((124, 92, 64), 11), "leather_shade": ((88, 64, 46), 9), "steel": ((156, 160, 166), 7),
-    "dark": ((30, 31, 34), 5), "plate": ((205, 205, 205), 12), "glow": ((255, 140, 36), 10),
+    "dark": ((30, 31, 34), 5), "lace": ((196, 180, 146), 6), "tongue": ((66, 48, 36), 7), "plate": ((205, 205, 205), 12), "glow": ((255, 140, 36), 10),
 }
 
 
@@ -64,31 +64,37 @@ def round_leg(y, half, deep, back=0.0):
 
 def foot():
     m = Model(PAINT)
-    soles = [(-.132, .050), (-.112, .064), (-.050, .066), (.020, .056), (.080, .074), (.150, .092), (.205, .088), (.250, .068), (.272, .040)]
+    soles = [(-.132, .050), (-.112, .064), (-.050, .066), (.020, .056), (.080, .072), (.150, .086), (.205, .082), (.250, .064), (.272, .040)]
     for low, high, grow, paint in ((.022, .046, 1, "rubber"), (.046, .056, 1.05, "welt")):
         rings = [slab(z, half * grow, low + max(0, z - .2) * .25, high + max(0, z - .2) * .25) for z, half in soles]
         loft(m, rings, lambda r, i: paint)
         cap(m, rings[0][::-1], paint)
         cap(m, rings[-1], paint)
     # Tread: a heel block's worth, a gap under the arch, then the ball and toe.
-    for z, half in ((-.110, .060), (-.074, .064), (-.038, .064), (.060, .068), (.098, .078), (.136, .090), (.174, .090), (.212, .080), (.246, .060)):
+    for z, half in ((-.110, .060), (-.074, .064), (-.038, .064), (.060, .068), (.098, .078), (.136, .084), (.174, .084), (.212, .074), (.246, .056)):
         rise = max(0, z - .2) * .25
         for side in (-1, 1):
             m.box([side * (half - .014), .015 + rise, z], [.036, .022, .032], "tread")
         m.box([0, .015 + rise, z + .012], [.044, .020, .018], "tread")
-    tops = [(-.120, .046, .115), (-.095, .054, .170), (-.030, .048, .190), (.035, .048, .168), (.090, .064, .138), (.140, .084, .126),
-            (.190, .084, .120), (.232, .068, .102), (.258, .040, .076)]
+    tops = [(-.120, .046, .115), (-.095, .054, .170), (-.030, .048, .190), (.035, .048, .168), (.090, .064, .138), (.140, .078, .126),
+            (.190, .078, .120), (.232, .064, .102), (.258, .040, .076)]
     rings = [upper(z, half, .054 + max(0, z - .2) * .2, high) for z, half, high in tops]
-    loft(m, rings, lambda r, i: ("steel" if i in (2, 3, 4) else "shade") if r >= 6 else "plate" if r < 2 and i in (0, 1, 5, 6) else "leather" if i in (2, 3, 4) else "leather_shade")
+    loft(m, rings, lambda r, i: "plate" if r < 2 and i in (0, 1, 5, 6) else "leather" if i in (2, 3, 4) else "leather_shade")
     cap(m, rings[0][::-1], "plate")
-    cap(m, rings[-1], "shade")
-    m.box([0, .124, .190], [.112, .010, .012], "dark", tilt=.2)  # the cap's rolled edge
-    # Three straps over the instep, buckled on top, where a kick shows them.
-    for z, y, wide, tilt in ((.138, .130, .128, .25), (.084, .150, .116, .50), (.030, .177, .098, .50)):
-        m.box([0, y, z], [wide * .62, .014, .024], "dark", tilt=tilt)
+    cap(m, rings[-1], "leather_shade")
+    # Laced over a dark tongue from the ball of the foot to the ankle, where a kick shows it. No bars across the toe: with a
+    # pale cap above one, people see a face.
+    for z, y, wide, tilt in ((.118, .134, .040, .42), (.088, .149, .046, .52), (.058, .165, .050, .54), (.028, .179, .054, .40)):
+        m.box([0, y, z], [wide, .010, .034], "tongue", tilt=tilt)
         for side in (-1, 1):
-            m.box([side * wide * .40, y - .024, z], [wide * .20, .044, .024], "dark", tilt=tilt)
-        m.box([.018, y + .007, z], [.034, .012, .032], "steel", tilt=tilt)
+            m.box([side * wide * .62, y - .001, z], [wide * .34, .014, .034], "leather_shade", tilt=tilt)
+        m.box([0, y + .007, z], [wide * 1.5, .007, .009], "lace", tilt=tilt)
+    # A right foot, not a symmetrical one: it bends inward to the big toe, and the outer edge is cut back.
+    points = np.array(m.points)
+    toe = np.clip((points[:, 2] - .06) / .21, 0, 1)
+    points[:, 0] += .030 * toe ** 1.5
+    points[:, 2] -= np.clip(-points[:, 0] / .08, 0, 1) * .050 * toe
+    m.points = points
     return m
 
 
@@ -112,7 +118,10 @@ def shin():
         loft(m, band, lambda r, i: "dark")
         for side in (-1, 1):
             m.box([side * half * .96, y, -.004], [.012, .034, .038], "steel")
-    m.box([.012, .200, .054], [.034, .036, .012], "steel")  # the ankle strap's buckle, in front
+    # The boot's shaft ends in a rolled collar, wider than the ankle.
+    collar = [round_leg(y, half, deep, -.014) for y, half, deep in ((.218, .056, .068), (.224, .068, .082), (.246, .070, .084), (.252, .058, .070))]
+    loft(m, collar, lambda r, i: "leather" if r == 1 else "leather_shade")
+    m.box([.012, .200, .058], [.040, .034, .014], "steel")  # the ankle strap's buckle, in front
     for side in (-1, 1):  # the ankle's pivots, lit
         m.box([side * .062, .142, -.020], [.018, .052, .052], "steel")
         m.box([side * .072, .142, -.020], [.006, .022, .022], "glow")

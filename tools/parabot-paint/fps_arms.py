@@ -45,7 +45,7 @@ BOOT_JOINTS = {"boot_shin": "mixamorig:RightLeg", "boot_foot": "mixamorig:RightF
 # The kicking leg hangs from here, not from the bot's hip: right, up and ahead of the eye, in lengths of its own leg, so it
 # looks the same on every bot. From the real hip the knee stays below the view and only a stub shows; a kick needs the whole
 # leg, knee to toe, reaching away from the player.
-KICK_HIP = (.15, -.52, -.02)
+KICK_HIP = (.20, -.505, -.02)
 FOOT_SIZE = 1.55  # Larger than life, like the guns: grown from the floor up, so the sole still stands on it.
 PLATES = {  # The boot's plates on each bot, sRGB.
     "bot_vance_pointman": (118, 128, 82), "bot_kowalski_heavy": (150, 92, 58),
