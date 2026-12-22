@@ -11,6 +11,7 @@ What it holds to, for every bot:
   - a long gun is held close: the support arm is bent, and its elbow is below the view;
   - no shoulder shows in any idle;
   - a kick goes straight out with no twist in the foot, shows the leg from the knee, and stays out for a beat;
+  - a slash cocks, snaps across in a frame or two, and holds its finish in view;
   - a held gun points roughly where its ready pose says, so the clips aren't stale, and that is loosely ahead, not at the crosshair;
   - muzzle sockets, which the shot effects use, sit at the muzzle of the weapon as it's held.
 
@@ -50,6 +51,11 @@ BOOT_TALL = 0.2  # The least of the view's height it fills then.
 BOOT_TURN = 20  # Degrees the boot may turn or lean from straight ahead then.
 KNEE_BELOW = -1.2  # The knee is no lower than this then (-1 is the bottom of the view), or only a stub of the leg shows.
 KICK_REACH = 0.93  # How much of the foot's furthest reach it keeps then.
+SLASHES = {"FPS_Melee_Slash": "weapon_crowbar", "FPS_Knife_Slash": "weapon_bayonet"}  # And the weapon each is seen with.
+COCKED = 35  # Degrees a slash's wind-up turns the weapon from where it idles. Less, and nobody sees it coming.
+CUT = 0.05  # The longest a slash may take from cocked to finished, in seconds: it snaps, with a frame or two between.
+STILL = 15  # Degrees a weapon may drift while it's cocked, or held at the finish.
+FINISH = 0.3  # The least of the whole action a slash holds its finish for, with the weapon in view. The hold sells the hit.
 STANCE_MOVES = ("fps_idle", "fps_walk", "fps_quick_kick", "fps_throw_frag")
 
 
@@ -139,6 +145,42 @@ def check_kick(bot, view, title):
     return faults
 
 
+def check_slash(bot, view, rig, title, strike):
+    """A slash is two poses with a snap between them: cocked, clearly not the idle, then a finish that is held in view."""
+    socket = rig["socket"]
+    hold = place(socket["position"], socket["quaternion"], [socket["scale"]] * 3)
+    grip, tip = (at(hold, rig["parts"][part]["point"]) for part in ("primaryGrip", "tip"))
+    end = bot.times(title)[-1]
+    times = np.arange(0, end + FRAME / 2, FRAME)
+    hands = [bot.joint(title, t, "mixamorig:RightHand") for t in times]
+    tips = np.array([at(h, tip) for h in hands])
+    points = tips - [at(h, grip) for h in hands]
+    points /= np.linalg.norm(points, axis=1, keepdims=True)
+
+    def turned(i):
+        return np.degrees(np.arccos(np.clip(points @ points[i], -1, 1)))
+
+    before = int(np.flatnonzero(times < strike - FRAME / 4)[-1])
+    middle = int(np.argmin(abs(times - (strike + FINISH / 2 * end))))
+    finish = turned(middle) < STILL
+    first = last = middle
+    while first > 0 and finish[first - 1]:
+        first -= 1
+    while last + 1 < len(times) and finish[last + 1]:
+        last += 1
+    faults = []
+    if turned(0)[before] < COCKED:
+        faults.append(f"{title}: the wind-up turns the weapon only {turned(0)[before]:.0f} degrees from the idle: cock it further")
+    if times[first] - times[before] > CUT + FRAME / 4:
+        faults.append(f"{title}: the cut takes {times[first] - times[before]:.2f} s: snap from cocked to finished in a frame or two")
+    if times[last] - times[first] < FINISH * end:
+        faults.append(f"{title}: the finish is held for {times[last] - times[first]:.2f} s of {end:.2f}: hold it longer and come back faster")
+    seen = view.screen(tips[first:last + 1])
+    if (view.see(tips[first:last + 1])[:, 2] < view.near).any() or (np.abs(seen) > 1.05).any():
+        faults.append(f"{title}: the weapon leaves the view while its finish is held, so the screen is empty when the hit should show")
+    return faults
+
+
 def check_bot(name):
     faults = []
     assets = load(MODULE / "assets.json")
@@ -184,6 +226,9 @@ def check_bot(name):
         for side in ("Left", "Right"):
             elbow = np.array([spot(title, t, f"{side}ForeArm")[:3, 3] for t in times])
             jump = np.linalg.norm(np.diff(elbow, axis=0), axis=1)
+            if title in SLASHES and side == "Right":  # The snap itself: the arm goes from one pose to the next in two frames.
+                strike = spec_of(clip)["marks"]["strike"]
+                jump = jump[abs(times[1:] - FRAME / 2 - strike) > 1.5 * FRAME]
             if len(jump) and jump.max() > ELBOW_JUMP:
                 faults.append(f"{title}: {side.lower()} elbow jumps {jump.max() * 100:.0f} cm at {times[jump.argmax() + 1]:.2f} s")
         if clip.weapon.removeprefix("weapon_") in LONG_GUNS and "_throw" not in key and "_kick" not in key and "pump" not in str(spec_of(clip)).lower():
@@ -213,6 +258,10 @@ def check_bot(name):
     for title in bot.clips:
         if title.startswith("FPS_Kick"):
             faults += check_kick(bot, view, title)
+    names = by_clip_name()
+    for title, weapon in SLASHES.items():
+        if title in bot.clips:
+            faults += check_slash(bot, view, held_rig(weapon, whole), title, spec_of(names[title][1])["marks"]["strike"])
 
     for gun in STANCES:
         if gun == "fist":

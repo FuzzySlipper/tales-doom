@@ -56,6 +56,7 @@ CLIPS = {
     "fps_pistol_fire": Clip("fps_pistol_fire", "weapon_pistol"),
     "fps_magnum_fire": Clip("fps_magnum_fire", "weapon_pistol"),
     "fps_melee_slash": Clip("fps_melee_slash", "weapon_crowbar"),
+    "fps_knife_slash": Clip("fps_knife_slash", "weapon_crowbar"),  # Solved like the idle it starts from, which all blades share.
     "fps_throw": Clip("fps_throw", "weapon_crowbar"),
     "fps_punch": Clip("fps_punch", "weapon_pistol"),
     "fps_shotgun_fire": Clip("fps_shotgun_fire", "weapon_shotgun"),

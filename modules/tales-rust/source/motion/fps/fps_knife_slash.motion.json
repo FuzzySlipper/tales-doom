@@ -1,0 +1,198 @@
+{
+  "schema": "motion-spec/1",
+  "rig": "parahuman-mpfb-123-v1",
+  "id": "fps_knife_slash",
+  "name": "FPS_Knife_Slash",
+  "description": "A knife slash: a short cock to the right, a cut across in two frames, and a held finish low on the left. Spans the whole slash_bayonet action.",
+  "fps": 60,
+  "duration": 0.475,
+  "loop": false,
+  "stance": "relaxed",
+  "anchor": "./fps_melee_ready.pose.json",
+  "marks": {
+    "start": 0,
+    "strike": 0.0833,
+    "recover": 0.2833,
+    "end": 0.475
+  },
+  "events": [
+    {
+      "time": 0.0667,
+      "name": "SwingStart"
+    },
+    {
+      "time": 0.0833,
+      "name": "Hit"
+    },
+    {
+      "time": 0.2833,
+      "name": "Recover"
+    }
+  ],
+  "cameraImpulses": [
+    {
+      "pitchDeg": -0.8,
+      "yawDeg": -1.8,
+      "rollDeg": 1.8,
+      "fovKickDeg": 1,
+      "decaySec": 0.12,
+      "time": 0.0833
+    }
+  ],
+  "layers": [
+    {
+      "weaponIk": "R",
+      "curve": "eased",
+      "mode": "set",
+      "leadWith": "cuttingEdge",
+      "elbowDrop": 1,
+      "label": "Wind up, snap, hold",
+      "keys": [
+        {
+          "t": 0,
+          "pos": [
+            30,
+            -31,
+            0.4
+          ],
+          "aim": [
+            -3,
+            74
+          ],
+          "edgeDir": [
+            0,
+            -0.27,
+            0.96
+          ],
+          "ease": "out"
+        },
+        {
+          "t": 0.05,
+          "pos": [
+            33,
+            -22,
+            0.43
+          ],
+          "aim": [
+            70,
+            38
+          ],
+          "edgeDir": [
+            -0.6,
+            0.4,
+            0.7
+          ],
+          "ease": "linear"
+        },
+        {
+          "t": 0.0667,
+          "pos": [
+            34,
+            -21,
+            0.43
+          ],
+          "aim": [
+            74,
+            36
+          ],
+          "edgeDir": [
+            -0.6,
+            0.4,
+            0.7
+          ],
+          "ease": "linear"
+        },
+        {
+          "t": 0.1,
+          "pos": [
+            12,
+            -32,
+            0.34
+          ],
+          "aim": [
+            -73,
+            17
+          ],
+          "edgeDir": [
+            -0.1,
+            -0.95,
+            0.2
+          ],
+          "ease": "out"
+        },
+        {
+          "t": 0.1333,
+          "pos": [
+            14,
+            -30,
+            0.34
+          ],
+          "aim": [
+            -66,
+            22
+          ],
+          "edgeDir": [
+            -0.1,
+            -0.95,
+            0.2
+          ],
+          "ease": "linear"
+        },
+        {
+          "t": 0.2833,
+          "pos": [
+            16,
+            -28.5,
+            0.34
+          ],
+          "aim": [
+            -62,
+            25
+          ],
+          "edgeDir": [
+            -0.1,
+            -0.95,
+            0.2
+          ],
+          "ease": "inOut"
+        },
+        {
+          "t": 0.4333,
+          "pos": [
+            30,
+            -31,
+            0.4
+          ],
+          "aim": [
+            -3,
+            74
+          ],
+          "edgeDir": [
+            0,
+            -0.27,
+            0.96
+          ],
+          "ease": "linear"
+        },
+        {
+          "t": 0.475,
+          "pos": [
+            30,
+            -31,
+            0.4
+          ],
+          "aim": [
+            -3,
+            74
+          ],
+          "edgeDir": [
+            0,
+            -0.27,
+            0.96
+          ],
+          "ease": "linear"
+        }
+      ]
+    }
+  ]
+}
