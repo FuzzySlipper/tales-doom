@@ -15,8 +15,8 @@
     "timed_action": "doom-rules:fire_shotgun",
     "commit": {
       "fx": "fx_muzzle_shotgun",
-      "socket": "hand_r",
-      "forward": 0.45,
+      "socket": "muzzle_shotgun",
+      "forward": 0.04,
       "sound": "doom-art:shotgun_fire_bank"
     },
     "hit": {
@@ -41,8 +41,8 @@
     "timed_action": "doom-rules:fire_combat_shotgun",
     "commit": {
       "fx": "fx_muzzle_shotgun",
-      "socket": "hand_r",
-      "forward": 0.45,
+      "socket": "muzzle_shotgun",
+      "forward": 0.04,
       "sound": "doom-art:shotgun_fire_bank"
     },
     "hit": {
@@ -67,8 +67,8 @@
     "timed_action": "doom-rules:fire_sawed_off",
     "commit": {
       "fx": "fx_muzzle_shotgun",
-      "socket": "hand_r",
-      "forward": 0.4,
+      "socket": "muzzle_shotgun",
+      "forward": 0.04,
       "sound": "doom-art:shotgun_fire_bank"
     },
     "hit": {
@@ -93,8 +93,8 @@
     "timed_action": "doom-rules:fire_carbine",
     "commit": {
       "fx": "fx_muzzle_carbine",
-      "socket": "hand_r",
-      "forward": 0.42,
+      "socket": "muzzle_carbine",
+      "forward": 0.04,
       "sound": "doom-art:pistol_fire_bank"
     },
     "hit": {
@@ -119,8 +119,8 @@
     "timed_action": "doom-rules:fire_smg",
     "commit": {
       "fx": "fx_muzzle_carbine",
-      "socket": "hand_r",
-      "forward": 0.36,
+      "socket": "muzzle_smg",
+      "forward": 0.04,
       "sound": "doom-art:pistol_fire_bank"
     },
     "hit": {
@@ -145,8 +145,8 @@
     "timed_action": "doom-rules:fire_pistol",
     "commit": {
       "fx": "fx_muzzle_pistol",
-      "socket": "hand_r",
-      "forward": 0.34,
+      "socket": "muzzle_pistol",
+      "forward": 0.04,
       "sound": "doom-art:pistol_fire_bank"
     },
     "hit": {
@@ -171,8 +171,8 @@
     "timed_action": "doom-rules:fire_magnum",
     "commit": {
       "fx": "fx_muzzle_pistol",
-      "socket": "hand_r",
-      "forward": 0.38,
+      "socket": "muzzle_pistol",
+      "forward": 0.04,
       "sound": "doom-art:shotgun_fire_bank"
     },
     "hit": {

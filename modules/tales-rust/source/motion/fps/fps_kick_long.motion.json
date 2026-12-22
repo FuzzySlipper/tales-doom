@@ -1,0 +1,351 @@
+{
+  "schema": "motion-spec/1",
+  "rig": "parahuman-mpfb-123-v1",
+  "id": "fps_kick_long",
+  "name": "FPS_Kick_Long",
+  "description": "A boot driven up the middle of the view while the weapon dips out of its way. Spans the whole quick_kick action. For long guns: the support hand lets go and drops out of the way of the boot, then takes hold again.",
+  "fps": 30,
+  "duration": 0.505,
+  "loop": false,
+  "stance": "relaxed",
+  "anchor": "./fps_shotgun_ready.pose.json",
+  "marks": {
+    "start": 0,
+    "strike": 0.085,
+    "recover": 0.2,
+    "end": 0.505
+  },
+  "events": [
+    {
+      "time": 0.1,
+      "name": "KickHit"
+    }
+  ],
+  "cameraImpulses": [
+    {
+      "time": 0.1,
+      "pitchDeg": 2.2,
+      "yawDeg": 0.8,
+      "rollDeg": -1.6,
+      "fovKickDeg": 1.6,
+      "decaySec": 0.18
+    }
+  ],
+  "layers": [
+    {
+      "weaponIk": "R",
+      "mode": "add",
+      "label": "Weapon Dips Aside",
+      "keys": [
+        {
+          "t": 0,
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "aim": [
+            0,
+            0
+          ],
+          "rollDeg": 0,
+          "ease": "out",
+          "lockOffHand": true
+        },
+        {
+          "t": 0.02,
+          "pos": [
+            2.118,
+            -4.0,
+            0.0
+          ],
+          "aim": [
+            1.882,
+            -2.353
+          ],
+          "rollDeg": 2.353,
+          "ease": "out",
+          "lockOffHand": false
+        },
+        {
+          "t": 0.085,
+          "pos": [
+            9,
+            -17,
+            0
+          ],
+          "aim": [
+            8,
+            -10
+          ],
+          "rollDeg": 10,
+          "ease": "out",
+          "lockOffHand": false
+        },
+        {
+          "t": 0.2,
+          "pos": [
+            9.5,
+            -18,
+            0
+          ],
+          "aim": [
+            9,
+            -10
+          ],
+          "rollDeg": 11,
+          "ease": "inOut",
+          "lockOffHand": false
+        },
+        {
+          "t": 0.38,
+          "pos": [
+            0.6,
+            -1,
+            0
+          ],
+          "aim": [
+            0.6,
+            0.4
+          ],
+          "rollDeg": 1,
+          "ease": "inOut",
+          "lockOffHand": true
+        },
+        {
+          "t": 0.505,
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "aim": [
+            0,
+            0
+          ],
+          "rollDeg": 0,
+          "lockOffHand": true
+        }
+      ]
+    },
+    {
+      "track": "R.leg.raise",
+      "mode": "set",
+      "keys": [
+        [
+          0,
+          4,
+          "in"
+        ],
+        [
+          0.045,
+          73.16,
+          "linear"
+        ],
+        [
+          0.095,
+          118.0,
+          "out"
+        ],
+        [
+          0.2,
+          113.28,
+          "in"
+        ],
+        [
+          0.34,
+          20,
+          "inOut"
+        ],
+        [
+          0.505,
+          4,
+          "inOut"
+        ]
+      ]
+    },
+    {
+      "track": "R.leg.out",
+      "mode": "set",
+      "keys": [
+        [
+          0,
+          0,
+          "in"
+        ],
+        [
+          0.095,
+          -10.0,
+          "out"
+        ],
+        [
+          0.2,
+          -10.0,
+          "in"
+        ],
+        [
+          0.34,
+          0,
+          "inOut"
+        ]
+      ]
+    },
+    {
+      "track": "R.knee.bend",
+      "mode": "set",
+      "keys": [
+        [
+          0,
+          10,
+          "in"
+        ],
+        [
+          0.045,
+          95,
+          "linear"
+        ],
+        [
+          0.095,
+          10.0,
+          "out"
+        ],
+        [
+          0.2,
+          18.0,
+          "in"
+        ],
+        [
+          0.34,
+          60,
+          "inOut"
+        ],
+        [
+          0.505,
+          10,
+          "inOut"
+        ]
+      ]
+    },
+    {
+      "track": "R.ankle.bend",
+      "mode": "set",
+      "keys": [
+        [
+          0,
+          4,
+          "in"
+        ],
+        [
+          0.045,
+          -10,
+          "in"
+        ],
+        [
+          0.095,
+          -14,
+          "out"
+        ],
+        [
+          0.2,
+          -14,
+          "inOut"
+        ],
+        [
+          0.505,
+          4,
+          "inOut"
+        ]
+      ]
+    },
+    {
+      "track": "L.arm.raise",
+      "mode": "set",
+      "keys": [
+        [
+          0,
+          58,
+          "inOut"
+        ],
+        [
+          0.1,
+          0,
+          "linear"
+        ],
+        [
+          0.2,
+          0,
+          "inOut"
+        ],
+        [
+          0.38,
+          58,
+          "inOut"
+        ],
+        [
+          0.505,
+          58
+        ]
+      ]
+    },
+    {
+      "track": "L.arm.direction",
+      "mode": "set",
+      "keys": [
+        [
+          0,
+          100,
+          "inOut"
+        ],
+        [
+          0.1,
+          0,
+          "linear"
+        ],
+        [
+          0.2,
+          0,
+          "inOut"
+        ],
+        [
+          0.38,
+          100,
+          "inOut"
+        ],
+        [
+          0.505,
+          100
+        ]
+      ]
+    },
+    {
+      "track": "L.elbow.bend",
+      "mode": "set",
+      "keys": [
+        [
+          0,
+          42,
+          "inOut"
+        ],
+        [
+          0.1,
+          80,
+          "linear"
+        ],
+        [
+          0.2,
+          80,
+          "inOut"
+        ],
+        [
+          0.38,
+          42,
+          "inOut"
+        ],
+        [
+          0.505,
+          42
+        ]
+      ]
+    }
+  ]
+}

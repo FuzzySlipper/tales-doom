@@ -11,6 +11,7 @@
     ],
     "figure": {
       "kind": "rigged_glb",
+      "headless_model": "bot_vance_arms",
       "height": 1.75,
       "facing": 0,
       "clips": {
@@ -57,66 +58,6 @@
         "crawl": {
           "clip": "Crawl",
           "loop": true
-        },
-        "fps_idle": {
-          "clip": "FPS_Idle",
-          "loop": true
-        },
-        "fps_walk": {
-          "clip": "FPS_Walk",
-          "loop": true
-        },
-        "fps_attack": {
-          "clip": "FPS_Rifle_Fire",
-          "loop": false
-        },
-        "fps_fire_shotgun": {
-          "clip": "FPS_Shotgun_Fire",
-          "loop": false
-        },
-        "fps_fire_combat_shotgun": {
-          "clip": "FPS_Shotgun_Fire",
-          "loop": false
-        },
-        "fps_fire_sawed_off": {
-          "clip": "FPS_Shotgun_Fire",
-          "loop": false
-        },
-        "fps_fire_carbine": {
-          "clip": "FPS_Rifle_Fire",
-          "loop": false
-        },
-        "fps_fire_smg": {
-          "clip": "FPS_Rifle_Fire",
-          "loop": false
-        },
-        "fps_fire_pistol": {
-          "clip": "FPS_Pistol_Fire",
-          "loop": false
-        },
-        "fps_fire_magnum": {
-          "clip": "FPS_Pistol_Fire",
-          "loop": false
-        },
-        "fps_slash_bayonet": {
-          "clip": "FPS_Melee_Slash",
-          "loop": false
-        },
-        "fps_swing_crowbar": {
-          "clip": "FPS_Melee_Slash",
-          "loop": false
-        },
-        "fps_punch": {
-          "clip": "FPS_Melee_Slash",
-          "loop": false
-        },
-        "fps_quick_kick": {
-          "clip": "FPS_Kick",
-          "loop": false
-        },
-        "fps_throw_frag": {
-          "clip": "FPS_Throw",
-          "loop": false
         }
       },
       "sockets": {
@@ -148,7 +89,11 @@
         },
         "head": {
           "joint": "mixamorig:Head"
-        }
+        },
+        "muzzle_shotgun": { "joint": "mixamorig:RightHand", "offset": [0.328, 0.753, 0.48] },
+        "muzzle_carbine": { "joint": "mixamorig:RightHand", "offset": [0.25, 0.618, 0.382] },
+        "muzzle_smg": { "joint": "mixamorig:RightHand", "offset": [0.277, 0.493, 0.334] },
+        "muzzle_pistol": { "joint": "mixamorig:RightHand", "offset": [0.2, 0.365, 0.24] }
       },
       "condition_clips": {
         "part_leg_actuator_damaged": {
@@ -172,8 +117,8 @@
       ],
       "fps_offset": [
         0.0,
-        -0.32,
-        -0.2
+        -0.17,
+        0.03
       ]
     }
   },
@@ -189,6 +134,7 @@
     ],
     "figure": {
       "kind": "rigged_glb",
+      "headless_model": "bot_kowalski_arms",
       "height": 1.88,
       "facing": 0,
       "clips": {
@@ -235,66 +181,6 @@
         "crawl": {
           "clip": "Crawl",
           "loop": true
-        },
-        "fps_idle": {
-          "clip": "FPS_Idle",
-          "loop": true
-        },
-        "fps_walk": {
-          "clip": "FPS_Walk",
-          "loop": true
-        },
-        "fps_attack": {
-          "clip": "FPS_Rifle_Fire",
-          "loop": false
-        },
-        "fps_fire_shotgun": {
-          "clip": "FPS_Shotgun_Fire",
-          "loop": false
-        },
-        "fps_fire_combat_shotgun": {
-          "clip": "FPS_Shotgun_Fire",
-          "loop": false
-        },
-        "fps_fire_sawed_off": {
-          "clip": "FPS_Shotgun_Fire",
-          "loop": false
-        },
-        "fps_fire_carbine": {
-          "clip": "FPS_Rifle_Fire",
-          "loop": false
-        },
-        "fps_fire_smg": {
-          "clip": "FPS_Rifle_Fire",
-          "loop": false
-        },
-        "fps_fire_pistol": {
-          "clip": "FPS_Pistol_Fire",
-          "loop": false
-        },
-        "fps_fire_magnum": {
-          "clip": "FPS_Pistol_Fire",
-          "loop": false
-        },
-        "fps_slash_bayonet": {
-          "clip": "FPS_Melee_Slash",
-          "loop": false
-        },
-        "fps_swing_crowbar": {
-          "clip": "FPS_Melee_Slash",
-          "loop": false
-        },
-        "fps_punch": {
-          "clip": "FPS_Melee_Slash",
-          "loop": false
-        },
-        "fps_quick_kick": {
-          "clip": "FPS_Kick",
-          "loop": false
-        },
-        "fps_throw_frag": {
-          "clip": "FPS_Throw",
-          "loop": false
         }
       },
       "sockets": {
@@ -326,7 +212,11 @@
         },
         "head": {
           "joint": "mixamorig:Head"
-        }
+        },
+        "muzzle_shotgun": { "joint": "mixamorig:RightHand", "offset": [0.328, 0.763, 0.48] },
+        "muzzle_carbine": { "joint": "mixamorig:RightHand", "offset": [0.25, 0.628, 0.382] },
+        "muzzle_smg": { "joint": "mixamorig:RightHand", "offset": [0.277, 0.503, 0.334] },
+        "muzzle_pistol": { "joint": "mixamorig:RightHand", "offset": [0.2, 0.375, 0.24] }
       },
       "condition_clips": {
         "part_leg_actuator_damaged": {
@@ -350,8 +240,8 @@
       ],
       "fps_offset": [
         0.0,
-        -0.42,
-        -0.22
+        -0.3,
+        -0.02
       ]
     }
   },
@@ -367,6 +257,7 @@
     ],
     "figure": {
       "kind": "rigged_glb",
+      "headless_model": "bot_chen_arms",
       "height": 1.68,
       "facing": 0,
       "clips": {
@@ -413,66 +304,6 @@
         "crawl": {
           "clip": "Crawl",
           "loop": true
-        },
-        "fps_idle": {
-          "clip": "FPS_Idle",
-          "loop": true
-        },
-        "fps_walk": {
-          "clip": "FPS_Walk",
-          "loop": true
-        },
-        "fps_attack": {
-          "clip": "FPS_Rifle_Fire",
-          "loop": false
-        },
-        "fps_fire_shotgun": {
-          "clip": "FPS_Shotgun_Fire",
-          "loop": false
-        },
-        "fps_fire_combat_shotgun": {
-          "clip": "FPS_Shotgun_Fire",
-          "loop": false
-        },
-        "fps_fire_sawed_off": {
-          "clip": "FPS_Shotgun_Fire",
-          "loop": false
-        },
-        "fps_fire_carbine": {
-          "clip": "FPS_Rifle_Fire",
-          "loop": false
-        },
-        "fps_fire_smg": {
-          "clip": "FPS_Rifle_Fire",
-          "loop": false
-        },
-        "fps_fire_pistol": {
-          "clip": "FPS_Pistol_Fire",
-          "loop": false
-        },
-        "fps_fire_magnum": {
-          "clip": "FPS_Pistol_Fire",
-          "loop": false
-        },
-        "fps_slash_bayonet": {
-          "clip": "FPS_Melee_Slash",
-          "loop": false
-        },
-        "fps_swing_crowbar": {
-          "clip": "FPS_Melee_Slash",
-          "loop": false
-        },
-        "fps_punch": {
-          "clip": "FPS_Melee_Slash",
-          "loop": false
-        },
-        "fps_quick_kick": {
-          "clip": "FPS_Kick",
-          "loop": false
-        },
-        "fps_throw_frag": {
-          "clip": "FPS_Throw",
-          "loop": false
         }
       },
       "sockets": {
@@ -504,7 +335,11 @@
         },
         "head": {
           "joint": "mixamorig:Head"
-        }
+        },
+        "muzzle_shotgun": { "joint": "mixamorig:RightHand", "offset": [0.328, 0.753, 0.48] },
+        "muzzle_carbine": { "joint": "mixamorig:RightHand", "offset": [0.25, 0.618, 0.382] },
+        "muzzle_smg": { "joint": "mixamorig:RightHand", "offset": [0.277, 0.493, 0.334] },
+        "muzzle_pistol": { "joint": "mixamorig:RightHand", "offset": [0.2, 0.365, 0.24] }
       },
       "condition_clips": {
         "part_leg_actuator_damaged": {
@@ -528,8 +363,8 @@
       ],
       "fps_offset": [
         0.0,
-        -0.27,
-        -0.18
+        -0.13,
+        0.05
       ]
     }
   },
@@ -545,6 +380,7 @@
     ],
     "figure": {
       "kind": "rigged_glb",
+      "headless_model": "bot_reyes_arms",
       "height": 1.72,
       "facing": 0,
       "clips": {
@@ -591,66 +427,6 @@
         "crawl": {
           "clip": "Crawl",
           "loop": true
-        },
-        "fps_idle": {
-          "clip": "FPS_Idle",
-          "loop": true
-        },
-        "fps_walk": {
-          "clip": "FPS_Walk",
-          "loop": true
-        },
-        "fps_attack": {
-          "clip": "FPS_Rifle_Fire",
-          "loop": false
-        },
-        "fps_fire_shotgun": {
-          "clip": "FPS_Shotgun_Fire",
-          "loop": false
-        },
-        "fps_fire_combat_shotgun": {
-          "clip": "FPS_Shotgun_Fire",
-          "loop": false
-        },
-        "fps_fire_sawed_off": {
-          "clip": "FPS_Shotgun_Fire",
-          "loop": false
-        },
-        "fps_fire_carbine": {
-          "clip": "FPS_Rifle_Fire",
-          "loop": false
-        },
-        "fps_fire_smg": {
-          "clip": "FPS_Rifle_Fire",
-          "loop": false
-        },
-        "fps_fire_pistol": {
-          "clip": "FPS_Pistol_Fire",
-          "loop": false
-        },
-        "fps_fire_magnum": {
-          "clip": "FPS_Pistol_Fire",
-          "loop": false
-        },
-        "fps_slash_bayonet": {
-          "clip": "FPS_Melee_Slash",
-          "loop": false
-        },
-        "fps_swing_crowbar": {
-          "clip": "FPS_Melee_Slash",
-          "loop": false
-        },
-        "fps_punch": {
-          "clip": "FPS_Melee_Slash",
-          "loop": false
-        },
-        "fps_quick_kick": {
-          "clip": "FPS_Kick",
-          "loop": false
-        },
-        "fps_throw_frag": {
-          "clip": "FPS_Throw",
-          "loop": false
         }
       },
       "sockets": {
@@ -682,7 +458,11 @@
         },
         "head": {
           "joint": "mixamorig:Head"
-        }
+        },
+        "muzzle_shotgun": { "joint": "mixamorig:RightHand", "offset": [0.328, 0.753, 0.48] },
+        "muzzle_carbine": { "joint": "mixamorig:RightHand", "offset": [0.25, 0.618, 0.382] },
+        "muzzle_smg": { "joint": "mixamorig:RightHand", "offset": [0.277, 0.493, 0.334] },
+        "muzzle_pistol": { "joint": "mixamorig:RightHand", "offset": [0.2, 0.365, 0.24] }
       },
       "condition_clips": {
         "part_leg_actuator_damaged": {
@@ -706,9 +486,249 @@
       ],
       "fps_offset": [
         0.0,
-        -0.3,
-        -0.19
+        -0.16,
+        0.05
       ]
+    }
+  },
+  {
+    "type": "asset",
+    "id": "bot_vance_arms",
+    "media": "model",
+    "file": "meshes/bots/fps/bot_vance_pointman_arms.glb",
+    "tags": ["figure", "bot", "squad", "first_person"],
+    "figure": {
+      "kind": "rigged_glb",
+      "height": 2.0,
+      "facing": 0,
+      "clips": {
+        "fps_idle": { "clip": "FPS_Idle", "loop": true },
+        "fps_walk": { "clip": "FPS_Walk", "loop": true },
+        "fps_quick_kick": { "clip": "FPS_Kick", "loop": false },
+        "fps_idle_pistol": { "clip": "FPS_Idle_Pistol", "loop": true },
+        "fps_walk_pistol": { "clip": "FPS_Walk_Pistol", "loop": true },
+        "fps_quick_kick_pistol": { "clip": "FPS_Kick_Pistol", "loop": false },
+        "fps_idle_shotgun": { "clip": "FPS_Idle_Shotgun", "loop": true },
+        "fps_walk_shotgun": { "clip": "FPS_Walk_Shotgun", "loop": true },
+        "fps_quick_kick_shotgun": { "clip": "FPS_Kick_Shotgun", "loop": false },
+        "fps_idle_carbine": { "clip": "FPS_Idle_Carbine", "loop": true },
+        "fps_walk_carbine": { "clip": "FPS_Walk_Carbine", "loop": true },
+        "fps_quick_kick_carbine": { "clip": "FPS_Kick_Carbine", "loop": false },
+        "fps_idle_smg": { "clip": "FPS_Idle_SMG", "loop": true },
+        "fps_walk_smg": { "clip": "FPS_Walk_SMG", "loop": true },
+        "fps_quick_kick_smg": { "clip": "FPS_Kick_SMG", "loop": false },
+        "fps_idle_fist": { "clip": "FPS_Idle_Fist", "loop": true },
+        "fps_walk_fist": { "clip": "FPS_Walk_Fist", "loop": true },
+        "fps_quick_kick_fist": { "clip": "FPS_Kick_Fist", "loop": false },
+        "fps_use_med_injector": { "clip": "FPS_Idle", "loop": false },
+        "fps_use_shield_cell": { "clip": "FPS_Idle", "loop": false },
+        "fps_use_stim_booster": { "clip": "FPS_Idle", "loop": false },
+        "fps_attack": { "clip": "FPS_Rifle_Fire", "loop": false },
+        "fps_fire_shotgun": { "clip": "FPS_Shotgun_Fire", "loop": false },
+        "fps_fire_combat_shotgun": { "clip": "FPS_Shotgun_Fire", "loop": false },
+        "fps_fire_sawed_off": { "clip": "FPS_Shotgun_Fire", "loop": false },
+        "fps_fire_carbine": { "clip": "FPS_Rifle_Fire", "loop": false },
+        "fps_fire_smg": { "clip": "FPS_SMG_Fire", "loop": false },
+        "fps_fire_pistol": { "clip": "FPS_Pistol_Fire", "loop": false },
+        "fps_fire_magnum": { "clip": "FPS_Magnum_Fire", "loop": false },
+        "fps_slash_bayonet": { "clip": "FPS_Melee_Slash", "loop": false },
+        "fps_swing_crowbar": { "clip": "FPS_Melee_Slash", "loop": false },
+        "fps_punch": { "clip": "FPS_Punch", "loop": false },
+        "fps_throw_frag": { "clip": "FPS_Throw", "loop": false },
+        "fps_throw_frag_pistol": { "clip": "FPS_Throw_Pistol", "loop": false },
+        "fps_throw_frag_shotgun": { "clip": "FPS_Throw_Shotgun", "loop": false },
+        "fps_throw_frag_carbine": { "clip": "FPS_Throw_Carbine", "loop": false },
+        "fps_throw_frag_smg": { "clip": "FPS_Throw_SMG", "loop": false },
+        "fps_throw_frag_fist": { "clip": "FPS_Throw_Fist", "loop": false }
+      },
+      "sockets": {
+        "hand_r": {"joint": "mixamorig:RightHand", "offset": [0.0, 0.06, 0.02], "rotation": [-58.0, 22.0, -130.0]},
+        "hand_l": {"joint": "mixamorig:LeftHand", "offset": [0.0, 0.06, 0.02], "rotation": [-58.0, -22.0, 130.0]},
+        "muzzle_shotgun": { "joint": "mixamorig:RightHand", "offset": [0.328, 0.753, 0.48] },
+        "muzzle_carbine": { "joint": "mixamorig:RightHand", "offset": [0.25, 0.618, 0.382] },
+        "muzzle_smg": { "joint": "mixamorig:RightHand", "offset": [0.277, 0.493, 0.334] },
+        "muzzle_pistol": { "joint": "mixamorig:RightHand", "offset": [0.2, 0.365, 0.24] }
+      }
+    }
+  },
+  {
+    "type": "asset",
+    "id": "bot_kowalski_arms",
+    "media": "model",
+    "file": "meshes/bots/fps/bot_kowalski_heavy_arms.glb",
+    "tags": ["figure", "bot", "squad", "first_person"],
+    "figure": {
+      "kind": "rigged_glb",
+      "height": 2.0,
+      "facing": 0,
+      "clips": {
+        "fps_idle": { "clip": "FPS_Idle", "loop": true },
+        "fps_walk": { "clip": "FPS_Walk", "loop": true },
+        "fps_quick_kick": { "clip": "FPS_Kick", "loop": false },
+        "fps_idle_pistol": { "clip": "FPS_Idle_Pistol", "loop": true },
+        "fps_walk_pistol": { "clip": "FPS_Walk_Pistol", "loop": true },
+        "fps_quick_kick_pistol": { "clip": "FPS_Kick_Pistol", "loop": false },
+        "fps_idle_shotgun": { "clip": "FPS_Idle_Shotgun", "loop": true },
+        "fps_walk_shotgun": { "clip": "FPS_Walk_Shotgun", "loop": true },
+        "fps_quick_kick_shotgun": { "clip": "FPS_Kick_Shotgun", "loop": false },
+        "fps_idle_carbine": { "clip": "FPS_Idle_Carbine", "loop": true },
+        "fps_walk_carbine": { "clip": "FPS_Walk_Carbine", "loop": true },
+        "fps_quick_kick_carbine": { "clip": "FPS_Kick_Carbine", "loop": false },
+        "fps_idle_smg": { "clip": "FPS_Idle_SMG", "loop": true },
+        "fps_walk_smg": { "clip": "FPS_Walk_SMG", "loop": true },
+        "fps_quick_kick_smg": { "clip": "FPS_Kick_SMG", "loop": false },
+        "fps_idle_fist": { "clip": "FPS_Idle_Fist", "loop": true },
+        "fps_walk_fist": { "clip": "FPS_Walk_Fist", "loop": true },
+        "fps_quick_kick_fist": { "clip": "FPS_Kick_Fist", "loop": false },
+        "fps_use_med_injector": { "clip": "FPS_Idle", "loop": false },
+        "fps_use_shield_cell": { "clip": "FPS_Idle", "loop": false },
+        "fps_use_stim_booster": { "clip": "FPS_Idle", "loop": false },
+        "fps_attack": { "clip": "FPS_Rifle_Fire", "loop": false },
+        "fps_fire_shotgun": { "clip": "FPS_Shotgun_Fire", "loop": false },
+        "fps_fire_combat_shotgun": { "clip": "FPS_Shotgun_Fire", "loop": false },
+        "fps_fire_sawed_off": { "clip": "FPS_Shotgun_Fire", "loop": false },
+        "fps_fire_carbine": { "clip": "FPS_Rifle_Fire", "loop": false },
+        "fps_fire_smg": { "clip": "FPS_SMG_Fire", "loop": false },
+        "fps_fire_pistol": { "clip": "FPS_Pistol_Fire", "loop": false },
+        "fps_fire_magnum": { "clip": "FPS_Magnum_Fire", "loop": false },
+        "fps_slash_bayonet": { "clip": "FPS_Melee_Slash", "loop": false },
+        "fps_swing_crowbar": { "clip": "FPS_Melee_Slash", "loop": false },
+        "fps_punch": { "clip": "FPS_Punch", "loop": false },
+        "fps_throw_frag": { "clip": "FPS_Throw", "loop": false },
+        "fps_throw_frag_pistol": { "clip": "FPS_Throw_Pistol", "loop": false },
+        "fps_throw_frag_shotgun": { "clip": "FPS_Throw_Shotgun", "loop": false },
+        "fps_throw_frag_carbine": { "clip": "FPS_Throw_Carbine", "loop": false },
+        "fps_throw_frag_smg": { "clip": "FPS_Throw_SMG", "loop": false },
+        "fps_throw_frag_fist": { "clip": "FPS_Throw_Fist", "loop": false }
+      },
+      "sockets": {
+        "hand_r": {"joint": "mixamorig:RightHand", "offset": [0.0, 0.07, 0.02], "rotation": [-58.0, 22.0, -130.0]},
+        "hand_l": {"joint": "mixamorig:LeftHand", "offset": [0.0, 0.07, 0.02], "rotation": [-58.0, -22.0, 130.0]},
+        "muzzle_shotgun": { "joint": "mixamorig:RightHand", "offset": [0.328, 0.763, 0.48] },
+        "muzzle_carbine": { "joint": "mixamorig:RightHand", "offset": [0.25, 0.628, 0.382] },
+        "muzzle_smg": { "joint": "mixamorig:RightHand", "offset": [0.277, 0.503, 0.334] },
+        "muzzle_pistol": { "joint": "mixamorig:RightHand", "offset": [0.2, 0.375, 0.24] }
+      }
+    }
+  },
+  {
+    "type": "asset",
+    "id": "bot_chen_arms",
+    "media": "model",
+    "file": "meshes/bots/fps/bot_chen_medic_arms.glb",
+    "tags": ["figure", "bot", "squad", "first_person"],
+    "figure": {
+      "kind": "rigged_glb",
+      "height": 2.0,
+      "facing": 0,
+      "clips": {
+        "fps_idle": { "clip": "FPS_Idle", "loop": true },
+        "fps_walk": { "clip": "FPS_Walk", "loop": true },
+        "fps_quick_kick": { "clip": "FPS_Kick", "loop": false },
+        "fps_idle_pistol": { "clip": "FPS_Idle_Pistol", "loop": true },
+        "fps_walk_pistol": { "clip": "FPS_Walk_Pistol", "loop": true },
+        "fps_quick_kick_pistol": { "clip": "FPS_Kick_Pistol", "loop": false },
+        "fps_idle_shotgun": { "clip": "FPS_Idle_Shotgun", "loop": true },
+        "fps_walk_shotgun": { "clip": "FPS_Walk_Shotgun", "loop": true },
+        "fps_quick_kick_shotgun": { "clip": "FPS_Kick_Shotgun", "loop": false },
+        "fps_idle_carbine": { "clip": "FPS_Idle_Carbine", "loop": true },
+        "fps_walk_carbine": { "clip": "FPS_Walk_Carbine", "loop": true },
+        "fps_quick_kick_carbine": { "clip": "FPS_Kick_Carbine", "loop": false },
+        "fps_idle_smg": { "clip": "FPS_Idle_SMG", "loop": true },
+        "fps_walk_smg": { "clip": "FPS_Walk_SMG", "loop": true },
+        "fps_quick_kick_smg": { "clip": "FPS_Kick_SMG", "loop": false },
+        "fps_idle_fist": { "clip": "FPS_Idle_Fist", "loop": true },
+        "fps_walk_fist": { "clip": "FPS_Walk_Fist", "loop": true },
+        "fps_quick_kick_fist": { "clip": "FPS_Kick_Fist", "loop": false },
+        "fps_use_med_injector": { "clip": "FPS_Idle", "loop": false },
+        "fps_use_shield_cell": { "clip": "FPS_Idle", "loop": false },
+        "fps_use_stim_booster": { "clip": "FPS_Idle", "loop": false },
+        "fps_attack": { "clip": "FPS_Rifle_Fire", "loop": false },
+        "fps_fire_shotgun": { "clip": "FPS_Shotgun_Fire", "loop": false },
+        "fps_fire_combat_shotgun": { "clip": "FPS_Shotgun_Fire", "loop": false },
+        "fps_fire_sawed_off": { "clip": "FPS_Shotgun_Fire", "loop": false },
+        "fps_fire_carbine": { "clip": "FPS_Rifle_Fire", "loop": false },
+        "fps_fire_smg": { "clip": "FPS_SMG_Fire", "loop": false },
+        "fps_fire_pistol": { "clip": "FPS_Pistol_Fire", "loop": false },
+        "fps_fire_magnum": { "clip": "FPS_Magnum_Fire", "loop": false },
+        "fps_slash_bayonet": { "clip": "FPS_Melee_Slash", "loop": false },
+        "fps_swing_crowbar": { "clip": "FPS_Melee_Slash", "loop": false },
+        "fps_punch": { "clip": "FPS_Punch", "loop": false },
+        "fps_throw_frag": { "clip": "FPS_Throw", "loop": false },
+        "fps_throw_frag_pistol": { "clip": "FPS_Throw_Pistol", "loop": false },
+        "fps_throw_frag_shotgun": { "clip": "FPS_Throw_Shotgun", "loop": false },
+        "fps_throw_frag_carbine": { "clip": "FPS_Throw_Carbine", "loop": false },
+        "fps_throw_frag_smg": { "clip": "FPS_Throw_SMG", "loop": false },
+        "fps_throw_frag_fist": { "clip": "FPS_Throw_Fist", "loop": false }
+      },
+      "sockets": {
+        "hand_r": {"joint": "mixamorig:RightHand", "offset": [0.0, 0.06, 0.02], "rotation": [-58.0, 22.0, -130.0]},
+        "hand_l": {"joint": "mixamorig:LeftHand", "offset": [0.0, 0.06, 0.02], "rotation": [-58.0, -22.0, 130.0]},
+        "muzzle_shotgun": { "joint": "mixamorig:RightHand", "offset": [0.328, 0.753, 0.48] },
+        "muzzle_carbine": { "joint": "mixamorig:RightHand", "offset": [0.25, 0.618, 0.382] },
+        "muzzle_smg": { "joint": "mixamorig:RightHand", "offset": [0.277, 0.493, 0.334] },
+        "muzzle_pistol": { "joint": "mixamorig:RightHand", "offset": [0.2, 0.365, 0.24] }
+      }
+    }
+  },
+  {
+    "type": "asset",
+    "id": "bot_reyes_arms",
+    "media": "model",
+    "file": "meshes/bots/fps/bot_reyes_tech_arms.glb",
+    "tags": ["figure", "bot", "squad", "first_person"],
+    "figure": {
+      "kind": "rigged_glb",
+      "height": 2.0,
+      "facing": 0,
+      "clips": {
+        "fps_idle": { "clip": "FPS_Idle", "loop": true },
+        "fps_walk": { "clip": "FPS_Walk", "loop": true },
+        "fps_quick_kick": { "clip": "FPS_Kick", "loop": false },
+        "fps_idle_pistol": { "clip": "FPS_Idle_Pistol", "loop": true },
+        "fps_walk_pistol": { "clip": "FPS_Walk_Pistol", "loop": true },
+        "fps_quick_kick_pistol": { "clip": "FPS_Kick_Pistol", "loop": false },
+        "fps_idle_shotgun": { "clip": "FPS_Idle_Shotgun", "loop": true },
+        "fps_walk_shotgun": { "clip": "FPS_Walk_Shotgun", "loop": true },
+        "fps_quick_kick_shotgun": { "clip": "FPS_Kick_Shotgun", "loop": false },
+        "fps_idle_carbine": { "clip": "FPS_Idle_Carbine", "loop": true },
+        "fps_walk_carbine": { "clip": "FPS_Walk_Carbine", "loop": true },
+        "fps_quick_kick_carbine": { "clip": "FPS_Kick_Carbine", "loop": false },
+        "fps_idle_smg": { "clip": "FPS_Idle_SMG", "loop": true },
+        "fps_walk_smg": { "clip": "FPS_Walk_SMG", "loop": true },
+        "fps_quick_kick_smg": { "clip": "FPS_Kick_SMG", "loop": false },
+        "fps_idle_fist": { "clip": "FPS_Idle_Fist", "loop": true },
+        "fps_walk_fist": { "clip": "FPS_Walk_Fist", "loop": true },
+        "fps_quick_kick_fist": { "clip": "FPS_Kick_Fist", "loop": false },
+        "fps_use_med_injector": { "clip": "FPS_Idle", "loop": false },
+        "fps_use_shield_cell": { "clip": "FPS_Idle", "loop": false },
+        "fps_use_stim_booster": { "clip": "FPS_Idle", "loop": false },
+        "fps_attack": { "clip": "FPS_Rifle_Fire", "loop": false },
+        "fps_fire_shotgun": { "clip": "FPS_Shotgun_Fire", "loop": false },
+        "fps_fire_combat_shotgun": { "clip": "FPS_Shotgun_Fire", "loop": false },
+        "fps_fire_sawed_off": { "clip": "FPS_Shotgun_Fire", "loop": false },
+        "fps_fire_carbine": { "clip": "FPS_Rifle_Fire", "loop": false },
+        "fps_fire_smg": { "clip": "FPS_SMG_Fire", "loop": false },
+        "fps_fire_pistol": { "clip": "FPS_Pistol_Fire", "loop": false },
+        "fps_fire_magnum": { "clip": "FPS_Magnum_Fire", "loop": false },
+        "fps_slash_bayonet": { "clip": "FPS_Melee_Slash", "loop": false },
+        "fps_swing_crowbar": { "clip": "FPS_Melee_Slash", "loop": false },
+        "fps_punch": { "clip": "FPS_Punch", "loop": false },
+        "fps_throw_frag": { "clip": "FPS_Throw", "loop": false },
+        "fps_throw_frag_pistol": { "clip": "FPS_Throw_Pistol", "loop": false },
+        "fps_throw_frag_shotgun": { "clip": "FPS_Throw_Shotgun", "loop": false },
+        "fps_throw_frag_carbine": { "clip": "FPS_Throw_Carbine", "loop": false },
+        "fps_throw_frag_smg": { "clip": "FPS_Throw_SMG", "loop": false },
+        "fps_throw_frag_fist": { "clip": "FPS_Throw_Fist", "loop": false }
+      },
+      "sockets": {
+        "hand_r": {"joint": "mixamorig:RightHand", "offset": [0.0, 0.06, 0.02], "rotation": [-58.0, 22.0, -130.0]},
+        "hand_l": {"joint": "mixamorig:LeftHand", "offset": [0.0, 0.06, 0.02], "rotation": [-58.0, -22.0, 130.0]},
+        "muzzle_shotgun": { "joint": "mixamorig:RightHand", "offset": [0.328, 0.753, 0.48] },
+        "muzzle_carbine": { "joint": "mixamorig:RightHand", "offset": [0.25, 0.618, 0.382] },
+        "muzzle_smg": { "joint": "mixamorig:RightHand", "offset": [0.277, 0.493, 0.334] },
+        "muzzle_pistol": { "joint": "mixamorig:RightHand", "offset": [0.2, 0.365, 0.24] }
+      }
     }
   },
   {

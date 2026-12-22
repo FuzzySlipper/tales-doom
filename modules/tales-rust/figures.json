@@ -29,6 +29,7 @@
     "type": "figure",
     "id": "vm_fist_fig",
     "item": "doom-rules:weapon_fist",
+    "attachment": "weapon_fist_att",
     "viewmodel": {
       "sheet": "doom-art:vm_fist",
       "clips": { "idle": "idle", "windup": "idle", "effect": "fire", "recovery": "recovery" },

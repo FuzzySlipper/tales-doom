@@ -25,6 +25,7 @@
       "props_shattered": 0,
       "e1m1_completed": false,
       "procgen_sector": 0,
+      "ready_slots": "",
       "parts_damaged_total": 0,
       "parts_repaired_total": 0,
       "jury_rig_used_sector": -1,

@@ -1,0 +1,40 @@
+{
+  "schema": "motion-pose/1",
+  "rig": "parahuman-mpfb-123-v1",
+  "name": "FPS_Carbine_Ready",
+  "stance": "relaxed",
+  "values": {
+    "spine.twist": -38.0,
+    "head.turn": 38.0,
+    "spine.bend": 7,
+    "head.nod": -7,
+    "R.shoulder.reach": -14.0,
+    "R.hand.curl": 0.9,
+    "R.hand.trigger": 0.22,
+    "R.hand.thumb": 0.72,
+    "L.hand.curl": 0.62,
+    "L.hand.thumb": 0.44,
+    "L.shoulder.reach": 26.0
+  },
+  "weaponIk": {
+    "R": {
+      "pos": [
+        30,
+        -31,
+        0.4
+      ],
+      "aim": [
+        -3,
+        4
+      ],
+      "rollDeg": 0,
+      "elbowDrop": 1,
+      "lockOffHand": true,
+      "offHandElbow": [
+        -0.8,
+        -1,
+        -0.2
+      ]
+    }
+  }
+}

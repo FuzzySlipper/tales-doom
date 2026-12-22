@@ -3,35 +3,35 @@
   "rig": "parahuman-mpfb-123-v1",
   "id": "fps_rifle_fire",
   "name": "FPS_Rifle_Fire",
-  "description": "Punchy carbine/SMG snapOut recoil impulse, trigger squeeze, backOut settle, and synced camera kick.",
+  "description": "Punchy carbine and SMG kick. Spans the whole fire_carbine action, and fire_smg played faster.",
   "fps": 30,
-  "duration": 0.42,
+  "duration": 0.46,
   "loop": false,
   "stance": "relaxed",
-  "anchor": "./fps_ready.pose.json",
+  "anchor": "./fps_carbine_ready.pose.json",
   "marks": {
     "start": 0,
-    "strike": 0.045,
-    "recover": 0.2,
-    "end": 0.42
+    "strike": 0.07,
+    "recover": 0.24,
+    "end": 0.46
   },
   "events": [
     {
-      "time": 0.045,
+      "time": 0.07,
       "name": "Fire"
     },
     {
-      "time": 0.06,
+      "time": 0.085,
       "name": "BrassEject"
     },
     {
-      "time": 0.2,
+      "time": 0.24,
       "name": "Reset"
     }
   ],
   "cameraImpulses": [
     {
-      "time": 0.045,
+      "time": 0.07,
       "pitchDeg": 1.8,
       "yawDeg": -0.25,
       "rollDeg": -0.6,
@@ -43,36 +43,79 @@
     {
       "weaponIk": "R",
       "mode": "add",
-      "label": "Rifle Recoil Kick",
+      "label": "Recoil",
       "keys": [
         {
           "t": 0.0,
-          "pos": [0, 0, 0],
-          "aim": [0, 0],
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "aim": [
+            0,
+            0
+          ],
+          "rollDeg": 0,
+          "ease": "linear"
+        },
+        {
+          "t": 0.07,
+          "pos": [
+            0,
+            -0.1,
+            0.002
+          ],
+          "aim": [
+            0,
+            -0.2
+          ],
           "rollDeg": 0,
           "ease": "snapOut"
         },
         {
-          "t": 0.045,
-          "pos": [0.4, 2.6, -0.05],
-          "aim": [-0.5, 6.0],
+          "t": 0.105,
+          "pos": [
+            0.4,
+            2.6,
+            -0.035
+          ],
+          "aim": [
+            -0.6,
+            6.5
+          ],
           "rollDeg": -2.6,
           "ease": "backOut"
         },
         {
-          "t": 0.2,
-          "pos": [-0.04, -0.26, 0.003],
-          "aim": [0, -0.6],
+          "t": 0.24,
+          "pos": [
+            -0.04,
+            -0.26,
+            0.004
+          ],
+          "aim": [
+            0.06,
+            -0.65
+          ],
           "rollDeg": 0.16,
           "ease": "out"
         },
         {
-          "t": 0.42,
-          "pos": [0, 0, 0],
-          "aim": [0, 0],
+          "t": 0.46,
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "aim": [
+            0,
+            0
+          ],
           "rollDeg": 0
         }
-      ]
+      ],
+      "lockOffHand": true
     },
     {
       "track": "R.hand.trigger",
@@ -80,10 +123,22 @@
       "ease": "snapOut",
       "label": "Trigger Pull",
       "keys": [
-        [0.0, 0.22],
-        [0.04, 0.95],
-        [0.14, 0.22],
-        [0.42, 0.22]
+        [
+          0.0,
+          0.22
+        ],
+        [
+          0.06,
+          0.96
+        ],
+        [
+          0.16,
+          0.22
+        ],
+        [
+          0.46,
+          0.22
+        ]
       ]
     }
   ]

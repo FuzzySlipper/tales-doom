@@ -324,7 +324,7 @@ command(
             const cleared = BOT_PARTS.filter(p => p.isLimb);
             op({
                 op: "apply",
-                creature: target.name,
+                creature: target.id,
                 operations: [
                     { op: "take_item", item: "tales-rust:servo_patch_kit", count: "1" },
                     { op: "remove_condition", condition: "tales-rust:part_right_arm_blown" },
@@ -361,7 +361,7 @@ command(
         if (fullKits > 0) {
             op({
                 op: "apply",
-                creature: target.name,
+                creature: target.id,
                 operations: [
                     { op: "take_item", item: "tales-rust:field_repair_kit", count: "1" },
                     { op: "remove_condition", condition: "tales-rust:part_optics_cracked" },
@@ -415,7 +415,7 @@ command(
             if (firstPart) {
                 ops.unshift({ op: "remove_condition", condition: firstPart.id });
             }
-            op({ op: "apply", creature: target.name, operations: ops });
+            op({ op: "apply", creature: target.id, operations: ops });
             if (targetPos) {
                 op({ op: "spawn_fx", fx: "tales-rust:fx_gadget_field_pulse", pos: { x: targetPos.x, y: targetPos.y, z: targetPos.z + 0.85 }, duration: 0.9 });
             }
@@ -440,7 +440,7 @@ command(
 
         op({
             op: "apply",
-            creature: target.name,
+            creature: target.id,
             operations: [{ op: "heal", track: "doom-rules:hp", amount: "5" }],
         });
         say(
@@ -571,7 +571,7 @@ on("tactics.member_damaged", (ev, state) => {
     }
 
     const members = slice("party");
-    const bot = members.find(m => m.name === ev.member);
+    const bot = members.find(m => m.id === ev.member);
     if (!bot) return;
 
     const already = activePartsOf(bot);
@@ -594,7 +594,7 @@ on("tactics.member_damaged", (ev, state) => {
 
     op({
         op: "apply",
-        creature: bot.name,
+        creature: bot.id,
         operations: [{ op: "apply_condition", condition: chosen.id }],
     });
     spawnSparkBurstAt(resolveBodyPos(ev.body));
@@ -620,7 +620,7 @@ on("tactics.member_down", (ev, state) => {
     if (!ev.party) return;
 
     const members = slice("party");
-    const bot = members.find(m => m.name === ev.member);
+    const bot = members.find(m => m.id === ev.member);
     if (!bot) return;
 
     const already = activePartsOf(bot);
@@ -644,7 +644,7 @@ on("tactics.member_down", (ev, state) => {
 
     op({
         op: "apply",
-        creature: bot.name,
+        creature: bot.id,
         operations: [{ op: "apply_condition", condition: chosen.id }],
     });
     spawnSparkBurstAt(resolveBodyPos(ev.body));
@@ -767,7 +767,68 @@ on("turn.after", (ev, state) => {
     }
 });
 
+// ---------------------------------------------------------------------------
+// First-person stances: how the leader's arms carry the weapon in hand
+// ---------------------------------------------------------------------------
+
+// Weapons whose idle, walk, kick and throw have clips of their own (fps_idle_<stance> and so on in the bots' arms
+// sheets, assets.json). Blades use the plain fps_idle, fps_walk, fps_quick_kick and fps_throw_frag.
+const STANCES: Readonly<Record<string, string>> = {
+    weapon_pistol: "pistol",
+    weapon_magnum: "pistol",
+    weapon_shotgun: "shotgun",
+    weapon_combat_shotgun: "shotgun",
+    weapon_sawed_off: "shotgun",
+    weapon_carbine: "carbine",
+    weapon_smg: "smg",
+    weapon_fist: "fist",
+};
+const STANCE_CLIPS = ["fps_idle", "fps_walk", "fps_quick_kick", "fps_throw_frag"] as const;
+// Gadgets are used without a move of their own: the weapon stays in its idle.
+const GADGET_CLIPS = ["fps_use_med_injector", "fps_use_shield_cell", "fps_use_stim_booster"] as const;
+// The areas' hotbar_slots, in order.
+const WEAPON_SLOTS = ["main_gun", "sidearm", "melee"] as const;
+const SLOT_KEYS = "123";
+const WEAPON_VERBS = ["hotbar", "equip", "unequip", "wear", "wield", "inv", "inventory", "drop", "give", "pack", "ui-drop"];
+
+// ready_slots holds one digit for each member: the WEAPON_SLOTS number they last readied. As in the game itself, a slot
+// that has been emptied falls back to the first one with a weapon in it.
+function readyWeapons(slots: string): void {
+    slice("party").forEach((member, index) => {
+        const worn = (slot: string | undefined) =>
+            member.equipment.find(item => item.slot !== null && item.slot.split(":").pop() === slot);
+        const chosen = WEAPON_SLOTS[SLOT_KEYS.indexOf(slots.charAt(index) || "1")];
+        const weapon = worn(chosen) ?? WEAPON_SLOTS.map(worn).find(item => item !== undefined);
+        const stance = weapon ? STANCES[weapon.local_id] : undefined;
+        op({
+            op: "set_figure_clips",
+            target: `character:${member.id}`,
+            ...(stance
+                ? {
+                    clips: {
+                        ...Object.fromEntries(STANCE_CLIPS.map(clip => [clip, `${clip}_${stance}`])),
+                        ...Object.fromEntries(GADGET_CLIPS.map(clip => [clip, `fps_idle_${stance}`])),
+                    },
+                }
+                : { clear: [...STANCE_CLIPS, ...GADGET_CLIPS] }),
+        });
+    });
+}
+
+on("exploration.pass", (ev, state) => {
+    if (ev.refused || !WEAPON_VERBS.includes(ev.verb)) return;
+    let slots = state.ready_slots.padEnd(slice("party").length, "1");
+    const key = ev.command.trim().split(" ").pop() ?? "";
+    if (ev.verb === "hotbar" && key.length === 1 && SLOT_KEYS.includes(key)) {
+        const leader = slice("hotbar").active_member - 1;
+        slots = slots.slice(0, leader) + key + slots.slice(leader + 1);
+        set("ready_slots", slots);
+    }
+    readyWeapons(slots);
+});
+
 on("area.entered", (_ev, state) => {
+    readyWeapons(state.ready_slots);
     refreshStatus(
         state.procgen_sector,
         state.kills,

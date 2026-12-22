@@ -66,19 +66,19 @@
   "offHandSocket": [
     0,
     0.064,
-    0.3
+    0.25
   ],
   "offHandGrip": {
     "mode": "cradle",
     "center": [
       0,
       0.064,
-      0.3
+      0.25
     ],
     "surfacePoint": [
       0,
       0.031,
-      0.3
+      0.25
     ],
     "axis": [
       0,
@@ -181,12 +181,12 @@
       "point": [
         0,
         0.064,
-        0.3
+        0.25
       ],
       "surfacePoint": [
         0,
         0.031,
-        0.3
+        0.25
       ]
     },
     "primaryGrip": {
@@ -254,13 +254,13 @@
       "gripPoint": [
         0,
         0.031,
-        0.3
+        0.25
       ],
       "kind": "slide",
       "node": "sg_pump",
       "range": [
         0,
-        0.075
+        0.06
       ],
       "rest": 0
     }

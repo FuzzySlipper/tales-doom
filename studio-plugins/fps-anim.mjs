@@ -23,6 +23,8 @@ function prettyLabel(id) {
 function defaultAnimForWeapon(id) {
   const k = String(id || '').toLowerCase();
   if (k.includes('shotgun')) return 'FPS_Shotgun_Fire';
+  if (k.includes('smg')) return 'FPS_SMG_Fire';
+  if (k.includes('fist')) return 'FPS_Punch';
   if (k.includes('pistol')) return 'FPS_Pistol_Fire';
   if (k.includes('bayonet') || k.includes('crowbar')) return 'FPS_Melee_Slash';
   return 'FPS_Rifle_Fire';
@@ -55,14 +57,17 @@ export async function mount(container, ctx) {
           if (!entry || entry.type !== 'asset' || !entry.file) continue;
           const tags = Array.isArray(entry.tags) ? entry.tags : [];
 
+          // The game draws a bot's headless_model (its arms) in first person, with the bot's own fps_offset.
+          if (tags.includes('first_person')) continue;
           if (tags.includes('bot') && entry.figure && entry.figure.kind === 'rigged_glb') {
+            const arms = assets.find((a) => a && a.id === entry.figure.headless_model) || entry;
             const fpsOffset = Array.isArray(entry.figure.fps_offset) && entry.figure.fps_offset.length === 3
               ? entry.figure.fps_offset
               : [0, -0.4, -0.28];
             discoveredBots.push({
               id: entry.id,
               label: prettyLabel(entry.id),
-              glb: `${MODULE_ROOT}/${entry.file}`,
+              glb: `${MODULE_ROOT}/${arms.file}`,
               camera: {
                 fovDeg: 90,
                 eyeAnchorM: [0, 1.32, 0],
@@ -106,7 +111,7 @@ export async function mount(container, ctx) {
       nearM: 0.05,
       aspect: 16 / 9,
       eyeAnchorM: [0, 1.32, 0],
-      fpsOffset: [0, -0.32, -0.2],
+      fpsOffset: [0, -0.17, 0.03],
       crosshair: true,
       safeZone: true,
     },

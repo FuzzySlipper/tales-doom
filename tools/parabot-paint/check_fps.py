@@ -1,0 +1,164 @@
+#!/usr/bin/env python3
+"""
+Check the squad's first-person arms, holds and clips against the game's own data. Exits 1 with a line per fault.
+
+What it holds to, for every bot:
+  - the arms model is up to date with the bot, and exactly as tall as assets.json says, so the game draws it unscaled;
+  - every clip the figure names is in the model, every action has one, and every stance has its idle, walk, kick and throw;
+  - an action's clip, played over the whole action as the game does, strikes at the end of the windup;
+  - a clip starts and ends in its stance's idle, so nothing jumps when it begins or hands back;
+  - the off hand stays on a long gun's fore-end, and the elbow never flips from one frame to the next;
+  - muzzle sockets, which the shot effects use, sit at the muzzle of the weapon as it's held.
+
+How a pose looks is for eyes: play it in the game, and show the frames to someone who hasn't been told what changed.
+
+Usage:
+  python3 tools/parabot-paint/check_fps.py
+"""
+import json
+import re
+import sys
+import tempfile
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from bot_pose import Bot, at, place  # noqa: E402
+from fps_arms import HEIGHT, arms_path, write_arms  # noqa: E402
+from merge_clip_pack import read_glb  # noqa: E402
+from rebake_fps_clip import BOTS, CLIPS, FPS_DIR, LONG_GUNS, MODULE, STANCES, figure_for, held_rig  # noqa: E402
+
+RULES = MODULE.parent / "doom-rules"
+FRAME = 1 / 60
+STRIKE_SLACK = 0.025  # Seconds a clip's strike may be from the end of its action's windup.
+HANDOVER = 0.03  # Metres a hand may be from where the idle has it when a clip starts or ends.
+SUPPORT_SLACK = 0.035  # Metres the off hand may drift along a long gun from where the hold puts it.
+ELBOW_JUMP = 0.15  # Metres an elbow may move in a 60th of a second. A thrown arm comes near it; a flipped elbow is well past it.
+MUZZLE_SLACK = 0.03
+STANCE_MOVES = ("fps_idle", "fps_walk", "fps_quick_kick", "fps_throw_frag")
+
+
+def load(path):
+    return json.loads(path.read_text())
+
+
+def spec_of(clip):
+    return load(FPS_DIR / f"{clip.spec}.motion.json")
+
+
+def by_clip_name():
+    return {clip.name or spec_of(clip)["name"]: (key, clip) for key, clip in CLIPS.items()}
+
+
+def stance_of(key, clip):
+    """The idle a clip starts from: its own stance's, or its ready pose's for the shots and swings."""
+    ready = clip.ready or Path(spec_of(clip)["anchor"]).name.removesuffix(".pose.json")
+    gun = ready.removeprefix("fps_").removesuffix("_ready")
+    return f"FPS_Idle_{STANCES[gun]}" if gun in STANCES else "FPS_Idle"
+
+
+def check_actions(figure):
+    """Strikes against the rules' timed actions, and nothing missing from the clip map."""
+    faults, names = [], by_clip_name()
+    actions = {a["id"]: a for a in load(RULES / "tactics.json") if a["type"] == "timed_action"}
+    clips = figure["clips"]
+    for key in [m + s for m in STANCE_MOVES for s in ("", *(f"_{g}" for g in STANCES))]:
+        if key not in clips:
+            faults.append(f"no {key} in the clip map")
+    squad = next(b for b in load(RULES / "tactics.json") if b["type"] == "body" and b["id"] == "marine_body")
+    for action in squad["actions"]:
+        if f"fps_{action}" not in clips:
+            faults.append(f"the squad can {action}, but the figure has no fps_{action}")
+    for key, entry in clips.items():
+        action = next((a for a in sorted(actions, key=len, reverse=True) if re.fullmatch(rf"fps_{a}(_({'|'.join(STANCES)}))?", key)), None)
+        if entry["clip"] not in names:
+            faults.append(f"{key} plays {entry['clip']}, which rebake_fps_clip.py doesn't bake")
+        elif action and not action.startswith("use_"):
+            spec = spec_of(names[entry["clip"]][1])
+            a = actions[action]
+            total = sum(float(a[f"{p}_ms"]) for p in ("windup", "commit", "effect", "recovery")) / 1000
+            strike, windup = spec["marks"]["strike"] * total / spec["duration"], float(a["windup_ms"]) / 1000
+            if abs(strike - windup) > STRIKE_SLACK:
+                faults.append(f"{key}: {spec['name']} strikes {strike:.3f} s into {action}, whose windup ends at {windup} s")
+    return faults
+
+
+def check_bot(name):
+    faults = []
+    assets = load(MODULE / "assets.json")
+    whole = figure_for(assets, name)
+    arms = next(a for a in assets if a["id"] == whole["headless_model"])
+    figure, glb = arms["figure"], MODULE / arms["file"]
+    if glb != arms_path(MODULE / "meshes" / "bots" / f"{name}.glb"):
+        return [f"headless_model draws {arms['file']}"]
+    with tempfile.TemporaryDirectory() as td:
+        fresh = write_arms(MODULE / "meshes" / "bots" / f"{name}.glb", Path(td) / "arms.glb")
+        if fresh.read_bytes() != glb.read_bytes():
+            faults.append("arms model is out of date: run tools/parabot-paint/fps_arms.py")
+    gltf, _ = read_glb(glb)
+    spans = [gltf["accessors"][p["attributes"]["POSITION"]] for m in gltf["meshes"] for p in m["primitives"]]
+    low, high = min(a["min"][1] for a in spans), max(a["max"][1] for a in spans)
+    if abs(low) > 1e-3 or abs(high - low - figure["height"]) > 1e-3 or figure["height"] != HEIGHT:
+        faults.append(f"arms model spans {low:.3f} to {high:.3f} m, but its height is {figure['height']}: the game would rescale it")
+
+    bot = Bot(glb)
+    for key, entry in figure["clips"].items():
+        if entry["clip"] not in bot.clips:
+            faults.append(f"{key} plays {entry['clip']}, which isn't in the arms model")
+    faults += check_actions(figure)
+
+    rigs = {w: held_rig(w, whole) for w in {c.weapon for c in CLIPS.values()}}
+    spot = lambda clip, t, joint: bot.joint(clip, t, f"mixamorig:{joint}")
+    for title, (key, clip) in by_clip_name().items():
+        if title not in bot.clips:
+            faults.append(f"no {title} in the model")
+            continue
+        rig, end = rigs[clip.weapon], bot.times(title)[-1]
+        idle = stance_of(key, clip)
+        if title != idle and "_walk" not in key:
+            for t in (0, end):
+                for hand in ("RightHand", "LeftHand"):
+                    gap = np.linalg.norm(spot(title, t, hand)[:3, 3] - spot(idle, 0, hand)[:3, 3])
+                    if gap > HANDOVER:
+                        faults.append(f"{title}: {hand} is {gap * 100:.0f} cm from {idle} at {t:.2f} s")
+        times = np.arange(0, end + FRAME / 2, FRAME)
+        for side in ("Left", "Right"):
+            elbow = np.array([spot(title, t, f"{side}ForeArm")[:3, 3] for t in times])
+            jump = np.linalg.norm(np.diff(elbow, axis=0), axis=1)
+            if len(jump) and jump.max() > ELBOW_JUMP:
+                faults.append(f"{title}: {side.lower()} elbow jumps {jump.max() * 100:.0f} cm at {times[jump.argmax() + 1]:.2f} s")
+        if clip.weapon.removeprefix("weapon_") in LONG_GUNS and "_throw" not in key and "_kick" not in key and "pump" not in str(spec_of(clip)).lower():
+            socket = rig["socket"]
+            hold = place(socket["position"], socket["quaternion"], [socket["scale"]] * 3)
+            reach = [np.linalg.norm(at(np.linalg.inv(spot(title, t, "RightHand") @ hold), spot(title, t, "LeftHand")[:3, 3])
+                                    - rig["offHandGrip"]["surfacePoint"]) * socket["scale"] for t in times]
+            if max(reach) - min(reach) > SUPPORT_SLACK:
+                faults.append(f"{title}: the off hand slides {(max(reach) - min(reach)) * 100:.0f} cm on the gun")
+
+    for gun in STANCES:
+        if gun == "fist":
+            continue
+        socket = rigs[f"weapon_{gun}"]["socket"]
+        hold = place(socket["position"], socket["quaternion"], [socket["scale"]] * 3)
+        muzzle = at(hold, rigs[f"weapon_{gun}"]["parts"]["muzzle"]["point"])
+        for where, sockets in (("arms", figure["sockets"]), ("whole", whole["sockets"])):
+            gap = np.linalg.norm(muzzle - sockets[f"muzzle_{gun}"]["offset"])
+            if gap > MUZZLE_SLACK:
+                faults.append(f"muzzle_{gun} on the {where} figure is {gap * 100:.0f} cm from the held gun's muzzle {muzzle.round(3).tolist()}")
+    return faults
+
+
+def main():
+    with ProcessPoolExecutor(4) as pool:
+        found = dict(zip(BOTS, pool.map(check_bot, BOTS)))
+    for bot, faults in found.items():
+        print(f"{bot}: " + ("ok" if not faults else f"{len(faults)} faults"))
+        for fault in faults:
+            print(f"  {fault}")
+    sys.exit(any(found.values()))
+
+
+if __name__ == "__main__":
+    main()

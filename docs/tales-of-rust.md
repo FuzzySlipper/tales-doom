@@ -51,6 +51,25 @@ Built directly on Rusty Tales Core RPG primitives (`slot`, `item`, `item_state`,
 
 ---
 
+## First-Person Arms, Holds & Clips
+
+In first person the game draws a bot's `headless_model`: its arms sheet (`bot_<name>_arms` in `modules/tales-rust/assets.json`, models in `meshes/bots/fps/`). The arms are the bot's own forearms, hands and kicking leg on its whole skeleton, drawn for the camera rather than to scale: longer, slimmer forearms so they leave the view and don't hide the hand, a larger left hand, a thicker boot. `tools/parabot-paint/fps_arms.py` makes them.
+
+- **Clips.** Specs are in `modules/tales-rust/source/motion/fps/`. `rebake_fps_clip.py` solves each for every bot and writes the bots and their arms.
+- **Stances.** Guns and fists have their own idle, walk, kick and throw (`fps_idle_shotgun`, `fps_throw_frag_pistol` …). `readyWeapons` in `tales_rust.ts` points the plain names at them when a member readies a weapon. Blades use the plain ones. A new weapon joins `STANCES` in the script and `STANCES` in the bake tool, with a `fps_<stance>_ready` pose.
+- **Timing.** The game plays an action's clip over the whole action, so the strike must sit where the windup ends.
+- **Fists.** `weapon_fist` has an attachment that shows nothing. Without one the game would go on showing the main gun in the hand.
+- **Muzzles.** Shot effects play at the figure's `muzzle_<gun>` sockets. An effect's `sprites` stay on for at least 0.6 s, so the flash is a burst particle.
+
+After changing a pose, clip, rig, attachment or bot:
+
+```bash
+python3 tools/parabot-paint/rebake_fps_clip.py all   # or only the clips that changed
+python3 tools/parabot-paint/check_fps.py             # seconds: arms up to date, timing, jumps, off hand, muzzles
+```
+
+Then look at it in the game. If a module doesn't validate, the running game keeps its last good copy without saying so, so validate before trusting a screenshot. Show the frames to someone who hasn't been told what changed.
+
 ## 4. Milestone M5 Task Breakdown
 
 Tracked locally in Asset Studio Hub (Milestone `#5`) and mirrored in [scripts/seed-studio-tasks.sh](../scripts/seed-studio-tasks.sh):

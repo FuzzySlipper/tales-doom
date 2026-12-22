@@ -14,14 +14,21 @@
     "R.hand.thumb": 0.72,
     "L.hand.curl": 0.62,
     "L.hand.thumb": 0.44,
-    "L.arm.raise": -30,
-    "L.arm.direction": -16,
-    "L.elbow.bend": 10
+    "L.arm.raise": 0,
+    "L.arm.direction": 0,
+    "L.elbow.bend": 78
   },
   "weaponIk": {
     "R": {
-      "pos": [30, -31, 0.4],
-      "aim": [-3, 4],
+      "pos": [
+        28,
+        -31,
+        0.32
+      ],
+      "aim": [
+        -3,
+        4
+      ],
       "rollDeg": 0,
       "elbowDrop": 1,
       "lockOffHand": false

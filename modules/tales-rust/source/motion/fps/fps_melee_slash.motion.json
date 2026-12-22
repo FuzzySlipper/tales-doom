@@ -3,35 +3,35 @@
   "rig": "parahuman-mpfb-123-v1",
   "id": "fps_melee_slash",
   "name": "FPS_Melee_Slash",
-  "description": "Pull up to the right, then a quick slash across the whole view, passing through the crosshair, and back.",
+  "description": "One continuous slash that sweeps in from the right, through the crosshair and out low on the left. Spans the whole swing_crowbar action; slash_bayonet and punch play it faster.",
   "fps": 60,
-  "duration": 0.62,
+  "duration": 0.74,
   "loop": false,
   "stance": "relaxed",
   "anchor": "./fps_melee_ready.pose.json",
   "marks": {
     "start": 0,
-    "strike": 0.2,
-    "recover": 0.36,
-    "end": 0.62
+    "strike": 0.15,
+    "recover": 0.32,
+    "end": 0.74
   },
   "events": [
     {
-      "time": 0.12,
+      "time": 0.085,
       "name": "SwingStart"
     },
     {
-      "time": 0.2,
+      "time": 0.15,
       "name": "Hit"
     },
     {
-      "time": 0.36,
+      "time": 0.32,
       "name": "Recover"
     }
   ],
   "cameraImpulses": [
     {
-      "time": 0.2,
+      "time": 0.15,
       "pitchDeg": -1.4,
       "yawDeg": -2.2,
       "rollDeg": 2.5,
@@ -50,40 +50,106 @@
       "keys": [
         {
           "t": 0,
-          "pos": [30, -31, 0.4],
-          "aim": [-3, 74],
-          "edgeDir": [0, -0.27, 0.96]
+          "pos": [
+            30,
+            -31,
+            0.4
+          ],
+          "aim": [
+            -3,
+            74
+          ],
+          "edgeDir": [
+            0,
+            -0.27,
+            0.96
+          ]
         },
         {
-          "t": 0.12,
-          "pos": [36, -16, 0.4],
-          "aim": [25, 66],
-          "edgeDir": [-0.8, -0.1, 0.6]
+          "t": 0.085,
+          "pos": [
+            36,
+            -16,
+            0.4
+          ],
+          "aim": [
+            25,
+            66
+          ],
+          "edgeDir": [
+            -0.8,
+            -0.1,
+            0.6
+          ]
         },
         {
-          "t": 0.2,
-          "pos": [20, -20, 0.42],
-          "aim": [-34, 30],
-          "edgeDir": [-0.8, -0.55, 0.2],
+          "t": 0.15,
+          "pos": [
+            20,
+            -20,
+            0.42
+          ],
+          "aim": [
+            -34,
+            30
+          ],
+          "edgeDir": [
+            -0.8,
+            -0.55,
+            0.2
+          ],
           "speed": 1.6
         },
         {
-          "t": 0.27,
-          "pos": [8, -30, 0.4],
-          "aim": [-62, 8],
-          "edgeDir": [-0.5, -0.85, -0.1]
+          "t": 0.21,
+          "pos": [
+            8,
+            -30,
+            0.4
+          ],
+          "aim": [
+            -62,
+            8
+          ],
+          "edgeDir": [
+            -0.5,
+            -0.85,
+            -0.1
+          ]
         },
         {
-          "t": 0.36,
-          "pos": [8, -37, 0.38],
-          "aim": [-66, -4],
-          "edgeDir": [-0.4, -0.9, -0.1]
+          "t": 0.32,
+          "pos": [
+            8,
+            -37,
+            0.38
+          ],
+          "aim": [
+            -66,
+            -4
+          ],
+          "edgeDir": [
+            -0.4,
+            -0.9,
+            -0.1
+          ]
         },
         {
-          "t": 0.62,
-          "pos": [30, -31, 0.4],
-          "aim": [-3, 74],
-          "edgeDir": [0, -0.27, 0.96]
+          "t": 0.74,
+          "pos": [
+            30,
+            -31,
+            0.4
+          ],
+          "aim": [
+            -3,
+            74
+          ],
+          "edgeDir": [
+            0,
+            -0.27,
+            0.96
+          ]
         }
       ]
     }

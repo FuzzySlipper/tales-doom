@@ -3,39 +3,39 @@
   "rig": "parahuman-mpfb-123-v1",
   "id": "fps_shotgun_fire",
   "name": "FPS_Shotgun_Fire",
-  "description": "Heavy shotgun kick with a hard muzzle rise, the pump racked by a dip and roll of the gun, and a camera punch.",
+  "description": "Heavy shotgun kick with a hard muzzle rise, then the support hand racks the pump. Spans the whole fire_shotgun action: the shot is at the end of its windup.",
   "fps": 30,
-  "duration": 0.85,
+  "duration": 1.05,
   "loop": false,
   "stance": "relaxed",
-  "anchor": "./fps_ready.pose.json",
+  "anchor": "./fps_shotgun_ready.pose.json",
   "marks": {
     "start": 0,
-    "strike": 0.055,
-    "recover": 0.58,
-    "end": 0.85
+    "strike": 0.1,
+    "recover": 0.86,
+    "end": 1.05
   },
   "events": [
     {
-      "time": 0.055,
+      "time": 0.1,
       "name": "Fire"
     },
     {
-      "time": 0.38,
+      "time": 0.5,
       "name": "PumpBack"
     },
     {
-      "time": 0.54,
+      "time": 0.68,
       "name": "PumpForward"
     },
     {
-      "time": 0.72,
+      "time": 0.92,
       "name": "Reset"
     }
   ],
   "cameraImpulses": [
     {
-      "time": 0.055,
+      "time": 0.1,
       "pitchDeg": 3.8,
       "yawDeg": -0.5,
       "rollDeg": -1.4,
@@ -43,7 +43,7 @@
       "decaySec": 0.22
     },
     {
-      "time": 0.54,
+      "time": 0.68,
       "pitchDeg": -0.7,
       "rollDeg": 0.8,
       "decaySec": 0.14
@@ -53,13 +53,38 @@
     {
       "weaponIk": "R",
       "mode": "add",
-      "lockOffHand": false,
+      "offHandPart": "pump",
+      "lockOffHand": true,
       "label": "Shotgun Blast & Pump Cycle",
       "keys": [
         {
           "t": 0.0,
-          "pos": [0, 0, 0],
-          "aim": [0, 0],
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "aim": [
+            0,
+            0
+          ],
+          "rollDeg": 0,
+          "partPhases": {
+            "pump": 0.0
+          },
+          "ease": "linear"
+        },
+        {
+          "t": 0.1,
+          "pos": [
+            0,
+            -0.2,
+            0.004
+          ],
+          "aim": [
+            0,
+            -0.4
+          ],
           "rollDeg": 0,
           "partPhases": {
             "pump": 0.0
@@ -67,49 +92,118 @@
           "ease": "snapOut"
         },
         {
-          "t": 0.055,
-          "pos": [1.5, 2.4, -0.075],
-          "aim": [-1, 12],
-          "rollDeg": -4.0,
+          "t": 0.145,
+          "pos": [
+            1.2,
+            3.4,
+            -0.05
+          ],
+          "aim": [
+            -1,
+            13
+          ],
+          "rollDeg": -4,
           "partPhases": {
             "pump": 0.0
-          },
-          "ease": "backOut"
-        },
-        {
-          "t": 0.24,
-          "pos": [0.5, 0.3, -0.015],
-          "aim": [0, 1.8],
-          "rollDeg": -3.0,
-          "partPhases": {
-            "pump": 0.05
           },
           "ease": "inOut"
         },
         {
-          "t": 0.38,
-          "pos": [-0.4, -1.6, -0.02],
-          "aim": [-1.2, 3.6],
-          "rollDeg": -8.0,
+          "t": 0.36,
+          "pos": [
+            0.3,
+            0.2,
+            -0.008
+          ],
+          "aim": [
+            0,
+            1.4
+          ],
+          "rollDeg": -2,
+          "partPhases": {
+            "pump": 0.0
+          },
+          "ease": "inOut"
+        },
+        {
+          "t": 0.5,
+          "pos": [
+            -0.6,
+            -2.2,
+            -0.012
+          ],
+          "aim": [
+            -1.6,
+            4.6
+          ],
+          "rollDeg": -10,
+          "partPhases": {
+            "pump": 1.0
+          },
+          "ease": "inOut"
+        },
+        {
+          "t": 0.56,
+          "pos": [
+            -0.6,
+            -2.2,
+            -0.012
+          ],
+          "aim": [
+            -1.6,
+            4.6
+          ],
+          "rollDeg": -10,
           "partPhases": {
             "pump": 1.0
           },
           "ease": "snapOut"
         },
         {
-          "t": 0.54,
-          "pos": [0.4, 0.2, 0.012],
-          "aim": [0.4, -0.6],
-          "rollDeg": 1.8,
+          "t": 0.68,
+          "pos": [
+            0.5,
+            0.4,
+            0.016
+          ],
+          "aim": [
+            0.5,
+            -1.2
+          ],
+          "rollDeg": 2.2,
           "partPhases": {
             "pump": 0.0
           },
           "ease": "backOut"
         },
         {
-          "t": 0.85,
-          "pos": [0, 0, 0],
-          "aim": [0, 0],
+          "t": 0.86,
+          "pos": [
+            0.05,
+            -0.1,
+            0
+          ],
+          "aim": [
+            0,
+            0.2
+          ],
+          "rollDeg": 0,
+          "partPhases": {
+            "pump": 0.0
+          },
+          "ease": "inOut"
+        },
+        {
+          "t": 1.05,
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "aim": [
+            0,
+            0
+          ],
           "rollDeg": 0,
           "partPhases": {
             "pump": 0.0
@@ -123,10 +217,22 @@
       "ease": "snapOut",
       "label": "Trigger Pull",
       "keys": [
-        [0.0, 0.22],
-        [0.045, 0.98],
-        [0.18, 0.22],
-        [0.85, 0.22]
+        [
+          0.0,
+          0.22
+        ],
+        [
+          0.09,
+          0.96
+        ],
+        [
+          0.24,
+          0.22
+        ],
+        [
+          1.05,
+          0.22
+        ]
       ]
     }
   ]

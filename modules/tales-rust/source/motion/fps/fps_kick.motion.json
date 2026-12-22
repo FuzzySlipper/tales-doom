@@ -3,27 +3,27 @@
   "rig": "parahuman-mpfb-123-v1",
   "id": "fps_kick",
   "name": "FPS_Kick",
-  "description": "First-person kinetic boot-kick: weapon braces up-right via weaponIk while the cybernetic boot snaps straight forward into view.",
+  "description": "A boot driven up the middle of the view while the weapon dips out of its way. Spans the whole quick_kick action.",
   "fps": 30,
-  "duration": 0.54,
+  "duration": 0.505,
   "loop": false,
   "stance": "relaxed",
   "anchor": "./fps_ready.pose.json",
   "marks": {
     "start": 0,
-    "strike": 0.19,
-    "recover": 0.34,
-    "end": 0.54
+    "strike": 0.085,
+    "recover": 0.2,
+    "end": 0.505
   },
   "events": [
     {
-      "time": 0.19,
+      "time": 0.1,
       "name": "KickHit"
     }
   ],
   "cameraImpulses": [
     {
-      "time": 0.19,
+      "time": 0.1,
       "pitchDeg": 2.2,
       "yawDeg": 0.8,
       "rollDeg": -1.6,
@@ -35,62 +35,77 @@
     {
       "weaponIk": "R",
       "mode": "add",
-      "lockOffHand": true,
-      "label": "Weapon Brace Up-Right",
+      "label": "Weapon Dips Aside",
       "keys": [
         {
-          "t": 0.0,
-          "pos": [0, 0, 0],
-          "aim": [0, 0],
+          "t": 0,
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "aim": [
+            0,
+            0
+          ],
           "rollDeg": 0,
-          "ease": "anticipation"
+          "ease": "out"
         },
         {
-          "t": 0.19,
-          "pos": [7, 2.5, -0.015],
-          "aim": [7, 6],
-          "rollDeg": 9,
-          "ease": "snapOut"
+          "t": 0.085,
+          "pos": [
+            9,
+            -17,
+            0
+          ],
+          "aim": [
+            8,
+            -10
+          ],
+          "rollDeg": 10,
+          "ease": "out"
         },
         {
-          "t": 0.32,
-          "pos": [3.5, 1.2, -0.008],
-          "aim": [3.5, 3],
-          "rollDeg": 4.5,
-          "ease": "backOut"
+          "t": 0.2,
+          "pos": [
+            9.5,
+            -18,
+            0
+          ],
+          "aim": [
+            9,
+            -10
+          ],
+          "rollDeg": 11,
+          "ease": "inOut"
         },
         {
-          "t": 0.54,
-          "pos": [0, 0, 0],
-          "aim": [0, 0],
+          "t": 0.38,
+          "pos": [
+            0.6,
+            -1,
+            0
+          ],
+          "aim": [
+            0.6,
+            0.4
+          ],
+          "rollDeg": 1,
+          "ease": "inOut"
+        },
+        {
+          "t": 0.505,
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "aim": [
+            0,
+            0
+          ],
           "rollDeg": 0
         }
-      ]
-    },
-    {
-      "track": "pelvis.tilt",
-      "mode": "set",
-      "keys": [
-        [
-          0.0,
-          0.0,
-          "in"
-        ],
-        [
-          0.19,
-          -12.0,
-          "snapOut"
-        ],
-        [
-          0.3,
-          -8.0,
-          "inOut"
-        ],
-        [
-          0.54,
-          0.0,
-          "inOut"
-        ]
       ]
     },
     {
@@ -98,33 +113,59 @@
       "mode": "set",
       "keys": [
         [
-          0.0,
-          4.0,
-          "anticipation"
+          0,
+          4,
+          "in"
         ],
         [
-          0.1,
-          70.0,
-          "whipIn"
+          0.045,
+          73.16,
+          "linear"
         ],
         [
-          0.19,
-          96.0,
-          "snapOut"
+          0.095,
+          118.0,
+          "out"
         ],
         [
-          0.27,
-          88.0,
+          0.2,
+          113.28,
+          "in"
+        ],
+        [
+          0.34,
+          20,
           "inOut"
         ],
         [
-          0.46,
-          0.0,
-          "backOut"
+          0.505,
+          4,
+          "inOut"
+        ]
+      ]
+    },
+    {
+      "track": "R.leg.out",
+      "mode": "set",
+      "keys": [
+        [
+          0,
+          0,
+          "in"
         ],
         [
-          0.54,
-          4.0,
+          0.095,
+          -10.0,
+          "out"
+        ],
+        [
+          0.2,
+          -10.0,
+          "in"
+        ],
+        [
+          0.34,
+          0,
           "inOut"
         ]
       ]
@@ -134,33 +175,33 @@
       "mode": "set",
       "keys": [
         [
-          0.0,
-          10.0,
+          0,
+          10,
           "in"
         ],
         [
-          0.1,
-          86.0,
-          "whipIn"
+          0.045,
+          95,
+          "linear"
         ],
         [
-          0.19,
-          12.0,
-          "snapOut"
-        ],
-        [
-          0.27,
-          26.0,
-          "inOut"
-        ],
-        [
-          0.44,
-          24.0,
-          "inOut"
-        ],
-        [
-          0.54,
+          0.095,
           10.0,
+          "out"
+        ],
+        [
+          0.2,
+          18.0,
+          "in"
+        ],
+        [
+          0.34,
+          60,
+          "inOut"
+        ],
+        [
+          0.505,
+          10,
           "inOut"
         ]
       ]
@@ -170,28 +211,28 @@
       "mode": "set",
       "keys": [
         [
-          0.0,
-          4.0,
+          0,
+          4,
           "in"
         ],
         [
-          0.1,
-          -18.0,
+          0.045,
+          -10,
           "in"
         ],
         [
-          0.19,
-          28.0,
-          "snapOut"
+          0.095,
+          -14,
+          "out"
         ],
         [
-          0.28,
-          22.0,
+          0.2,
+          -14,
           "inOut"
         ],
         [
-          0.54,
-          4.0,
+          0.505,
+          4,
           "inOut"
         ]
       ]

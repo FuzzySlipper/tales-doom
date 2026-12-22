@@ -1,0 +1,154 @@
+{
+  "schema": "motion-spec/1",
+  "rig": "parahuman-mpfb-123-v1",
+  "id": "fps_magnum_fire",
+  "name": "FPS_Magnum_Fire",
+  "description": "Big magnum flip that climbs, hangs and comes down heavily. Spans the whole fire_magnum action.",
+  "fps": 30,
+  "duration": 0.61,
+  "loop": false,
+  "stance": "relaxed",
+  "anchor": "./fps_pistol_ready.pose.json",
+  "marks": {
+    "start": 0,
+    "strike": 0.1,
+    "recover": 0.46,
+    "end": 0.61
+  },
+  "events": [
+    {
+      "time": 0.1,
+      "name": "Fire"
+    },
+    {
+      "time": 0.46,
+      "name": "Reset"
+    }
+  ],
+  "cameraImpulses": [
+    {
+      "time": 0.1,
+      "pitchDeg": 3.2,
+      "yawDeg": -0.4,
+      "rollDeg": -1.2,
+      "fovKickDeg": 1.6,
+      "decaySec": 0.22
+    }
+  ],
+  "layers": [
+    {
+      "weaponIk": "R",
+      "mode": "add",
+      "label": "Recoil",
+      "keys": [
+        {
+          "t": 0.0,
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "aim": [
+            0,
+            0
+          ],
+          "rollDeg": 0,
+          "ease": "linear"
+        },
+        {
+          "t": 0.1,
+          "pos": [
+            0,
+            -0.1,
+            0.002
+          ],
+          "aim": [
+            0,
+            -0.2
+          ],
+          "rollDeg": 0,
+          "ease": "snapOut"
+        },
+        {
+          "t": 0.15,
+          "pos": [
+            0.6,
+            6.0,
+            -0.05
+          ],
+          "aim": [
+            -1.2,
+            24
+          ],
+          "rollDeg": -6,
+          "ease": "out"
+        },
+        {
+          "t": 0.25,
+          "pos": [
+            0.5,
+            4.6,
+            -0.036
+          ],
+          "aim": [
+            -1,
+            19
+          ],
+          "rollDeg": -5,
+          "ease": "inOut"
+        },
+        {
+          "t": 0.46,
+          "pos": [
+            -0.06,
+            -0.6,
+            0.005
+          ],
+          "aim": [
+            0.12,
+            -2.4
+          ],
+          "rollDeg": 0.36,
+          "ease": "out"
+        },
+        {
+          "t": 0.61,
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "aim": [
+            0,
+            0
+          ],
+          "rollDeg": 0
+        }
+      ]
+    },
+    {
+      "track": "R.hand.trigger",
+      "mode": "set",
+      "ease": "snapOut",
+      "label": "Trigger Pull",
+      "keys": [
+        [
+          0.0,
+          0.2
+        ],
+        [
+          0.09,
+          0.96
+        ],
+        [
+          0.19,
+          0.2
+        ],
+        [
+          0.61,
+          0.2
+        ]
+      ]
+    }
+  ]
+}

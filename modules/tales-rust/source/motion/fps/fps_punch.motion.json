@@ -1,0 +1,185 @@
+{
+  "schema": "motion-spec/1",
+  "rig": "parahuman-mpfb-123-v1",
+  "fps": 30,
+  "loop": false,
+  "stance": "relaxed",
+  "id": "fps_punch",
+  "name": "FPS_Punch",
+  "description": "Right hook from the guard: a short draw back, then the fist whips across the crosshair while the left hand drops. Spans the whole punch action.",
+  "duration": 0.63,
+  "anchor": "./fps_fist_ready.pose.json",
+  "marks": {
+    "start": 0,
+    "strike": 0.12,
+    "recover": 0.3,
+    "end": 0.63
+  },
+  "events": [
+    {
+      "time": 0.12,
+      "name": "PunchHit"
+    }
+  ],
+  "cameraImpulses": [
+    {
+      "time": 0.12,
+      "pitchDeg": -0.8,
+      "yawDeg": -0.9,
+      "fovKickDeg": 1.2,
+      "decaySec": 0.14
+    }
+  ],
+  "layers": [
+    {
+      "weaponIk": "R",
+      "mode": "add",
+      "label": "Right Hook",
+      "keys": [
+        {
+          "t": 0,
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "aim": [
+            0,
+            0
+          ],
+          "rollDeg": 0,
+          "ease": "out"
+        },
+        {
+          "t": 0.075,
+          "pos": [
+            9,
+            -3,
+            -0.05
+          ],
+          "aim": [
+            14,
+            6
+          ],
+          "rollDeg": -10,
+          "ease": "whipIn"
+        },
+        {
+          "t": 0.125,
+          "pos": [
+            -20,
+            27,
+            0.08
+          ],
+          "aim": [
+            -48,
+            -20
+          ],
+          "rollDeg": 10,
+          "ease": "linear"
+        },
+        {
+          "t": 0.17,
+          "pos": [
+            -29,
+            25,
+            0.07
+          ],
+          "aim": [
+            -64,
+            -22
+          ],
+          "rollDeg": 12,
+          "ease": "inOut"
+        },
+        {
+          "t": 0.4,
+          "pos": [
+            2,
+            -2,
+            -0.01
+          ],
+          "aim": [
+            1,
+            2
+          ],
+          "rollDeg": 4,
+          "ease": "inOut"
+        },
+        {
+          "t": 0.63,
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "aim": [
+            0,
+            0
+          ],
+          "rollDeg": 0
+        }
+      ]
+    },
+    {
+      "track": "spine.twist",
+      "mode": "add",
+      "keys": [
+        [
+          0,
+          0,
+          "out"
+        ],
+        [
+          0.075,
+          -8,
+          "whipIn"
+        ],
+        [
+          0.125,
+          16,
+          "linear"
+        ],
+        [
+          0.17,
+          16,
+          "inOut"
+        ],
+        [
+          0.4,
+          0
+        ]
+      ]
+    },
+    {
+      "track": "L.arm.raise",
+      "mode": "add",
+      "keys": [
+        [
+          0,
+          0,
+          "out"
+        ],
+        [
+          0.06,
+          -4,
+          "whipIn"
+        ],
+        [
+          0.12,
+          -42,
+          "out"
+        ],
+        [
+          0.2,
+          -44,
+          "inOut"
+        ],
+        [
+          0.42,
+          0
+        ]
+      ]
+    }
+  ]
+}

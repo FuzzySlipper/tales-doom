@@ -90,12 +90,10 @@
     "check": "attack_melee",
     "outcomes": {
       "crit": [
-        { "op": "damage", "track": "hp", "amount": "2d6 + 6 + self.grit_mod", "damage_type": "bludgeoning" },
-        { "op": "apply_condition", "condition": "pained", "rounds": "1" }
+        { "op": "damage", "track": "hp", "amount": "2d6 + 6 + self.grit_mod", "damage_type": "bludgeoning" }
       ],
       "hit": [
-        { "op": "damage", "track": "hp", "amount": "1d6 + 4 + self.grit_mod", "damage_type": "bludgeoning" },
-        { "op": "apply_condition", "condition": "pained", "rounds": "1" }
+        { "op": "damage", "track": "hp", "amount": "1d6 + 4 + self.grit_mod", "damage_type": "bludgeoning" }
       ],
       "graze": [
         { "op": "damage", "track": "hp", "amount": "1d4 + 2", "damage_type": "bludgeoning" }
