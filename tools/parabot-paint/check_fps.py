@@ -44,6 +44,9 @@ SHOULDER = 0.055  # Radius of the ball at the top of an upper arm.
 STRAIGHT_ARM = 0.93  # How much of its full length a support arm may span. Past this, bring the gun or the off hand closer.
 AIM_SLACK = 18  # Degrees a held gun may point from where its ready pose says. A wrist often stops some way short.
 CROSSHAIR = 7  # A barrel this close to the view direction, in degrees, points at the crosshair. The shot is a raycast: nothing needs it to.
+KICK_HITS = 0.12  # Seconds into a kick, when the boot is out.
+BOOT_TALL = 0.2  # The least of the view's height it fills then.
+SOLE_AWAY = 30  # Degrees its sole may face away from the eye then. Past that the tread is out of sight.
 STANCE_MOVES = ("fps_idle", "fps_walk", "fps_quick_kick", "fps_throw_frag")
 
 
@@ -104,6 +107,26 @@ def check_loads(gltf):
         if any(count(s["input"]) != count(s["output"]) for s in a["samplers"]):
             faults.append(f"{a['name']} has a track with more times than values, or fewer: the game can't load it")
     return faults
+
+
+def check_kick(bot, view, title):
+    """The boot has to read as a boot while it hits: big in the view, with the edge of its sole turned to the eye."""
+    mesh = next(m for m in bot.gltf["meshes"] if m["name"] == "boot_foot")
+    skin = bot.gltf["skins"][0]
+    joint = [bot.nodes[j].get("name") for j in skin["joints"]].index("mixamorig:RightFoot")
+    rest = bot.read(skin["inverseBindMatrices"])[joint].reshape(4, 4).T
+    pose = bot.joint(title, KICK_HITS, "mixamorig:RightFoot") @ rest
+    points = at(pose, np.concatenate([bot.read(p["attributes"]["POSITION"]) for p in mesh["primitives"]]))
+    seen = view.screen(points)
+    tall = (min(1, seen[:, 1].max()) - max(-1, seen[:, 1].min())) / 2
+    from_eye = points.mean(0) - view.eye
+    away = np.degrees(np.arcsin(pose[:3, 1] @ -from_eye / np.linalg.norm(from_eye) / np.linalg.norm(pose[:3, 1])))
+    if tall < BOOT_TALL:
+        return [f"{title}: the boot fills only {tall:.0%} of the view's height as it hits: raise the leg"]
+    if away > SOLE_AWAY:
+        return [f"{title}: the sole faces {away:.0f} degrees away from the eye as it hits, so the boot looks like a stump: "
+                "turn it with R.leg.twist and R.ankle.tilt"]
+    return []
 
 
 def check_bot(name):
@@ -176,6 +199,10 @@ def check_bot(name):
             tops = [joint + SHOULDER * np.array([x, 1, z]) / np.sqrt(x * x + 1 + z * z) for x in (-1, 0, 1) for z in (0, 1, 2)]
             if any(view.see(p)[2] > view.near and (np.abs(view.screen(p)) < 1).all() for p in tops):
                 faults.append(f"{title}: the {side.lower()} shoulder is in view")
+
+    for title in bot.clips:
+        if title.startswith("FPS_Kick"):
+            faults += check_kick(bot, view, title)
 
     for gun in STANCES:
         if gun == "fist":

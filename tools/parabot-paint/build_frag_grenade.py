@@ -26,7 +26,6 @@ PAINT = {  # Atlas patches: base colour, and how far its pixels stray from it.
     "olive": ((88, 98, 62), 13), "groove": ((42, 47, 33), 6), "steel": ((112, 116, 120), 14), "dark": ((50, 53, 57), 8),
     "hazard": ((214, 160, 34), 12), "glow": ((255, 140, 36), 10),
 }
-NAMES = list(PAINT)
 # The body from the bottom up: height, radius, and the paint of the ring of faces that ends there.
 BODY = [
     (-.046, .017, "dark"), (-.040, .028, "olive"), (-.024, .035, "olive"), (-.021, .031, "groove"), (-.018, .036, "olive"),
@@ -36,11 +35,11 @@ BODY = [
 ]
 
 
-def atlas():
-    rng = np.random.default_rng(84)
-    out = np.zeros((TILE, TILE * len(NAMES), 3))
-    for i, name in enumerate(NAMES):
-        base, stray = PAINT[name]
+def atlas(paint, seed=84):
+    """A strip of pixel-art patches, one for each paint."""
+    rng = np.random.default_rng(seed)
+    out = np.zeros((TILE, TILE * len(paint), 3))
+    for i, (name, (base, stray)) in enumerate(paint.items()):
         blocks = rng.normal(0, 1, (TILE // 2, TILE // 2)).repeat(2, 0).repeat(2, 1) * .7 + rng.normal(0, .5, (TILE, TILE))
         patch = np.array(base) + blocks[..., None] * stray
         patch[0], patch[-1] = patch[0] * 1.22, patch[-1] * .72  # A lit top edge and a dark lower one.
@@ -52,22 +51,25 @@ def atlas():
 
 
 class Model:
-    def __init__(self):
-        self.points, self.normals, self.uvs, self.lit = [], [], [], []
+    """Flat faces, each covered by one patch of an atlas."""
+
+    def __init__(self, paint):
+        self.names = list(paint)
+        self.points, self.normals, self.uvs, self.paints = [], [], [], []
 
     def face(self, corners, paint):
         """A flat face, its corners in order round it from the lower left, seen from outside."""
         corners = np.asarray(corners, float)
         normal = np.cross(corners[1] - corners[0], corners[2] - corners[0])
         normal /= np.linalg.norm(normal)
-        u = NAMES.index(paint)
+        u = self.names.index(paint)
         spots = np.array([[0, 1], [1, 1], [1, 0], [0, 0]])[:len(corners)] * (TILE - 1) + .5
-        uv = (spots + [u * TILE, 0]) / [TILE * len(NAMES), TILE]
+        uv = (spots + [u * TILE, 0]) / [TILE * len(self.names), TILE]
         for tri in [(0, k, k + 1) for k in range(1, len(corners) - 1)]:
             self.points += [corners[i] for i in tri]
             self.normals += [normal] * 3
             self.uvs += [uv[i] for i in tri]
-            self.lit.append(paint == "glow")
+            self.paints.append(paint)
 
     def box(self, middle, size, paint, tilt=0.0):
         """A box, tilted about X."""
@@ -87,7 +89,7 @@ def ring(height, radius):
 
 
 def build():
-    m = Model()
+    m = Model(PAINT)
     rings = [ring(h, r) for h, r, _ in BODY]
     for low, high, (_, _, paint) in zip(rings, rings[1:], BODY[1:]):
         for i in range(SIDES):
@@ -108,8 +110,8 @@ def build():
     return m
 
 
-def main():
-    m = build()
+def write_model(path, meshes, picture, materials):
+    """Write unrigged meshes, {name: Model}, sharing one atlas. materials: {name: (the paints it covers, its glTF look)}."""
     data, views, accessors = bytearray(), [], []
 
     def view(raw):
@@ -124,27 +126,43 @@ def main():
                           "min": rows.min(0).tolist(), "max": rows.max(0).tolist()})
         return len(accessors) - 1
 
-    lit = np.repeat(m.lit, 3)
-    prims = [{"attributes": {"POSITION": add(np.array(m.points)[rows], "VEC3"), "NORMAL": add(np.array(m.normals)[rows], "VEC3"),
-                             "TEXCOORD_0": add(np.array(m.uvs)[rows], "VEC2")}, "material": k} for k, rows in enumerate((~lit, lit))]
+    out = []
+    for name, m in meshes.items():
+        prims = []
+        for k, (paints, _) in enumerate(materials.values()):
+            rows = np.repeat(np.isin(m.paints, paints), 3)
+            if rows.any():
+                prims.append({"attributes": {"POSITION": add(np.array(m.points)[rows], "VEC3"), "NORMAL": add(np.array(m.normals)[rows], "VEC3"),
+                                             "TEXCOORD_0": add(np.array(m.uvs)[rows], "VEC2")}, "material": k})
+        out.append({"name": name, "primitives": prims})
     png = io.BytesIO()
-    atlas().save(png, "PNG")
-    look = {"baseColorTexture": {"index": 0}}
+    picture.save(png, "PNG")
     gltf = {
-        "asset": {"version": "2.0", "generator": "tales-doom build_frag_grenade.py"}, "scene": 0, "scenes": [{"nodes": [0]}],
-        "nodes": [{"name": "weapon_frag", "mesh": 0}], "meshes": [{"name": "weapon_frag", "primitives": prims}],
-        "materials": [
-            {"name": "weapon_frag_opaque", "pbrMetallicRoughness": {**look, "metallicFactor": .2, "roughnessFactor": .75}},
-            {"name": "weapon_frag_emissive", "pbrMetallicRoughness": {**look, "metallicFactor": .05, "roughnessFactor": .3},
-             "emissiveFactor": [1, .55, .12], "emissiveTexture": {"index": 0}}],
+        "asset": {"version": "2.0", "generator": f"tales-doom {Path(sys.argv[0]).name}"},
+        "scene": 0, "scenes": [{"nodes": list(range(len(out)))}],
+        "nodes": [{"name": mesh["name"], "mesh": i} for i, mesh in enumerate(out)], "meshes": out,
+        "materials": [{"name": name, **look} for name, (_, look) in materials.items()],
         "samplers": [{"magFilter": 9728, "minFilter": 9728, "wrapS": 33071, "wrapT": 33071}],
         "textures": [{"sampler": 0, "source": 0}],
-        "images": [{"name": "weapon_frag_atlas", "mimeType": "image/png", "bufferView": view(png.getvalue())}],
+        "images": [{"name": f"{path.stem}_atlas", "mimeType": "image/png", "bufferView": view(png.getvalue())}],
         "accessors": accessors, "bufferViews": views}
     data.extend(b"\0" * (-len(data) % 4))
     gltf["buffers"] = [{"byteLength": len(data)}]
-    write_glb(str(OUT), gltf, bytes(data))
-    print(f"{OUT}: {len(m.points) // 3} triangles, {OUT.stat().st_size / 1e3:.0f} KB")
+    write_glb(str(path), gltf, bytes(data))
+    print(f"{path}: {sum(len(m.points) for m in meshes.values()) // 3} triangles, {path.stat().st_size / 1e3:.0f} KB")
+
+
+def matte(metal=.2, rough=.75):
+    return {"pbrMetallicRoughness": {"baseColorTexture": {"index": 0}, "metallicFactor": metal, "roughnessFactor": rough}}
+
+
+def lit(colour):
+    return {**matte(.05, .3), "emissiveFactor": colour, "emissiveTexture": {"index": 0}}
+
+
+def main():
+    write_model(OUT, {"weapon_frag": build()}, atlas(PAINT), {
+        "weapon_frag_opaque": ([n for n in PAINT if n != "glow"], matte()), "weapon_frag_emissive": (["glow"], lit([1, .55, .12]))})
 
 
 if __name__ == "__main__":

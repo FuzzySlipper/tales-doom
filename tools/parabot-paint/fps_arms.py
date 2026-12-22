@@ -9,7 +9,8 @@ gun's fore-end. The game sizes a figure by its mesh's height and stands it on th
 model carries two specks behind the camera that make it exactly HEIGHT tall from the floor: with "height": 2.0 in
 assets.json it's drawn at the size it was baked at.
 
-The left hand also holds a frag grenade (build_frag_grenade.py), on a joint of its own that is shrunk to nothing except in
+The kicking leg's shin and foot are not the bot's: they are the squad boot (build_squad_boot.py), with its plates in the
+bot's colour. The left hand also holds a frag grenade (build_frag_grenade.py), on a joint of its own that is shrunk to nothing except in
 a throw, from when the hand has left the gun until it lets go.
  rebake_fps_clip.py runs this after every bake; run it by hand after repainting or re-exporting a bot.
 
@@ -25,6 +26,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_squad_boot import ANKLE, KNEE  # noqa: E402
 from bot_pose import DTYPE, WIDTH, at, place  # noqa: E402
 from merge_clip_pack import extract_accessor_bytes, read_glb, write_glb  # noqa: E402
 
@@ -37,17 +39,23 @@ PAD_REACH = 0.42
 # Hands are drawn this much larger, about the middle of the grip, to match the oversized weapons.
 HAND_SIZE = {"mixamorig:LeftHand": 1.3, "mixamorig:RightHand": 1.15}
 GRIP = (0, 0.06, 0.02)
-# The kicking leg is drawn this much thicker: at a leg's length from the eye a boot in proportion looks like a stick.
-KICKING_LEG = {"mixamorig:RightUpLeg": 1.3, "mixamorig:RightLeg": 1.7, "mixamorig:RightFoot": 1.9, "mixamorig:RightToeBase": 1.9}
+# The kicking leg: the bot's own thigh, drawn this much thicker, and the squad boot from the knee down.
+THIGH = {"mixamorig:RightUpLeg": 1.3}
+BOOT_JOINTS = {"boot_shin": "mixamorig:RightLeg", "boot_foot": "mixamorig:RightFoot"}
+FOOT_SIZE = 1.55  # Larger than life, like the guns: grown from the floor up, so the sole still stands on it.
+PLATES = {  # The boot's plates on each bot, sRGB.
+    "bot_vance_pointman": (118, 128, 82), "bot_kowalski_heavy": (150, 92, 58),
+    "bot_chen_medic": (62, 96, 178), "bot_reyes_tech": (172, 86, 66),
+}
 
 MODULE = Path(__file__).resolve().parents[2] / "modules/tales-rust"
+BOOT = MODULE / "meshes/bots/fps/squad_boot.glb"
 FRAG = MODULE / "meshes/weapons/weapon_frag.glb"
 FRAG_HOLD = {"move": (0, .085, .045), "quat": (0, 0, .7071, .7071)}  # In the left hand's space: across the palm.
 FRAG_SIZE = 1.5  # Larger than life, like the guns.
 FRAG_SHOWS = .05  # Seconds into a throw. The hand is moving fast and low.
 GONE = .001  # A joint's scale when what it carries is out of sight. Nothing divides by zero.
 HEIGHT = 2.0
-FEET = ("mixamorig:RightFoot", "mixamorig:RightToeBase")
 
 
 def arms_path(bot_glb):
@@ -99,7 +107,7 @@ def write_arms(bot_glb, out_glb=None):
     to_joint = read(g["skins"][0]["inverseBindMatrices"]).reshape(-1, 4, 4).transpose(0, 2, 1).astype(float)
 
     def reshape(owner):
-        """Move the forearms', hands' and leg's corners, each in its own joint's space, where +Y runs along the bone."""
+        """Move the forearms', hands' and thigh's corners, each in its own joint's space, where +Y runs along the bone."""
         def wider(by):
             return lambda p: p * [by, 1, by]
 
@@ -107,7 +115,7 @@ def write_arms(bot_glb, out_glb=None):
             return lambda p: (p - GRIP) * HAND_SIZE[hand] + GRIP
 
         moves = {**{a: wider(ARM_WIDTH) for a in ARMS if a not in HAND_SIZE}, **{h: bigger(h) for h in HAND_SIZE},
-                 **{p: wider(by) for p, by in KICKING_LEG.items() if p in joints}}
+                 **{p: wider(by) for p, by in THIGH.items() if p in joints}}
 
         def change(values):
             values = values.copy()
@@ -118,9 +126,6 @@ def write_arms(bot_glb, out_glb=None):
                 if not rows.any():
                     continue
                 values[rows] = move(values[rows] @ to_joint[j, :3, :3].T + to_joint[j, :3, 3]) @ back[:3, :3].T + back[:3, 3]
-            foot = np.isin(owner, [joints.index(n) for n in FEET if n in joints])
-            if foot.any():
-                values[foot, 1] -= min(0, values[foot, 1].min())  # the thicker sole still stands on the floor
             return values
         return change
 
@@ -160,21 +165,13 @@ def write_arms(bot_glb, out_glb=None):
             "WEIGHTS_0": add(np.tile(np.array([1, 0, 0, 0], "<f4"), (6, 1)), "VEC4", 5126),
         }}
 
-    def frag():
-        """The grenade's faces, on a joint in the left hand, and the joint's scale through each throw."""
-        hand = "mixamorig:LeftHand"
-        model, model_blob = read_glb(FRAG)
-        joint = len(out["nodes"])
-        out["nodes"].append({"name": "frag_grenade", "translation": list(FRAG_HOLD["move"]), "rotation": list(FRAG_HOLD["quat"]),
-                             "scale": [GONE] * 3})
-        by_name_out = {n.get("name"): n for n in out["nodes"]}
-        by_name_out[hand].setdefault("children", []).append(joint)
-        out["skins"][0]["joints"].append(joint)
-        rest = np.linalg.inv(to_joint[joints.index(hand)]) @ place(FRAG_HOLD["move"], FRAG_HOLD["quat"])
+    def add(rows, kind, component=5126, **more):
+        out["accessors"].append({"bufferView": view(rows.tobytes()), "componentType": component, "count": len(rows), "type": kind, **more})
+        return len(out["accessors"]) - 1
 
-        def add(rows, kind, component=5126, **more):
-            out["accessors"].append({"bufferView": view(rows.tobytes()), "componentType": component, "count": len(rows), "type": kind, **more})
-            return len(out["accessors"]) - 1
+    def attach(path, pose_of, joint_of, tints=None):
+        """Add an unrigged model, each of its meshes posed among the body at rest and fixed to one joint. tints: linear, by material."""
+        model, model_blob = read_glb(path)
 
         def rows_of(index):
             acc, raw = extract_accessor_bytes(model, model_blob, index)
@@ -191,21 +188,47 @@ def write_arms(bot_glb, out_glb=None):
             for use in (material["pbrMetallicRoughness"].get("baseColorTexture"), material.get("emissiveTexture")):
                 if use:
                     use["index"] += first["textures"]
+            if material["name"] in (tints or {}):
+                material["pbrMetallicRoughness"]["baseColorFactor"] = [*tints[material["name"]], 1.0]
             out["materials"].append(material)
-        prims = []
-        for prim in model["meshes"][0]["primitives"]:
-            points = at(rest, rows_of(prim["attributes"]["POSITION"]) * FRAG_SIZE).astype("<f4")
-            count = len(points)
-            prims.append({"material": prim["material"] + first["materials"], "attributes": {
-                "POSITION": add(points, "VEC3", min=points.min(0).tolist(), max=points.max(0).tolist()),
-                "NORMAL": add((rows_of(prim["attributes"]["NORMAL"]) @ rest[:3, :3].T).astype("<f4"), "VEC3"),
-                "TEXCOORD_0": add(rows_of(prim["attributes"]["TEXCOORD_0"]), "VEC2"),
-                "JOINTS_0": add(np.tile(np.array([len(joints), 0, 0, 0], "<u2"), (count, 1)), "VEC4", 5123),
-                "WEIGHTS_0": add(np.tile(np.array([1, 0, 0, 0], "<f4"), (count, 1)), "VEC4"),
-            }})
-        out["meshes"].append({"name": "frag_grenade", "primitives": prims})
-        out["nodes"].append({"name": "frag_grenade_mesh", "mesh": len(out["meshes"]) - 1, "skin": 0})
-        out["scenes"][out.get("scene", 0)]["nodes"].append(len(out["nodes"]) - 1)
+        for mesh in model["meshes"]:
+            pose = pose_of[mesh["name"]]
+            turn = pose[:3, :3] / np.linalg.norm(pose[:3, :3], axis=0)
+            prims = []
+            for prim in mesh["primitives"]:
+                points = at(pose, rows_of(prim["attributes"]["POSITION"])).astype("<f4")
+                count = len(points)
+                prims.append({"material": prim["material"] + first["materials"], "attributes": {
+                    "POSITION": add(points, "VEC3", min=points.min(0).tolist(), max=points.max(0).tolist()),
+                    "NORMAL": add((rows_of(prim["attributes"]["NORMAL"]) @ turn.T).astype("<f4"), "VEC3"),
+                    "TEXCOORD_0": add(rows_of(prim["attributes"]["TEXCOORD_0"]), "VEC2"),
+                    "JOINTS_0": add(np.tile(np.array([joint_of[mesh["name"]], 0, 0, 0], "<u2"), (count, 1)), "VEC4", 5123),
+                    "WEIGHTS_0": add(np.tile(np.array([1, 0, 0, 0], "<f4"), (count, 1)), "VEC4"),
+                }})
+            out["meshes"].append({"name": mesh["name"], "primitives": prims})
+            out["nodes"].append({"name": f"{mesh['name']}_mesh", "mesh": len(out["meshes"]) - 1, "skin": 0})
+            out["scenes"][out.get("scene", 0)]["nodes"].append(len(out["nodes"]) - 1)
+
+    def boot():
+        """The squad boot, sized to this bot's shin and standing where its right leg does."""
+        ankle, knee = (np.linalg.inv(to_joint[joints.index(BOOT_JOINTS[m])])[:3, 3] for m in ("boot_foot", "boot_shin"))
+        size = (knee[1] - ankle[1]) / (KNEE - ANKLE)
+        linear = [(c / 255 / 12.92 if c < 11 else ((c / 255 + .055) / 1.055) ** 2.4) for c in PLATES[bot_glb.stem]]
+        floor = (ankle[0], ankle[1] - ANKLE * size, ankle[2])
+        attach(BOOT, {"boot_foot": place(floor, size=[size * FOOT_SIZE] * 3), "boot_shin": place(floor, size=[size] * 3)},
+               {mesh: joints.index(joint) for mesh, joint in BOOT_JOINTS.items()}, {"squad_boot_plate": linear})
+
+    def frag():
+        """The grenade, on a joint in the left hand, and the joint's scale through each throw."""
+        hand = "mixamorig:LeftHand"
+        joint = len(out["nodes"])
+        out["nodes"].append({"name": "frag_grenade", "translation": list(FRAG_HOLD["move"]), "rotation": list(FRAG_HOLD["quat"]),
+                             "scale": [GONE] * 3})
+        by_name_out = {n.get("name"): n for n in out["nodes"]}
+        by_name_out[hand].setdefault("children", []).append(joint)
+        out["skins"][0]["joints"].append(joint)
+        rest = np.linalg.inv(to_joint[joints.index(hand)]) @ place(FRAG_HOLD["move"], FRAG_HOLD["quat"])
+        attach(FRAG, {"weapon_frag": rest @ place(size=[FRAG_SIZE] * 3)}, {"weapon_frag": len(joints)})
         # The joint's own inverse bind matrix, after the skeleton's.
         poses = np.concatenate([to_joint, np.linalg.inv(rest)[None]]).transpose(0, 2, 1).reshape(-1, 16).astype("<f4")
         out["skins"][0]["inverseBindMatrices"] = add(poses, "MAT4")
@@ -226,7 +249,7 @@ def write_arms(bot_glb, out_glb=None):
         for prim in mesh["primitives"]:
             owner = read(prim["attributes"]["JOINTS_0"])
             owner = owner[np.arange(len(owner)), read(prim["attributes"]["WEIGHTS_0"]).argmax(1)]
-            arm = np.isin(owner, [i for i, n in enumerate(joints) if n in {*ARMS, *KICKING_LEG}])
+            arm = np.isin(owner, [i for i, n in enumerate(joints) if n in {*ARMS, *THIGH}])
             corners = read(prim["indices"])[:, 0].reshape(-1, 3) if "indices" in prim else np.arange(len(owner)).reshape(-1, 3)
             corners = without_pads(read(prim["attributes"]["POSITION"]), owner, corners[arm[corners].all(1)])
             if len(corners):
@@ -259,6 +282,7 @@ def write_arms(bot_glb, out_glb=None):
             s["input"], s["output"] = keep(s["input"]), keep(s["output"])
     for skin in out["skins"]:
         skin["inverseBindMatrices"] = keep(skin["inverseBindMatrices"])
+    boot()
     frag()
     data.extend(b"\0" * (-len(data) % 4))
     out["buffers"][0]["byteLength"] = len(data)
