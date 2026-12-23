@@ -2,6 +2,24 @@
 // Tracks mission tallies for both Classic E1M1: Hangar (Fireteam) and
 // Procedural Phobos Sectors 1–3, keeping modules/doom-rules campaign-agnostic.
 
+function readTrackCurrent(m: CharacterHandle | undefined, qualified: string, shortKey: string): number {
+    if (!m || !m.has("vitals")) return 0;
+    const t = m.vitals.tracks[qualified] ?? m.vitals.tracks[shortKey];
+    return t ? t.current : 0;
+}
+
+project("hud_vitals", { reads: ["hotbar"] }, (_state, reads) => {
+    const members = party().members;
+    const idx = Math.max(0, (reads.hotbar?.active_member ?? 1) - 1);
+    const lead = members[idx] ?? members[0];
+    return {
+        hp: readTrackCurrent(lead, "doom-rules:hp", "hp"),
+        armor: readTrackCurrent(lead, "doom-rules:armor", "armor"),
+        bullets: readTrackCurrent(lead, "doom-rules:ammo_bullets", "ammo_bullets"),
+        shells: readTrackCurrent(lead, "doom-rules:ammo_shells", "ammo_shells"),
+    };
+});
+
 function refreshStatus(
     procgenSector: number,
     kills: number,

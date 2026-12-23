@@ -1,34 +1,37 @@
 [
   {
-    "type": "npc",
+    "type": "character",
     "id": "marine_solo",
-    "character": {
-      "name": "Marine",
-      "race": "doom-rules:human",
-      "portrait": "doom-art:portrait_marine",
+    "name": "Marine",
+    "race": "doom-rules:human",
+    "portrait": "doom-art:portrait_marine",
+    "vitals": {
+      "tracks": {
+        "hp": { "current": 100, "max": 100 },
+        "armor": { "current": 0, "max": 200 },
+        "ammo_bullets": { "current": 50, "max": 200 },
+        "ammo_shells": { "current": 0, "max": 50 }
+      }
+    },
+    "stats": { "grit": 12, "reflex": 12, "tech": 10, "nerve": 12 },
+    "progression": {
       "creation": "doom-rules:marine_enlistment",
       "levels": [ { "class": "doom-rules:marine", "gain": 100 } ],
       "experience": 0,
-      "attributes": { "grit": 12, "reflex": 12, "tech": 10, "nerve": 12 },
       "skill_points": 0,
       "ranked_skills": {
         "unarmed": { "level": 1, "tier": 1 },
         "sidearms": { "level": 1, "tier": 1 },
         "scatterguns": { "level": 1, "tier": 1 },
         "fieldcraft": { "level": 1, "tier": 1 }
-      },
-      "tracks": {
-        "hp": { "current": 100, "max": 100 },
-        "armor": { "current": 0, "max": 200 },
-        "ammo_bullets": { "current": 50, "max": 200 },
-        "ammo_shells": { "current": 0, "max": 50 }
-      },
+      }
+    },
+    "belongings": {
       "balances": { "credits": 0 },
       "equipment": [ "doom-rules:weapon_pistol" ],
       "pack": [
         { "item": "doom-rules:weapon_fist" }
-      ],
-      "conditions": []
+      ]
     }
   }
 ]

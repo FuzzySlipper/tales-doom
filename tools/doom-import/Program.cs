@@ -614,7 +614,7 @@ internal static class Program
                         ["yaw"] = R(yaw),
                         ["behavior"] = "doom-rules:trooper_ai",
                         ["on_defeat"] = "on_enemy_defeated",
-                        ["members"] = new JsonArray { new JsonObject { ["monster"] = "doom-rules:zombieman" } },
+                        ["members"] = new JsonArray { new JsonObject { ["character"] = "doom-rules:zombieman" } },
                     });
                     break;
                 case 9: // Shotgun Guy
@@ -627,7 +627,7 @@ internal static class Program
                         ["yaw"] = R(yaw),
                         ["behavior"] = "doom-rules:breacher_ai",
                         ["on_defeat"] = "on_enemy_defeated",
-                        ["members"] = new JsonArray { new JsonObject { ["monster"] = "doom-rules:shotgun_guy" } },
+                        ["members"] = new JsonArray { new JsonObject { ["character"] = "doom-rules:shotgun_guy" } },
                     });
                     break;
                 case 3001: // Imp
@@ -640,7 +640,7 @@ internal static class Program
                         ["yaw"] = R(yaw),
                         ["behavior"] = "doom-rules:imp_ai",
                         ["on_defeat"] = "on_enemy_defeated",
-                        ["members"] = new JsonArray { new JsonObject { ["monster"] = "doom-rules:imp" } },
+                        ["members"] = new JsonArray { new JsonObject { ["character"] = "doom-rules:imp" } },
                     });
                     break;
                 case 2035: // Explosive Barrel
@@ -652,7 +652,7 @@ internal static class Program
                         ["pos"] = Vec3(tx, ty, tz),
                         ["yaw"] = 0,
                         ["on_defeat"] = "on_barrel_exploded",
-                        ["members"] = new JsonArray { new JsonObject { ["monster"] = "doom-rules:explosive_barrel" } },
+                        ["members"] = new JsonArray { new JsonObject { ["character"] = "doom-rules:explosive_barrel" } },
                     });
                     break;
             }

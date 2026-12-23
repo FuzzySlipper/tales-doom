@@ -1,28 +1,32 @@
 [
   {
-    "type": "npc",
+    "type": "character",
     "id": "marine_vance",
-    "character": {
-      "name": "Vance",
-      "race": "doom-rules:human",
-      "portrait": "doom-art:portrait_marine",
+    "name": "Vance",
+    "race": "doom-rules:human",
+    "portrait": "doom-art:portrait_marine",
+    "vitals": {
+      "tracks": {
+        "hp": { "current": 110, "max": 110 },
+        "armor": { "current": 35, "max": 200 },
+        "ammo_bullets": { "current": 50, "max": 200 },
+        "ammo_shells": { "current": 16, "max": 50 }
+      }
+    },
+    "stats": { "grit": 13, "reflex": 13, "tech": 10, "nerve": 12 },
+    "progression": {
       "creation": "doom-rules:marine_enlistment",
       "levels": [ { "class": "uac_pointman", "gain": 110 } ],
       "experience": 0,
-      "attributes": { "grit": 13, "reflex": 13, "tech": 10, "nerve": 12 },
       "skill_points": 0,
       "ranked_skills": {
         "unarmed": { "level": 1, "tier": 1 },
         "sidearms": { "level": 1, "tier": 1 },
         "scatterguns": { "level": 2, "tier": 1 },
         "fieldcraft": { "level": 1, "tier": 1 }
-      },
-      "tracks": {
-        "hp": { "current": 110, "max": 110 },
-        "armor": { "current": 35, "max": 200 },
-        "ammo_bullets": { "current": 50, "max": 200 },
-        "ammo_shells": { "current": 16, "max": 50 }
-      },
+      }
+    },
+    "belongings": {
       "balances": { "credits": 0 },
       "equipment": [
         "doom-rules:weapon_shotgun",
@@ -34,33 +38,36 @@
       "pack": [
         { "item": "doom-rules:stimpack" },
         { "item": "doom-rules:ammo_clip" }
-      ],
-      "conditions": []
+      ]
     }
   },
   {
-    "type": "npc",
+    "type": "character",
     "id": "marine_kowalski",
-    "character": {
-      "name": "Kowalski",
-      "race": "doom-rules:human",
-      "portrait": "portrait_heavy",
-      "creation": "doom-rules:marine_enlistment",
-      "levels": [ { "class": "uac_heavy", "gain": 125 } ],
-      "experience": 0,
-      "attributes": { "grit": 15, "reflex": 10, "tech": 10, "nerve": 13 },
-      "skill_points": 0,
-      "ranked_skills": {
-        "unarmed": { "level": 2, "tier": 1 },
-        "sidearms": { "level": 2, "tier": 1 },
-        "demolitions": { "level": 2, "tier": 1 }
-      },
+    "name": "Kowalski",
+    "race": "doom-rules:human",
+    "portrait": "portrait_heavy",
+    "vitals": {
       "tracks": {
         "hp": { "current": 125, "max": 125 },
         "armor": { "current": 60, "max": 200 },
         "ammo_bullets": { "current": 140, "max": 200 },
         "ammo_shells": { "current": 0, "max": 50 }
-      },
+      }
+    },
+    "stats": { "grit": 15, "reflex": 10, "tech": 10, "nerve": 13 },
+    "progression": {
+      "creation": "doom-rules:marine_enlistment",
+      "levels": [ { "class": "uac_heavy", "gain": 125 } ],
+      "experience": 0,
+      "skill_points": 0,
+      "ranked_skills": {
+        "unarmed": { "level": 2, "tier": 1 },
+        "sidearms": { "level": 2, "tier": 1 },
+        "demolitions": { "level": 2, "tier": 1 }
+      }
+    },
+    "belongings": {
       "balances": { "credits": 0 },
       "equipment": [
         "doom-rules:weapon_carbine",
@@ -71,32 +78,35 @@
       ],
       "pack": [
         { "item": "doom-rules:ammo_clip" }
-      ],
-      "conditions": []
+      ]
     }
   },
   {
-    "type": "npc",
+    "type": "character",
     "id": "marine_chen",
-    "character": {
-      "name": "Chen",
-      "race": "doom-rules:human",
-      "portrait": "portrait_medic",
-      "creation": "doom-rules:marine_enlistment",
-      "levels": [ { "class": "uac_medic", "gain": 95 } ],
-      "experience": 0,
-      "attributes": { "grit": 10, "reflex": 11, "tech": 13, "nerve": 14 },
-      "skill_points": 0,
-      "ranked_skills": {
-        "sidearms": { "level": 1, "tier": 1 },
-        "fieldcraft": { "level": 3, "tier": 2 }
-      },
+    "name": "Chen",
+    "race": "doom-rules:human",
+    "portrait": "portrait_medic",
+    "vitals": {
       "tracks": {
         "hp": { "current": 95, "max": 95 },
         "armor": { "current": 25, "max": 200 },
         "ammo_bullets": { "current": 80, "max": 200 },
         "ammo_shells": { "current": 0, "max": 50 }
-      },
+      }
+    },
+    "stats": { "grit": 10, "reflex": 11, "tech": 13, "nerve": 14 },
+    "progression": {
+      "creation": "doom-rules:marine_enlistment",
+      "levels": [ { "class": "uac_medic", "gain": 95 } ],
+      "experience": 0,
+      "skill_points": 0,
+      "ranked_skills": {
+        "sidearms": { "level": 1, "tier": 1 },
+        "fieldcraft": { "level": 3, "tier": 2 }
+      }
+    },
+    "belongings": {
       "balances": { "credits": 0 },
       "equipment": [
         "doom-rules:weapon_smg",
@@ -108,34 +118,37 @@
       "pack": [
         { "item": "doom-rules:stimpack" },
         { "item": "doom-rules:medikit" }
-      ],
-      "conditions": []
+      ]
     }
   },
   {
-    "type": "npc",
+    "type": "character",
     "id": "marine_reyes",
-    "character": {
-      "name": "Reyes",
-      "race": "doom-rules:human",
-      "portrait": "portrait_tech",
+    "name": "Reyes",
+    "race": "doom-rules:human",
+    "portrait": "portrait_tech",
+    "vitals": {
+      "tracks": {
+        "hp": { "current": 100, "max": 100 },
+        "armor": { "current": 40, "max": 200 },
+        "ammo_bullets": { "current": 90, "max": 200 },
+        "ammo_shells": { "current": 12, "max": 50 }
+      }
+    },
+    "stats": { "grit": 10, "reflex": 13, "tech": 15, "nerve": 10 },
+    "progression": {
       "creation": "doom-rules:marine_enlistment",
       "levels": [ { "class": "uac_tech", "gain": 100 } ],
       "experience": 0,
-      "attributes": { "grit": 10, "reflex": 13, "tech": 15, "nerve": 10 },
       "skill_points": 0,
       "ranked_skills": {
         "sidearms": { "level": 1, "tier": 1 },
         "scatterguns": { "level": 2, "tier": 1 },
         "demolitions": { "level": 2, "tier": 1 },
         "fieldcraft": { "level": 2, "tier": 1 }
-      },
-      "tracks": {
-        "hp": { "current": 100, "max": 100 },
-        "armor": { "current": 40, "max": 200 },
-        "ammo_bullets": { "current": 90, "max": 200 },
-        "ammo_shells": { "current": 12, "max": 50 }
-      },
+      }
+    },
+    "belongings": {
       "balances": { "credits": 0 },
       "equipment": [
         "doom-rules:weapon_shotgun",
@@ -146,8 +159,7 @@
       ],
       "pack": [
         { "item": "doom-rules:ammo_shells_pack" }
-      ],
-      "conditions": []
+      ]
     }
   }
 ]

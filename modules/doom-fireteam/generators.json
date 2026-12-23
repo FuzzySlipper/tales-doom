@@ -795,7 +795,7 @@
             "patrol": 4,
             "members": [
               {
-                "monster": "doom-rules:zombieman"
+                "character": "doom-rules:zombieman"
               }
             ]
           },
@@ -806,7 +806,7 @@
             "on_defeat": "on_enemy_defeated",
             "members": [
               {
-                "monster": "doom-rules:shotgun_guy"
+                "character": "doom-rules:shotgun_guy"
               }
             ]
           },
@@ -817,7 +817,7 @@
             "on_defeat": "on_enemy_defeated",
             "members": [
               {
-                "monster": "doom-rules:imp"
+                "character": "doom-rules:imp"
               }
             ]
           },
@@ -828,7 +828,7 @@
             "on_defeat": "on_enemy_defeated",
             "members": [
               {
-                "monster": "armored_sergeant"
+                "character": "armored_sergeant"
               }
             ]
           },
@@ -840,7 +840,7 @@
             "patrol": 3,
             "members": [
               {
-                "monster": "hellion_stalker"
+                "character": "hellion_stalker"
               }
             ]
           },
@@ -850,7 +850,7 @@
             "on_defeat": "on_barrel_exploded",
             "members": [
               {
-                "monster": "doom-rules:explosive_barrel"
+                "character": "doom-rules:explosive_barrel"
               }
             ]
           }
@@ -1678,7 +1678,7 @@
             "patrol": 4,
             "members": [
               {
-                "monster": "doom-rules:zombieman"
+                "character": "doom-rules:zombieman"
               }
             ]
           },
@@ -1689,7 +1689,7 @@
             "on_defeat": "on_enemy_defeated",
             "members": [
               {
-                "monster": "doom-rules:shotgun_guy"
+                "character": "doom-rules:shotgun_guy"
               }
             ]
           },
@@ -1700,7 +1700,7 @@
             "on_defeat": "on_enemy_defeated",
             "members": [
               {
-                "monster": "doom-rules:imp"
+                "character": "doom-rules:imp"
               }
             ]
           },
@@ -1711,7 +1711,7 @@
             "on_defeat": "on_enemy_defeated",
             "members": [
               {
-                "monster": "armored_sergeant"
+                "character": "armored_sergeant"
               }
             ]
           },
@@ -1723,7 +1723,7 @@
             "patrol": 3,
             "members": [
               {
-                "monster": "hellion_stalker"
+                "character": "hellion_stalker"
               }
             ]
           },
@@ -1733,7 +1733,7 @@
             "on_defeat": "on_barrel_exploded",
             "members": [
               {
-                "monster": "doom-rules:explosive_barrel"
+                "character": "doom-rules:explosive_barrel"
               }
             ]
           }
@@ -2570,7 +2570,7 @@
             "patrol": 4,
             "members": [
               {
-                "monster": "doom-rules:zombieman"
+                "character": "doom-rules:zombieman"
               }
             ]
           },
@@ -2581,7 +2581,7 @@
             "on_defeat": "on_enemy_defeated",
             "members": [
               {
-                "monster": "doom-rules:shotgun_guy"
+                "character": "doom-rules:shotgun_guy"
               }
             ]
           },
@@ -2592,7 +2592,7 @@
             "on_defeat": "on_enemy_defeated",
             "members": [
               {
-                "monster": "doom-rules:imp"
+                "character": "doom-rules:imp"
               }
             ]
           },
@@ -2603,7 +2603,7 @@
             "on_defeat": "on_enemy_defeated",
             "members": [
               {
-                "monster": "armored_sergeant"
+                "character": "armored_sergeant"
               }
             ]
           },
@@ -2615,7 +2615,7 @@
             "patrol": 3,
             "members": [
               {
-                "monster": "hellion_stalker"
+                "character": "hellion_stalker"
               }
             ]
           },
@@ -2625,7 +2625,7 @@
             "on_defeat": "on_barrel_exploded",
             "members": [
               {
-                "monster": "doom-rules:explosive_barrel"
+                "character": "doom-rules:explosive_barrel"
               }
             ]
           }

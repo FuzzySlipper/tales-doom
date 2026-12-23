@@ -12,41 +12,33 @@
     ]
   },
   {
-    "type": "monster",
+    "type": "character",
     "id": "destructible_barricade",
     "name": "UAC Blast Barricade",
-    "xp": 0,
-    "stats": { "grit": 10, "reflex": 1, "tech": 1, "nerve": 1 },
-    "tracks": { "doom-rules:hp": "32", "doom-rules:armor": "12", "doom-rules:ammo_bullets": "0", "doom-rules:ammo_shells": "0" },
-    "actions": []
+    "vitals": { "tracks": { "hp": "32", "armor": "12", "ammo_bullets": "0", "ammo_shells": "0" } },
+    "stats": { "grit": 10, "reflex": 1, "tech": 1, "nerve": 1 }
   },
   {
-    "type": "monster",
+    "type": "character",
     "id": "destructible_column",
     "name": "Cracked Support Column",
-    "xp": 0,
-    "stats": { "grit": 12, "reflex": 1, "tech": 1, "nerve": 1 },
-    "tracks": { "doom-rules:hp": "45", "doom-rules:armor": "15", "doom-rules:ammo_bullets": "0", "doom-rules:ammo_shells": "0" },
-    "actions": []
+    "vitals": { "tracks": { "hp": "45", "armor": "15", "ammo_bullets": "0", "ammo_shells": "0" } },
+    "stats": { "grit": 12, "reflex": 1, "tech": 1, "nerve": 1 }
   },
   {
-    "type": "monster",
+    "type": "character",
     "id": "destructible_crate",
     "name": "UAC Supply Crate",
-    "xp": 0,
+    "vitals": { "tracks": { "hp": "18", "armor": "0", "ammo_bullets": "0", "ammo_shells": "0" } },
     "stats": { "grit": 6, "reflex": 1, "tech": 1, "nerve": 1 },
-    "tracks": { "doom-rules:hp": "18", "doom-rules:armor": "0", "doom-rules:ammo_bullets": "0", "doom-rules:ammo_shells": "0" },
-    "loot_table": "loot_supply_crate",
-    "actions": []
+    "combat": { "loot_table": "loot_supply_crate" }
   },
   {
-    "type": "monster",
+    "type": "character",
     "id": "destructible_bulkhead",
     "name": "Weakened Blast Partition",
-    "xp": 0,
-    "stats": { "grit": 11, "reflex": 1, "tech": 1, "nerve": 1 },
-    "tracks": { "doom-rules:hp": "40", "doom-rules:armor": "10", "doom-rules:ammo_bullets": "0", "doom-rules:ammo_shells": "0" },
-    "actions": []
+    "vitals": { "tracks": { "hp": "40", "armor": "10", "ammo_bullets": "0", "ammo_shells": "0" } },
+    "stats": { "grit": 11, "reflex": 1, "tech": 1, "nerve": 1 }
   },
   {
     "type": "body",

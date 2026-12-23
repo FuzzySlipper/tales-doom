@@ -65,14 +65,15 @@ function hasPartCondition(conditions: readonly string[], part: BotPartSpec): boo
 }
 
 function activePartsOf(
-    member: PartySlice[number],
+    member: CharacterHandle,
     added?: BotPartSpec,
     cleared?: readonly BotPartSpec[]
 ): BotPartSpec[] {
     const out: BotPartSpec[] = [];
+    const conditions = member.has("vitals") ? member.vitals.conditions : [];
     for (const part of BOT_PARTS) {
         if (cleared && cleared.indexOf(part) >= 0) continue;
-        if (hasPartCondition(member.conditions, part) || (added && added.id === part.id)) {
+        if (hasPartCondition(conditions, part) || (added && added.id === part.id)) {
             out.push(part);
         }
     }
@@ -80,7 +81,7 @@ function activePartsOf(
 }
 
 function readTrack(
-    tracks: Record<string, { current: number; max: number }>,
+    tracks: Readonly<Record<string, CharacterGauge>>,
     qualified: string,
     shortKey: string
 ): { current: number; max: number } {
@@ -88,13 +89,26 @@ function readTrack(
 }
 
 function readDerivedNum(
-    derived: Record<string, number | boolean | string | null>,
+    derived: Readonly<Record<string, number | boolean | string>>,
     qualified: string,
     shortKey: string
 ): number {
     const v = derived[qualified] ?? derived[shortKey];
     return typeof v === "number" ? v : 0;
 }
+
+project("hud_vitals", { reads: ["hotbar"] }, (_state, reads) => {
+    const members = party().members;
+    const idx = Math.max(0, (reads.hotbar?.active_member ?? 1) - 1);
+    const lead = members[idx] ?? members[0];
+    const tracks = lead && lead.has("vitals") ? lead.vitals.tracks : {};
+    return {
+        hp: readTrack(tracks, "doom-rules:hp", "hp").current,
+        armor: readTrack(tracks, "doom-rules:armor", "armor").current,
+        bullets: readTrack(tracks, "doom-rules:ammo_bullets", "ammo_bullets").current,
+        shells: readTrack(tracks, "doom-rules:ammo_shells", "ammo_shells").current,
+    };
+});
 
 function countPackItem(pack: PackSlice, qualifiedId: string, localId: string): number {
     let count = 0;
@@ -110,7 +124,7 @@ function computeChassisSnapshot(
     pendingAdd?: { readonly name: string; readonly part: BotPartSpec },
     pendingClear?: { readonly name: string; readonly parts: readonly BotPartSpec[] }
 ): { readonly intact: number; readonly total: number; readonly summary: string } {
-    const members = slice("party");
+    const members = party().members;
     const total = members.length;
     let intact = 0;
     const segments: string[] = [];
@@ -120,7 +134,7 @@ function computeChassisSnapshot(
         const clearParts = pendingClear && pendingClear.name === m.name ? pendingClear.parts : undefined;
         const damaged = activePartsOf(m, addPart, clearParts);
 
-        if (m.down) {
+        if (m.vitals.down) {
             segments.push(`${m.name}: DOWN${damaged.length > 0 ? "[" + damaged.map(p => p.shortTag).join(",") + "]" : ""}`);
         } else if (damaged.length === 0) {
             intact++;
@@ -217,7 +231,7 @@ command("tallies", (_words, state) => {
 command(
     "chassis",
     (_words, state) => {
-        const members = slice("party");
+        const members = party().members;
         const pack = slice("pack");
         const fullKits = countPackItem(pack, "tales-rust:field_repair_kit", "field_repair_kit");
         const splints = countPackItem(pack, "tales-rust:servo_patch_kit", "servo_patch_kit");
@@ -225,22 +239,22 @@ command(
 
         const lines: string[] = [];
         let intactCount = 0;
-        for (const m of members) {
-            const hp = readTrack(m.tracks, "doom-rules:hp", "hp");
-            const armor = readTrack(m.tracks, "doom-rules:armor", "armor");
+        members.forEach((m, index) => {
+            const hp = readTrack(m.vitals.tracks, "doom-rules:hp", "hp");
+            const armor = readTrack(m.vitals.tracks, "doom-rules:armor", "armor");
             const damaged = activePartsOf(m);
-            if (!m.down && damaged.length === 0) intactCount++;
+            if (!m.vitals.down && damaged.length === 0) intactCount++;
 
             const dmgList = damaged.map(p => `${p.label} (${p.penalty})`).join("; ");
-            const statusStr = m.down
+            const statusStr = m.vitals.down
                 ? damaged.length > 0
                     ? `OFFLINE/DOWN — ${dmgList}`
                     : "OFFLINE/DOWN"
                 : damaged.length === 0
                   ? "INTACT"
                   : dmgList;
-            lines.push(`  [${m.index}] ${m.name} (${hp.current}/${hp.max} HP, ${armor.current} ARM): ${statusStr}`);
-        }
+            lines.push(`  [${index + 1}] ${m.name} (${hp.current}/${hp.max} HP, ${armor.current} ARM): ${statusStr}`);
+        });
 
         say(
             `=== SQUAD CHASSIS DIAGNOSTICS (${intactCount}/${members.length} INTACT) ===\n` +
@@ -258,13 +272,13 @@ command(
 command(
     "fieldrepair",
     (words, state) => {
-        const members = slice("party");
+        const members = party().members;
         if (members.length === 0) {
             return "No active squad bots to repair.";
         }
 
         // Resolve target bot (explicit 1-4 / name, or auto-select most damaged).
-        let target: PartySlice[number] | undefined;
+        let target: CharacterHandle | undefined;
         const argRaw = words[1];
         if (argRaw !== undefined) {
             const arg = argRaw.trim().toLowerCase();
@@ -286,8 +300,8 @@ command(
             let bestScore = -1;
             for (const m of members) {
                 const damaged = activePartsOf(m);
-                const hp = readTrack(m.tracks, "doom-rules:hp", "hp");
-                const armor = readTrack(m.tracks, "doom-rules:armor", "armor");
+                const hp = readTrack(m.vitals.tracks, "doom-rules:hp", "hp");
+                const armor = readTrack(m.vitals.tracks, "doom-rules:armor", "armor");
                 const missingHp = Math.max(0, hp.max - hp.current);
                 const missingArmor = Math.max(0, 60 - armor.current);
                 const score = damaged.length * 1000 + missingHp * 3 + missingArmor;
@@ -302,8 +316,8 @@ command(
         }
 
         const damaged = activePartsOf(target);
-        const hp = readTrack(target.tracks, "doom-rules:hp", "hp");
-        const armor = readTrack(target.tracks, "doom-rules:armor", "armor");
+        const hp = readTrack(target.vitals.tracks, "doom-rules:hp", "hp");
+        const armor = readTrack(target.vitals.tracks, "doom-rules:armor", "armor");
         if (damaged.length === 0 && hp.current >= hp.max && armor.current >= 60) {
             return `${target.name}'s chassis is already 100% intact (${hp.current}/${hp.max} HP, ${armor.current} ARM).`;
         }
@@ -396,7 +410,7 @@ command(
         }
 
         // 3) Emergency Fallback — Reyes-04 Field Jury-Rig (1/sector, 1d20 + tech_mod + 2 vs DC 12).
-        const reyes = members.find(m => m.name.startsWith("Reyes") && m.alive && !m.down);
+        const reyes = members.find(m => m.name.startsWith("Reyes") && !m.vitals.down && !m.vitals.dead);
         if (!reyes) {
             return "No repair kits in squad pack, and Tech Bot Reyes-04 is offline for a Field Jury-Rig.";
         }
@@ -405,7 +419,7 @@ command(
         }
 
         set("jury_rig_used_sector", state.procgen_sector);
-        const techMod = readDerivedNum(reyes.derived, "doom-rules:tech_mod", "tech_mod");
+        const techMod = readDerivedNum(reyes.stats.derived, "doom-rules:tech_mod", "tech_mod");
         const d20 = roll(20);
         const total = d20 + techMod + 2;
 
@@ -532,7 +546,7 @@ on("tactics.member_damaged", (ev, state) => {
     // Material-aware hit FX: steel/concrete chips on cover props, dual sparks + acid spores on Infested Zombie-Bots,
     // and acid-green ichor & chitin on Hell-Bugs.
     if (!ev.party) {
-        const monsterId = `${ev.monster}`;
+        const monsterId = `${ev.definition}`;
         const hitPos = resolveBodyPos(ev.body);
         if (hitPos) {
             if (isDestructibleMonster(monsterId)) {
@@ -570,21 +584,22 @@ on("tactics.member_damaged", (ev, state) => {
         return;
     }
 
-    const members = slice("party");
-    const bot = members.find(m => m.id === ev.member);
+    const members = party().members;
+    const botIndex = members.findIndex(m => m.id === ev.member);
+    const bot = botIndex >= 0 ? members[botIndex] : undefined;
     if (!bot) return;
 
     const already = activePartsOf(bot);
     const undamaged = BOT_PARTS.filter(p => already.indexOf(p) < 0);
     if (undamaged.length === 0) return;
 
-    const hp = readTrack(bot.tracks, "doom-rules:hp", "hp");
-    const armor = readTrack(bot.tracks, "doom-rules:armor", "armor");
+    const hp = readTrack(bot.vitals.tracks, "doom-rules:hp", "hp");
+    const armor = readTrack(bot.vitals.tracks, "doom-rules:armor", "armor");
     const lowHp = hp.max > 0 && hp.current <= hp.max * 0.55;
     const heavyHit = ev.damage >= 10 || (armor.current <= 20 && ev.damage >= 7) || (lowHp && ev.damage >= 6);
     if (!heavyHit) return;
 
-    const gritMod = readDerivedNum(bot.derived, "doom-rules:grit_mod", "grit_mod");
+    const gritMod = readDerivedNum(bot.stats.derived, "doom-rules:grit_mod", "grit_mod");
     const dc = 10 + (ev.damage >= 18 ? 5 : ev.damage >= 13 ? 3 : 1) + (armor.current <= 10 ? 2 : 0);
     const save = roll(20) + gritMod;
     if (save >= dc) return;
@@ -612,14 +627,14 @@ on("tactics.member_damaged", (ev, state) => {
         { name: bot.name, part: chosen }
     );
     say(
-        `[CHASSIS DAMAGE] ${bot.name} failed integrity save (${save} vs DC ${dc}) — ${chosen.label} (${chosen.penalty})! Use a Repair Kit or 'fieldrepair ${bot.index}'.`
+        `[CHASSIS DAMAGE] ${bot.name} failed integrity save (${save} vs DC ${dc}) — ${chosen.label} (${chosen.penalty})! Use a Repair Kit or 'fieldrepair ${botIndex + 1}'.`
     );
 });
 
 on("tactics.member_down", (ev, state) => {
     if (!ev.party) return;
 
-    const members = slice("party");
+    const members = party().members;
     const bot = members.find(m => m.id === ev.member);
     if (!bot) return;
 
@@ -670,7 +685,7 @@ on("tactics.body_defeated", (ev, state) => {
     const pos = ev.pos;
     if (!pos) return;
 
-    const isCrate = ev.monsters.some(m => `${m}`.endsWith(":destructible_crate") || `${m}` === "destructible_crate");
+    const isCrate = ev.definitions.some(m => `${m}`.endsWith(":destructible_crate") || `${m}` === "destructible_crate");
     if (isCrate) {
         op({
             op: "spawn_fx",
@@ -684,7 +699,7 @@ on("tactics.body_defeated", (ev, state) => {
         return;
     }
 
-    const isCover = ev.monsters.some(m => isDestructibleMonster(`${m}`));
+    const isCover = ev.definitions.some(m => isDestructibleMonster(`${m}`));
     if (isCover) {
         op({
             op: "spawn_fx",
@@ -698,7 +713,7 @@ on("tactics.body_defeated", (ev, state) => {
         return;
     }
 
-    const isZBot = ev.monsters.some(m => isZombieBotMonster(`${m}`));
+    const isZBot = ev.definitions.some(m => isZombieBotMonster(`${m}`));
     if (isZBot) {
         op({
             op: "spawn_fx",
@@ -729,7 +744,7 @@ on("tactics.body_defeated", (ev, state) => {
 
     const isBarrel =
         ev.faction === "hazards" ||
-        ev.monsters.some(m => m === "doom-rules:explosive_barrel" || m.endsWith(":explosive_barrel"));
+        ev.definitions.some(m => m === "doom-rules:explosive_barrel" || m.endsWith(":explosive_barrel"));
     if (isBarrel) {
         op({
             op: "spawn_fx",
@@ -794,9 +809,9 @@ const WEAPON_VERBS = ["hotbar", "equip", "unequip", "wear", "wield", "inv", "inv
 // ready_slots holds one digit for each member: the WEAPON_SLOTS number they last readied. As in the game itself, a slot
 // that has been emptied falls back to the first one with a weapon in it.
 function readyWeapons(slots: string): void {
-    slice("party").forEach((member, index) => {
+    party().members.forEach((member, index) => {
         const worn = (slot: string | undefined) =>
-            member.equipment.find(item => item.slot !== null && item.slot.split(":").pop() === slot);
+            member.belongings.equipment.find(item => item.slot !== null && item.slot.split(":").pop() === slot);
         const chosen = WEAPON_SLOTS[SLOT_KEYS.indexOf(slots.charAt(index) || "1")];
         const weapon = worn(chosen) ?? WEAPON_SLOTS.map(worn).find(item => item !== undefined);
         const stance = weapon ? STANCES[weapon.local_id] : undefined;
@@ -817,7 +832,7 @@ function readyWeapons(slots: string): void {
 
 on("exploration.pass", (ev, state) => {
     if (ev.refused || !WEAPON_VERBS.includes(ev.verb)) return;
-    let slots = state.ready_slots.padEnd(slice("party").length, "1");
+    let slots = state.ready_slots.padEnd(party().members.length, "1");
     const key = ev.command.trim().split(" ").pop() ?? "";
     if (ev.verb === "hotbar" && key.length === 1 && SLOT_KEYS.includes(key)) {
         const leader = slice("hotbar").active_member - 1;

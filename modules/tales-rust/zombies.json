@@ -24,38 +24,46 @@
     ]
   },
   {
-    "type": "monster",
+    "type": "character",
     "id": "zbot_rifleman",
     "name": "Infested Security Bot",
-    "xp": 45,
-    "stats": { "grit": 10, "reflex": 10, "tech": 8, "nerve": 10 },
-    "tracks": {
-      "doom-rules:hp": "34",
-      "doom-rules:armor": "10",
-      "doom-rules:ammo_bullets": "40",
-      "doom-rules:ammo_shells": "0"
+    "vitals": {
+      "tracks": {
+        "hp": "34",
+        "armor": "10",
+        "ammo_bullets": "40",
+        "ammo_shells": "0"
+      }
     },
-    "loot_table": "loot_zbot_rifleman",
-    "actions": [
-      { "action": "doom-rules:trooper_rifle", "name": "Corrupted Carbine Burst" }
-    ]
+    "stats": { "grit": 10, "reflex": 10, "tech": 8, "nerve": 10 },
+    "combat": {
+      "xp": 45,
+      "loot_table": "loot_zbot_rifleman",
+      "actions": [
+        { "action": "doom-rules:trooper_rifle", "name": "Corrupted Carbine Burst" }
+      ]
+    }
   },
   {
-    "type": "monster",
+    "type": "character",
     "id": "zbot_breacher",
     "name": "Infested Breacher Bot",
-    "xp": 75,
-    "stats": { "grit": 12, "reflex": 10, "tech": 8, "nerve": 11 },
-    "tracks": {
-      "doom-rules:hp": "52",
-      "doom-rules:armor": "18",
-      "doom-rules:ammo_bullets": "0",
-      "doom-rules:ammo_shells": "16"
+    "vitals": {
+      "tracks": {
+        "hp": "52",
+        "armor": "18",
+        "ammo_bullets": "0",
+        "ammo_shells": "16"
+      }
     },
-    "loot_table": "loot_zbot_breacher",
-    "actions": [
-      { "action": "doom-rules:breacher_pellet", "name": "Corrupted Scattergun Blast" }
-    ]
+    "stats": { "grit": 12, "reflex": 10, "tech": 8, "nerve": 11 },
+    "combat": {
+      "xp": 75,
+      "loot_table": "loot_zbot_breacher",
+      "actions": [
+        { "action": "doom-rules:breacher_pellet", "name": "Corrupted Scattergun Blast" }
+      ]
+    }
   },
   {
     "type": "body",
@@ -68,6 +76,7 @@
     "height": 1.72,
     "aggro_radius": 11.5,
     "actions": ["doom-rules:trooper_shot"],
+    "ragdoll_on_death": true,
     "pain": {
       "chance": 0.65,
       "interrupt": true,
@@ -86,6 +95,7 @@
     "height": 1.84,
     "aggro_radius": 11.5,
     "actions": ["doom-rules:breacher_blast"],
+    "ragdoll_on_death": true,
     "pain": {
       "chance": 0.50,
       "interrupt": true,

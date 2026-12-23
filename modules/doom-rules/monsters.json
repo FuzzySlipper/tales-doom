@@ -18,48 +18,52 @@
     ]
   },
   {
-    "type": "monster",
+    "type": "character",
     "id": "zombieman",
     "name": "Former Trooper",
-    "xp": 50,
+    "vitals": { "tracks": { "hp": "20", "armor": "0", "ammo_bullets": "20", "ammo_shells": "0" } },
     "stats": { "grit": 8, "reflex": 10, "tech": 8, "nerve": 6 },
-    "tracks": { "hp": "20", "armor": "0", "ammo_bullets": "20", "ammo_shells": "0" },
-    "loot_table": "loot_zombieman",
-    "actions": [
-      { "action": "trooper_rifle", "name": "Rifle Burst" }
-    ]
+    "combat": {
+      "xp": 50,
+      "loot_table": "loot_zombieman",
+      "actions": [
+        { "action": "trooper_rifle", "name": "Rifle Burst" }
+      ]
+    }
   },
   {
-    "type": "monster",
+    "type": "character",
     "id": "shotgun_guy",
     "name": "Former Breacher",
-    "xp": 80,
+    "vitals": { "tracks": { "hp": "30", "armor": "0", "ammo_bullets": "0", "ammo_shells": "12" } },
     "stats": { "grit": 10, "reflex": 11, "tech": 8, "nerve": 8 },
-    "tracks": { "hp": "30", "armor": "0", "ammo_bullets": "0", "ammo_shells": "12" },
-    "loot_table": "loot_shotgun_guy",
-    "actions": [
-      { "action": "breacher_pellet", "name": "Scattergun Blast" }
-    ]
+    "combat": {
+      "xp": 80,
+      "loot_table": "loot_shotgun_guy",
+      "actions": [
+        { "action": "breacher_pellet", "name": "Scattergun Blast" }
+      ]
+    }
   },
   {
-    "type": "monster",
+    "type": "character",
     "id": "imp",
     "name": "Hellion Imp",
-    "xp": 120,
+    "vitals": { "tracks": { "hp": "60", "armor": "0", "ammo_bullets": "0", "ammo_shells": "0" } },
     "stats": { "grit": 12, "reflex": 12, "tech": 6, "nerve": 10 },
-    "tracks": { "hp": "60", "armor": "0", "ammo_bullets": "0", "ammo_shells": "0" },
-    "actions": [
-      { "action": "imp_scratch", "name": "Demon Claw" },
-      { "action": "imp_flame", "name": "Hellfire Bolt" }
-    ]
+    "combat": {
+      "xp": 120,
+      "actions": [
+        { "action": "imp_scratch", "name": "Demon Claw" },
+        { "action": "imp_flame", "name": "Hellfire Bolt" }
+      ]
+    }
   },
   {
-    "type": "monster",
+    "type": "character",
     "id": "explosive_barrel",
     "name": "Hazard Drum",
-    "xp": 0,
-    "stats": { "grit": 4, "reflex": 1, "tech": 1, "nerve": 1 },
-    "tracks": { "hp": "20", "armor": "0", "ammo_bullets": "0", "ammo_shells": "0" },
-    "actions": []
+    "vitals": { "tracks": { "hp": "20", "armor": "0", "ammo_bullets": "0", "ammo_shells": "0" } },
+    "stats": { "grit": 4, "reflex": 1, "tech": 1, "nerve": 1 }
   }
 ]

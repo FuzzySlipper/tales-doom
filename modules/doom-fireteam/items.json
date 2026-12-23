@@ -92,27 +92,31 @@
     ]
   },
   {
-    "type": "monster",
+    "type": "character",
     "id": "armored_sergeant",
     "name": "Armored Sergeant",
-    "xp": 160,
+    "vitals": { "tracks": { "hp": "75", "armor": "30", "ammo_bullets": "0", "ammo_shells": "24" } },
     "stats": { "grit": 13, "reflex": 12, "tech": 10, "nerve": 12 },
-    "tracks": { "doom-rules:hp": "75", "doom-rules:armor": "30", "doom-rules:ammo_bullets": "0", "doom-rules:ammo_shells": "24" },
-    "loot_table": "loot_sergeant_elite",
-    "actions": [
-      { "action": "doom-rules:breacher_pellet", "name": "Heavy Scattergun Blast" }
-    ]
+    "combat": {
+      "xp": 160,
+      "loot_table": "loot_sergeant_elite",
+      "actions": [
+        { "action": "doom-rules:breacher_pellet", "name": "Heavy Scattergun Blast" }
+      ]
+    }
   },
   {
-    "type": "monster",
+    "type": "character",
     "id": "hellion_stalker",
     "name": "Frenzied Hellion Stalker",
-    "xp": 150,
+    "vitals": { "tracks": { "hp": "80", "armor": "0", "ammo_bullets": "0", "ammo_shells": "0" } },
     "stats": { "grit": 14, "reflex": 14, "tech": 5, "nerve": 12 },
-    "tracks": { "doom-rules:hp": "80", "doom-rules:armor": "0", "doom-rules:ammo_bullets": "0", "doom-rules:ammo_shells": "0" },
-    "loot_table": "loot_stalker_elite",
-    "actions": [
-      { "action": "doom-rules:imp_scratch", "name": "Frenzied Rend" }
-    ]
+    "combat": {
+      "xp": 150,
+      "loot_table": "loot_stalker_elite",
+      "actions": [
+        { "action": "doom-rules:imp_scratch", "name": "Frenzied Rend" }
+      ]
+    }
   }
 ]

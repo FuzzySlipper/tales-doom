@@ -3,6 +3,22 @@
 // and deterministic CLI/HUD commands (`tallies`). Kept strictly inside doom-e1m1
 // so modules/doom-rules remains 100% campaign-agnostic.
 
+function readTrackCurrent(m: CharacterHandle | undefined, qualified: string, shortKey: string): number {
+    if (!m || !m.has("vitals")) return 0;
+    const t = m.vitals.tracks[qualified] ?? m.vitals.tracks[shortKey];
+    return t ? t.current : 0;
+}
+
+project("hud_vitals", () => {
+    const lead = party().members[0];
+    return {
+        hp: readTrackCurrent(lead, "doom-rules:hp", "hp"),
+        armor: readTrackCurrent(lead, "doom-rules:armor", "armor"),
+        bullets: readTrackCurrent(lead, "doom-rules:ammo_bullets", "ammo_bullets"),
+        shells: readTrackCurrent(lead, "doom-rules:ammo_shells", "ammo_shells"),
+    };
+});
+
 function refreshStatus(
     kills: number,
     totalEnemies: number,

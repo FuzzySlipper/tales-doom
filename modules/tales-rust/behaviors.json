@@ -37,6 +37,7 @@
     "height": 1.65,
     "aggro_radius": 10.0,
     "actions": ["doom-rules:trooper_shot"],
+    "ragdoll_on_death": true,
     "pain": { "chance": 0.78, "interrupt": true, "condition": "doom-rules:pained", "duration_ms": 260 }
   },
   {
@@ -50,6 +51,7 @@
     "height": 1.65,
     "aggro_radius": 10.0,
     "actions": ["doom-rules:breacher_blast"],
+    "ragdoll_on_death": true,
     "pain": { "chance": 0.66, "interrupt": true, "condition": "doom-rules:pained", "duration_ms": 260 }
   },
   {
@@ -63,6 +65,7 @@
     "height": 1.65,
     "aggro_radius": 12.0,
     "actions": ["doom-rules:imp_claw", "doom-rules:imp_fireball"],
+    "ragdoll_on_death": true,
     "pain": { "chance": 0.78, "interrupt": true, "condition": "doom-rules:pained", "duration_ms": 260 }
   },
   {
@@ -76,6 +79,7 @@
     "height": 1.78,
     "aggro_radius": 13.0,
     "actions": ["doom-rules:breacher_blast"],
+    "ragdoll_on_death": true,
     "pain": { "chance": 0.35, "interrupt": true, "condition": "doom-rules:pained", "duration_ms": 200 }
   },
   {
@@ -89,6 +93,7 @@
     "height": 1.65,
     "aggro_radius": 14.0,
     "actions": ["doom-rules:imp_claw"],
+    "ragdoll_on_death": true,
     "pain": { "chance": 0.55, "interrupt": true, "condition": "doom-rules:pained", "duration_ms": 220 }
   },
   {

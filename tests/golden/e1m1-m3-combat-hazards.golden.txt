@@ -39,9 +39,8 @@ seed 7
   Corrosive green nukage sears your boots!
   Marine loses 2 armor (nukage, 198 left).
   Marine loses 3 health (nukage, 97 left).
-  Pose [81.92, 38.01, 1.77] yaw 81.7° pitch 0.0°, on nukage_sec13.
+  Pose [81.90, 38.01, 1.77] yaw 81.4° pitch 0.0°, on nukage_sec13.
 > wait 2000ms
-  Pose [81.92, 38.01, 1.77] yaw 81.7° pitch 0.0°, on nukage_sec13.
   Corrosive green nukage sears your boots!
   Marine loses 2 armor (nukage, 196 left).
   Marine loses 3 health (nukage, 94 left).

@@ -179,6 +179,7 @@
     "round_seconds": 6,
     "track": "hp",
     "defeated": "self.hp <= 0",
+    "dead": "never",
     "initiative": "1d20 + self.reflex_mod",
     "initiative_by": "creature",
     "initiative_order": "highest-first",
