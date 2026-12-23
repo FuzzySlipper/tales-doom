@@ -12,6 +12,7 @@ What it holds to, for every bot:
   - no shoulder shows in any idle;
   - a kick goes straight out with no twist in the foot, shows the leg from the knee, and stays out for a beat;
   - a slash or punch cocks, snaps across in a frame or two, and holds its finish in view;
+  - a melee hit jolts the view, flashes the enemy only for a blink, and throws sparks (`cues.json`);
   - a held gun points roughly where its ready pose says, so the clips aren't stale, and that is loosely ahead, not at the crosshair;
   - muzzle sockets, which the shot effects use, sit at the muzzle of the weapon as it's held.
 
@@ -59,6 +60,10 @@ PUNCHES = ("FPS_Punch",)
 FIST_COCKED = 12  # The same two for a punch: degrees the fist moves across the view, since it has no blade to turn.
 FIST_STILL = 6
 FINISH = 0.3  # The least of the whole action a slash holds its finish for, with the weapon in view. The hold sells the hit.
+MELEE = ("punch", "slash_bayonet", "swing_crowbar", "quick_kick")
+HIT_KICK = 0.6  # The least camera kick and shake a melee hit has. The game turns a kick of 1 into 2.8 degrees, and a shake of 1 into 5.5 cm.
+HIT_FLASH = 40  # The longest it paints the enemy white, in milliseconds. Longer hides the flinch, just when the finish is held to show it.
+WALL_SHAKE = 0.2  # The least shake when it hits a wall instead.
 STANCE_MOVES = ("fps_idle", "fps_walk", "fps_quick_kick", "fps_throw_frag")
 
 
@@ -299,9 +304,32 @@ def check_bot(name):
     return faults
 
 
+def check_hits():
+    """A melee hit must be felt: the view jolts, the enemy flashes only for a blink, and something flies off it."""
+    cues = {cue["timed_action"].split(":")[-1]: cue for cue in load(MODULE / "cues.json") if cue.get("type") == "fx_cue"}
+    faults = []
+    for action in MELEE:
+        cue = cues.get(action)
+        if not cue:
+            faults.append(f"{action}: has no fx_cue, so a hit shows nothing")
+            continue
+        hit, wall = cue.get("hit", {}), cue.get("world_hit", {})
+        if "fx" not in hit:
+            faults.append(f"{action}: a hit has no fx")
+        for part in ("camera_kick", "shake"):
+            if hit.get(part, 0) < HIT_KICK:
+                faults.append(f"{action}: a hit's {part} is {hit.get(part, 0)}, too small to see: at least {HIT_KICK}")
+        if hit.get("hit_flash_ms", 85) > HIT_FLASH:  # 85 is what the game uses when a cue doesn't say.
+            faults.append(f"{action}: the enemy is white for {hit.get('hit_flash_ms', 85)} ms, which hides its flinch: at most {HIT_FLASH}")
+        if wall.get("shake", 0) < WALL_SHAKE:
+            faults.append(f"{action}: hitting a wall shakes the view {wall.get('shake', 0)}: at least {WALL_SHAKE}")
+    return faults
+
+
 def main():
     with ProcessPoolExecutor(4) as pool:
         found = dict(zip(BOTS, pool.map(check_bot, BOTS)))
+    found["hits"] = check_hits()
     for bot, faults in found.items():
         print(f"{bot}: " + ("ok" if not faults else f"{len(faults)} faults"))
         for fault in faults:

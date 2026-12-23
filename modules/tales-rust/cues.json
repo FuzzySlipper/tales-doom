@@ -204,16 +204,16 @@
       "sound": "doom-art:imp_hit_bank",
       "decal_duration": 0,
       "hit_stop_ms": 35,
-      "shake": 0.24,
-      "camera_kick": 0.22,
-      "hit_flash_ms": 100,
-      "hit_recoil": 0.75,
+      "shake": 0.8,
+      "camera_kick": 0.9,
+      "hit_flash_ms": 35,
+      "hit_recoil": 0.9,
       "hit_marker": true
     },
     "world_hit": {
       "fx": "fx_cover_chip_debris",
       "sound": "doom-art:imp_hit_bank",
-      "shake": 0.07
+      "shake": 0.3
     }
   },
   {
@@ -230,16 +230,16 @@
       "sound": "doom-art:imp_hit_bank",
       "decal_duration": 0,
       "hit_stop_ms": 48,
-      "shake": 0.32,
-      "camera_kick": 0.28,
-      "hit_flash_ms": 115,
-      "hit_recoil": 0.95,
+      "shake": 1.0,
+      "camera_kick": 1.0,
+      "hit_flash_ms": 35,
+      "hit_recoil": 1.0,
       "hit_marker": true
     },
     "world_hit": {
       "fx": "fx_cover_chip_debris",
       "sound": "doom-art:imp_hit_bank",
-      "shake": 0.07
+      "shake": 0.45
     }
   },
   {
@@ -256,16 +256,16 @@
       "sound": "doom-art:imp_hit_bank",
       "decal_duration": 0,
       "hit_stop_ms": 42,
-      "shake": 0.26,
-      "camera_kick": 0.2,
-      "hit_flash_ms": 110,
-      "hit_recoil": 0.8,
+      "shake": 0.7,
+      "camera_kick": 0.8,
+      "hit_flash_ms": 35,
+      "hit_recoil": 0.9,
       "hit_marker": true
     },
     "world_hit": {
       "fx": "fx_cover_chip_debris",
       "sound": "doom-art:imp_hit_bank",
-      "shake": 0.07
+      "shake": 0.25
     }
   },
   {
@@ -278,18 +278,20 @@
       "sound": "doom-art:fist_punch_bank"
     },
     "hit": {
+      "fx": "fx_melee_vibro_slash",
       "sound": "doom-art:imp_hit_bank",
+      "decal_duration": 0,
       "hit_stop_ms": 55,
-      "shake": 0.36,
-      "camera_kick": 0.32,
-      "hit_flash_ms": 130,
-      "hit_recoil": 0.96,
+      "shake": 1.0,
+      "camera_kick": 1.0,
+      "hit_flash_ms": 35,
+      "hit_recoil": 1.0,
       "hit_marker": true
     },
     "world_hit": {
       "fx": "fx_cover_chip_debris",
       "sound": "doom-art:imp_hit_bank",
-      "shake": 0.07
+      "shake": 0.5
     }
   },
   {
