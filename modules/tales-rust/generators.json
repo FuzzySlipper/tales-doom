@@ -566,12 +566,12 @@
     "emit": {
       "view": "first_person",
       "flows": {
-        "smoke": {"generator_set": {"heat": 500, "smoke": 1.6, "size": [1.2, 0.8, 0.4], "height": 2.2, "fx": "tales-rust:fx_machine_fire"}},
+        "smoke": {"generator_set": {"heat": 350, "smoke": 1.3, "size": [1.2, 0.8, 0.4], "height": 2.2, "fx": "tales-rust:fx_machine_fire"}},
         "water": {"water_main": {"rate": 600, "size": [0.4, 0.4, 0.4], "height": 1.0, "on": false, "fx": "tales-rust:fx_main_spray"}},
         "fills": {"coolant_tank": {"size": [2.25, 2.25, 1.5], "height": 0.125}}
       },
       "area": {
-        "flows": {"smoke": {"color": "#8d8882", "settles": 30}, "water": {"color": "#3d6f80", "clear": 2.6}, "wading": {"from": 0.1, "to": 0.9, "speed": 0.45}},
+        "flows": {"smoke": {"color": "#8d8882", "settles": 20}, "water": {"color": "#3d6f80", "clear": 2.6}, "wading": {"from": 0.1, "to": 0.9, "speed": 0.45}},
         "name": "Sector 1 — Mars Outer Foundry",
         "renderer": "voxels",
         "clock": {
@@ -807,6 +807,24 @@
               {"min": [-0.5, -0.125, 0], "max": [0.5, 0.125, 2.75], "surface": "tech_tan"},
               {"min": [-0.5, -0.1875, 0], "max": [0.5, 0.1875, 0.25], "surface": "support_strut"},
               {"min": [-0.5, -0.1875, 1.25], "max": [0.5, 0.1875, 1.375], "surface": "step_trim"}
+            ],
+            "crate_stack": [
+              {"min": [-0.4375, -0.4375, 0], "max": [0.4375, 0.4375, 0.8125], "surface": "crate_side"},
+              {"min": [-0.4375, -0.4375, 0], "max": [0.4375, 0.4375, 0.125], "surface": "crate_strut"},
+              {"min": [-0.4375, -0.4375, 0.6875], "max": [0.4375, 0.4375, 0.8125], "surface": "crate_strut"},
+              {"min": [-0.4375, -0.4375, 0], "max": [-0.3125, -0.3125, 0.8125], "surface": "crate_strut"},
+              {"min": [-0.4375, 0.3125, 0], "max": [-0.3125, 0.4375, 0.8125], "surface": "crate_strut"},
+              {"min": [0.3125, -0.4375, 0], "max": [0.4375, -0.3125, 0.8125], "surface": "crate_strut"},
+              {"min": [0.3125, 0.3125, 0], "max": [0.4375, 0.4375, 0.8125], "surface": "crate_strut"},
+              {"min": [-0.3125, -0.3125, 0.125], "max": [0.3125, 0.3125, 0.6875]},
+              {"min": [-0.3125, -0.4375, 0.8125], "max": [0.4375, 0.3125, 1.5], "surface": "crate_side"},
+              {"min": [-0.3125, -0.4375, 0.8125], "max": [0.4375, 0.3125, 0.9375], "surface": "crate_strut"},
+              {"min": [-0.3125, -0.4375, 1.375], "max": [0.4375, 0.3125, 1.5], "surface": "crate_strut"},
+              {"min": [-0.3125, -0.4375, 0.8125], "max": [-0.1875, -0.3125, 1.5], "surface": "crate_strut"},
+              {"min": [-0.3125, 0.1875, 0.8125], "max": [-0.1875, 0.3125, 1.5], "surface": "crate_strut"},
+              {"min": [0.3125, -0.4375, 0.8125], "max": [0.4375, -0.3125, 1.5], "surface": "crate_strut"},
+              {"min": [0.3125, 0.1875, 0.8125], "max": [0.4375, 0.3125, 1.5], "surface": "crate_strut"},
+              {"min": [-0.1875, -0.3125, 0.9375], "max": [0.3125, 0.1875, 1.375]}
             ],
             "crate": [
               {
@@ -1192,6 +1210,7 @@
           "generator_set": "generator_set",
           "main_valve": "main_valve",
           "bay_panel": "bay_panel",
+          "crate_stack": "crate_stack",
           "crate": "crate",
           "barricade": "barricade",
           "column": "column",
@@ -1200,6 +1219,7 @@
         "feature_breaks": {
           "water_main": "on_main_burst",
           "generator_set": "on_generator_wrecked",
+          "crate_stack": "on_crate_smashed",
           "crate": "on_crate_smashed",
           "barricade": "on_cover_shattered",
           "column": "on_cover_shattered",

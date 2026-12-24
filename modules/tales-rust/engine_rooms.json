@@ -41,7 +41,7 @@
       "Kddddddddi22K",
       "Kqiiqiiqii11K",
       "KlllllllllllK",
-      "KlllBlllllllK",
+      "KlCCBllCllllK",
       "KlllllllBlllK",
       "KKKKKKKKKKKKK"
     ],
@@ -58,6 +58,7 @@
       "q": "pump_low",
       "l": "foundry_floor",
       "B": "foundry_floor",
+      "C": "foundry_floor",
       "1": "stair_1",
       "2": "stair_2",
       "3": "stair_3",
@@ -72,7 +73,8 @@
       "M": "water_main",
       "A": "light_pump",
       "B": "light_low",
-      "V": "main_valve"
+      "V": "main_valve",
+      "C": "crate_stack"
     },
     "ports": [
       {"edge": "west", "offset": 8, "width": 2, "kind": "hall", "door": "door"},
