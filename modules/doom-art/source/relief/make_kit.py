@@ -205,6 +205,15 @@ for u in (4, 9):
     lamp_niche.put(u, 3, -4, 3, 13, 2, "lamp")
 for v in (5, 9, 13):
     lamp_niche.put(1, v, -1, 14, 1, 1, "trim")
+lamp_niche.shines(8, 9, "#ffd49e", 3.5, 4.5, kind="spot", angle=140, softness=0.9)
+
+# A lock's keypad: which of the two hangs by a door says whether whoever comes may pass.
+for name, glow, color in (("keypad_locked", "red_glow", "#ff5038"), ("keypad_open", "green_glow", "#58ff70")):
+    keypad = piece(name, 10, 13)
+    keypad.put(1, 0, 0, 8, 12, 2, "frame").rim(0, 0, 0, 10, 13, 3, 1, "trim").put(2, 8, 2, 6, 3, 1, glow)
+    for key in range(9):
+        keypad.set(2 + key % 3 * 2, 2 + key // 3 * 2, 2, "white")
+    keypad.shines(5, 9, color, 1.6, 2.2)
 
 # ---- pillars, 20 cubes wide ----
 
@@ -222,6 +231,7 @@ pillar_lamp = piece("pillar_lamp", 14, 19)
 pillar_lamp.sink(1, 1, 12, 17, 3, "white").put(2, 2, -3, 10, 15, 1, "lamp").rim(0, 0, 0, 14, 19, 1, 1, "trim")
 for v in (4, 9, 14):
     pillar_lamp.put(1, v, -1, 12, 1, 1, "trim")
+pillar_lamp.shines(7, 9, "#ffd49e", 3.5, 4.5, kind="spot", angle=140, softness=0.9)
 
 pillar_sign = piece("pillar_sign", 14, 9)
 pillar_sign.put(0, 0, 0, 14, 9, 1, "hazard").rim(0, 0, 0, 14, 9, 2, 1, "trim")

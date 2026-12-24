@@ -525,7 +525,7 @@ on("tactics.world_hit", (ev, _state) => {
         preserve_floor: true,
         preserve_perimeter: true,
         scorch_surface: "scorch_crater",
-        scorch_share: 0.45,
+        scorch_share: 0.17,
     });
     // Every hit answers: chips and sparks for a bullet, a burst of rubble and dust for more.
     const heavy = radius > 2;
@@ -724,7 +724,7 @@ on("tactics.body_defeated", (ev, state) => {
             preserve_floor: true,
             preserve_perimeter: true,
             scorch_surface: "scorch_crater",
-            scorch_share: 0.45,
+            scorch_share: 0.17,
         });
     }
 });
@@ -830,6 +830,11 @@ on("campaign.event", (ev, state) => {
     }
 
     const id: string = `${ev.event}`;
+
+    // The keypads by the security doors show that the card opens them.
+    if (id.endsWith(":pickup_blue_keycard")) {
+        voxel_pieces().filter((piece) => piece.id.startsWith("door_keypad")).forEach((piece) => op({ op: "set_voxel_piece", id: piece.id, piece: "keypad_open" }));
+    }
 
     if (id.endsWith(":deploy_sector_1") || id === "deploy_sector_1") {
         set("procgen_sector", 1);

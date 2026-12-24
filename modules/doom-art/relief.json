@@ -800,7 +800,56 @@
             {"from": -2, "to": -1},
             {"from": -1, "to": 0, "surface": "trim"}
           ]
-        }
+        },
+        "light": {"at": [8, 9], "color": "#ffd49e", "intensity": 3.5, "range": 4.5, "kind": "spot", "angle": 140, "softness": 0.9}
+      },
+      "keypad_locked": {
+        "rows": [
+          "##########",
+          "#========#",
+          "#=------=#",
+          "#=------=#",
+          "#=------=#",
+          "#========#",
+          "#=+=+=+==#",
+          "#========#",
+          "#=+=+=+==#",
+          "#========#",
+          "#=+=+=+==#",
+          "#========#",
+          "##########"
+        ],
+        "legend": {
+          "#": [{"from": 0, "to": 3, "surface": "trim"}],
+          "=": [{"from": 0, "to": 2, "surface": "frame"}],
+          "-": [{"from": 0, "to": 2, "surface": "frame"}, {"from": 2, "to": 3, "surface": "red_glow"}],
+          "+": [{"from": 0, "to": 2, "surface": "frame"}, {"from": 2, "to": 3, "surface": "white"}]
+        },
+        "light": {"at": [5, 3], "color": "#ff5038", "intensity": 1.6, "range": 2.2}
+      },
+      "keypad_open": {
+        "rows": [
+          "##########",
+          "#========#",
+          "#=------=#",
+          "#=------=#",
+          "#=------=#",
+          "#========#",
+          "#=+=+=+==#",
+          "#========#",
+          "#=+=+=+==#",
+          "#========#",
+          "#=+=+=+==#",
+          "#========#",
+          "##########"
+        ],
+        "legend": {
+          "#": [{"from": 0, "to": 3, "surface": "trim"}],
+          "=": [{"from": 0, "to": 2, "surface": "frame"}],
+          "-": [{"from": 0, "to": 2, "surface": "frame"}, {"from": 2, "to": 3, "surface": "green_glow"}],
+          "+": [{"from": 0, "to": 2, "surface": "frame"}, {"from": 2, "to": 3, "surface": "white"}]
+        },
+        "light": {"at": [5, 3], "color": "#58ff70", "intensity": 1.6, "range": 2.2}
       },
       "pillar_foot": {
         "rows": ["#", "#", "#", "=", "=", "="],
@@ -856,7 +905,8 @@
             {"from": -2, "to": -1},
             {"from": -1, "to": 0, "surface": "trim"}
           ]
-        }
+        },
+        "light": {"at": [7, 9], "color": "#ffd49e", "intensity": 3.5, "range": 4.5, "kind": "spot", "angle": 140, "softness": 0.9}
       },
       "pillar_sign": {
         "rows": [

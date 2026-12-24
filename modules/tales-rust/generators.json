@@ -266,6 +266,14 @@
         "no_double_doors": true
       },
       {
+        "id": "door_keypad",
+        "step": "place",
+        "feature": "door_keypad",
+        "count": "1",
+        "note": "On the wall beside the security doors, on the side they are opened from; pickup_blue_keycard turns it green",
+        "where": "cell.is.floor and cell.near.wall_steel >= 1 and cell.reachable.entry >= 1 and cell.distance.exit <= 6"
+      },
+      {
         "id": "blue_keycard",
         "step": "place",
         "feature": "blue_keycard",
@@ -1131,6 +1139,12 @@
           "barricade": "on_cover_shattered",
           "column": "on_cover_shattered",
           "bulkhead": "on_cover_shattered"
+        },
+        "feature_pieces": {
+          "door_keypad": {
+            "piece": "keypad_locked",
+            "height": 15
+          }
         }
       },
       "entries": {
