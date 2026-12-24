@@ -525,6 +525,7 @@ on("tactics.world_hit", (ev, _state) => {
         preserve_floor: true,
         preserve_perimeter: true,
         scorch_surface: "scorch_crater",
+        scorch_share: 0.45,
     });
     // Every hit answers: chips and sparks for a bullet, a burst of rubble and dust for more.
     const heavy = radius > 2;
@@ -723,6 +724,7 @@ on("tactics.body_defeated", (ev, state) => {
             preserve_floor: true,
             preserve_perimeter: true,
             scorch_surface: "scorch_crater",
+            scorch_share: 0.45,
         });
     }
 });

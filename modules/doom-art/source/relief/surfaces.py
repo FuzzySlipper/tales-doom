@@ -64,7 +64,7 @@ ALL |= {
     "red_glow": lamp("#ff3018", 6), "amber_glow": lamp("#ffa020", 6), "green_glow": lamp("#50ff40", 5),
     "exit_sign": lamp("#ff3018", 3), "light_strip": surface("lamp", 16, roughness=0.4, color="#c8ecff", glow="#a8e0ff", glow_strength=1.6, glow_picture=True, t_cube=0.03, t_patch=0, t_stretch=0.05, t_grime_amount=0),
     "broken_inside": surface("concrete", roughness=0.96, t_cube=0.2, t_patch=0.14, t_stretch=0.18, t_patch_size=[2, 2]),
-    "scorch_crater": surface("dark", color="#6a605a", roughness=0.96, t_cube=0.3, t_patch=0.2, t_stretch=0.1),
+    "scorch_crater": surface("concrete", color="#7a7068", roughness=0.96, t_cube=0.3, t_patch=0.2, t_stretch=0.1, t_odd="#141210", t_odd_share=0.4),
 }
 
 PICTURES = sorted({entry["texture"] for entry in ALL.values()})

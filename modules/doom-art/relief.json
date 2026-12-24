@@ -221,79 +221,77 @@
       },
       "vent": {
         "rows": [
-          "#======================#",
-          "=----------++----------=",
-          "=-:::::::::..:::::::::-=",
-          "=-oooooooooOOooooooooo-=",
-          "=-xxxxxxxxxXXxxxxxxxxx-=",
-          "=-:::::::::..:::::::::-=",
-          "=-oooooooooOOooooooooo-=",
-          "=-xxxxxxxxxXXxxxxxxxxx-=",
-          "=-:::::::::..:::::::::-=",
-          "=-oooooooooOOooooooooo-=",
-          "=-xxxxxxxxxXXxxxxxxxxx-=",
-          "=-:::::::::..:::::::::-=",
-          "=-oooooooooOOooooooooo-=",
-          "=-xxxxxxxxxXXxxxxxxxxx-=",
-          "=----------++----------=",
-          "#======================#"
+          "##########################",
+          "#=----------------------=#",
+          "#-++++++++++::++++++++++-#",
+          "#-+.........oo.........+-#",
+          "#-+OOOOOOOOOxxOOOOOOOOO+-#",
+          "#-++++++++++::++++++++++-#",
+          "#-+.........oo.........+-#",
+          "#-+OOOOOOOOOxxOOOOOOOOO+-#",
+          "#-++++++++++::++++++++++-#",
+          "#-+.........oo.........+-#",
+          "#-+OOOOOOOOOxxOOOOOOOOO+-#",
+          "#-++++++++++::++++++++++-#",
+          "#-+.........oo.........+-#",
+          "#-+OOOOOOOOOxxOOOOOOOOO+-#",
+          "#-++++++++++::++++++++++-#",
+          "#-++++++++++::++++++++++-#",
+          "#=----------------------=#",
+          "##########################"
         ],
         "legend": {
-          "#": [{"from": 0, "to": 1, "surface": "frame"}, {"from": 1, "to": 2, "surface": "trim"}],
-          "=": [{"from": 0, "to": 1, "surface": "frame"}],
-          "-": [{"from": -6, "to": -5, "surface": "black"}, {"from": -5, "to": 0}, {"from": 0, "to": 1, "surface": "frame"}],
-          "+": [
-            {"from": -6, "to": -5, "surface": "black"},
-            {"from": -5, "to": -2},
-            {"from": -2, "to": -1, "surface": "frame"},
-            {"from": -1, "to": 0},
-            {"from": 0, "to": 1, "surface": "frame"}
-          ],
-          ":": [{"from": -6, "to": -5, "surface": "black"}, {"from": -5, "to": -3}, {"from": -3, "to": -2, "surface": "trim"}, {"from": -2, "to": 0}],
-          ".": [
+          "#": [{"from": 0, "to": 1, "surface": "trim"}],
+          "=": [{"from": -5, "to": 0, "surface": "black"}, {"from": 0, "to": 1, "surface": "frame"}, {"from": 1, "to": 2, "surface": "trim"}],
+          "-": [{"from": -5, "to": 0, "surface": "black"}, {"from": 0, "to": 2, "surface": "frame"}],
+          "+": [{"from": -6, "to": -5, "surface": "black"}, {"from": -5, "to": 1}],
+          ":": [{"from": -6, "to": -5, "surface": "black"}, {"from": -5, "to": -2}, {"from": -2, "to": -1, "surface": "frame"}, {"from": -1, "to": 1}],
+          ".": [{"from": -6, "to": -5, "surface": "black"}, {"from": -5, "to": -3}, {"from": -3, "to": -2, "surface": "trim"}, {"from": -2, "to": 1}],
+          "o": [
             {"from": -6, "to": -5, "surface": "black"},
             {"from": -5, "to": -3},
             {"from": -3, "to": -2, "surface": "trim"},
             {"from": -2, "to": -1, "surface": "frame"},
-            {"from": -1, "to": 0}
+            {"from": -1, "to": 1}
           ],
-          "o": [{"from": -6, "to": -5, "surface": "black"}, {"from": -5, "to": -2}, {"from": -2, "to": 0, "surface": "trim"}],
-          "O": [
+          "O": [{"from": -6, "to": -5, "surface": "black"}, {"from": -5, "to": -2}, {"from": -2, "to": 0, "surface": "trim"}, {"from": 0, "to": 1}],
+          "x": [
             {"from": -6, "to": -5, "surface": "black"},
             {"from": -5, "to": -2},
             {"from": -2, "to": -1, "surface": "frame"},
-            {"from": -1, "to": 0, "surface": "trim"}
-          ],
-          "x": [{"from": -6, "to": -5, "surface": "black"}, {"from": -5, "to": 0}],
-          "X": [{"from": -6, "to": -5, "surface": "black"}, {"from": -5, "to": -2}, {"from": -2, "to": -1, "surface": "frame"}, {"from": -1, "to": 0}]
+            {"from": -1, "to": 0, "surface": "trim"},
+            {"from": 0, "to": 1}
+          ]
         }
       },
       "narrow_vent": {
         "rows": [
-          "#============#",
-          "=------------=",
-          "=-++++++++++-=",
-          "=-::::::::::-=",
-          "=-..........-=",
-          "=-++++++++++-=",
-          "=-::::::::::-=",
-          "=-..........-=",
-          "=-++++++++++-=",
-          "=-::::::::::-=",
-          "=-..........-=",
-          "=-++++++++++-=",
-          "=-::::::::::-=",
-          "=-..........-=",
-          "=------------=",
-          "#============#"
+          "################",
+          "#=------------=#",
+          "#-++++++++++++-#",
+          "#-+::::::::::+-#",
+          "#-+..........+-#",
+          "#-++++++++++++-#",
+          "#-+::::::::::+-#",
+          "#-+..........+-#",
+          "#-++++++++++++-#",
+          "#-+::::::::::+-#",
+          "#-+..........+-#",
+          "#-++++++++++++-#",
+          "#-+::::::::::+-#",
+          "#-+..........+-#",
+          "#-++++++++++++-#",
+          "#-++++++++++++-#",
+          "#=------------=#",
+          "################"
         ],
         "legend": {
-          "#": [{"from": 0, "to": 1, "surface": "frame"}, {"from": 1, "to": 2, "surface": "trim"}],
-          "=": [{"from": 0, "to": 1, "surface": "frame"}],
-          "-": [{"from": -6, "to": -5, "surface": "black"}, {"from": -5, "to": 0}, {"from": 0, "to": 1, "surface": "frame"}],
-          "+": [{"from": -6, "to": -5, "surface": "black"}, {"from": -5, "to": -3}, {"from": -3, "to": -2, "surface": "trim"}, {"from": -2, "to": 0}],
-          ":": [{"from": -6, "to": -5, "surface": "black"}, {"from": -5, "to": -2}, {"from": -2, "to": 0, "surface": "trim"}],
-          ".": [{"from": -6, "to": -5, "surface": "black"}, {"from": -5, "to": 0}]
+          "#": [{"from": 0, "to": 1, "surface": "trim"}],
+          "=": [{"from": -5, "to": 0, "surface": "black"}, {"from": 0, "to": 1, "surface": "frame"}, {"from": 1, "to": 2, "surface": "trim"}],
+          "-": [{"from": -5, "to": 0, "surface": "black"}, {"from": 0, "to": 2, "surface": "frame"}],
+          "+": [{"from": -6, "to": -5, "surface": "black"}, {"from": -5, "to": 1}],
+          ":": [{"from": -6, "to": -5, "surface": "black"}, {"from": -5, "to": -3}, {"from": -3, "to": -2, "surface": "trim"}, {"from": -2, "to": 1}],
+          ".": [{"from": -6, "to": -5, "surface": "black"}, {"from": -5, "to": -2}, {"from": -2, "to": 0, "surface": "trim"}, {"from": 0, "to": 1}]
         }
       },
       "low_vent": {
@@ -302,195 +300,190 @@
           "=----------++----------=",
           "=-:::::::::..:::::::::-=",
           "=-oooooooooOOooooooooo-=",
-          "=-xxxxxxxxxXXxxxxxxxxx-=",
+          "=----------++----------=",
           "=----------++----------=",
           "#======================#"
         ],
         "legend": {
-          "#": [{"from": 0, "to": 1, "surface": "frame"}, {"from": 1, "to": 2, "surface": "trim"}],
-          "=": [{"from": 0, "to": 1, "surface": "frame"}],
-          "-": [{"from": -6, "to": -5, "surface": "black"}, {"from": -5, "to": 0}, {"from": 0, "to": 1, "surface": "frame"}],
-          "+": [
-            {"from": -6, "to": -5, "surface": "black"},
-            {"from": -5, "to": -2},
-            {"from": -2, "to": -1, "surface": "frame"},
-            {"from": -1, "to": 0},
-            {"from": 0, "to": 1, "surface": "frame"}
-          ],
-          ":": [{"from": -6, "to": -5, "surface": "black"}, {"from": -5, "to": -3}, {"from": -3, "to": -2, "surface": "trim"}, {"from": -2, "to": 0}],
+          "#": [{"from": -5, "to": 0, "surface": "black"}, {"from": 0, "to": 1, "surface": "frame"}, {"from": 1, "to": 2, "surface": "trim"}],
+          "=": [{"from": -5, "to": 0, "surface": "black"}, {"from": 0, "to": 2, "surface": "frame"}],
+          "-": [{"from": -6, "to": -5, "surface": "black"}, {"from": -5, "to": 1}],
+          "+": [{"from": -6, "to": -5, "surface": "black"}, {"from": -5, "to": -2}, {"from": -2, "to": -1, "surface": "frame"}, {"from": -1, "to": 1}],
+          ":": [{"from": -6, "to": -5, "surface": "black"}, {"from": -5, "to": -3}, {"from": -3, "to": -2, "surface": "trim"}, {"from": -2, "to": 1}],
           ".": [
             {"from": -6, "to": -5, "surface": "black"},
             {"from": -5, "to": -3},
             {"from": -3, "to": -2, "surface": "trim"},
             {"from": -2, "to": -1, "surface": "frame"},
-            {"from": -1, "to": 0}
+            {"from": -1, "to": 1}
           ],
-          "o": [{"from": -6, "to": -5, "surface": "black"}, {"from": -5, "to": -2}, {"from": -2, "to": 0, "surface": "trim"}],
+          "o": [{"from": -6, "to": -5, "surface": "black"}, {"from": -5, "to": -2}, {"from": -2, "to": 0, "surface": "trim"}, {"from": 0, "to": 1}],
           "O": [
             {"from": -6, "to": -5, "surface": "black"},
             {"from": -5, "to": -2},
             {"from": -2, "to": -1, "surface": "frame"},
-            {"from": -1, "to": 0, "surface": "trim"}
-          ],
-          "x": [{"from": -6, "to": -5, "surface": "black"}, {"from": -5, "to": 0}],
-          "X": [{"from": -6, "to": -5, "surface": "black"}, {"from": -5, "to": -2}, {"from": -2, "to": -1, "surface": "frame"}, {"from": -1, "to": 0}]
+            {"from": -1, "to": 0, "surface": "trim"},
+            {"from": 0, "to": 1}
+          ]
         }
       },
       "conduits": {
         "rows": [
-          "#####################################",
-          "# ==---+++++++:::.ooOOxxOOOOOO====- #",
-          "# XX**%%&&@@@@xxx$a-::::==-b$$ccccX #",
-          "# ..xxddcccxxx===ee@@===::::$$::::. #",
-          "# ====$$===XXXXXX$$XXfff@@@@ee@@@@= #",
-          "# ====$$=========$$=========$$===== #",
-          "# ====$$=========$$=========$$===== #",
-          "# gggghhggggggggghhggggggggghhggggg #",
-          "# iiiijjiiiiiiiiijjiiiiiiiiijjiiiii #",
-          "# gggghhggggggggghhggggggggghhggggg #",
-          "# ====$$=========$$=========$$===== #",
-          "# ====$$=========$$=========$$===== #",
-          "# kkkkllkkkkkkkkkllkkkkkkkkkllkkkkk #",
-          "# mmmmnnmmmmmmmmmnnmmmmmmmmmnnmmmmm #",
-          "# kkkkppkkkkkkkkkppkkkkkkkkkppkkkkk #",
-          "# ====qq--======-aq=========qq----= #",
-          "# --====----==------====--==------- #",
-          "#####################################"
+          "#===================================#",
+          "#-++:::.......oooOxxXX**XXXXXX++++:-#",
+          "#-%%&&@@$$aaaa***bc:oooo++:dbbeeee%-#",
+          "#-OO**ffeee***+++ggaa+++oooobbooooO-#",
+          "#-++++bb+++%%%%%%bb%%hhhaaaaggaaaa+-#",
+          "#-++++bb+++++++++bb+++++++++bb+++++-#",
+          "#-++++bb+++++++++bb+++++++++bb+++++-#",
+          "#-iiiijjiiiiiiiiijjiiiiiiiiijjiiiii-#",
+          "#-kkkkllkkkkkkkkkllkkkkkkkkkllkkkkk-#",
+          "#-iiiijjiiiiiiiiijjiiiiiiiiijjiiiii-#",
+          "#-++++bb+++++++++bb+++++++++bb+++++-#",
+          "#-++++bb+++++++++bb+++++++++bb+++++-#",
+          "#-mmmmnnmmmmmmmmmnnmmmmmmmmmnnmmmmm-#",
+          "#-ppppqqpppppppppqqpppppppppqqppppp-#",
+          "#-mmmmrrmmmmmmmmmrrmmmmmmmmmrrmmmmm-#",
+          "#-++++ss::++++++:cs+++++++++ss::::+-#",
+          "#-::++++::::++::::::++++::++:::::::-#",
+          "#===================================#"
         ],
         "legend": {
           "#": [{"from": 0, "to": 1, "surface": "trim"}],
-          "=": [{"from": -5, "to": -4, "surface": "black"}, {"from": -4, "to": 0}],
-          "-": [{"from": -5, "to": -4, "surface": "black"}, {"from": -4, "to": -1}, {"from": -1, "to": 0, "surface": "main"}],
-          "+": [
+          "=": [{"from": -4, "to": 0, "surface": "black"}, {"from": 0, "to": 1, "surface": "trim"}],
+          "-": [{"from": -4, "to": 0, "surface": "black"}],
+          "+": [{"from": -5, "to": -4, "surface": "black"}, {"from": -4, "to": 0}],
+          ":": [{"from": -5, "to": -4, "surface": "black"}, {"from": -4, "to": -1}, {"from": -1, "to": 0, "surface": "main"}],
+          ".": [
             {"from": -5, "to": -4, "surface": "black"},
             {"from": -4, "to": -2},
             {"from": -2, "to": -1, "surface": "black"},
             {"from": -1, "to": 0, "surface": "main"}
           ],
-          ":": [{"from": -5, "to": -4, "surface": "black"}, {"from": -4, "to": -2}, {"from": -2, "to": -1, "surface": "black"}, {"from": -1, "to": 0}],
-          ".": [
-            {"from": -5, "to": -4, "surface": "black"},
-            {"from": -4, "to": -3},
-            {"from": -3, "to": -2, "surface": "blue"},
-            {"from": -2, "to": -1, "surface": "black"},
-            {"from": -1, "to": 0}
-          ],
-          "o": [
-            {"from": -5, "to": -4, "surface": "black"},
-            {"from": -4, "to": -3},
-            {"from": -3, "to": -2, "surface": "blue"},
-            {"from": -2, "to": -1, "surface": "black"},
-            {"from": -1, "to": 0, "surface": "main"}
-          ],
+          "o": [{"from": -5, "to": -4, "surface": "black"}, {"from": -4, "to": -2}, {"from": -2, "to": -1, "surface": "black"}, {"from": -1, "to": 0}],
           "O": [
             {"from": -5, "to": -4, "surface": "black"},
             {"from": -4, "to": -3},
             {"from": -3, "to": -2, "surface": "blue"},
+            {"from": -2, "to": -1, "surface": "black"},
+            {"from": -1, "to": 0}
+          ],
+          "x": [
+            {"from": -5, "to": -4, "surface": "black"},
+            {"from": -4, "to": -3},
+            {"from": -3, "to": -2, "surface": "blue"},
+            {"from": -2, "to": -1, "surface": "black"},
+            {"from": -1, "to": 0, "surface": "main"}
+          ],
+          "X": [
+            {"from": -5, "to": -4, "surface": "black"},
+            {"from": -4, "to": -3},
+            {"from": -3, "to": -2, "surface": "blue"},
             {"from": -2, "to": -1},
             {"from": -1, "to": 0, "surface": "main"}
           ],
-          "x": [{"from": -5, "to": -4, "surface": "black"}, {"from": -4, "to": -3}, {"from": -3, "to": -2, "surface": "blue"}, {"from": -2, "to": 0}],
-          "X": [{"from": -5, "to": -4, "surface": "black"}, {"from": -4, "to": -2}, {"from": -2, "to": -1, "surface": "yellow"}, {"from": -1, "to": 0}],
-          "*": [
+          "*": [{"from": -5, "to": -4, "surface": "black"}, {"from": -4, "to": -3}, {"from": -3, "to": -2, "surface": "blue"}, {"from": -2, "to": 0}],
+          "%": [{"from": -5, "to": -4, "surface": "black"}, {"from": -4, "to": -2}, {"from": -2, "to": -1, "surface": "yellow"}, {"from": -1, "to": 0}],
+          "&": [
             {"from": -5, "to": -4, "surface": "black"},
             {"from": -4, "to": -3},
             {"from": -3, "to": -2, "surface": "red"},
             {"from": -2, "to": -1, "surface": "black"},
             {"from": -1, "to": 0}
           ],
-          "%": [
+          "@": [
             {"from": -5, "to": -4, "surface": "black"},
             {"from": -4, "to": -3},
             {"from": -3, "to": -2, "surface": "red"},
             {"from": -2, "to": -1, "surface": "trim"},
             {"from": -1, "to": 0, "surface": "main"}
           ],
-          "&": [
+          "$": [
             {"from": -5, "to": -4, "surface": "black"},
             {"from": -4, "to": -3},
             {"from": -3, "to": -2, "surface": "red"},
             {"from": -2, "to": -1},
             {"from": -1, "to": 0, "surface": "main"}
           ],
-          "@": [{"from": -5, "to": -4, "surface": "black"}, {"from": -4, "to": -3}, {"from": -3, "to": -2, "surface": "red"}, {"from": -2, "to": 0}],
-          "$": [{"from": -5, "to": -4, "surface": "black"}, {"from": -4, "to": -2}, {"from": -2, "to": -1, "surface": "trim"}, {"from": -1, "to": 0}],
-          "a": [
+          "a": [{"from": -5, "to": -4, "surface": "black"}, {"from": -4, "to": -3}, {"from": -3, "to": -2, "surface": "red"}, {"from": -2, "to": 0}],
+          "b": [{"from": -5, "to": -4, "surface": "black"}, {"from": -4, "to": -2}, {"from": -2, "to": -1, "surface": "trim"}, {"from": -1, "to": 0}],
+          "c": [
             {"from": -5, "to": -4, "surface": "black"},
             {"from": -4, "to": -2},
             {"from": -2, "to": -1, "surface": "trim"},
             {"from": -1, "to": 0, "surface": "main"}
-          ],
-          "b": [
-            {"from": -5, "to": -4, "surface": "black"},
-            {"from": -4, "to": -2},
-            {"from": -2, "to": -1, "surface": "yellow"},
-            {"from": -1, "to": 0, "surface": "main"}
-          ],
-          "c": [
-            {"from": -5, "to": -4, "surface": "black"},
-            {"from": -4, "to": -3},
-            {"from": -3, "to": -2, "surface": "blue"},
-            {"from": -2, "to": -1, "surface": "yellow"},
-            {"from": -1, "to": 0}
           ],
           "d": [
             {"from": -5, "to": -4, "surface": "black"},
-            {"from": -4, "to": -3},
-            {"from": -3, "to": -2, "surface": "blue"},
-            {"from": -2, "to": -1, "surface": "trim"},
-            {"from": -1, "to": 0}
+            {"from": -4, "to": -2},
+            {"from": -2, "to": -1, "surface": "yellow"},
+            {"from": -1, "to": 0, "surface": "main"}
           ],
           "e": [
             {"from": -5, "to": -4, "surface": "black"},
             {"from": -4, "to": -3},
-            {"from": -3, "to": -2, "surface": "red"},
-            {"from": -2, "to": -1, "surface": "trim"},
+            {"from": -3, "to": -2, "surface": "blue"},
+            {"from": -2, "to": -1, "surface": "yellow"},
             {"from": -1, "to": 0}
           ],
           "f": [
             {"from": -5, "to": -4, "surface": "black"},
             {"from": -4, "to": -3},
+            {"from": -3, "to": -2, "surface": "blue"},
+            {"from": -2, "to": -1, "surface": "trim"},
+            {"from": -1, "to": 0}
+          ],
+          "g": [
+            {"from": -5, "to": -4, "surface": "black"},
+            {"from": -4, "to": -3},
+            {"from": -3, "to": -2, "surface": "red"},
+            {"from": -2, "to": -1, "surface": "trim"},
+            {"from": -1, "to": 0}
+          ],
+          "h": [
+            {"from": -5, "to": -4, "surface": "black"},
+            {"from": -4, "to": -3},
             {"from": -3, "to": -2, "surface": "red"},
             {"from": -2, "to": -1, "surface": "yellow"},
             {"from": -1, "to": 0}
           ],
-          "g": [{"from": -5, "to": -4, "surface": "black"}, {"from": -4, "to": -3}, {"from": -3, "to": -2, "surface": "copper"}, {"from": -2, "to": 0}],
-          "h": [
+          "i": [{"from": -5, "to": -4, "surface": "black"}, {"from": -4, "to": -3}, {"from": -3, "to": -2, "surface": "copper"}, {"from": -2, "to": 0}],
+          "j": [
             {"from": -5, "to": -4, "surface": "black"},
             {"from": -4, "to": -3},
             {"from": -3, "to": -2, "surface": "copper"},
             {"from": -2, "to": -1, "surface": "trim"},
             {"from": -1, "to": 0}
           ],
-          "i": [{"from": -5, "to": -4, "surface": "black"}, {"from": -4, "to": -1, "surface": "copper"}, {"from": -1, "to": 0}],
-          "j": [
+          "k": [{"from": -5, "to": -4, "surface": "black"}, {"from": -4, "to": -1, "surface": "copper"}, {"from": -1, "to": 0}],
+          "l": [
             {"from": -5, "to": -4, "surface": "black"},
             {"from": -4, "to": -2, "surface": "copper"},
             {"from": -2, "to": -1, "surface": "trim"},
             {"from": -1, "to": 0}
           ],
-          "k": [{"from": -5, "to": -4, "surface": "black"}, {"from": -4, "to": -3}, {"from": -3, "to": -2, "surface": "pipe"}, {"from": -2, "to": 0}],
-          "l": [
+          "m": [{"from": -5, "to": -4, "surface": "black"}, {"from": -4, "to": -3}, {"from": -3, "to": -2, "surface": "pipe"}, {"from": -2, "to": 0}],
+          "n": [
             {"from": -5, "to": -4, "surface": "black"},
             {"from": -4, "to": -3},
             {"from": -3, "to": -2, "surface": "pipe"},
             {"from": -2, "to": -1, "surface": "trim"},
             {"from": -1, "to": 0}
           ],
-          "m": [{"from": -5, "to": -4, "surface": "black"}, {"from": -4, "to": -1, "surface": "pipe"}, {"from": -1, "to": 0}],
-          "n": [
+          "p": [{"from": -5, "to": -4, "surface": "black"}, {"from": -4, "to": -1, "surface": "pipe"}, {"from": -1, "to": 0}],
+          "q": [
             {"from": -5, "to": -4, "surface": "black"},
             {"from": -4, "to": -2, "surface": "pipe"},
             {"from": -2, "to": -1, "surface": "trim"},
             {"from": -1, "to": 0}
           ],
-          "p": [
+          "r": [
             {"from": -5, "to": -4, "surface": "black"},
             {"from": -4, "to": -3},
             {"from": -3, "to": -2, "surface": "pipe"},
             {"from": -2, "to": 0, "surface": "trim"}
           ],
-          "q": [{"from": -5, "to": -4, "surface": "black"}, {"from": -4, "to": -2}, {"from": -2, "to": 0, "surface": "trim"}]
+          "s": [{"from": -5, "to": -4, "surface": "black"}, {"from": -4, "to": -2}, {"from": -2, "to": 0, "surface": "trim"}]
         },
         "repeat": {"columns": [2, 34]}
       },
@@ -546,10 +539,10 @@
           " bbbbbbbbbbbbbbbbbbbbbb ",
           " bbbbbbbbbbbbbbbbbbbbbb ",
           " cccccccccccccccccccccc ",
-          " ###################### "
+          " dddddddddddddddddddddd "
         ],
         "legend": {
-          "#": [{"from": 0, "to": 2, "surface": "frame"}],
+          "#": [{"from": -4, "to": 0, "surface": "black"}, {"from": 0, "to": 2, "surface": "frame"}],
           "=": [{"from": -5, "to": -4, "surface": "trim"}, {"from": -4, "to": 0}, {"from": 0, "to": 2, "surface": "frame"}],
           "-": [{"from": -5, "to": -4, "surface": "trim"}, {"from": -4, "to": -3}, {"from": -3, "to": -2, "surface": "black"}, {"from": -2, "to": 0}],
           "+": [{"from": -5, "to": -4, "surface": "trim"}, {"from": -4, "to": 0}],
@@ -559,14 +552,40 @@
           "O": [{"from": -5, "to": -4, "surface": "trim"}, {"from": -4, "to": -3, "surface": "amber_glow"}, {"from": -3, "to": 0}],
           "x": [{"from": -5, "to": -4, "surface": "trim"}, {"from": -4, "to": -3, "surface": "green_glow"}, {"from": -3, "to": 0}],
           "X": [{"from": -5, "to": -3, "surface": "trim"}, {"from": -3, "to": 0}],
-          "*": [{"from": 0, "to": 2, "surface": "frame"}, {"from": 2, "to": 3, "surface": "red"}, {"from": 3, "to": 4, "surface": "white"}],
-          "%": [{"from": 0, "to": 2, "surface": "frame"}, {"from": 2, "to": 4, "surface": "black"}],
-          "&": [{"from": 0, "to": 2, "surface": "frame"}, {"from": 2, "to": 3, "surface": "yellow"}, {"from": 3, "to": 4, "surface": "white"}],
-          "@": [{"from": 0, "to": 2, "surface": "frame"}, {"from": 2, "to": 3, "surface": "white"}, {"from": 3, "to": 4, "surface": "black"}],
-          "$": [{"from": 0, "to": 2, "surface": "frame"}, {"from": 2, "to": 3, "surface": "black"}, {"from": 3, "to": 4, "surface": "white"}],
-          "a": [{"from": 0, "to": 2, "surface": "frame"}, {"from": 2, "to": 3, "surface": "red"}, {"from": 3, "to": 4, "surface": "black"}],
+          "*": [
+            {"from": -4, "to": 0, "surface": "black"},
+            {"from": 0, "to": 2, "surface": "frame"},
+            {"from": 2, "to": 3, "surface": "red"},
+            {"from": 3, "to": 4, "surface": "white"}
+          ],
+          "%": [{"from": -4, "to": 0, "surface": "black"}, {"from": 0, "to": 2, "surface": "frame"}, {"from": 2, "to": 4, "surface": "black"}],
+          "&": [
+            {"from": -4, "to": 0, "surface": "black"},
+            {"from": 0, "to": 2, "surface": "frame"},
+            {"from": 2, "to": 3, "surface": "yellow"},
+            {"from": 3, "to": 4, "surface": "white"}
+          ],
+          "@": [
+            {"from": -4, "to": 0, "surface": "black"},
+            {"from": 0, "to": 2, "surface": "frame"},
+            {"from": 2, "to": 3, "surface": "white"},
+            {"from": 3, "to": 4, "surface": "black"}
+          ],
+          "$": [
+            {"from": -4, "to": 0, "surface": "black"},
+            {"from": 0, "to": 2, "surface": "frame"},
+            {"from": 2, "to": 3, "surface": "black"},
+            {"from": 3, "to": 4, "surface": "white"}
+          ],
+          "a": [
+            {"from": -4, "to": 0, "surface": "black"},
+            {"from": 0, "to": 2, "surface": "frame"},
+            {"from": 2, "to": 3, "surface": "red"},
+            {"from": 3, "to": 4, "surface": "black"}
+          ],
           "b": [{"from": 0, "to": 4, "surface": "frame"}],
-          "c": [{"from": 0, "to": 3, "surface": "frame"}]
+          "c": [{"from": 0, "to": 3, "surface": "frame"}],
+          "d": [{"from": 0, "to": 2, "surface": "frame"}]
         }
       },
       "grille": {
@@ -594,7 +613,7 @@
           "########################"
         ],
         "legend": {
-          "#": [{"from": 0, "to": 1, "surface": "trim"}],
+          "#": [{"from": -5, "to": 0, "surface": "black"}, {"from": 0, "to": 1, "surface": "trim"}],
           "=": [
             {"from": -6, "to": -5, "surface": "black"},
             {"from": -5, "to": -1},
@@ -764,7 +783,7 @@
           "################"
         ],
         "legend": {
-          "#": [{"from": 0, "to": 1, "surface": "frame"}],
+          "#": [{"from": -4, "to": 0, "surface": "white"}, {"from": 0, "to": 1, "surface": "frame"}],
           "=": [{"from": -5, "to": -4, "surface": "white"}, {"from": -4, "to": 0}, {"from": 0, "to": 1, "surface": "frame"}],
           "-": [{"from": -5, "to": -4, "surface": "white"}, {"from": -4, "to": 0}],
           "+": [{"from": -5, "to": -4, "surface": "white"}, {"from": -4, "to": -2, "surface": "lamp"}, {"from": -2, "to": 0}],
@@ -827,7 +846,7 @@
           "##############"
         ],
         "legend": {
-          "#": [{"from": 0, "to": 1, "surface": "trim"}],
+          "#": [{"from": -3, "to": 0, "surface": "white"}, {"from": 0, "to": 1, "surface": "trim"}],
           "=": [{"from": -4, "to": -3, "surface": "white"}, {"from": -3, "to": 0}],
           "-": [{"from": -4, "to": -3, "surface": "white"}, {"from": -3, "to": -2, "surface": "lamp"}, {"from": -2, "to": 0}],
           "+": [{"from": -4, "to": -3, "surface": "white"}, {"from": -3, "to": -1}, {"from": -1, "to": 0, "surface": "trim"}],
@@ -877,75 +896,120 @@
         },
         "repeat": {"columns": [5, 12], "rows": [6, 13]}
       },
+      "lip": {
+        "rows": ["#", "#", "=", "="],
+        "legend": {"#": [{"from": 0, "to": 1, "surface": "trim"}], "=": [{"from": 0, "to": 1, "surface": "trim"}, {"from": 1, "to": 2, "surface": "frame"}]}
+      },
+      "door_leaf": {
+        "rows": [
+          "############",
+          "#          #",
+          "# ===--=== #",
+          "# ===--=== #",
+          "# ===--=== #",
+          "# ===++=== #",
+          "# ===--=== #",
+          "#          #",
+          "#::::::::::#",
+          "#::::::::::#",
+          "#::::::::::#",
+          "#::::::::::#",
+          "#          #",
+          "# ===  === #",
+          "# ===  === #",
+          "# ===  === #",
+          "# ===  === #",
+          "# ===  === #",
+          "#          #",
+          "#----------#",
+          "#----------#",
+          "############"
+        ],
+        "legend": {
+          "#": [{"from": 0, "to": 1, "surface": "frame"}],
+          "=": [{"from": 0, "to": 1, "surface": "main"}],
+          "-": [{"from": 0, "to": 1, "surface": "trim"}],
+          "+": [{"from": 0, "to": 1, "surface": "amber_glow"}],
+          ":": [{"from": 0, "to": 1, "surface": "hazard"}]
+        },
+        "repeat": {"columns": [3, 3], "rows": [3, 3]}
+      },
       "floor_plate": {
         "rows": [
           "################",
-          "#               ",
-          "#               ",
-          "#  =         =  ",
-          "#               ",
-          "#               ",
-          "#               ",
-          "#               ",
-          "#               ",
-          "#               ",
-          "#               ",
-          "#               ",
-          "#               ",
-          "#  =         =  ",
-          "#               ",
-          "#               "
+          "#==============-",
+          "#==============-",
+          "#==+=========+=-",
+          "#==============-",
+          "#==============-",
+          "#==============-",
+          "#==============-",
+          "#==============-",
+          "#==============-",
+          "#==============-",
+          "#==============-",
+          "#==============-",
+          "#==+=========+=-",
+          "#==============-",
+          "#---------------"
         ],
-        "legend": {"#": [{"from": -2, "to": -1, "surface": "trim"}, {"from": -1, "to": 0}], "=": [{"from": -1, "to": 0, "surface": "trim"}]}
+        "legend": {
+          "#": [{"from": -2, "to": -1, "surface": "trim"}, {"from": -1, "to": 0}],
+          "=": [{"from": -1, "to": 0, "surface": "main"}],
+          "-": [{"from": -2, "to": -1, "surface": "trim"}, {"from": -1, "to": 0, "surface": "main"}],
+          "+": [{"from": -1, "to": 0, "surface": "trim"}]
+        }
       },
       "tread_plate": {
         "rows": [
           "################",
-          "#===============",
-          "#===============",
-          "#==-=========-==",
-          "#===============",
-          "#===============",
-          "#===============",
-          "#===============",
-          "#===============",
-          "#===============",
-          "#===============",
-          "#===============",
-          "#===============",
-          "#==-=========-==",
-          "#===============",
-          "#==============="
+          "#==============-",
+          "#==============-",
+          "#==+=========+=-",
+          "#==============-",
+          "#==============-",
+          "#==============-",
+          "#==============-",
+          "#==============-",
+          "#==============-",
+          "#==============-",
+          "#==============-",
+          "#==============-",
+          "#==+=========+=-",
+          "#==============-",
+          "#---------------"
         ],
         "legend": {
           "#": [{"from": -2, "to": -1, "surface": "trim"}, {"from": -1, "to": 0}],
           "=": [{"from": -1, "to": 0, "surface": "tread"}],
-          "-": [{"from": -1, "to": 0, "surface": "trim"}]
+          "-": [{"from": -2, "to": -1, "surface": "trim"}, {"from": -1, "to": 0, "surface": "tread"}],
+          "+": [{"from": -1, "to": 0, "surface": "trim"}]
         }
       },
       "rusty_plate": {
         "rows": [
           "################",
-          "#===============",
-          "#===============",
-          "#==-=========-==",
-          "#===============",
-          "#===============",
-          "#===============",
-          "#===============",
-          "#===============",
-          "#===============",
-          "#===============",
-          "#===============",
-          "#===============",
-          "#==-=========-==",
-          "#===============",
-          "#==============="
+          "#==============-",
+          "#==============-",
+          "#==+=========+=-",
+          "#==============-",
+          "#==============-",
+          "#==============-",
+          "#==============-",
+          "#==============-",
+          "#==============-",
+          "#==============-",
+          "#==============-",
+          "#==============-",
+          "#==+=========+=-",
+          "#==============-",
+          "#---------------"
         ],
         "legend": {
           "#": [{"from": -2, "to": -1, "surface": "trim"}, {"from": -1, "to": 0}],
           "=": [{"from": -1, "to": 0, "surface": "rust"}],
-          "-": [{"from": -1, "to": 0, "surface": "trim"}]
+          "-": [{"from": -2, "to": -1, "surface": "trim"}, {"from": -1, "to": 0, "surface": "rust"}],
+          "+": [{"from": -1, "to": 0, "surface": "trim"}]
         }
       },
       "lamp_bay": {
@@ -968,7 +1032,7 @@
           "################"
         ],
         "legend": {
-          "#": [{"from": 0, "to": 1, "surface": "frame"}],
+          "#": [{"from": -4, "to": 0, "surface": "white"}, {"from": 0, "to": 1, "surface": "frame"}],
           "=": [{"from": -5, "to": -4, "surface": "white"}, {"from": -4, "to": 0}],
           "-": [{"from": -5, "to": -4, "surface": "white"}, {"from": -4, "to": -1}, {"from": -1, "to": 0, "surface": "dark"}],
           "+": [{"from": -5, "to": -4, "surface": "white"}, {"from": -4, "to": -2, "surface": "lamp"}, {"from": -2, "to": 0}],
@@ -1000,7 +1064,7 @@
           "################"
         ],
         "legend": {
-          "#": [{"from": 0, "to": 1, "surface": "frame"}],
+          "#": [{"from": -4, "to": 0, "surface": "white"}, {"from": 0, "to": 1, "surface": "frame"}],
           "=": [{"from": -5, "to": -4, "surface": "white"}, {"from": -4, "to": 0}],
           "-": [{"from": -5, "to": -4, "surface": "white"}, {"from": -4, "to": -1}, {"from": -1, "to": 0, "surface": "dark"}],
           "+": [{"from": -5, "to": -2, "surface": "white"}, {"from": -2, "to": 0}],
@@ -1122,7 +1186,7 @@
           {"piece": "junction", "every": 10, "over": "belt"},
           {"piece": "lamp_niche", "every": 12, "over": "belt"}
         ],
-        "doorway": {"frame": "door_frame"},
+        "doorway": {"frame": "door_frame", "lip": "lip", "leaf": "door_leaf"},
         "floor": {
           "rows": ["p"],
           "tiles": {"p": [{"piece": "floor_plate", "weight": 6}, {"piece": "tread_plate", "weight": 3}, {"piece": "rusty_plate", "weight": 1}]}
@@ -1153,7 +1217,7 @@
           {"piece": "junction", "every": 10, "over": "rail"},
           {"piece": "lamp_niche", "every": 12, "over": "rail"}
         ],
-        "doorway": {"frame": "door_frame"},
+        "doorway": {"frame": "door_frame", "lip": "lip", "leaf": "door_leaf"},
         "floor": {
           "rows": ["p"],
           "tiles": {"p": [{"piece": "floor_plate", "weight": 6}, {"piece": "tread_plate", "weight": 3}, {"piece": "rusty_plate", "weight": 1}]}
@@ -1184,20 +1248,21 @@
           {"piece": "junction", "every": 10, "over": "rail"},
           {"piece": "lamp_niche", "every": 12, "over": "rail"}
         ],
-        "doorway": {"frame": "door_frame"},
+        "doorway": {"frame": "door_frame", "lip": "lip", "leaf": "door_leaf"},
         "ceiling": {"rows": ["bccLcc"], "tiles": {"b": [{"piece": "low_beam"}], "c": [{"piece": "ceiling_plate"}], "L": [{"piece": "lamp_bay"}]}}
       },
       "duct": {
         "bands": [{"id": "kerb", "piece": "kerb"}, {"id": "eaves", "piece": "eaves", "at": -5}],
         "panels": [{"piece": "throat"}],
         "panel_width": 21,
+        "doorway": {"lip": "lip"},
         "floor": {"rows": ["t"], "tiles": {"t": [{"piece": "tread_plate"}]}}
       },
       "passage": {
         "bands": [{"id": "kerb", "piece": "kerb"}, {"id": "pipes", "piece": "high_pipes", "at": -12}],
         "panels": [{"piece": "throat"}],
         "panel_width": 21,
-        "doorway": {"frame": "door_frame"},
+        "doorway": {"frame": "door_frame", "lip": "lip", "leaf": "door_leaf"},
         "floor": {"rows": ["t"], "tiles": {"t": [{"piece": "tread_plate"}]}},
         "ceiling": {"rows": ["ccL"], "tiles": {"c": [{"piece": "ceiling_plate"}], "L": [{"piece": "lamp_bay"}]}}
       },
@@ -1530,7 +1595,13 @@
         "tones": {"cube": 0.03, "patch": 0, "stretch": 0.05, "grime_amount": 0}
       },
       "broken_inside": {"texture": "relief_concrete", "size": [8.0, 8.0], "roughness": 0.96, "tones": {"cube": 0.2, "patch": 0.14, "stretch": 0.18, "patch_size": [2, 2]}},
-      "scorch_crater": {"texture": "relief_dark", "size": [8.0, 8.0], "color": "#6a605a", "roughness": 0.96, "tones": {"cube": 0.3, "patch": 0.2, "stretch": 0.1}}
+      "scorch_crater": {
+        "texture": "relief_concrete",
+        "size": [8.0, 8.0],
+        "color": "#7a7068",
+        "roughness": 0.96,
+        "tones": {"cube": 0.3, "patch": 0.2, "stretch": 0.1, "odd": "#141210", "odd_share": 0.4}
+      }
     }
   },
   {"type": "asset", "id": "relief_blue", "media": "image", "file": "textures/relief/blue.png", "sampling": "nearest"},

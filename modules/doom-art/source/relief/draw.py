@@ -28,9 +28,10 @@ class Piece:
                     self.set(a, b, c, stuff)
         return self
 
-    def sink(self, u, v, wide, high, deep, back):
-        """Opens a hole from the wall's face inward, its back made of something."""
+    def sink(self, u, v, wide, high, deep, back, sides=None):
+        """Opens a hole from the wall's face inward, its back and its sides made of something."""
         self.put(u, v, -deep, wide, high, deep, CUT)
+        self.rim(u - 1, v - 1, -deep, wide + 2, high + 2, deep, 1, sides or back)
         return self.put(u, v, -deep - 1, wide, high, 1, back)
 
     def rim(self, u, v, n, wide, high, deep, thick, stuff):

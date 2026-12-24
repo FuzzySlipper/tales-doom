@@ -594,7 +594,7 @@
           "floors": "steel_floor",
           "ceilings": "ceil_dark",
           "doors": "blast_door",
-          "door_motion": "slide",
+          "door_motion": "lift",
           "resolution": 8,
           "ceiling": 20,
           "profiles": {

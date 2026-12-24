@@ -99,8 +99,8 @@ throat.put(0, 0, 0, 3, 16, 2, "frame").put(3, 6, -1, 4, 4, 1, CUT).put(3, 6, -2,
 
 def louvres(p, u, v, wide, high, mullion):
     """Slats set back in a frame that stands out, dark behind."""
-    p.sink(u, v, wide, high, 5, "black")
-    p.rim(u - 1, v - 1, 0, wide + 2, high + 2, 1, 2, "frame")
+    p.put(u, v, 0, wide, high, 1, CUT).sink(u, v, wide, high, 5, "black")
+    p.rim(u - 1, v - 1, 0, wide + 2, high + 2, 2, 1, "frame")
     for b in range(v + 2, v + high - 1, 3):
         p.put(u + 1, b, -2, wide - 2, 1, 2, "trim").put(u + 1, b + 1, -3, wide - 2, 1, 1, "trim")
     if mullion:
@@ -110,8 +110,8 @@ def louvres(p, u, v, wide, high, mullion):
     return p
 
 
-louvres(piece("vent", 24, 16), 1, 1, 22, 14, True)
-louvres(piece("narrow_vent", 14, 16), 1, 1, 12, 14, False)
+for name, wide, high in (("vent", 26, 18), ("narrow_vent", 16, 18)):
+    louvres(piece(name, wide, high).put(0, 0, 0, wide, high, 1, "trim"), 2, 2, wide - 4, 14, wide > 16)
 louvres(piece("low_vent", 24, 7), 1, 1, 22, 5, True)
 
 conduits = piece("conduits", 37, 18)
@@ -127,7 +127,7 @@ torn = (0, 1, 2, 2, 1, 1, 0, 0, 2, 1, 0, 1, 2, 1, 0, 0, 1)
 for u in range(33):
     conduits.put(2 + u, 17 - torn[u // 2 % 17], -1, 1, torn[u // 2 % 17], 1, "main")
     conduits.put(2 + u, 1, -1, 1, torn[(u // 2 + 5) % 17], 1, "main")
-conduits.rim(0, 0, 0, 37, 18, 1, 1, "trim").grows(columns=(2, 34))
+conduits.rim(0, 0, 0, 37, 18, 1, 1, "trim").rim(1, 0, -4, 35, 18, 4, 1, "black").grows(columns=(2, 34))
 
 lockers = piece("lockers", 25, 16)
 for door in range(2):
@@ -141,7 +141,7 @@ for door in range(2):
 # ---- what is set into the upper half, 21 cubes high ----
 
 terminal = piece("terminal", 24, 21)
-terminal.sink(1, 5, 22, 15, 4, "trim").rim(0, 4, 0, 24, 17, 2, 2, "frame")
+terminal.sink(1, 5, 22, 15, 4, "trim", "black").rim(0, 4, 0, 24, 17, 2, 2, "frame")
 terminal.put(3, 8, -4, 13, 10, 1, "screen").rim(2, 7, -3, 15, 12, 1, 1, "black")
 for row, column, lamp in ((0, 0, "red_glow"), (0, 1, "trim"), (1, 0, "frame"), (1, 1, "amber_glow"), (2, 0, "frame"),
                           (2, 1, "green_glow"), (3, 0, "amber_glow"), (3, 1, "frame"), (4, 0, "frame"), (4, 1, "red_glow")):
@@ -236,19 +236,30 @@ frame.put(5, 8, 2, 8, 4, 1, "hazard")
 frame.put(2, 6, 2, 2, 2, 1, "hazard").put(14, 6, 2, 2, 2, 1, "hazard")
 frame.grows(columns=(5, 12), rows=(0, 7))
 
+lip = piece("lip", 1, 4)
+lip.put(0, 0, 0, 1, 4, 1, "trim").put(0, 0, 1, 1, 2, 1, "frame")
+
+# The door itself: two cubes thick where it is bare, and one more on both sides where this draws.
+leaf = piece("door_leaf", 12, 22)
+leaf.rim(0, 0, 0, 12, 22, 1, 1, "frame").put(1, 1, 0, 10, 2, 1, "trim")
+for u in (2, 7):
+    leaf.put(u, 4, 0, 3, 5, 1, "main").put(u, 15, 0, 3, 5, 1, "main")
+leaf.put(1, 10, 0, 10, 4, 1, "hazard").put(5, 15, 0, 2, 5, 1, "trim").put(5, 16, 0, 2, 1, 1, "amber_glow")
+leaf.grows(columns=(3, 3), rows=(18, 18))
+DOORWAY = {"frame": "door_frame", "lip": "lip", "leaf": "door_leaf"}
+
 # ---- floors, seen from above ----
 
 
-def slab(name, stuff=None, studs=True):
+def slab(name, stuff="main", studs=True):
+    """A plate a metre across. Where a floor steps down its edge shows the plate, and trim under it."""
     p = piece(name, CELL, CELL)
-    if stuff:
-        p.put(0, 0, -1, CELL, CELL, 1, stuff)
+    p.put(0, 0, -1, CELL, CELL, 1, stuff).rim(0, 0, -2, CELL, CELL, 1, 1, "trim")
     if studs:
         for u in (3, 13):
             for v in (2, 12):
                 p.set(u, v, -1, "trim")
     p.put(0, 0, -1, 1, CELL, 1, CUT).put(0, CELL - 1, -1, CELL, 1, 1, CUT)
-    p.put(0, 0, -2, 1, CELL, 1, "trim").put(0, CELL - 1, -2, CELL, 1, 1, "trim")
     return p
 
 
@@ -304,7 +315,7 @@ styles["atrium"] = {
     "panels": PLATES, "panel_width": 15,
     "inserts": [{"piece": "vent", "every": 7, "under": "belt"}, {"piece": "conduits", "every": 9, "under": "belt"},
                 {"piece": "lockers", "every": 9, "under": "belt", "stand": "bottom"}] + [dict(rule, over="belt") for rule in UPPER],
-    "doorway": {"frame": "door_frame"},
+    "doorway": DOORWAY,
     "floor": FLOOR,
     "ceiling": {"rows": ["l", "l", "b"], "tiles": {"l": [{"piece": "lamp_bay", "weight": 5}, {"piece": "dead_lamp_bay"}], "b": [{"piece": "beam"}]}},
 }
@@ -314,7 +325,7 @@ styles["hall"] = {
     "bay": 2.25, "rib": "strut", "post": "corner_post", "edge": "corner_iron",
     "panels": PLATES + [{"piece": "strip", "weight": 0.01}], "panel_width": 15,
     "inserts": [{"piece": "low_vent", "every": 6, "under": "rail"}] + [dict(rule, over="rail") for rule in UPPER],
-    "doorway": {"frame": "door_frame"},
+    "doorway": DOORWAY,
     "floor": FLOOR,
     "ceiling": {"rows": ["bccLcc"], "tiles": {"b": [{"piece": "low_beam"}], "c": [{"piece": "ceiling_plate"}], "L": [{"piece": "lamp_bay"}]}},
 }
@@ -325,13 +336,14 @@ styles["trench"] = {key: value for key, value in styles["hall"].items() if key !
 styles["duct"] = {
     "bands": [{"id": "kerb", "piece": "kerb"}, {"id": "eaves", "piece": "eaves", "at": -5}],
     "panels": [{"piece": "throat"}], "panel_width": 21,
+    "doorway": {"lip": "lip"},
     "floor": {"rows": ["t"], "tiles": {"t": [{"piece": "tread_plate"}]}},
 }
 
 styles["passage"] = {
     "bands": [{"id": "kerb", "piece": "kerb"}, {"id": "pipes", "piece": "high_pipes", "at": -12}],
     "panels": [{"piece": "throat"}], "panel_width": 21,
-    "doorway": {"frame": "door_frame"},
+    "doorway": DOORWAY,
     "floor": {"rows": ["t"], "tiles": {"t": [{"piece": "tread_plate"}]}},
     "ceiling": {"rows": ["ccL"], "tiles": {"c": [{"piece": "ceiling_plate"}], "L": [{"piece": "lamp_bay"}]}},
 }
