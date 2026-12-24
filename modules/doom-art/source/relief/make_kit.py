@@ -269,6 +269,8 @@ slab("rusty_plate", "rust")
 
 # ---- ceilings ----
 
+DOWN = {"kind": "spot", "angle": 155, "softness": 0.8, "shadows": True}
+
 
 def lamp_bay(name, stuff):
     """Two tubes set back in the ceiling behind bars, in a tray that hangs a cube down."""
@@ -284,6 +286,9 @@ def lamp_bay(name, stuff):
 
 lamp_bay("lamp_bay", "lamp")
 lamp_bay("dead_lamp_bay", "white")
+# One bay in so many shines for the ones about it: over a high room and a low one.
+lamp_bay("high_lamp", "lamp").shines(8, 8, "#ffd49e", 11, 7.5, out=1.4, **DOWN, shadow_size=1024)
+lamp_bay("low_lamp", "lamp").shines(8, 8, "#ffd49e", 6, 6, out=1.4, **DOWN)
 
 beam = piece("beam", CELL, CELL)
 beam.put(0, 0, -1, CELL, CELL, 1, "dark")
@@ -317,7 +322,7 @@ styles["atrium"] = {
                 {"piece": "lockers", "every": 9, "under": "belt", "stand": "bottom"}] + [dict(rule, over="belt") for rule in UPPER],
     "doorway": DOORWAY,
     "floor": FLOOR,
-    "ceiling": {"rows": ["l", "l", "b"], "tiles": {"l": [{"piece": "lamp_bay", "weight": 5}, {"piece": "dead_lamp_bay"}], "b": [{"piece": "beam"}]}},
+    "ceiling": {"rows": ["lll", "lLl", "bbb"], "tiles": {"L": [{"piece": "high_lamp"}], "l": [{"piece": "lamp_bay", "weight": 5}, {"piece": "dead_lamp_bay"}], "b": [{"piece": "beam"}]}},
 }
 
 styles["hall"] = {
@@ -327,7 +332,7 @@ styles["hall"] = {
     "inserts": [{"piece": "low_vent", "every": 6, "under": "rail"}] + [dict(rule, over="rail") for rule in UPPER],
     "doorway": DOORWAY,
     "floor": FLOOR,
-    "ceiling": {"rows": ["bccLcc"], "tiles": {"b": [{"piece": "low_beam"}], "c": [{"piece": "ceiling_plate"}], "L": [{"piece": "lamp_bay"}]}},
+    "ceiling": {"rows": ["bcclcc", "bccLcc", "bcclcc"], "tiles": {"b": [{"piece": "low_beam"}], "c": [{"piece": "ceiling_plate"}], "l": [{"piece": "lamp_bay"}], "L": [{"piece": "low_lamp"}]}},
 }
 
 # Where slime lies the floor stays bare.
@@ -345,7 +350,7 @@ styles["passage"] = {
     "panels": [{"piece": "throat"}], "panel_width": 21,
     "doorway": DOORWAY,
     "floor": {"rows": ["t"], "tiles": {"t": [{"piece": "tread_plate"}]}},
-    "ceiling": {"rows": ["ccL"], "tiles": {"c": [{"piece": "ceiling_plate"}], "L": [{"piece": "lamp_bay"}]}},
+    "ceiling": {"rows": ["cccc", "ccLc", "cccc"], "tiles": {"c": [{"piece": "ceiling_plate"}], "L": [{"piece": "low_lamp"}]}},
 }
 
 styles["pillar"] = {

@@ -14,7 +14,7 @@ class Piece:
     def __init__(self, wide, high):
         self.wide, self.high = wide, high
         self.cubes = {}
-        self.columns = self.rows = self.size = None
+        self.columns = self.rows = self.size = self.light = None
 
     def set(self, u, v, n, stuff):
         if 0 <= u < self.wide and 0 <= v < self.high:
@@ -61,6 +61,11 @@ class Piece:
         self.columns, self.rows, self.size = columns, rows, size
         return self
 
+    def shines(self, u, v, color, intensity, reach, **more):
+        """The light it gives, from right in front of the cube at u, v unless `out` says otherwise."""
+        self.light = {"at": [u, self.high - 1 - v], "color": color, "intensity": intensity, "range": reach} | more
+        return self
+
     def layers(self, u, v):
         found = []
         for n, stuff in sorted((n, stuff) for (a, b, n), stuff in self.cubes.items() if (a, b) == (u, v)):
@@ -102,4 +107,6 @@ class Piece:
             piece["repeat"] = repeat
         if self.size:
             piece["size"] = list(self.size)
+        if self.light:
+            piece["light"] = self.light
         return piece

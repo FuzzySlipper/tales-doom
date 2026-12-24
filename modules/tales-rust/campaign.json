@@ -7,6 +7,7 @@
   "party": { "min": 4, "max": 4 },
   "inventory": { "shared": true, "spaces": 48, "columns": 8, "fill_panel": true, "show_coords": false },
   "combat_presentation": "first_person",
+  "rendering": { "shadows": true, "shadow_budget": 32, "steady_sun_shadows": true, "ambient_occlusion": "screen_space", "ambient_occlusion_strength": 1, "ambient_occlusion_radius": 0.45, "antialiasing": "temporal" },
   "camera": { "fov": 90, "controls": "fps", "mouse_sensitivity": 0.22, "fps_viewmodel": "rigged_body" },
   "controls": {
     "extra": [

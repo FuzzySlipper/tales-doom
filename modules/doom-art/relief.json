@@ -1071,6 +1071,83 @@
           ":": [{"from": -5, "to": -2, "surface": "white"}, {"from": -2, "to": -1}, {"from": -1, "to": 0, "surface": "dark"}]
         }
       },
+      "high_lamp": {
+        "rows": [
+          "################",
+          "#===-===-===-==#",
+          "#===-===-===-==#",
+          "#+++:+++:+++:++#",
+          "#+++:+++:+++:++#",
+          "#+++:+++:+++:++#",
+          "#===-===-===-==#",
+          "#===-===-===-==#",
+          "#===-===-===-==#",
+          "#===-===-===-==#",
+          "#+++:+++:+++:++#",
+          "#+++:+++:+++:++#",
+          "#+++:+++:+++:++#",
+          "#===-===-===-==#",
+          "#===-===-===-==#",
+          "################"
+        ],
+        "legend": {
+          "#": [{"from": -4, "to": 0, "surface": "white"}, {"from": 0, "to": 1, "surface": "frame"}],
+          "=": [{"from": -5, "to": -4, "surface": "white"}, {"from": -4, "to": 0}],
+          "-": [{"from": -5, "to": -4, "surface": "white"}, {"from": -4, "to": -1}, {"from": -1, "to": 0, "surface": "dark"}],
+          "+": [{"from": -5, "to": -4, "surface": "white"}, {"from": -4, "to": -2, "surface": "lamp"}, {"from": -2, "to": 0}],
+          ":": [
+            {"from": -5, "to": -4, "surface": "white"},
+            {"from": -4, "to": -2, "surface": "lamp"},
+            {"from": -2, "to": -1},
+            {"from": -1, "to": 0, "surface": "dark"}
+          ]
+        },
+        "light": {
+          "at": [8, 7],
+          "color": "#ffd49e",
+          "intensity": 11,
+          "range": 7.5,
+          "out": 1.4,
+          "kind": "spot",
+          "angle": 155,
+          "softness": 0.8,
+          "shadows": true,
+          "shadow_size": 1024
+        }
+      },
+      "low_lamp": {
+        "rows": [
+          "################",
+          "#===-===-===-==#",
+          "#===-===-===-==#",
+          "#+++:+++:+++:++#",
+          "#+++:+++:+++:++#",
+          "#+++:+++:+++:++#",
+          "#===-===-===-==#",
+          "#===-===-===-==#",
+          "#===-===-===-==#",
+          "#===-===-===-==#",
+          "#+++:+++:+++:++#",
+          "#+++:+++:+++:++#",
+          "#+++:+++:+++:++#",
+          "#===-===-===-==#",
+          "#===-===-===-==#",
+          "################"
+        ],
+        "legend": {
+          "#": [{"from": -4, "to": 0, "surface": "white"}, {"from": 0, "to": 1, "surface": "frame"}],
+          "=": [{"from": -5, "to": -4, "surface": "white"}, {"from": -4, "to": 0}],
+          "-": [{"from": -5, "to": -4, "surface": "white"}, {"from": -4, "to": -1}, {"from": -1, "to": 0, "surface": "dark"}],
+          "+": [{"from": -5, "to": -4, "surface": "white"}, {"from": -4, "to": -2, "surface": "lamp"}, {"from": -2, "to": 0}],
+          ":": [
+            {"from": -5, "to": -4, "surface": "white"},
+            {"from": -4, "to": -2, "surface": "lamp"},
+            {"from": -2, "to": -1},
+            {"from": -1, "to": 0, "surface": "dark"}
+          ]
+        },
+        "light": {"at": [8, 7], "color": "#ffd49e", "intensity": 6, "range": 6, "out": 1.4, "kind": "spot", "angle": 155, "softness": 0.8, "shadows": true}
+      },
       "beam": {
         "rows": [
           "################",
@@ -1191,7 +1268,10 @@
           "rows": ["p"],
           "tiles": {"p": [{"piece": "floor_plate", "weight": 6}, {"piece": "tread_plate", "weight": 3}, {"piece": "rusty_plate", "weight": 1}]}
         },
-        "ceiling": {"rows": ["l", "l", "b"], "tiles": {"l": [{"piece": "lamp_bay", "weight": 5}, {"piece": "dead_lamp_bay"}], "b": [{"piece": "beam"}]}}
+        "ceiling": {
+          "rows": ["lll", "lLl", "bbb"],
+          "tiles": {"L": [{"piece": "high_lamp"}], "l": [{"piece": "lamp_bay", "weight": 5}, {"piece": "dead_lamp_bay"}], "b": [{"piece": "beam"}]}
+        }
       },
       "hall": {
         "bands": [{"id": "kerb", "piece": "kerb"}, {"id": "rail", "piece": "rail", "at": 11}, {"id": "eaves", "piece": "eaves", "at": -5}],
@@ -1222,7 +1302,10 @@
           "rows": ["p"],
           "tiles": {"p": [{"piece": "floor_plate", "weight": 6}, {"piece": "tread_plate", "weight": 3}, {"piece": "rusty_plate", "weight": 1}]}
         },
-        "ceiling": {"rows": ["bccLcc"], "tiles": {"b": [{"piece": "low_beam"}], "c": [{"piece": "ceiling_plate"}], "L": [{"piece": "lamp_bay"}]}}
+        "ceiling": {
+          "rows": ["bcclcc", "bccLcc", "bcclcc"],
+          "tiles": {"b": [{"piece": "low_beam"}], "c": [{"piece": "ceiling_plate"}], "l": [{"piece": "lamp_bay"}], "L": [{"piece": "low_lamp"}]}
+        }
       },
       "trench": {
         "bands": [{"id": "kerb", "piece": "kerb"}, {"id": "rail", "piece": "rail", "at": 11}, {"id": "eaves", "piece": "eaves", "at": -5}],
@@ -1249,7 +1332,10 @@
           {"piece": "lamp_niche", "every": 12, "over": "rail"}
         ],
         "doorway": {"frame": "door_frame", "lip": "lip", "leaf": "door_leaf"},
-        "ceiling": {"rows": ["bccLcc"], "tiles": {"b": [{"piece": "low_beam"}], "c": [{"piece": "ceiling_plate"}], "L": [{"piece": "lamp_bay"}]}}
+        "ceiling": {
+          "rows": ["bcclcc", "bccLcc", "bcclcc"],
+          "tiles": {"b": [{"piece": "low_beam"}], "c": [{"piece": "ceiling_plate"}], "l": [{"piece": "lamp_bay"}], "L": [{"piece": "low_lamp"}]}
+        }
       },
       "duct": {
         "bands": [{"id": "kerb", "piece": "kerb"}, {"id": "eaves", "piece": "eaves", "at": -5}],
@@ -1264,7 +1350,7 @@
         "panel_width": 21,
         "doorway": {"frame": "door_frame", "lip": "lip", "leaf": "door_leaf"},
         "floor": {"rows": ["t"], "tiles": {"t": [{"piece": "tread_plate"}]}},
-        "ceiling": {"rows": ["ccL"], "tiles": {"c": [{"piece": "ceiling_plate"}], "L": [{"piece": "lamp_bay"}]}}
+        "ceiling": {"rows": ["cccc", "ccLc", "cccc"], "tiles": {"c": [{"piece": "ceiling_plate"}], "L": [{"piece": "low_lamp"}]}}
       },
       "pillar": {
         "materials": {"second": "ochre_plate"},

@@ -563,12 +563,26 @@
           "mode": "real_time"
         },
         "lighting": {
-          "ambient": "0.22"
+          "ambient": "0.45",
+          "tint": [
+            {
+              "color": "#b4c2dc"
+            }
+          ],
+          "bounced": {
+            "spacing": 1,
+            "bounces": 3
+          },
+          "exposure": 1.6,
+          "tone_mapping": "aces",
+          "carried": {
+            "when": "false"
+          }
         },
         "atmosphere": {
           "bloom": {
-            "threshold": 0.76,
-            "intensity": 0.48
+            "threshold": 1.8,
+            "intensity": 0.12
           },
           "precipitation": {
             "drops": 30,
@@ -1320,74 +1334,81 @@
         }
       },
       "lights": {
-        "light": {
-          "color": "#e6efe8",
-          "intensity": 2.9,
-          "range": 10.5,
-          "height": 2.35,
-          "mode": "steady"
-        },
-        "light_sconce": {
-          "color": "#ffd296",
-          "intensity": 2.4,
-          "range": 8.5,
-          "height": 1.85,
-          "mount": "wall",
-          "mode": "steady"
-        },
         "light_blue": {
+          "kind": "spot",
+          "mount": "ceiling",
+          "drop": 0.15,
           "color": "#64c4ff",
-          "intensity": 3.2,
-          "range": 11.5,
-          "height": 2.25,
+          "intensity": 7,
+          "range": 6.5,
+          "angle": 150,
+          "softness": 0.8,
+          "shadows": true,
           "mode": "pulse",
           "speed": 0.9,
-          "min_intensity": 0.72
+          "min_intensity": 0.8
         },
         "light_amber": {
+          "kind": "spot",
+          "mount": "ceiling",
+          "drop": 0.15,
           "color": "#ffae42",
-          "intensity": 3.3,
-          "range": 12.5,
-          "height": 2.65,
+          "intensity": 7,
+          "range": 6.5,
+          "angle": 150,
+          "softness": 0.8,
+          "shadows": true,
           "mode": "flicker",
           "speed": 1.7,
-          "min_intensity": 0.58
+          "min_intensity": 0.8
         },
         "light_green": {
           "color": "#4dff7c",
-          "intensity": 3.2,
-          "range": 9.5,
+          "intensity": 3,
+          "range": 5,
+          "decay": 2,
           "height": 0.75,
           "mode": "pulse",
           "speed": 1.4,
-          "min_intensity": 0.45
+          "min_intensity": 0.76
         },
         "light_red": {
+          "kind": "spot",
+          "mount": "ceiling",
+          "drop": 0.15,
           "color": "#ff3b3b",
-          "intensity": 3.5,
-          "range": 12.0,
-          "height": 2.3,
+          "intensity": 9,
+          "range": 7,
+          "angle": 150,
+          "softness": 0.8,
+          "shadows": true,
           "mode": "strobe",
           "speed": 1.9,
-          "min_intensity": 0.18
+          "min_intensity": 0.76
         },
         "light_flicker_dim": {
+          "kind": "spot",
+          "mount": "ceiling",
+          "drop": 0.05,
           "color": "#b8d4c8",
-          "intensity": 1.9,
-          "range": 6.8,
-          "height": 1.45,
+          "intensity": 2,
+          "range": 4,
+          "angle": 150,
+          "softness": 0.8,
+          "shadows": true,
           "mode": "flicker",
           "speed": 4.2,
-          "min_intensity": 0.14
+          "min_intensity": 0.76
         },
         "exit": {
           "color": "#ff4444",
-          "intensity": 3.0,
-          "range": 10.5,
+          "intensity": 4,
+          "range": 6,
+          "decay": 2,
           "height": 2.1,
           "mode": "pulse",
           "speed": 2.2,
-          "min_intensity": 0.28
+          "min_intensity": 0.76
         }
       },
       "tactics": {
