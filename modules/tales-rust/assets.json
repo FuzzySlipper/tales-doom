@@ -1565,7 +1565,6 @@
         "roughness": 0.72
       },
       "slate_floor": {
-        "stands": 10,
         "density": 2300,
         "texture": "doom-art:tex_floor_slate",
         "size": [3.2, 3.2],
@@ -1579,7 +1578,6 @@
         "roughness": 0.65
       },
       "ceil_dark": {
-        "stands": 10,
         "density": 2300,
         "texture": "doom-art:tex_ceil_dark",
         "size": [3.6, 3.6],
