@@ -161,7 +161,7 @@
     "id": "wade_bank",
     "name": "Marine Boot in Knee-Deep Coolant",
     "clips": ["sfx_wade_1", "sfx_wade_2", "sfx_wade_3"],
-    "volume": [0.4, 0.55],
+    "volume": [0.22, 0.32],
     "pitch": [0.9, 1.12],
     "bus": "sfx"
   },
