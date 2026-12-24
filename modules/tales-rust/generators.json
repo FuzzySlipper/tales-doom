@@ -566,13 +566,13 @@
     "emit": {
       "view": "first_person",
       "flows": {
-        "smoke": {"generator_set": {"heat": 350, "smoke": 1.3, "size": [1.2, 0.8, 0.4], "height": 2.2, "fx": "tales-rust:fx_machine_fire"}},
-        "water": {"water_main": {"rate": 600, "size": [0.4, 0.4, 0.4], "height": 1.0, "on": false, "fx": "tales-rust:fx_main_spray"}},
+        "smoke": {"generator_set": {"heat": 350, "smoke": 1.3, "size": [1.2, 0.8, 0.4], "height": 2.2, "fx": "tales-rust:fx_machine_fire", "sound": {"sound": "doom-art:loop_burner", "volume": 0.45, "range": 14}}},
+        "water": {"water_main": {"rate": 600, "size": [0.4, 0.4, 0.4], "height": 1.0, "on": false, "fx": "tales-rust:fx_main_spray", "sound": {"sound": "doom-art:loop_water_jet", "volume": 0.45, "range": 16}}},
         "fills": {"coolant_tank": {"size": [2.25, 2.25, 1.5], "height": 0.125}}
       },
       "area": {
-        "flows": {"smoke": {"color": "#8d8882", "settles": 20}, "water": {"color": "#3d6f80", "clear": 2.6}, "wading": {"from": 0.1, "to": 0.9, "speed": 0.45},
-          "fire": {"hurts": {"from": 4, "every": 0.5, "operations": [{"op": "damage", "track": "doom-rules:hp", "amount": "3", "damage_type": "fire"}]}},
+        "flows": {"smoke": {"color": "#8d8882", "settles": 20}, "water": {"color": "#3d6f80", "clear": 2.6, "fall_sound": {"sound": "doom-art:loop_water_fall", "volume": 0.55, "range": 14}, "wade": "doom-art:wade_bank"}, "wading": {"from": 0.1, "to": 0.9, "speed": 0.45},
+          "fire": {"hurts": {"from": 4, "every": 0.5, "operations": [{"op": "damage", "track": "doom-rules:hp", "amount": "3", "damage_type": "fire"}]}, "sound": {"sound": "doom-art:loop_fire", "volume": 0.9, "range": 16}},
           "blasts": {"throws": 2, "hurts": {"from": 8, "full": 56}}},
         "name": "Sector 1 — Mars Outer Foundry",
         "renderer": "voxels",
