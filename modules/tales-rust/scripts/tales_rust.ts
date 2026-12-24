@@ -472,19 +472,6 @@ command(
 // Tactical Combat Hooks — Modular Part Damage & Diet-Brutal Kill Rupture FX
 // ---------------------------------------------------------------------------
 
-function isDestructibleMonster(monsterId: string): boolean {
-    return (
-        monsterId.endsWith(":destructible_barricade") ||
-        monsterId.endsWith(":destructible_column") ||
-        monsterId.endsWith(":destructible_crate") ||
-        monsterId.endsWith(":destructible_bulkhead") ||
-        monsterId === "destructible_barricade" ||
-        monsterId === "destructible_column" ||
-        monsterId === "destructible_crate" ||
-        monsterId === "destructible_bulkhead"
-    );
-}
-
 function isZombieBotMonster(monsterId: string): boolean {
     return (
         monsterId.endsWith(":zbot_rifleman") ||
@@ -522,41 +509,44 @@ hook("tactics.select_target", (q) => {
 on("tactics.world_hit", (ev, _state) => {
     if (ev.reason !== "wall" || !ev.pos) return;
     const act = `${ev.action}`.toLowerCase();
-    let radius = 1;
+    // Radii in authored voxels of 12.5 cm, whatever the detail, and large on purpose: a fight wrecks the place.
+    // Across, a bullet's hole is 37 cm, a shotgun's one metre and a blast's two.
+    let radius = 1.5;
     if (act.includes("frag") || act.includes("barrel") || act.includes("blast")) {
-        radius = 3;
+        radius = 8;
     } else if (act.includes("shotgun") || act.includes("sawed_off") || act.includes("magnum")) {
-        radius = 2;
+        radius = 4;
     }
     op({
         op: "carve_voxels",
         pos: { x: ev.pos.x, y: ev.pos.y, z: ev.pos.z },
         radius_voxels: radius,
-        min_z_voxel: 2,
+        min_z_voxel: 0,
         preserve_floor: true,
         preserve_perimeter: true,
-        smooth: true,
         scorch_surface: "scorch_crater",
+    });
+    // Every hit answers: chips and sparks for a bullet, a burst of rubble and dust for more.
+    const heavy = radius > 2;
+    op({
+        op: "spawn_fx",
+        fx: heavy ? "tales-rust:fx_cover_shatter_heavy" : "tales-rust:fx_cover_chip_debris",
+        pos: { x: ev.pos.x, y: ev.pos.y, z: Math.max(0, ev.pos.z - (heavy ? 0.65 : 0.45)) },
+        duration: heavy ? 1.1 : 0.6,
+        decal_duration: 0,
     });
 });
 
 on("tactics.member_damaged", (ev, state) => {
     if (ev.damage <= 0) return;
 
-    // Material-aware hit FX: steel/concrete chips on cover props, dual sparks + acid spores on Infested Zombie-Bots,
+    // Material-aware hit FX: dual sparks + acid spores on Infested Zombie-Bots,
     // and acid-green ichor & chitin on Hell-Bugs.
     if (!ev.party) {
         const monsterId = `${ev.definition}`;
         const hitPos = resolveBodyPos(ev.body);
         if (hitPos) {
-            if (isDestructibleMonster(monsterId)) {
-                op({
-                    op: "spawn_fx",
-                    fx: "tales-rust:fx_cover_chip_debris",
-                    pos: { x: hitPos.x, y: hitPos.y, z: hitPos.z + 0.55 },
-                    duration: 0.6,
-                });
-            } else if (isZombieBotMonster(monsterId)) {
+            if (isZombieBotMonster(monsterId)) {
                 op({
                     op: "spawn_fx",
                     fx: "tales-rust:fx_bot_sparks_hit",
@@ -685,34 +675,6 @@ on("tactics.body_defeated", (ev, state) => {
     const pos = ev.pos;
     if (!pos) return;
 
-    const isCrate = ev.definitions.some(m => `${m}`.endsWith(":destructible_crate") || `${m}` === "destructible_crate");
-    if (isCrate) {
-        op({
-            op: "spawn_fx",
-            fx: "tales-rust:fx_crate_splinter",
-            pos: { x: pos.x, y: pos.y, z: pos.z + 0.35 },
-            duration: 0.9,
-            decal_duration: 0,
-        });
-        set("props_shattered", state.props_shattered + 1);
-        say("[CRATE SMASHED] UAC Supply Crate splintered open!");
-        return;
-    }
-
-    const isCover = ev.definitions.some(m => isDestructibleMonster(`${m}`));
-    if (isCover) {
-        op({
-            op: "spawn_fx",
-            fx: "tales-rust:fx_cover_shatter_heavy",
-            pos: { x: pos.x, y: pos.y, z: pos.z + 0.55 },
-            duration: 1.1,
-            decal_duration: 0,
-        });
-        set("props_shattered", state.props_shattered + 1);
-        say("[COVER SHATTERED] Structural cover shredded into rubble — new sightline opened!");
-        return;
-    }
-
     const isZBot = ev.definitions.some(m => isZombieBotMonster(`${m}`));
     if (isZBot) {
         op({
@@ -756,11 +718,10 @@ on("tactics.body_defeated", (ev, state) => {
         op({
             op: "carve_voxels",
             pos: { x: pos.x, y: pos.y, z: pos.z + 0.85 },
-            radius_voxels: 3,
-            min_z_voxel: 2,
+            radius_voxels: 8,
+            min_z_voxel: 0,
             preserve_floor: true,
             preserve_perimeter: true,
-            smooth: true,
             scorch_surface: "scorch_crater",
         });
     }
@@ -861,6 +822,11 @@ on("area.entered", (_ev, state) => {
 // ---------------------------------------------------------------------------
 
 on("campaign.event", (ev, state) => {
+    // A crate or a piece of cover broke: the on_break events of the sectors' voxel props.
+    if (ev.event === "tales-rust:on_crate_smashed" || ev.event === "tales-rust:on_cover_shattered") {
+        set("props_shattered", state.props_shattered + 1);
+    }
+
     const id: string = `${ev.event}`;
 
     if (id.endsWith(":deploy_sector_1") || id === "deploy_sector_1") {

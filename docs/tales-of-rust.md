@@ -40,14 +40,10 @@ Built directly on Rusty Tales Core RPG primitives (`slot`, `item`, `item_state`,
 
 ---
 
-## 3. Procedural Mars Complexes & Future Destructible Level R&D
+## 3. Procedural Mars Complexes & Breakable Levels
 
 - **Multi-Wing Procedural Exploration:** Built on our 3-sector Phobos Procgen v2 pipeline (`34×26` → `38×30` → `42×34`), 6 stamped Doom setpiece fragments (Octagonal 45° Hub, Nukage Catwalk, Pillared Arena, Mainframe Core, Killbox Barracks, Reactor Vault), keycard/relay locked progression, one-way return shortcuts, secret maintenance bulkheads, and animated point lights.
-- **Future R&D — Mildly Destructible Level Elements (M5 Task `#21`):**
-  - Goal: let heavy firefights visibly shred **upper wall cladding, support columns, cover crates, and blast doors** to sell the kinetic oomph of *Tales of Rust*, while keeping **floors intact** so navigation and agent pathfinding stay reliable.
-  - Candidate approaches to prototype & compare:
-    1. **Sub-cell Voxels / Iso-Volume DC Voxels** on walls/columns (chipping craters and blasting chunks out of pillars and wall edges).
-    2. **Multi-Stage Breakaway Damage Meshes** mounted on walls, columns, cover, and doors (intact → cracked/sparking → shredded skeleton + flying debris bursts).
+- **Breakable level:** Sector 1 is built of 6.25 cm cubes. Walls, columns, crates, barricades, partitions and unlocked doors break where they're hit, and whatever nothing holds falls and stays where it lands. Floors, ceilings and the outer walls stay whole. `tactics.world_hit` in `modules/tales-rust/scripts/tales_rust.ts` sets how much each weapon cuts; `emit.area.voxels` in `generators.json` sets the cube size (`detail`), the props' shapes and what's inside a wall. A crate gives its loot through `feature_breaks`.
 
 ---
 

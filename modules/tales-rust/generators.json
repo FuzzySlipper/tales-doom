@@ -2,7 +2,7 @@
   {
     "type": "generator",
     "id": "phobos_sector_1",
-    "name": "Sector 1 \u2014 Mars Outer Foundry (Blue Keycard)",
+    "name": "Sector 1 — Mars Outer Foundry (Blue Keycard)",
     "size": [
       56,
       44
@@ -557,7 +557,7 @@
     "emit": {
       "view": "first_person",
       "area": {
-        "name": "Sector 1 \u2014 Mars Outer Foundry",
+        "name": "Sector 1 — Mars Outer Foundry",
         "renderer": "voxels",
         "clock": {
           "mode": "real_time"
@@ -720,8 +720,292 @@
               "walls": "light_strip"
             }
           },
-          "surface_mode": "dual_contouring",
-          "vertex_occlusion": 0.42
+          "surface_mode": "greedy_cubes",
+          "vertex_occlusion": 0.42,
+          "detail": 2,
+          "breakable": true,
+          "prop_shapes": {
+            "crate": [
+              {
+                "min": [
+                  -0.42,
+                  -0.42,
+                  0
+                ],
+                "max": [
+                  0.42,
+                  0.42,
+                  0.84
+                ],
+                "surface": "tech_tan"
+              },
+              {
+                "min": [
+                  -0.42,
+                  -0.42,
+                  0
+                ],
+                "max": [
+                  0.42,
+                  0.42,
+                  0.1
+                ],
+                "surface": "support_strut"
+              },
+              {
+                "min": [
+                  -0.42,
+                  -0.42,
+                  0.74
+                ],
+                "max": [
+                  0.42,
+                  0.42,
+                  0.84
+                ],
+                "surface": "support_strut"
+              },
+              {
+                "min": [
+                  -0.42,
+                  -0.42,
+                  0
+                ],
+                "max": [
+                  -0.3,
+                  -0.3,
+                  0.84
+                ],
+                "surface": "support_strut"
+              },
+              {
+                "min": [
+                  -0.42,
+                  0.3,
+                  0
+                ],
+                "max": [
+                  -0.3,
+                  0.42,
+                  0.84
+                ],
+                "surface": "support_strut"
+              },
+              {
+                "min": [
+                  0.3,
+                  -0.42,
+                  0
+                ],
+                "max": [
+                  0.42,
+                  -0.3,
+                  0.84
+                ],
+                "surface": "support_strut"
+              },
+              {
+                "min": [
+                  0.3,
+                  0.3,
+                  0
+                ],
+                "max": [
+                  0.42,
+                  0.42,
+                  0.84
+                ],
+                "surface": "support_strut"
+              },
+              {
+                "min": [
+                  -0.3,
+                  -0.3,
+                  0.12
+                ],
+                "max": [
+                  0.3,
+                  0.3,
+                  0.72
+                ]
+              }
+            ],
+            "barricade": [
+              {
+                "min": [
+                  -0.5,
+                  -0.19,
+                  0
+                ],
+                "max": [
+                  0.5,
+                  0.19,
+                  0.36
+                ],
+                "surface": "steel_wall"
+              },
+              {
+                "min": [
+                  -0.5,
+                  -0.13,
+                  0.36
+                ],
+                "max": [
+                  0.5,
+                  0.13,
+                  1.12
+                ],
+                "surface": "steel_wall"
+              },
+              {
+                "min": [
+                  -0.5,
+                  -0.19,
+                  1.0
+                ],
+                "max": [
+                  0.5,
+                  0.19,
+                  1.12
+                ],
+                "surface": "step_trim"
+              },
+              {
+                "min": [
+                  -0.5,
+                  -0.19,
+                  0
+                ],
+                "max": [
+                  -0.38,
+                  0.19,
+                  1.12
+                ],
+                "surface": "support_strut"
+              },
+              {
+                "min": [
+                  0.38,
+                  -0.19,
+                  0
+                ],
+                "max": [
+                  0.5,
+                  0.19,
+                  1.12
+                ],
+                "surface": "support_strut"
+              },
+              {
+                "min": [
+                  -0.14,
+                  -0.2,
+                  0.62
+                ],
+                "max": [
+                  0.14,
+                  0.2,
+                  0.8
+                ]
+              }
+            ],
+            "column": [
+              {
+                "min": [
+                  -0.25,
+                  -0.25,
+                  0
+                ],
+                "max": [
+                  0.25,
+                  0.25,
+                  2.5
+                ],
+                "surface": "support_strut"
+              },
+              {
+                "min": [
+                  -0.38,
+                  -0.38,
+                  0
+                ],
+                "max": [
+                  0.38,
+                  0.38,
+                  0.25
+                ],
+                "surface": "steel_wall"
+              },
+              {
+                "min": [
+                  -0.38,
+                  -0.38,
+                  2.12
+                ],
+                "max": [
+                  0.38,
+                  0.38,
+                  2.5
+                ],
+                "surface": "steel_wall"
+              },
+              {
+                "min": [
+                  -0.32,
+                  -0.32,
+                  1.1
+                ],
+                "max": [
+                  0.32,
+                  0.32,
+                  1.3
+                ],
+                "surface": "step_trim"
+              }
+            ],
+            "bulkhead": [
+              {
+                "min": [
+                  -0.5,
+                  -0.13,
+                  0
+                ],
+                "max": [
+                  0.5,
+                  0.13,
+                  2.5
+                ],
+                "surface": "blast_door"
+              },
+              {
+                "min": [
+                  -0.5,
+                  -0.19,
+                  0
+                ],
+                "max": [
+                  -0.4,
+                  0.19,
+                  2.5
+                ],
+                "surface": "steel_wall"
+              },
+              {
+                "min": [
+                  0.4,
+                  -0.19,
+                  0
+                ],
+                "max": [
+                  0.5,
+                  0.19,
+                  2.5
+                ],
+                "surface": "steel_wall"
+              }
+            ]
+          },
+          "inside": "broken_inside"
         },
         "continuous": {
           "controls": "fps",
@@ -807,7 +1091,19 @@
           "wall_light": "H"
         },
         "floor_channel": "elev",
-        "floor_scale": 1.4
+        "floor_scale": 1.4,
+        "feature_props": {
+          "crate": "crate",
+          "barricade": "barricade",
+          "column": "column",
+          "bulkhead": "bulkhead"
+        },
+        "feature_breaks": {
+          "crate": "on_crate_smashed",
+          "barricade": "on_cover_shattered",
+          "column": "on_cover_shattered",
+          "bulkhead": "on_cover_shattered"
+        }
       },
       "entries": {
         "entry": "entry"
@@ -1152,45 +1448,6 @@
               }
             ]
           },
-          "barricade": {
-            "body": "prop_barricade_body",
-            "name": "UAC Blast Barricade",
-            "on_defeat": "on_cover_shattered",
-            "members": [
-              {
-                "character": "destructible_barricade"
-              }
-            ]
-          },
-          "column": {
-            "body": "prop_column_body",
-            "name": "Cracked Support Column",
-            "on_defeat": "on_cover_shattered",
-            "members": [
-              {
-                "character": "destructible_column"
-              }
-            ]
-          },
-          "crate": {
-            "body": "prop_crate_body",
-            "name": "UAC Supply Crate",
-            "members": [
-              {
-                "character": "destructible_crate"
-              }
-            ]
-          },
-          "bulkhead": {
-            "body": "prop_bulkhead_body",
-            "name": "Weakened Blast Partition",
-            "on_defeat": "on_cover_shattered",
-            "members": [
-              {
-                "character": "destructible_bulkhead"
-              }
-            ]
-          },
           "zbot_rifleman": {
             "body": "zbot_rifleman_body",
             "name": "Infested Security Bot",
@@ -1221,7 +1478,7 @@
   {
     "type": "generator",
     "id": "phobos_sector_2",
-    "name": "Sector 2 \u2014 Acid Processing Works (2 Relays)",
+    "name": "Sector 2 — Acid Processing Works (2 Relays)",
     "size": [
       62,
       50
@@ -1808,7 +2065,7 @@
     "emit": {
       "view": "first_person",
       "area": {
-        "name": "Sector 2 \u2014 Acid Processing Works",
+        "name": "Sector 2 — Acid Processing Works",
         "renderer": "voxels",
         "clock": {
           "mode": "real_time"
@@ -1972,8 +2229,292 @@
               "walls": "light_strip"
             }
           },
-          "surface_mode": "dual_contouring",
-          "vertex_occlusion": 0.42
+          "surface_mode": "greedy_cubes",
+          "vertex_occlusion": 0.42,
+          "detail": 2,
+          "breakable": true,
+          "prop_shapes": {
+            "crate": [
+              {
+                "min": [
+                  -0.42,
+                  -0.42,
+                  0
+                ],
+                "max": [
+                  0.42,
+                  0.42,
+                  0.84
+                ],
+                "surface": "tech_tan"
+              },
+              {
+                "min": [
+                  -0.42,
+                  -0.42,
+                  0
+                ],
+                "max": [
+                  0.42,
+                  0.42,
+                  0.1
+                ],
+                "surface": "support_strut"
+              },
+              {
+                "min": [
+                  -0.42,
+                  -0.42,
+                  0.74
+                ],
+                "max": [
+                  0.42,
+                  0.42,
+                  0.84
+                ],
+                "surface": "support_strut"
+              },
+              {
+                "min": [
+                  -0.42,
+                  -0.42,
+                  0
+                ],
+                "max": [
+                  -0.3,
+                  -0.3,
+                  0.84
+                ],
+                "surface": "support_strut"
+              },
+              {
+                "min": [
+                  -0.42,
+                  0.3,
+                  0
+                ],
+                "max": [
+                  -0.3,
+                  0.42,
+                  0.84
+                ],
+                "surface": "support_strut"
+              },
+              {
+                "min": [
+                  0.3,
+                  -0.42,
+                  0
+                ],
+                "max": [
+                  0.42,
+                  -0.3,
+                  0.84
+                ],
+                "surface": "support_strut"
+              },
+              {
+                "min": [
+                  0.3,
+                  0.3,
+                  0
+                ],
+                "max": [
+                  0.42,
+                  0.42,
+                  0.84
+                ],
+                "surface": "support_strut"
+              },
+              {
+                "min": [
+                  -0.3,
+                  -0.3,
+                  0.12
+                ],
+                "max": [
+                  0.3,
+                  0.3,
+                  0.72
+                ]
+              }
+            ],
+            "barricade": [
+              {
+                "min": [
+                  -0.5,
+                  -0.19,
+                  0
+                ],
+                "max": [
+                  0.5,
+                  0.19,
+                  0.36
+                ],
+                "surface": "steel_wall"
+              },
+              {
+                "min": [
+                  -0.5,
+                  -0.13,
+                  0.36
+                ],
+                "max": [
+                  0.5,
+                  0.13,
+                  1.12
+                ],
+                "surface": "steel_wall"
+              },
+              {
+                "min": [
+                  -0.5,
+                  -0.19,
+                  1.0
+                ],
+                "max": [
+                  0.5,
+                  0.19,
+                  1.12
+                ],
+                "surface": "step_trim"
+              },
+              {
+                "min": [
+                  -0.5,
+                  -0.19,
+                  0
+                ],
+                "max": [
+                  -0.38,
+                  0.19,
+                  1.12
+                ],
+                "surface": "support_strut"
+              },
+              {
+                "min": [
+                  0.38,
+                  -0.19,
+                  0
+                ],
+                "max": [
+                  0.5,
+                  0.19,
+                  1.12
+                ],
+                "surface": "support_strut"
+              },
+              {
+                "min": [
+                  -0.14,
+                  -0.2,
+                  0.62
+                ],
+                "max": [
+                  0.14,
+                  0.2,
+                  0.8
+                ]
+              }
+            ],
+            "column": [
+              {
+                "min": [
+                  -0.25,
+                  -0.25,
+                  0
+                ],
+                "max": [
+                  0.25,
+                  0.25,
+                  2.5
+                ],
+                "surface": "support_strut"
+              },
+              {
+                "min": [
+                  -0.38,
+                  -0.38,
+                  0
+                ],
+                "max": [
+                  0.38,
+                  0.38,
+                  0.25
+                ],
+                "surface": "steel_wall"
+              },
+              {
+                "min": [
+                  -0.38,
+                  -0.38,
+                  2.12
+                ],
+                "max": [
+                  0.38,
+                  0.38,
+                  2.5
+                ],
+                "surface": "steel_wall"
+              },
+              {
+                "min": [
+                  -0.32,
+                  -0.32,
+                  1.1
+                ],
+                "max": [
+                  0.32,
+                  0.32,
+                  1.3
+                ],
+                "surface": "step_trim"
+              }
+            ],
+            "bulkhead": [
+              {
+                "min": [
+                  -0.5,
+                  -0.13,
+                  0
+                ],
+                "max": [
+                  0.5,
+                  0.13,
+                  2.5
+                ],
+                "surface": "blast_door"
+              },
+              {
+                "min": [
+                  -0.5,
+                  -0.19,
+                  0
+                ],
+                "max": [
+                  -0.4,
+                  0.19,
+                  2.5
+                ],
+                "surface": "steel_wall"
+              },
+              {
+                "min": [
+                  0.4,
+                  -0.19,
+                  0
+                ],
+                "max": [
+                  0.5,
+                  0.19,
+                  2.5
+                ],
+                "surface": "steel_wall"
+              }
+            ]
+          },
+          "inside": "broken_inside"
         },
         "continuous": {
           "controls": "fps",
@@ -2059,7 +2600,19 @@
           "wall_light": "H"
         },
         "floor_channel": "elev",
-        "floor_scale": 1.4
+        "floor_scale": 1.4,
+        "feature_props": {
+          "crate": "crate",
+          "barricade": "barricade",
+          "column": "column",
+          "bulkhead": "bulkhead"
+        },
+        "feature_breaks": {
+          "crate": "on_crate_smashed",
+          "barricade": "on_cover_shattered",
+          "column": "on_cover_shattered",
+          "bulkhead": "on_cover_shattered"
+        }
       },
       "entries": {
         "entry": "entry"
@@ -2401,45 +2954,6 @@
               }
             ]
           },
-          "barricade": {
-            "body": "prop_barricade_body",
-            "name": "UAC Blast Barricade",
-            "on_defeat": "on_cover_shattered",
-            "members": [
-              {
-                "character": "destructible_barricade"
-              }
-            ]
-          },
-          "column": {
-            "body": "prop_column_body",
-            "name": "Cracked Support Column",
-            "on_defeat": "on_cover_shattered",
-            "members": [
-              {
-                "character": "destructible_column"
-              }
-            ]
-          },
-          "crate": {
-            "body": "prop_crate_body",
-            "name": "UAC Supply Crate",
-            "members": [
-              {
-                "character": "destructible_crate"
-              }
-            ]
-          },
-          "bulkhead": {
-            "body": "prop_bulkhead_body",
-            "name": "Weakened Blast Partition",
-            "on_defeat": "on_cover_shattered",
-            "members": [
-              {
-                "character": "destructible_bulkhead"
-              }
-            ]
-          },
           "zbot_rifleman": {
             "body": "zbot_rifleman_body",
             "name": "Infested Security Bot",
@@ -2470,7 +2984,7 @@
   {
     "type": "generator",
     "id": "phobos_sector_3",
-    "name": "Sector 3 \u2014 Mars Brood Reactor Core (3 Relays)",
+    "name": "Sector 3 — Mars Brood Reactor Core (3 Relays)",
     "size": [
       68,
       54
@@ -3066,7 +3580,7 @@
     "emit": {
       "view": "first_person",
       "area": {
-        "name": "Sector 3 \u2014 Mars Brood Reactor Core",
+        "name": "Sector 3 — Mars Brood Reactor Core",
         "renderer": "voxels",
         "clock": {
           "mode": "real_time"
@@ -3230,8 +3744,292 @@
               "walls": "light_strip"
             }
           },
-          "surface_mode": "dual_contouring",
-          "vertex_occlusion": 0.42
+          "surface_mode": "greedy_cubes",
+          "vertex_occlusion": 0.42,
+          "detail": 2,
+          "breakable": true,
+          "prop_shapes": {
+            "crate": [
+              {
+                "min": [
+                  -0.42,
+                  -0.42,
+                  0
+                ],
+                "max": [
+                  0.42,
+                  0.42,
+                  0.84
+                ],
+                "surface": "tech_tan"
+              },
+              {
+                "min": [
+                  -0.42,
+                  -0.42,
+                  0
+                ],
+                "max": [
+                  0.42,
+                  0.42,
+                  0.1
+                ],
+                "surface": "support_strut"
+              },
+              {
+                "min": [
+                  -0.42,
+                  -0.42,
+                  0.74
+                ],
+                "max": [
+                  0.42,
+                  0.42,
+                  0.84
+                ],
+                "surface": "support_strut"
+              },
+              {
+                "min": [
+                  -0.42,
+                  -0.42,
+                  0
+                ],
+                "max": [
+                  -0.3,
+                  -0.3,
+                  0.84
+                ],
+                "surface": "support_strut"
+              },
+              {
+                "min": [
+                  -0.42,
+                  0.3,
+                  0
+                ],
+                "max": [
+                  -0.3,
+                  0.42,
+                  0.84
+                ],
+                "surface": "support_strut"
+              },
+              {
+                "min": [
+                  0.3,
+                  -0.42,
+                  0
+                ],
+                "max": [
+                  0.42,
+                  -0.3,
+                  0.84
+                ],
+                "surface": "support_strut"
+              },
+              {
+                "min": [
+                  0.3,
+                  0.3,
+                  0
+                ],
+                "max": [
+                  0.42,
+                  0.42,
+                  0.84
+                ],
+                "surface": "support_strut"
+              },
+              {
+                "min": [
+                  -0.3,
+                  -0.3,
+                  0.12
+                ],
+                "max": [
+                  0.3,
+                  0.3,
+                  0.72
+                ]
+              }
+            ],
+            "barricade": [
+              {
+                "min": [
+                  -0.5,
+                  -0.19,
+                  0
+                ],
+                "max": [
+                  0.5,
+                  0.19,
+                  0.36
+                ],
+                "surface": "steel_wall"
+              },
+              {
+                "min": [
+                  -0.5,
+                  -0.13,
+                  0.36
+                ],
+                "max": [
+                  0.5,
+                  0.13,
+                  1.12
+                ],
+                "surface": "steel_wall"
+              },
+              {
+                "min": [
+                  -0.5,
+                  -0.19,
+                  1.0
+                ],
+                "max": [
+                  0.5,
+                  0.19,
+                  1.12
+                ],
+                "surface": "step_trim"
+              },
+              {
+                "min": [
+                  -0.5,
+                  -0.19,
+                  0
+                ],
+                "max": [
+                  -0.38,
+                  0.19,
+                  1.12
+                ],
+                "surface": "support_strut"
+              },
+              {
+                "min": [
+                  0.38,
+                  -0.19,
+                  0
+                ],
+                "max": [
+                  0.5,
+                  0.19,
+                  1.12
+                ],
+                "surface": "support_strut"
+              },
+              {
+                "min": [
+                  -0.14,
+                  -0.2,
+                  0.62
+                ],
+                "max": [
+                  0.14,
+                  0.2,
+                  0.8
+                ]
+              }
+            ],
+            "column": [
+              {
+                "min": [
+                  -0.25,
+                  -0.25,
+                  0
+                ],
+                "max": [
+                  0.25,
+                  0.25,
+                  2.5
+                ],
+                "surface": "support_strut"
+              },
+              {
+                "min": [
+                  -0.38,
+                  -0.38,
+                  0
+                ],
+                "max": [
+                  0.38,
+                  0.38,
+                  0.25
+                ],
+                "surface": "steel_wall"
+              },
+              {
+                "min": [
+                  -0.38,
+                  -0.38,
+                  2.12
+                ],
+                "max": [
+                  0.38,
+                  0.38,
+                  2.5
+                ],
+                "surface": "steel_wall"
+              },
+              {
+                "min": [
+                  -0.32,
+                  -0.32,
+                  1.1
+                ],
+                "max": [
+                  0.32,
+                  0.32,
+                  1.3
+                ],
+                "surface": "step_trim"
+              }
+            ],
+            "bulkhead": [
+              {
+                "min": [
+                  -0.5,
+                  -0.13,
+                  0
+                ],
+                "max": [
+                  0.5,
+                  0.13,
+                  2.5
+                ],
+                "surface": "blast_door"
+              },
+              {
+                "min": [
+                  -0.5,
+                  -0.19,
+                  0
+                ],
+                "max": [
+                  -0.4,
+                  0.19,
+                  2.5
+                ],
+                "surface": "steel_wall"
+              },
+              {
+                "min": [
+                  0.4,
+                  -0.19,
+                  0
+                ],
+                "max": [
+                  0.5,
+                  0.19,
+                  2.5
+                ],
+                "surface": "steel_wall"
+              }
+            ]
+          },
+          "inside": "broken_inside"
         },
         "continuous": {
           "controls": "fps",
@@ -3317,7 +4115,19 @@
           "wall_light": "H"
         },
         "floor_channel": "elev",
-        "floor_scale": 1.4
+        "floor_scale": 1.4,
+        "feature_props": {
+          "crate": "crate",
+          "barricade": "barricade",
+          "column": "column",
+          "bulkhead": "bulkhead"
+        },
+        "feature_breaks": {
+          "crate": "on_crate_smashed",
+          "barricade": "on_cover_shattered",
+          "column": "on_cover_shattered",
+          "bulkhead": "on_cover_shattered"
+        }
       },
       "entries": {
         "entry": "entry"
@@ -3656,45 +4466,6 @@
             "members": [
               {
                 "character": "doom-rules:explosive_barrel"
-              }
-            ]
-          },
-          "barricade": {
-            "body": "prop_barricade_body",
-            "name": "UAC Blast Barricade",
-            "on_defeat": "on_cover_shattered",
-            "members": [
-              {
-                "character": "destructible_barricade"
-              }
-            ]
-          },
-          "column": {
-            "body": "prop_column_body",
-            "name": "Cracked Support Column",
-            "on_defeat": "on_cover_shattered",
-            "members": [
-              {
-                "character": "destructible_column"
-              }
-            ]
-          },
-          "crate": {
-            "body": "prop_crate_body",
-            "name": "UAC Supply Crate",
-            "members": [
-              {
-                "character": "destructible_crate"
-              }
-            ]
-          },
-          "bulkhead": {
-            "body": "prop_bulkhead_body",
-            "name": "Weakened Blast Partition",
-            "on_defeat": "on_cover_shattered",
-            "members": [
-              {
-                "character": "destructible_bulkhead"
               }
             ]
           },

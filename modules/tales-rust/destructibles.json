@@ -12,105 +12,18 @@
     ]
   },
   {
-    "type": "character",
-    "id": "destructible_barricade",
-    "name": "UAC Blast Barricade",
-    "vitals": { "tracks": { "hp": "32", "armor": "12", "ammo_bullets": "0", "ammo_shells": "0" } },
-    "stats": { "grit": 10, "reflex": 1, "tech": 1, "nerve": 1 }
+    "type": "event",
+    "id": "on_crate_smashed",
+    "kind": "treasure",
+    "loot_table": "loot_supply_crate",
+    "next": "on_crate_smashed_msg"
   },
   {
-    "type": "character",
-    "id": "destructible_column",
-    "name": "Cracked Support Column",
-    "vitals": { "tracks": { "hp": "45", "armor": "15", "ammo_bullets": "0", "ammo_shells": "0" } },
-    "stats": { "grit": 12, "reflex": 1, "tech": 1, "nerve": 1 }
-  },
-  {
-    "type": "character",
-    "id": "destructible_crate",
-    "name": "UAC Supply Crate",
-    "vitals": { "tracks": { "hp": "18", "armor": "0", "ammo_bullets": "0", "ammo_shells": "0" } },
-    "stats": { "grit": 6, "reflex": 1, "tech": 1, "nerve": 1 },
-    "combat": { "loot_table": "loot_supply_crate" }
-  },
-  {
-    "type": "character",
-    "id": "destructible_bulkhead",
-    "name": "Weakened Blast Partition",
-    "vitals": { "tracks": { "hp": "40", "armor": "10", "ammo_bullets": "0", "ammo_shells": "0" } },
-    "stats": { "grit": 11, "reflex": 1, "tech": 1, "nerve": 1 }
-  },
-  {
-    "type": "body",
-    "id": "prop_barricade_body",
-    "name": "UAC Blast Barricade",
-    "faction": "demons",
-    "step_ms": 1000,
-    "move_speed": 0.1,
-    "radius": 0.44,
-    "height": 1.42,
-    "corpse": false,
-    "actions": [],
-    "pain": {
-      "chance": 1.0,
-      "interrupt": false,
-      "condition": "doom-rules:pained",
-      "duration_ms": 220
-    }
-  },
-  {
-    "type": "body",
-    "id": "prop_column_body",
-    "name": "Cracked Support Column",
-    "faction": "demons",
-    "step_ms": 1000,
-    "move_speed": 0.1,
-    "radius": 0.36,
-    "height": 2.35,
-    "corpse": false,
-    "actions": [],
-    "pain": {
-      "chance": 1.0,
-      "interrupt": false,
-      "condition": "doom-rules:pained",
-      "duration_ms": 240
-    }
-  },
-  {
-    "type": "body",
-    "id": "prop_crate_body",
-    "name": "UAC Supply Crate",
-    "faction": "demons",
-    "step_ms": 1000,
-    "move_speed": 0.1,
-    "radius": 0.38,
-    "height": 1.38,
-    "corpse": false,
-    "actions": [],
-    "pain": {
-      "chance": 1.0,
-      "interrupt": false,
-      "condition": "doom-rules:pained",
-      "duration_ms": 200
-    }
-  },
-  {
-    "type": "body",
-    "id": "prop_bulkhead_body",
-    "name": "Weakened Blast Partition",
-    "faction": "demons",
-    "step_ms": 1000,
-    "move_speed": 0.1,
-    "radius": 0.46,
-    "height": 2.20,
-    "corpse": false,
-    "actions": [],
-    "pain": {
-      "chance": 1.0,
-      "interrupt": false,
-      "condition": "doom-rules:pained",
-      "duration_ms": 240
-    }
+    "type": "event",
+    "id": "on_crate_smashed_msg",
+    "kind": "text",
+    "text": "UAC Supply Crate splintered open!",
+    "sound": "doom-art:sfx_barrel_explode"
   },
   {
     "type": "event",
