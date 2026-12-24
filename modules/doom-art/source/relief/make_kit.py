@@ -411,6 +411,10 @@ styles["pillar"] = {
     "inserts": [{"piece": "pillar_lamp", "every": 3, "over": "belt"}, {"piece": "pillar_sign", "every": 5, "over": "belt"}, {"piece": "narrow_vent", "every": 4, "under": "belt"}],
 }
 
+# Five metres high: its lamps shine farther, and stairs and deck go on under one ceiling.
+lamp_bay("tall_lamp", "lamp").shines(8, 8, "#ffd49e", 20, 10.5, out=1.4, **DOWN, shadow_size=1024)
+styles["pump"] = styles["atrium"] | {"ceiling": {"rows": styles["atrium"]["ceiling"]["rows"], "tiles": styles["atrium"]["ceiling"]["tiles"] | {"L": [{"piece": "tall_lamp"}]}}}
+
 styles |= works.styles(styles)
 styles |= reactor.styles(styles, {
     "atrium": {"rows": ["ddd", "dLd", "bbb"], "tiles": {"L": [{"piece": "high_ember"}], "d": [{"piece": "dead_lamp_bay", "weight": 2}, {"piece": "ember_bay"}], "b": [{"piece": "beam"}]}},

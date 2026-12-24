@@ -2,6 +2,7 @@
 
 `make_kit.py` writes them into relief.json with the kit. A picture without its own size has one pixel to a cube.
 The names of tales-rust's older surfaces are all here, so an area can change to this set without other changes.
+What a cubic metre of each weighs, in kilograms, says what floats and what sinks.
 """
 
 CUBES_A_METRE = 16
@@ -78,6 +79,16 @@ ALL |= {
     "broken_inside": surface("concrete", roughness=0.96, t_cube=0.2, t_patch=0.14, t_stretch=0.18, t_patch_size=[2, 2]),
     "scorch_crater": surface("concrete", color="#7a7068", roughness=0.96, t_cube=0.3, t_patch=0.2, t_stretch=0.1, t_odd="#141210", t_odd_share=0.4),
 }
+
+# Crates are light, worn edges and all: they float when water comes.
+FLOATS, STONE, STEEL = 350, 2300, 7000
+for name, like in (("crate_strut", "steel_wall"), ("crate_side", "olive_plate")):
+    ALL[name] = ALL[like] | {"worn": f"{name}_worn", "density": FLOATS}
+    ALL[f"{name}_worn"] = ALL[f"{like}_worn"] | {"density": FLOATS}
+ALL["crate_band"] = ALL["hazard"] | {"density": FLOATS}
+for entry in ALL.values():
+    metal = entry["texture"].removeprefix("relief_") in ("steel", "dark", "floor", "pipe", "rust", "tread")
+    entry.setdefault("density", STEEL if metal else STONE)
 
 # What a piece's glowing cubes turn into once its light is shot out.
 SPENT = {
