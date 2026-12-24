@@ -571,7 +571,9 @@
         "fills": {"coolant_tank": {"size": [2.25, 2.25, 1.5], "height": 0.125}}
       },
       "area": {
-        "flows": {"smoke": {"color": "#8d8882", "settles": 20}, "water": {"color": "#3d6f80", "clear": 2.6}, "wading": {"from": 0.1, "to": 0.9, "speed": 0.45}},
+        "flows": {"smoke": {"color": "#8d8882", "settles": 20}, "water": {"color": "#3d6f80", "clear": 2.6}, "wading": {"from": 0.1, "to": 0.9, "speed": 0.45},
+          "fire": {"hurts": {"from": 4, "every": 0.5, "operations": [{"op": "damage", "track": "doom-rules:hp", "amount": "3", "damage_type": "fire"}]}},
+          "blasts": {"throws": 2, "hurts": {"from": 12, "full": 90}}},
         "name": "Sector 1 — Mars Outer Foundry",
         "renderer": "voxels",
         "clock": {
@@ -804,9 +806,9 @@
               {"min": [-0.1875, -0.0625, 0.9375], "max": [0.1875, 0.0625, 1.0625], "surface": "valve_red"}
             ],
             "bay_panel": [
-              {"min": [-0.5, -0.125, 0], "max": [0.5, 0.125, 2.75], "surface": "tech_tan"},
-              {"min": [-0.5, -0.1875, 0], "max": [0.5, 0.1875, 0.25], "surface": "support_strut"},
-              {"min": [-0.5, -0.1875, 1.25], "max": [0.5, 0.1875, 1.375], "surface": "step_trim"}
+              {"min": [-0.5, -0.0625, 0], "max": [0.5, 0.0625, 2.75], "surface": "panel_sheet"},
+              {"min": [-0.5, -0.125, 0], "max": [0.5, 0.125, 0.25], "surface": "panel_rail"},
+              {"min": [-0.5, -0.125, 1.25], "max": [0.5, 0.125, 1.375], "surface": "panel_rail"}
             ],
             "crate_stack": [
               {"min": [-0.4375, -0.4375, 0], "max": [0.4375, 0.4375, 0.8125], "surface": "crate_side"},

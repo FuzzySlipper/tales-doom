@@ -115,6 +115,7 @@
     "falloff": "linear",
     "sight": true,
     "hits_self": true,
+    "charge": {"kilograms": 0.4, "smoke": 1, "lights": 1.5},
     "next": "on_barrel_exploded_msg"
   },
   {

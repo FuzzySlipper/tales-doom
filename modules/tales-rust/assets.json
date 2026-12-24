@@ -1505,36 +1505,43 @@
     "type": "surface_set",
     "id": "uac_surfaces",
     "surfaces": {
-      "tank_steel": {"texture": "doom-art:tex_steel_wall", "size": [1.9, 1.9], "color": "#b8c4c0", "roughness": 0.45, "density": 7000},
-      "valve_red": {"texture": "doom-art:tex_steel_wall", "size": [1.9, 1.9], "color": "#d8402c", "roughness": 0.5, "density": 7000},
-      "engine_block": {"texture": "doom-art:tex_tech_tan", "size": [2.1, 2.1], "color": "#b08860", "roughness": 0.6, "density": 7000},
-      "crate_side": {"texture": "doom-art:tex_tech_tan", "size": [4.2, 4.2], "roughness": 0.78, "density": 350},
-      "crate_strut": {"texture": "doom-art:tex_support_strut", "size": [3.0, 4.5], "roughness": 0.74, "density": 350},
+      "tank_steel": {"texture": "doom-art:tex_steel_wall", "size": [1.9, 1.9], "color": "#b8c4c0", "roughness": 0.45, "density": 7000, "stands": 10, "conducts": true},
+      "valve_red": {"texture": "doom-art:tex_steel_wall", "size": [1.9, 1.9], "color": "#d8402c", "roughness": 0.5, "density": 7000, "stands": 10, "conducts": true},
+      "engine_block": {"texture": "doom-art:tex_tech_tan", "size": [2.1, 2.1], "color": "#b08860", "roughness": 0.6, "density": 7000, "stands": 16, "conducts": true},
+      "crate_side": {"texture": "doom-art:tex_tech_tan", "size": [4.2, 4.2], "roughness": 0.78, "density": 350, "stands": 1.5, "burns": {"like": "timber", "smoke": 0.6, "seconds": 12, "chars": "crate_char"}},
+      "crate_strut": {"texture": "doom-art:tex_support_strut", "size": [3.0, 4.5], "roughness": 0.74, "density": 350, "stands": 1.5, "burns": {"like": "timber", "smoke": 0.6, "seconds": 12, "chars": "crate_char"}},
+      "crate_char": {"texture": "doom-art:tex_support_strut", "size": [3.0, 4.5], "color": "#2a2320", "roughness": 0.95, "density": 180, "stands": 0.7, "burns": {"like": "char", "seconds": 16}},
       "green_tech": {
+        "stands": 8,
         "density": 2300,
         "texture": "doom-art:tex_green_tech",
         "size": [4.0, 4.0],
         "roughness": 0.82
       },
       "steel_wall": {
+        "stands": 10,
+        "conducts": true,
         "density": 7000,
         "texture": "doom-art:tex_steel_wall",
         "size": [3.8, 3.8],
         "roughness": 0.68
       },
       "brown_wall": {
+        "stands": 10,
         "density": 2300,
         "texture": "doom-art:tex_brown_wall",
         "size": [4.2, 4.2],
         "roughness": 0.88
       },
       "tech_tan": {
+        "stands": 5,
         "density": 2300,
         "texture": "doom-art:tex_tech_tan",
         "size": [4.2, 4.2],
         "roughness": 0.78
       },
       "comp_bank": {
+        "stands": 4,
         "density": 1500,
         "texture": "doom-art:tex_comp_bank",
         "size": [3.4, 3.4],
@@ -1542,36 +1549,44 @@
         "glow": "#183e5c"
       },
       "support_strut": {
+        "stands": 14,
+        "conducts": true,
         "density": 7000,
         "texture": "doom-art:tex_support_strut",
         "size": [3.0, 4.5],
         "roughness": 0.74
       },
       "steel_floor": {
+        "stands": 8,
+        "conducts": true,
         "density": 7000,
         "texture": "doom-art:tex_floor_steel",
         "size": [2.6, 2.6],
         "roughness": 0.72
       },
       "slate_floor": {
+        "stands": 10,
         "density": 2300,
         "texture": "doom-art:tex_floor_slate",
         "size": [3.2, 3.2],
         "roughness": 0.82
       },
       "cobalt_floor": {
+        "stands": 10,
         "density": 2300,
         "texture": "doom-art:tex_floor_cobalt",
         "size": [2.8, 2.8],
         "roughness": 0.65
       },
       "ceil_dark": {
+        "stands": 10,
         "density": 2300,
         "texture": "doom-art:tex_ceil_dark",
         "size": [3.6, 3.6],
         "roughness": 0.9
       },
       "ceil_light": {
+        "stands": 6,
         "density": 2300,
         "texture": "doom-art:tex_ceil_light",
         "size": [3.2, 3.2],
@@ -1579,19 +1594,25 @@
         "glow": "#283436"
       },
       "blast_door": {
-        "density": 7000,
+        "stands": 8,
+        "conducts": true,
+        "density": 1100,
         "texture": "doom-art:tex_door_blast",
         "size": [3.0, 4.2],
         "roughness": 0.62
       },
       "exit_door": {
-        "density": 7000,
+        "stands": 20,
+        "conducts": true,
+        "density": 1100,
         "texture": "doom-art:tex_door_exit",
         "size": [3.0, 4.2],
         "roughness": 0.6,
         "glow": "#1f2e42"
       },
       "door_track": {
+        "stands": 10,
+        "conducts": true,
         "texture": "doom-art:tex_door_track",
         "size": [1.8, 3.8],
         "roughness": 0.72
@@ -1603,17 +1624,36 @@
         "glow": "#d83030"
       },
       "switch_wall": {
+        "stands": 8,
         "texture": "doom-art:tex_switch_wall",
         "size": [3.0, 3.6],
         "roughness": 0.72
       },
       "step_trim": {
+        "stands": 8,
+        "conducts": true,
         "density": 7000,
         "texture": "doom-art:tex_step_trim",
         "size": [2.8, 2.2],
         "roughness": 0.74
       },
+      "panel_sheet": {
+        "stands": 2,
+        "density": 1050,
+        "texture": "doom-art:tex_tech_tan",
+        "size": [4.2, 4.2],
+        "roughness": 0.78
+      },
+      "panel_rail": {
+        "stands": 0.8,
+        "conducts": true,
+        "density": 1050,
+        "texture": "doom-art:tex_step_trim",
+        "size": [2.8, 2.2],
+        "roughness": 0.74
+      },
       "light_strip": {
+        "stands": 3,
         "texture": "doom-art:tex_light_strip",
         "size": [2.4, 3.8],
         "roughness": 0.4,
@@ -1632,6 +1672,7 @@
         "roughness": 0.96
       },
       "broken_inside": {
+        "stands": 8,
         "density": 2300,
         "texture": "doom-art:tex_floor_slate",
         "size": [2.4, 2.4],
