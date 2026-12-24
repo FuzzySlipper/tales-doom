@@ -58,6 +58,13 @@
       "steel_hall": {
         "glyph": "h"
       },
+      "pump_floor": {"glyph": "u"},
+      "stair_1": {"glyph": "1"},
+      "stair_2": {"glyph": "2"},
+      "stair_3": {"glyph": "3"},
+      "stair_4": {"glyph": "4"},
+      "pump_low": {"glyph": "l"},
+      "bay_floor": {"glyph": "g"},
       "wall_steel": {
         "glyph": "W",
         "solid": true
@@ -114,6 +121,8 @@
           "jamb_surface": "cobalt_floor"
         },
         "fragments": [
+          {"fragment": "generator_bay", "role": "interior", "min": "1", "max": "1", "min_depth": 1, "weight": "6"},
+          {"fragment": "pump_hall", "role": "interior", "min": "1", "max": "1", "min_depth": 1, "weight": "6"},
           {
             "fragment": "spawn_airlock",
             "role": "start",
@@ -556,7 +565,13 @@
     ],
     "emit": {
       "view": "first_person",
+      "flows": {
+        "smoke": {"generator_set": {"heat": 500, "smoke": 1.6, "size": [1.2, 0.8, 0.4], "height": 2.2, "fx": "tales-rust:fx_machine_fire"}},
+        "water": {"water_main": {"rate": 600, "size": [0.4, 0.4, 0.4], "height": 1.0, "on": false, "fx": "tales-rust:fx_main_spray"}},
+        "fills": {"coolant_tank": {"size": [2.25, 2.25, 1.5], "height": 0.125}}
+      },
       "area": {
+        "flows": {"smoke": {"color": "#8d8882", "settles": 30}, "water": {"color": "#3d6f80", "clear": 2.6}, "wading": {"from": 0.1, "to": 0.9, "speed": 0.45}},
         "name": "Sector 1 — Mars Outer Foundry",
         "renderer": "voxels",
         "clock": {
@@ -595,6 +610,13 @@
           "resolution": 8,
           "ceiling": 20,
           "profiles": {
+            "g": {"shape": "open", "floor": 0, "ceiling": 22, "floors": "slate_floor", "walls": "steel_wall", "ceilings": "ceil_dark"},
+            "l": {"shape": "open", "floor": 0, "ceiling": 40, "floors": "slate_floor", "walls": "brown_wall", "ceilings": "ceil_dark"},
+            "u": {"shape": "open", "floor": 18, "ceiling": 40, "floors": "steel_floor", "walls": "brown_wall", "ceilings": "ceil_dark"},
+            "1": {"shape": "open", "floor": 5, "ceiling": 40, "floors": "steel_floor", "walls": "step_trim", "ceilings": "ceil_dark"},
+            "2": {"shape": "open", "floor": 10, "ceiling": 40, "floors": "steel_floor", "walls": "step_trim", "ceilings": "ceil_dark"},
+            "3": {"shape": "open", "floor": 15, "ceiling": 40, "floors": "steel_floor", "walls": "step_trim", "ceilings": "ceil_dark"},
+            "4": {"shape": "open", "floor": 20, "ceiling": 40, "floors": "steel_floor", "walls": "step_trim", "ceilings": "ceil_dark"},
             "~": {
               "shape": "open",
               "floor": 0,
@@ -725,6 +747,67 @@
           "detail": 2,
           "breakable": true,
           "prop_shapes": {
+            "deck": [{"min": [-0.5, -0.5, 2.0], "max": [0.5, 0.5, 2.25], "surface": "steel_floor"}],
+            "deck_lamp": [
+              {"min": [-0.5, -0.5, 2.0], "max": [0.5, 0.5, 2.25], "surface": "steel_floor"},
+              {"min": [-0.3125, -0.125, 1.9375], "max": [0.3125, 0.125, 2.0], "surface": "ceil_light"}
+            ],
+            "deck_lip": [
+              {"min": [-0.5, -0.5, 2.0], "max": [0.5, 0.5, 2.25], "surface": "steel_floor"},
+              {"min": [-0.5, -0.5, 2.25], "max": [0.5, 0.5, 2.5], "surface": "step_trim"}
+            ],
+            "deck_post": [
+              {"min": [-0.125, -0.125, 0], "max": [0.125, 0.125, 2.0], "surface": "support_strut"},
+              {"min": [-0.5, -0.5, 2.0], "max": [0.5, 0.5, 2.25], "surface": "steel_floor"},
+              {"min": [-0.5, -0.5, 2.25], "max": [0.5, 0.5, 2.5], "surface": "step_trim"}
+            ],
+            "coolant_tank": [
+              {"min": [-1.25, -1.25, 0], "max": [1.25, 1.25, 0.125], "surface": "tank_steel"},
+              {"min": [-1.25, -1.25, 0.125], "max": [1.25, -1.125, 1.75], "surface": "tank_steel"},
+              {"min": [-1.25, 1.125, 0.125], "max": [1.25, 1.25, 1.75], "surface": "tank_steel"},
+              {"min": [-1.25, -1.125, 0.125], "max": [-1.125, 1.125, 1.75], "surface": "tank_steel"},
+              {"min": [1.125, -1.125, 0.125], "max": [1.25, 1.125, 1.75], "surface": "tank_steel"},
+              {"min": [-1.375, -1.375, 0], "max": [1.375, -1.25, 0.25], "surface": "support_strut"},
+              {"min": [-1.375, 1.25, 0], "max": [1.375, 1.375, 0.25], "surface": "support_strut"},
+              {"min": [-1.375, -1.25, 0], "max": [-1.25, 1.25, 0.25], "surface": "support_strut"},
+              {"min": [1.25, -1.25, 0], "max": [1.375, 1.25, 0.25], "surface": "support_strut"},
+              {"min": [-1.375, -1.375, 0.875], "max": [1.375, -1.25, 1.0], "surface": "support_strut"},
+              {"min": [-1.375, 1.25, 0.875], "max": [1.375, 1.375, 1.0], "surface": "support_strut"},
+              {"min": [-1.375, -1.25, 0.875], "max": [-1.25, 1.25, 1.0], "surface": "support_strut"},
+              {"min": [1.25, -1.25, 0.875], "max": [1.375, 1.25, 1.0], "surface": "support_strut"},
+              {"min": [-1.375, -1.375, 1.625], "max": [1.375, -1.25, 1.875], "surface": "support_strut"},
+              {"min": [-1.375, 1.25, 1.625], "max": [1.375, 1.375, 1.875], "surface": "support_strut"},
+              {"min": [-1.375, -1.25, 1.625], "max": [-1.25, 1.25, 1.875], "surface": "support_strut"},
+              {"min": [1.25, -1.25, 1.625], "max": [1.375, 1.25, 1.875], "surface": "support_strut"}
+            ],
+            "water_main": [
+              {"min": [-0.1875, -0.1875, 0], "max": [0.1875, 0.1875, 0.125], "surface": "support_strut"},
+              {"min": [-0.0625, -0.0625, 0.125], "max": [0.0625, 0.0625, 0.9375], "surface": "tank_steel"},
+              {"min": [-0.1875, -0.1875, 0.9375], "max": [0.1875, 0.1875, 1.4375], "surface": "valve_red"},
+              {"min": [-0.0625, -0.0625, 1.4375], "max": [0.0625, 0.0625, 1.5625], "surface": "tank_steel"}
+            ],
+            "generator_set": [
+              {"min": [-1.0, -0.625, 0], "max": [1.0, 0.625, 0.25], "surface": "support_strut"},
+              {"min": [-0.875, -0.5, 0.25], "max": [0.375, 0.5, 1.125], "surface": "engine_block"},
+              {"min": [0.375, -0.4375, 0.25], "max": [0.9375, 0.4375, 0.9375], "surface": "steel_wall"},
+              {"min": [-0.75, -0.3125, 1.125], "max": [0.125, 0.3125, 1.375], "surface": "tank_steel"},
+              {"min": [-0.5625, -0.125, 1.375], "max": [-0.3125, 0.125, 2.25], "surface": "support_strut"},
+              {"min": [0.4375, -0.5, 0.4375], "max": [0.875, -0.4375, 0.8125], "surface": "switch_wall"}
+            ],
+            "main_valve": [
+              {"min": [-0.1875, -0.1875, 0], "max": [0.1875, 0.1875, 0.75], "surface": "support_strut"},
+              {"min": [-0.0625, -0.0625, 0.75], "max": [0.0625, 0.0625, 0.9375], "surface": "tank_steel"},
+              {"min": [-0.3125, -0.3125, 0.9375], "max": [0.3125, -0.1875, 1.0625], "surface": "valve_red"},
+              {"min": [-0.3125, 0.1875, 0.9375], "max": [0.3125, 0.3125, 1.0625], "surface": "valve_red"},
+              {"min": [-0.3125, -0.1875, 0.9375], "max": [-0.1875, 0.1875, 1.0625], "surface": "valve_red"},
+              {"min": [0.1875, -0.1875, 0.9375], "max": [0.3125, 0.1875, 1.0625], "surface": "valve_red"},
+              {"min": [-0.1875, -0.0625, 0.9375], "max": [0.1875, 0.0625, 1.0625], "surface": "valve_red"}
+            ],
+            "bay_panel": [
+              {"min": [-0.5, -0.125, 0], "max": [0.5, 0.125, 2.75], "surface": "tech_tan"},
+              {"min": [-0.5, -0.1875, 0], "max": [0.5, 0.1875, 0.25], "surface": "support_strut"},
+              {"min": [-0.5, -0.1875, 1.25], "max": [0.5, 0.1875, 1.375], "surface": "step_trim"}
+            ],
             "crate": [
               {
                 "min": [
@@ -737,7 +820,7 @@
                   0.42,
                   0.84
                 ],
-                "surface": "tech_tan"
+                "surface": "crate_side"
               },
               {
                 "min": [
@@ -750,7 +833,7 @@
                   0.42,
                   0.1
                 ],
-                "surface": "support_strut"
+                "surface": "crate_strut"
               },
               {
                 "min": [
@@ -763,7 +846,7 @@
                   0.42,
                   0.84
                 ],
-                "surface": "support_strut"
+                "surface": "crate_strut"
               },
               {
                 "min": [
@@ -776,7 +859,7 @@
                   -0.3,
                   0.84
                 ],
-                "surface": "support_strut"
+                "surface": "crate_strut"
               },
               {
                 "min": [
@@ -789,7 +872,7 @@
                   0.42,
                   0.84
                 ],
-                "surface": "support_strut"
+                "surface": "crate_strut"
               },
               {
                 "min": [
@@ -802,7 +885,7 @@
                   -0.3,
                   0.84
                 ],
-                "surface": "support_strut"
+                "surface": "crate_strut"
               },
               {
                 "min": [
@@ -815,7 +898,7 @@
                   0.42,
                   0.84
                 ],
-                "surface": "support_strut"
+                "surface": "crate_strut"
               },
               {
                 "min": [
@@ -1070,6 +1153,13 @@
       },
       "voxels": {
         "terrain_profiles": {
+          "pump_floor": "u",
+          "stair_1": "1",
+          "stair_2": "2",
+          "stair_3": "3",
+          "stair_4": "4",
+          "pump_low": "l",
+          "bay_floor": "g",
           "nukage": "~",
           "catwalk": "=",
           "dais": "^",
@@ -1093,12 +1183,23 @@
         "floor_channel": "elev",
         "floor_scale": 1.4,
         "feature_props": {
+          "deck": "deck",
+          "deck_lamp": "deck_lamp",
+          "deck_lip": "deck_lip",
+          "deck_post": "deck_post",
+          "coolant_tank": "coolant_tank",
+          "water_main": "water_main",
+          "generator_set": "generator_set",
+          "main_valve": "main_valve",
+          "bay_panel": "bay_panel",
           "crate": "crate",
           "barricade": "barricade",
           "column": "column",
           "bulkhead": "bulkhead"
         },
         "feature_breaks": {
+          "water_main": "on_main_burst",
+          "generator_set": "on_generator_wrecked",
           "crate": "on_crate_smashed",
           "barricade": "on_cover_shattered",
           "column": "on_cover_shattered",
@@ -1109,6 +1210,16 @@
         "entry": "entry"
       },
       "interactables": {
+        "main_valve": {
+          "name": "Main Shut-off Valve",
+          "kind": "lever",
+          "radius": 1.0,
+          "reach": 3.0,
+          "sight": false,
+          "height": 0.95,
+          "label": "Turn the Shut-off Valve",
+          "event": "use_main_valve"
+        },
         "exit": {
           "name": "Sector Exit Airlock",
           "kind": "lever",
@@ -1306,6 +1417,9 @@
         }
       },
       "lights": {
+        "light_pump": {"color": "#ffe0b0", "intensity": 5.0, "range": 15, "height": 2.4, "mode": "steady"},
+        "deck_lamp": {"color": "#ffe6c0", "intensity": 1.6, "range": 7, "height": 1.7, "mode": "steady"},
+        "light_low": {"color": "#a8d0e0", "intensity": 4.0, "range": 14, "height": 2.6, "mode": "steady"},
         "light": {
           "color": "#e6efe8",
           "intensity": 2.9,
