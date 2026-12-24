@@ -22,14 +22,12 @@
     "type": "event",
     "id": "on_crate_smashed_msg",
     "kind": "text",
-    "text": "UAC Supply Crate splintered open!",
-    "sound": "doom-art:sfx_barrel_explode"
+    "text": "UAC Supply Crate splintered open!"
   },
   {
     "type": "event",
     "id": "on_cover_shattered",
     "kind": "text",
-    "text": "Structural cover shattered into jagged debris!",
-    "sound": "doom-art:sfx_barrel_explode"
+    "text": "Structural cover shattered into jagged debris!"
   }
 ]

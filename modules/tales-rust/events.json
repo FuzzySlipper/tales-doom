@@ -122,7 +122,8 @@
     "type": "event",
     "id": "on_barrel_exploded_msg",
     "kind": "text",
-    "text": "BOOM! The pressurized Volatile Acid Pod ruptures in a caustic shockwave!"
+    "text": "BOOM! The pressurized Volatile Acid Pod ruptures in a caustic shockwave!",
+    "sound": "doom-art:barrel_explode_bank"
   },
   {
     "type": "event",

@@ -1505,13 +1505,14 @@
     "type": "surface_set",
     "id": "uac_surfaces",
     "surfaces": {
-      "tank_steel": {"texture": "doom-art:tex_steel_wall", "size": [1.9, 1.9], "color": "#b8c4c0", "roughness": 0.45, "density": 7000, "stands": 10, "conducts": true},
-      "valve_red": {"texture": "doom-art:tex_steel_wall", "size": [1.9, 1.9], "color": "#d8402c", "roughness": 0.5, "density": 7000, "stands": 10, "conducts": true},
-      "engine_block": {"texture": "doom-art:tex_tech_tan", "size": [2.1, 2.1], "color": "#b08860", "roughness": 0.6, "density": 7000, "stands": 16, "conducts": true},
-      "crate_side": {"texture": "doom-art:tex_tech_tan", "size": [4.2, 4.2], "roughness": 0.78, "density": 350, "stands": 1.5, "burns": {"like": "timber", "smoke": 0.6, "seconds": 12, "chars": "crate_char"}},
-      "crate_strut": {"texture": "doom-art:tex_support_strut", "size": [3.0, 4.5], "roughness": 0.74, "density": 350, "stands": 1.5, "burns": {"like": "timber", "smoke": 0.6, "seconds": 12, "chars": "crate_char"}},
-      "crate_char": {"texture": "doom-art:tex_support_strut", "size": [3.0, 4.5], "color": "#2a2320", "roughness": 0.95, "density": 180, "stands": 0.7, "burns": {"like": "char", "seconds": 16}},
+      "tank_steel": {"sounds": {"like": "metal", "pitch": 0.6, "hollow": 1, "volume": 1.8}, "texture": "doom-art:tex_steel_wall", "size": [1.9, 1.9], "color": "#b8c4c0", "roughness": 0.45, "density": 7000, "stands": 10, "conducts": true},
+      "valve_red": {"sounds": {"like": "metal", "pitch": 0.75, "ring": 0.7, "volume": 1.8}, "texture": "doom-art:tex_steel_wall", "size": [1.9, 1.9], "color": "#d8402c", "roughness": 0.5, "density": 7000, "stands": 10, "conducts": true},
+      "engine_block": {"sounds": {"like": "metal", "pitch": 0.75, "ring": 0.7, "volume": 1.8}, "texture": "doom-art:tex_tech_tan", "size": [2.1, 2.1], "color": "#b08860", "roughness": 0.6, "density": 7000, "stands": 16, "conducts": true},
+      "crate_side": {"sounds": {"like": "wood", "hollow": 0.6, "volume": 1.8}, "texture": "doom-art:tex_tech_tan", "size": [4.2, 4.2], "roughness": 0.78, "density": 350, "stands": 1.5, "burns": {"like": "timber", "smoke": 0.6, "seconds": 12, "chars": "crate_char"}},
+      "crate_strut": {"sounds": {"like": "wood", "hollow": 0.6, "volume": 1.8}, "texture": "doom-art:tex_support_strut", "size": [3.0, 4.5], "roughness": 0.74, "density": 350, "stands": 1.5, "burns": {"like": "timber", "smoke": 0.6, "seconds": 12, "chars": "crate_char"}},
+      "crate_char": {"sounds": {"like": "wood", "ring": 0.5, "brightness": 0.6, "volume": 1.2, "hollow": 0.6}, "texture": "doom-art:tex_support_strut", "size": [3.0, 4.5], "color": "#2a2320", "roughness": 0.95, "density": 180, "stands": 0.7, "burns": {"like": "char", "seconds": 16}},
       "green_tech": {
+        "sounds": {"like": "stone", "pitch": 0.9, "volume": 1.8},
         "stands": 8,
         "density": 2300,
         "texture": "doom-art:tex_green_tech",
@@ -1519,6 +1520,7 @@
         "roughness": 0.82
       },
       "steel_wall": {
+        "sounds": {"like": "metal", "pitch": 0.75, "ring": 0.7, "volume": 1.8},
         "stands": 10,
         "conducts": true,
         "density": 7000,
@@ -1527,6 +1529,7 @@
         "roughness": 0.68
       },
       "brown_wall": {
+        "sounds": {"like": "stone", "pitch": 0.9, "volume": 1.8},
         "stands": 10,
         "density": 2300,
         "texture": "doom-art:tex_brown_wall",
@@ -1534,6 +1537,7 @@
         "roughness": 0.88
       },
       "tech_tan": {
+        "sounds": {"like": "stone", "pitch": 0.9, "volume": 1.8},
         "stands": 5,
         "density": 2300,
         "texture": "doom-art:tex_tech_tan",
@@ -1541,6 +1545,7 @@
         "roughness": 0.78
       },
       "comp_bank": {
+        "sounds": {"like": "metal", "pitch": 0.9, "ring": 0.6, "hollow": 0.7, "volume": 1.8},
         "stands": 4,
         "density": 1500,
         "texture": "doom-art:tex_comp_bank",
@@ -1549,6 +1554,7 @@
         "glow": "#183e5c"
       },
       "support_strut": {
+        "sounds": {"like": "metal", "pitch": 0.75, "ring": 0.7, "volume": 1.8},
         "stands": 14,
         "conducts": true,
         "density": 7000,
@@ -1557,6 +1563,7 @@
         "roughness": 0.74
       },
       "steel_floor": {
+        "sounds": {"like": "metal", "pitch": 0.75, "ring": 0.7, "volume": 1.8},
         "stands": 8,
         "conducts": true,
         "density": 7000,
@@ -1565,12 +1572,14 @@
         "roughness": 0.72
       },
       "slate_floor": {
+        "sounds": {"like": "stone", "pitch": 0.9, "volume": 1.8},
         "density": 2300,
         "texture": "doom-art:tex_floor_slate",
         "size": [3.2, 3.2],
         "roughness": 0.82
       },
       "cobalt_floor": {
+        "sounds": {"like": "stone", "pitch": 0.9, "volume": 1.8},
         "stands": 10,
         "density": 2300,
         "texture": "doom-art:tex_floor_cobalt",
@@ -1578,12 +1587,14 @@
         "roughness": 0.65
       },
       "ceil_dark": {
+        "sounds": {"like": "stone", "pitch": 0.9, "volume": 1.8},
         "density": 2300,
         "texture": "doom-art:tex_ceil_dark",
         "size": [3.6, 3.6],
         "roughness": 0.9
       },
       "ceil_light": {
+        "sounds": {"like": "stone", "pitch": 0.9, "volume": 1.8},
         "stands": 6,
         "density": 2300,
         "texture": "doom-art:tex_ceil_light",
@@ -1592,6 +1603,7 @@
         "glow": "#283436"
       },
       "blast_door": {
+        "sounds": {"like": "metal", "pitch": 0.9, "ring": 0.6, "hollow": 0.7, "volume": 1.8},
         "stands": 8,
         "conducts": true,
         "density": 1100,
@@ -1600,6 +1612,7 @@
         "roughness": 0.62
       },
       "exit_door": {
+        "sounds": {"like": "metal", "pitch": 0.9, "ring": 0.6, "hollow": 0.7, "volume": 1.8},
         "stands": 20,
         "conducts": true,
         "density": 1100,
@@ -1609,6 +1622,7 @@
         "glow": "#1f2e42"
       },
       "door_track": {
+        "sounds": {"like": "metal", "pitch": 0.75, "ring": 0.7, "volume": 1.8},
         "stands": 10,
         "conducts": true,
         "texture": "doom-art:tex_door_track",
@@ -1616,18 +1630,21 @@
         "roughness": 0.72
       },
       "exit_sign": {
+        "sounds": {"like": "glass"},
         "texture": "doom-art:tex_exit_sign",
         "size": [2.8, 2.8],
         "roughness": 0.5,
         "glow": "#d83030"
       },
       "switch_wall": {
+        "sounds": {"like": "metal", "pitch": 0.9, "ring": 0.6, "hollow": 0.7, "volume": 1.8},
         "stands": 8,
         "texture": "doom-art:tex_switch_wall",
         "size": [3.0, 3.6],
         "roughness": 0.72
       },
       "step_trim": {
+        "sounds": {"like": "metal", "pitch": 0.75, "ring": 0.7, "volume": 1.8},
         "stands": 8,
         "conducts": true,
         "density": 7000,
@@ -1636,6 +1653,7 @@
         "roughness": 0.74
       },
       "panel_sheet": {
+        "sounds": {"like": "metal", "pitch": 0.9, "ring": 0.6, "hollow": 0.7, "volume": 1.8},
         "stands": 2,
         "density": 1050,
         "texture": "doom-art:tex_tech_tan",
@@ -1643,6 +1661,7 @@
         "roughness": 0.78
       },
       "panel_rail": {
+        "sounds": {"like": "metal", "pitch": 0.9, "ring": 0.6, "hollow": 0.7, "volume": 1.8},
         "stands": 0.8,
         "conducts": true,
         "density": 1050,
@@ -1651,6 +1670,7 @@
         "roughness": 0.74
       },
       "light_strip": {
+        "sounds": {"like": "glass"},
         "stands": 3,
         "texture": "doom-art:tex_light_strip",
         "size": [2.4, 3.8],
@@ -1670,6 +1690,7 @@
         "roughness": 0.96
       },
       "broken_inside": {
+        "sounds": {"like": "stone", "pitch": 0.9, "volume": 1.8},
         "stands": 8,
         "density": 2300,
         "texture": "doom-art:tex_floor_slate",
