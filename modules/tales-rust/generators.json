@@ -573,7 +573,7 @@
       "area": {
         "flows": {"smoke": {"color": "#8d8882", "settles": 20}, "water": {"color": "#3d6f80", "clear": 2.6, "fall_sound": {"sound": "doom-art:loop_water_fall", "volume": 0.55, "range": 14}, "wade": "doom-art:wade_bank"}, "wading": {"from": 0.1, "to": 0.9, "speed": 0.45},
           "fire": {"hurts": {"from": 4, "every": 0.5, "operations": [{"op": "damage", "track": "doom-rules:hp", "amount": "3", "damage_type": "fire"}]}, "sound": {"sound": "doom-art:loop_fire", "volume": 0.9, "range": 16}},
-          "blasts": {"throws": 2, "hurts": {"from": 8, "full": 56}}},
+          "blasts": {"throws": 2, "volume": 2, "hurts": {"from": 8, "full": 56}}},
         "name": "Sector 1 — Mars Outer Foundry",
         "renderer": "voxels",
         "clock": {
