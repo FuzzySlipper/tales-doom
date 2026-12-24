@@ -7,6 +7,8 @@ import json
 from math import atan2, floor, pi, sin, sqrt
 from pathlib import Path
 
+import reactor
+import works
 from draw import CUT, Piece
 from surfaces import ALL, PICTURES
 
@@ -236,6 +238,40 @@ pillar_lamp.shines(7, 9, "#ffd49e", 3.5, 4.5, kind="spot", angle=140, softness=0
 pillar_sign = piece("pillar_sign", 14, 9)
 pillar_sign.put(0, 0, 0, 14, 9, 1, "hazard").rim(0, 0, 0, 14, 9, 2, 1, "trim")
 
+# What a hand has to throw: which of the two hangs there says whether someone did.
+for name, glow, color, handle in (("relay_off", "red_glow", "#ff5038", 3), ("relay_on", "green_glow", "#58ff70", 10)):
+    relay = piece(name, 14, 19)
+    relay.put(0, 0, 0, 14, 19, 2, "frame").rim(0, 0, 0, 14, 19, 3, 1, "trim").put(1, 1, 2, 12, 2, 1, "hazard").put(1, 16, 2, 12, 2, 1, "hazard")
+    relay.put(6, 4, 2, 2, 10, 1, "black").put(6, min(handle, 8), 2, 2, 3, 1, "trim").put(4, handle, 3, 6, 2, 1, "red")
+    relay.put(2, 13, 2, 2, 2, 1, glow).put(10, 13, 2, 2, 2, 1, glow)
+    relay.shines(7, 14, color, 2, 2.8)
+
+# A terminal to be read: its letters say whose it is, and once it was read its screen is green.
+for name, glow, color in (("console", "light_strip", "#a8e0ff"), ("console_read", "green_glow", "#58ff70")):
+    console = piece(name, 15, 21)
+    console.put(0, 0, 0, 15, 21, 2, "frame").rim(0, 0, 0, 15, 21, 3, 1, "trim").put(1, 13, 2, 13, 7, 1, "black").write("UAC", 2, 14, 2, glow)
+    console.put(1, 5, 2, 13, 8, 1, "trim").put(2, 6, 2, 11, 6, 1, CUT).put(2, 6, 1, 11, 6, 1, "screen" if name == "console" else "black")
+    if name == "console_read":
+        console.write("OK", 4, 7, 1, glow)
+    for step, deep in enumerate((4, 3, 2)):
+        console.put(1, 3 - step, 0, 13, 1, deep, "frame")
+    for key in range(6):
+        console.put(2 + key * 2, 4, 2, 1, 1, 2, ("red", "white", "white", "yellow", "white", "blue")[key])
+    console.shines(7, 16, color, 1.8, 2.6)
+
+# The way out of a sector: a hatch in the wall under its sign.
+airlock = piece("airlock", 15, 35)
+airlock.sink(2, 1, 11, 25, 5, "black").put(2, 1, -4, 11, 25, 2, "comp_bank").put(7, 1, -3, 1, 25, 1, CUT).put(2, 1, -3, 11, 4, 1, "hazard")
+for u in (3, 11):
+    for v in (6, 23):
+        airlock.put(u, v, -3, 1, 2, 1, "trim")
+works.wheel(airlock, 7, 13, -2, "red")
+airlock.put(7, 13, -3, 1, 1, 1, "frame").rim(0, 0, 0, 15, 35, 3, 1, "trim").rim(1, 1, 0, 13, 26, 2, 1, "hazard")
+airlock.put(1, 27, 0, 13, 7, 2, "black").write("EXIT", 1, 28, 1, "red_glow").shines(7, 30, "#ff5038", 3, 5, out=1.5, mode="pulse", speed=2.2, min_intensity=0.76)
+
+works.draw(piece)
+reactor.draw(piece)
+
 # ---- about a way out ----
 
 frame = piece("door_frame", 18, 14)
@@ -299,6 +335,10 @@ lamp_bay("dead_lamp_bay", "white")
 # One bay in so many shines for the ones about it: over a high room and a low one.
 lamp_bay("high_lamp", "lamp").shines(8, 8, "#ffd49e", 11, 7.5, out=1.4, **DOWN, shadow_size=1024)
 lamp_bay("low_lamp", "lamp").shines(8, 8, "#ffd49e", 6, 6, out=1.4, **DOWN)
+# The reactor's burn low and red, and few of them.
+lamp_bay("ember_bay", "ember")
+lamp_bay("high_ember", "ember").shines(8, 8, "#ff9a5c", 12, 8, out=1.4, **DOWN, shadow_size=1024)
+lamp_bay("low_ember", "ember").shines(8, 8, "#ff9a5c", 7, 6.5, out=1.4, **DOWN)
 
 beam = piece("beam", CELL, CELL)
 beam.put(0, 0, -1, CELL, CELL, 1, "dark")
@@ -370,6 +410,13 @@ styles["pillar"] = {
     "panels": PLATES, "panel_width": 20,
     "inserts": [{"piece": "pillar_lamp", "every": 3, "over": "belt"}, {"piece": "pillar_sign", "every": 5, "over": "belt"}, {"piece": "narrow_vent", "every": 4, "under": "belt"}],
 }
+
+styles |= works.styles(styles)
+styles |= reactor.styles(styles, {
+    "atrium": {"rows": ["ddd", "dLd", "bbb"], "tiles": {"L": [{"piece": "high_ember"}], "d": [{"piece": "dead_lamp_bay", "weight": 2}, {"piece": "ember_bay"}], "b": [{"piece": "beam"}]}},
+    "hall": {"rows": ["bcclcc", "bccLcc", "bcclcc"], "tiles": {"b": [{"piece": "low_beam"}], "c": [{"piece": "ceiling_plate"}], "l": [{"piece": "ember_bay"}], "L": [{"piece": "low_ember"}]}},
+    "passage": {"rows": ["cccc", "ccLc", "cccc"], "tiles": {"c": [{"piece": "ceiling_plate"}], "L": [{"piece": "low_ember"}]}},
+})
 
 kit = {
     "type": "voxel_kit", "id": "foundry_relief", "name": "Foundry relief", "surfaces": "foundry_surfaces", "resolution": CELL,

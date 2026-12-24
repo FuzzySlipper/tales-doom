@@ -271,7 +271,7 @@
         "feature": "door_keypad",
         "count": "1",
         "note": "On the wall beside the security doors, on the side they are opened from; pickup_blue_keycard turns it green",
-        "where": "cell.is.floor and cell.near.wall_steel >= 1 and cell.reachable.entry >= 1 and cell.distance.exit <= 6"
+        "where": "cell.is.floor and cell.near.wall_steel >= 1 and cell.reachable.entry >= 1 and cell.distance.exit <= 8"
       },
       {
         "id": "blue_keycard",
@@ -331,7 +331,7 @@
         "feature": "uac_terminal",
         "count": "2",
         "spacing": 8,
-        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.distance.entry >= 6)"
+        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.distance.entry >= 6) and cell.near.wall + cell.near.wall_steel + cell.near.wall_tan + cell.near.wall_brown + cell.near.wall_comp >= 1"
       },
       {
         "id": "rad_suits",
@@ -764,105 +764,294 @@
             "crate": [
               {
                 "min": [
-                  -0.42,
-                  -0.42,
-                  0
+                  -0.4375,
+                  -0.4375,
+                  0.0
                 ],
                 "max": [
-                  0.42,
-                  0.42,
-                  0.84
+                  0.4375,
+                  0.4375,
+                  0.875
                 ],
-                "surface": "tech_tan"
+                "surface": "steel_wall"
               },
               {
                 "min": [
-                  -0.42,
-                  -0.42,
-                  0
+                  -0.375,
+                  -0.375,
+                  0.125
                 ],
                 "max": [
-                  0.42,
-                  0.42,
-                  0.1
+                  0.375,
+                  0.375,
+                  0.625
                 ],
-                "surface": "support_strut"
+                "surface": "olive_plate"
               },
               {
                 "min": [
-                  -0.42,
-                  -0.42,
-                  0.74
+                  -0.375,
+                  -0.375,
+                  0.25
                 ],
                 "max": [
-                  0.42,
-                  0.42,
-                  0.84
+                  0.375,
+                  0.375,
+                  0.4375
                 ],
-                "surface": "support_strut"
+                "surface": "hazard"
               },
               {
                 "min": [
-                  -0.42,
-                  -0.42,
-                  0
+                  -0.3125,
+                  -0.4375,
+                  0.125
                 ],
                 "max": [
-                  -0.3,
-                  -0.3,
-                  0.84
-                ],
-                "surface": "support_strut"
+                  0.3125,
+                  -0.375,
+                  0.5625
+                ]
               },
               {
                 "min": [
-                  -0.42,
-                  0.3,
-                  0
+                  -0.3125,
+                  0.375,
+                  0.125
                 ],
                 "max": [
-                  -0.3,
-                  0.42,
-                  0.84
-                ],
-                "surface": "support_strut"
+                  0.3125,
+                  0.4375,
+                  0.5625
+                ]
               },
               {
                 "min": [
-                  0.3,
-                  -0.42,
-                  0
+                  -0.4375,
+                  -0.3125,
+                  0.125
                 ],
                 "max": [
-                  0.42,
-                  -0.3,
-                  0.84
-                ],
-                "surface": "support_strut"
+                  -0.375,
+                  0.3125,
+                  0.5625
+                ]
               },
               {
                 "min": [
-                  0.3,
-                  0.3,
-                  0
+                  0.375,
+                  -0.3125,
+                  0.125
                 ],
                 "max": [
-                  0.42,
-                  0.42,
-                  0.84
-                ],
-                "surface": "support_strut"
+                  0.4375,
+                  0.3125,
+                  0.5625
+                ]
               },
               {
                 "min": [
-                  -0.3,
-                  -0.3,
-                  0.12
+                  -0.375,
+                  -0.375,
+                  0.625
                 ],
                 "max": [
-                  0.3,
-                  0.3,
-                  0.72
+                  0.375,
+                  0.375,
+                  0.6875
+                ],
+                "surface": "black"
+              },
+              {
+                "min": [
+                  -0.4375,
+                  -0.4375,
+                  0.625
+                ],
+                "max": [
+                  0.4375,
+                  -0.375,
+                  0.6875
+                ]
+              },
+              {
+                "min": [
+                  -0.4375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.4375,
+                  0.4375,
+                  0.6875
+                ]
+              },
+              {
+                "min": [
+                  -0.4375,
+                  -0.4375,
+                  0.625
+                ],
+                "max": [
+                  -0.375,
+                  0.4375,
+                  0.6875
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  -0.4375,
+                  0.625
+                ],
+                "max": [
+                  0.4375,
+                  0.4375,
+                  0.6875
+                ]
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.4375,
+                  0.5625
+                ],
+                "max": [
+                  -0.1875,
+                  -0.375,
+                  0.75
+                ],
+                "surface": "ochre_plate"
+              },
+              {
+                "min": [
+                  -0.3125,
+                  0.375,
+                  0.5625
+                ],
+                "max": [
+                  -0.1875,
+                  0.4375,
+                  0.75
+                ],
+                "surface": "ochre_plate"
+              },
+              {
+                "min": [
+                  0.1875,
+                  -0.4375,
+                  0.5625
+                ],
+                "max": [
+                  0.3125,
+                  -0.375,
+                  0.75
+                ],
+                "surface": "ochre_plate"
+              },
+              {
+                "min": [
+                  0.1875,
+                  0.375,
+                  0.5625
+                ],
+                "max": [
+                  0.3125,
+                  0.4375,
+                  0.75
+                ],
+                "surface": "ochre_plate"
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.3125,
+                  0.75
+                ],
+                "max": [
+                  0.3125,
+                  0.3125,
+                  0.8125
+                ],
+                "surface": "olive_plate"
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.3125,
+                  0.8125
+                ],
+                "max": [
+                  0.3125,
+                  0.3125,
+                  0.875
+                ]
+              },
+              {
+                "min": [
+                  -0.0625,
+                  -0.3125,
+                  0.8125
+                ],
+                "max": [
+                  0.0625,
+                  0.3125,
+                  0.875
+                ],
+                "surface": "steel_wall"
+              },
+              {
+                "min": [
+                  -0.4375,
+                  -0.4375,
+                  0.0625
+                ],
+                "max": [
+                  -0.375,
+                  0.4375,
+                  0.125
+                ],
+                "surface": "dark_steel",
+                "repeat": {
+                  "by": [
+                    0.0,
+                    0.0,
+                    0.4375
+                  ],
+                  "times": 2
+                }
+              },
+              {
+                "min": [
+                  0.375,
+                  -0.4375,
+                  0.0625
+                ],
+                "max": [
+                  0.4375,
+                  0.4375,
+                  0.125
+                ],
+                "surface": "dark_steel",
+                "repeat": {
+                  "by": [
+                    0.0,
+                    0.0,
+                    0.4375
+                  ],
+                  "times": 2
+                }
+              },
+              {
+                "min": [
+                  -0.4375,
+                  -0.25,
+                  0.0
+                ],
+                "max": [
+                  0.4375,
+                  0.25,
+                  0.0625
                 ]
               }
             ],
@@ -870,79 +1059,238 @@
               {
                 "min": [
                   -0.5,
-                  -0.19,
-                  0
+                  -0.1875,
+                  0.0
                 ],
                 "max": [
                   0.5,
-                  0.19,
-                  0.36
+                  0.1875,
+                  0.1875
+                ],
+                "surface": "dark_steel"
+              },
+              {
+                "min": [
+                  -0.5,
+                  -0.125,
+                  0.1875
+                ],
+                "max": [
+                  0.5,
+                  0.125,
+                  0.9375
                 ],
                 "surface": "steel_wall"
               },
               {
                 "min": [
+                  -0.3125,
+                  -0.0625,
+                  0.25
+                ],
+                "max": [
+                  0.3125,
+                  0.0625,
+                  0.875
+                ],
+                "surface": "olive_plate"
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.125,
+                  0.25
+                ],
+                "max": [
+                  0.3125,
+                  -0.0625,
+                  0.5
+                ]
+              },
+              {
+                "min": [
+                  -0.3125,
+                  0.0625,
+                  0.25
+                ],
+                "max": [
+                  0.3125,
+                  0.125,
+                  0.5
+                ]
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.125,
+                  0.5625
+                ],
+                "max": [
+                  0.3125,
+                  -0.0625,
+                  0.875
+                ]
+              },
+              {
+                "min": [
+                  -0.3125,
+                  0.0625,
+                  0.5625
+                ],
+                "max": [
+                  0.3125,
+                  0.125,
+                  0.875
+                ]
+              },
+              {
+                "min": [
+                  -0.25,
+                  -0.0625,
+                  0.25
+                ],
+                "max": [
+                  -0.1875,
+                  0.0625,
+                  0.3125
+                ],
+                "surface": "black",
+                "repeat": {
+                  "by": [
+                    0.4375,
+                    0.0,
+                    0.0
+                  ],
+                  "times": 2
+                }
+              },
+              {
+                "min": [
+                  -0.25,
+                  -0.0625,
+                  0.8125
+                ],
+                "max": [
+                  -0.1875,
+                  0.0625,
+                  0.875
+                ],
+                "surface": "black",
+                "repeat": {
+                  "by": [
+                    0.4375,
+                    0.0,
+                    0.0
+                  ],
+                  "times": 2
+                }
+              },
+              {
+                "min": [
                   -0.5,
-                  -0.13,
-                  0.36
+                  -0.1875,
+                  0.9375
                 ],
                 "max": [
                   0.5,
-                  0.13,
-                  1.12
+                  0.1875,
+                  1.125
+                ],
+                "surface": "hazard"
+              },
+              {
+                "min": [
+                  -0.5,
+                  -0.1875,
+                  0.0
+                ],
+                "max": [
+                  -0.375,
+                  0.1875,
+                  1.125
                 ],
                 "surface": "steel_wall"
               },
               {
                 "min": [
-                  -0.5,
-                  -0.19,
+                  0.375,
+                  -0.1875,
+                  0.0
+                ],
+                "max": [
+                  0.5,
+                  0.1875,
+                  1.125
+                ],
+                "surface": "steel_wall"
+              },
+              {
+                "min": [
+                  -0.4375,
+                  -0.1875,
+                  0.25
+                ],
+                "max": [
+                  -0.375,
+                  0.1875,
+                  0.3125
+                ],
+                "surface": "black",
+                "repeat": {
+                  "by": [
+                    0.0,
+                    0.0,
+                    0.25
+                  ],
+                  "times": 3
+                }
+              },
+              {
+                "min": [
+                  0.375,
+                  -0.1875,
+                  0.25
+                ],
+                "max": [
+                  0.4375,
+                  0.1875,
+                  0.3125
+                ],
+                "surface": "black",
+                "repeat": {
+                  "by": [
+                    0.0,
+                    0.0,
+                    0.25
+                  ],
+                  "times": 3
+                }
+              },
+              {
+                "min": [
+                  -0.4375,
+                  -0.1875,
+                  0.9375
+                ],
+                "max": [
+                  -0.375,
+                  0.1875,
                   1.0
                 ],
-                "max": [
-                  0.5,
-                  0.19,
-                  1.12
-                ],
-                "surface": "step_trim"
+                "surface": "amber_glow"
               },
               {
                 "min": [
-                  -0.5,
-                  -0.19,
-                  0
+                  0.375,
+                  -0.1875,
+                  0.9375
                 ],
                 "max": [
-                  -0.38,
-                  0.19,
-                  1.12
+                  0.4375,
+                  0.1875,
+                  1.0
                 ],
-                "surface": "support_strut"
-              },
-              {
-                "min": [
-                  0.38,
-                  -0.19,
-                  0
-                ],
-                "max": [
-                  0.5,
-                  0.19,
-                  1.12
-                ],
-                "surface": "support_strut"
-              },
-              {
-                "min": [
-                  -0.14,
-                  -0.2,
-                  0.62
-                ],
-                "max": [
-                  0.14,
-                  0.2,
-                  0.8
-                ]
+                "surface": "amber_glow"
               }
             ],
             "column": [
@@ -950,94 +1298,679 @@
                 "min": [
                   -0.25,
                   -0.25,
-                  0
+                  0.0
                 ],
                 "max": [
                   0.25,
                   0.25,
                   2.5
                 ],
-                "surface": "support_strut"
+                "surface": "steel_wall"
               },
               {
                 "min": [
-                  -0.38,
-                  -0.38,
-                  0
+                  -0.0625,
+                  -0.25,
+                  0.5
                 ],
                 "max": [
-                  0.38,
-                  0.38,
+                  0.0625,
+                  0.25,
+                  2.0
+                ],
+                "surface": "copper"
+              },
+              {
+                "min": [
+                  -0.25,
+                  -0.0625,
+                  0.5
+                ],
+                "max": [
+                  0.25,
+                  0.0625,
+                  2.0
+                ],
+                "surface": "copper"
+              },
+              {
+                "min": [
+                  -0.0625,
+                  -0.25,
+                  0.5
+                ],
+                "max": [
+                  0.0625,
+                  -0.1875,
+                  2.0
+                ]
+              },
+              {
+                "min": [
+                  -0.0625,
+                  0.1875,
+                  0.5
+                ],
+                "max": [
+                  0.0625,
+                  0.25,
+                  2.0
+                ]
+              },
+              {
+                "min": [
+                  -0.25,
+                  -0.0625,
+                  0.5
+                ],
+                "max": [
+                  -0.1875,
+                  0.0625,
+                  2.0
+                ]
+              },
+              {
+                "min": [
+                  0.1875,
+                  -0.0625,
+                  0.5
+                ],
+                "max": [
+                  0.25,
+                  0.0625,
+                  2.0
+                ]
+              },
+              {
+                "min": [
+                  -0.375,
+                  -0.375,
+                  0.0
+                ],
+                "max": [
+                  0.375,
+                  0.375,
                   0.25
                 ],
-                "surface": "steel_wall"
+                "surface": "dark_steel"
               },
               {
                 "min": [
-                  -0.38,
-                  -0.38,
-                  2.12
+                  -0.3125,
+                  -0.3125,
+                  0.25
                 ],
                 "max": [
-                  0.38,
-                  0.38,
+                  0.3125,
+                  0.3125,
+                  0.375
+                ],
+                "surface": "olive_plate"
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.3125,
+                  1.0625
+                ],
+                "max": [
+                  0.3125,
+                  0.3125,
+                  1.375
+                ],
+                "surface": "hazard"
+              },
+              {
+                "min": [
+                  -0.0625,
+                  -0.3125,
+                  1.125
+                ],
+                "max": [
+                  0.0625,
+                  0.3125,
+                  1.3125
+                ],
+                "surface": "amber_glow"
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.0625,
+                  1.125
+                ],
+                "max": [
+                  0.3125,
+                  0.0625,
+                  1.3125
+                ],
+                "surface": "amber_glow"
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.3125,
+                  2.125
+                ],
+                "max": [
+                  0.3125,
+                  0.3125,
+                  2.25
+                ],
+                "surface": "olive_plate"
+              },
+              {
+                "min": [
+                  -0.375,
+                  -0.375,
+                  2.25
+                ],
+                "max": [
+                  0.375,
+                  0.375,
                   2.5
                 ],
-                "surface": "steel_wall"
-              },
-              {
-                "min": [
-                  -0.32,
-                  -0.32,
-                  1.1
-                ],
-                "max": [
-                  0.32,
-                  0.32,
-                  1.3
-                ],
-                "surface": "step_trim"
+                "surface": "dark_steel"
               }
             ],
             "bulkhead": [
               {
                 "min": [
                   -0.5,
-                  -0.13,
-                  0
+                  -0.125,
+                  0.0
                 ],
                 "max": [
                   0.5,
-                  0.13,
+                  0.125,
                   2.5
                 ],
-                "surface": "blast_door"
+                "surface": "comp_bank"
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.0625,
+                  0.375
+                ],
+                "max": [
+                  0.3125,
+                  0.0625,
+                  0.9375
+                ],
+                "surface": "rust"
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.125,
+                  0.375
+                ],
+                "max": [
+                  0.3125,
+                  -0.0625,
+                  0.9375
+                ]
+              },
+              {
+                "min": [
+                  -0.3125,
+                  0.0625,
+                  0.375
+                ],
+                "max": [
+                  0.3125,
+                  0.125,
+                  0.9375
+                ]
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.0625,
+                  1.5
+                ],
+                "max": [
+                  0.3125,
+                  0.0625,
+                  2.1875
+                ],
+                "surface": "black"
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.125,
+                  1.5
+                ],
+                "max": [
+                  0.3125,
+                  -0.0625,
+                  2.1875
+                ]
+              },
+              {
+                "min": [
+                  -0.3125,
+                  0.0625,
+                  1.5
+                ],
+                "max": [
+                  0.3125,
+                  0.125,
+                  2.1875
+                ]
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.125,
+                  1.5625
+                ],
+                "max": [
+                  0.3125,
+                  0.125,
+                  1.625
+                ],
+                "surface": "steel_wall",
+                "repeat": {
+                  "by": [
+                    0.0,
+                    0.0,
+                    0.1875
+                  ],
+                  "times": 4
+                }
               },
               {
                 "min": [
                   -0.5,
-                  -0.19,
-                  0
+                  -0.125,
+                  1.0625
                 ],
                 "max": [
-                  -0.4,
-                  0.19,
+                  0.5,
+                  0.125,
+                  1.375
+                ],
+                "surface": "hazard"
+              },
+              {
+                "min": [
+                  -0.5,
+                  -0.1875,
+                  0.0
+                ],
+                "max": [
+                  -0.375,
+                  0.1875,
                   2.5
                 ],
                 "surface": "steel_wall"
               },
               {
                 "min": [
-                  0.4,
-                  -0.19,
-                  0
+                  0.375,
+                  -0.1875,
+                  0.0
                 ],
                 "max": [
                   0.5,
-                  0.19,
+                  0.1875,
                   2.5
                 ],
                 "surface": "steel_wall"
+              },
+              {
+                "min": [
+                  -0.4375,
+                  -0.1875,
+                  0.375
+                ],
+                "max": [
+                  -0.375,
+                  0.1875,
+                  0.4375
+                ],
+                "surface": "black",
+                "repeat": {
+                  "by": [
+                    0.0,
+                    0.0,
+                    0.375
+                  ],
+                  "times": 5
+                }
+              },
+              {
+                "min": [
+                  0.375,
+                  -0.1875,
+                  0.375
+                ],
+                "max": [
+                  0.4375,
+                  0.1875,
+                  0.4375
+                ],
+                "surface": "black",
+                "repeat": {
+                  "by": [
+                    0.0,
+                    0.0,
+                    0.375
+                  ],
+                  "times": 5
+                }
+              },
+              {
+                "min": [
+                  -0.5,
+                  -0.1875,
+                  0.0
+                ],
+                "max": [
+                  0.5,
+                  0.1875,
+                  0.25
+                ],
+                "surface": "dark_steel"
+              },
+              {
+                "min": [
+                  -0.5,
+                  -0.1875,
+                  2.3125
+                ],
+                "max": [
+                  0.5,
+                  0.1875,
+                  2.5
+                ],
+                "surface": "olive_plate"
+              }
+            ],
+            "terminal": [
+              {
+                "min": [
+                  -0.3125,
+                  -0.3125,
+                  0.125
+                ],
+                "max": [
+                  0.3125,
+                  0.3125,
+                  1.3125
+                ],
+                "surface": "steel_wall"
+              },
+              {
+                "min": [
+                  -0.375,
+                  -0.375,
+                  0.0
+                ],
+                "max": [
+                  0.375,
+                  0.375,
+                  0.125
+                ],
+                "surface": "dark_steel"
+              },
+              {
+                "min": [
+                  -0.1875,
+                  -0.3125,
+                  0.1875
+                ],
+                "max": [
+                  0.1875,
+                  0.3125,
+                  0.4375
+                ],
+                "surface": "olive_plate"
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.1875,
+                  0.1875
+                ],
+                "max": [
+                  0.3125,
+                  0.1875,
+                  0.4375
+                ],
+                "surface": "olive_plate"
+              },
+              {
+                "min": [
+                  -0.1875,
+                  -0.25,
+                  0.75
+                ],
+                "max": [
+                  0.1875,
+                  0.25,
+                  1.0625
+                ],
+                "surface": "screen"
+              },
+              {
+                "min": [
+                  -0.25,
+                  -0.1875,
+                  0.75
+                ],
+                "max": [
+                  0.25,
+                  0.1875,
+                  1.0625
+                ],
+                "surface": "screen"
+              },
+              {
+                "min": [
+                  -0.1875,
+                  -0.3125,
+                  0.1875
+                ],
+                "max": [
+                  0.1875,
+                  -0.25,
+                  0.4375
+                ]
+              },
+              {
+                "min": [
+                  -0.1875,
+                  0.25,
+                  0.1875
+                ],
+                "max": [
+                  0.1875,
+                  0.3125,
+                  0.4375
+                ]
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.1875,
+                  0.1875
+                ],
+                "max": [
+                  -0.25,
+                  0.1875,
+                  0.4375
+                ]
+              },
+              {
+                "min": [
+                  0.25,
+                  -0.1875,
+                  0.1875
+                ],
+                "max": [
+                  0.3125,
+                  0.1875,
+                  0.4375
+                ]
+              },
+              {
+                "min": [
+                  -0.1875,
+                  -0.3125,
+                  0.75
+                ],
+                "max": [
+                  0.1875,
+                  -0.25,
+                  1.0625
+                ]
+              },
+              {
+                "min": [
+                  -0.1875,
+                  0.25,
+                  0.75
+                ],
+                "max": [
+                  0.1875,
+                  0.3125,
+                  1.0625
+                ]
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.1875,
+                  0.75
+                ],
+                "max": [
+                  -0.25,
+                  0.1875,
+                  1.0625
+                ]
+              },
+              {
+                "min": [
+                  0.25,
+                  -0.1875,
+                  0.75
+                ],
+                "max": [
+                  0.3125,
+                  0.1875,
+                  1.0625
+                ]
+              },
+              {
+                "min": [
+                  -0.375,
+                  -0.375,
+                  0.5
+                ],
+                "max": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "surface": "steel_wall"
+              },
+              {
+                "min": [
+                  -0.25,
+                  -0.375,
+                  0.5625
+                ],
+                "max": [
+                  -0.1875,
+                  0.375,
+                  0.625
+                ],
+                "surface": "white",
+                "repeat": {
+                  "by": [
+                    0.125,
+                    0.0,
+                    0.0
+                  ],
+                  "times": 5
+                }
+              },
+              {
+                "min": [
+                  -0.375,
+                  -0.25,
+                  0.5625
+                ],
+                "max": [
+                  0.375,
+                  -0.1875,
+                  0.625
+                ],
+                "surface": "white",
+                "repeat": {
+                  "by": [
+                    0.0,
+                    0.125,
+                    0.0
+                  ],
+                  "times": 5
+                }
+              },
+              {
+                "min": [
+                  0.0,
+                  -0.375,
+                  0.5625
+                ],
+                "max": [
+                  0.0625,
+                  0.375,
+                  0.625
+                ],
+                "surface": "red"
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.3125,
+                  0.625
+                ],
+                "max": [
+                  0.3125,
+                  0.3125,
+                  0.6875
+                ],
+                "surface": "steel_wall"
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.3125,
+                  1.1875
+                ],
+                "max": [
+                  0.3125,
+                  0.3125,
+                  1.3125
+                ],
+                "surface": "light_strip"
+              },
+              {
+                "min": [
+                  -0.375,
+                  -0.375,
+                  1.3125
+                ],
+                "max": [
+                  0.375,
+                  0.375,
+                  1.375
+                ],
+                "surface": "dark_steel"
               }
             ]
           },
@@ -1132,7 +2065,8 @@
           "crate": "crate",
           "barricade": "barricade",
           "column": "column",
-          "bulkhead": "bulkhead"
+          "bulkhead": "bulkhead",
+          "command_terminal": "terminal"
         },
         "feature_breaks": {
           "crate": "on_crate_smashed",
@@ -1144,6 +2078,14 @@
           "door_keypad": {
             "piece": "keypad_locked",
             "height": 15
+          },
+          "uac_terminal": {
+            "piece": "console",
+            "height": 8
+          },
+          "exit": {
+            "piece": "airlock",
+            "height": 0
           }
         }
       },
@@ -1345,6 +2287,17 @@
           "auto_collect": true,
           "collect_radius": 1.2,
           "event": "pickup_gadget_locker"
+        },
+        "command_terminal": {
+          "name": "UAC Field Terminal",
+          "kind": "lever",
+          "radius": 1.0,
+          "reach": 3.2,
+          "sight": false,
+          "once": true,
+          "height": 0.95,
+          "label": "Access UAC Terminal",
+          "event": "use_uac_terminal"
         }
       },
       "lights": {
@@ -1414,15 +2367,12 @@
           "speed": 4.2,
           "min_intensity": 0.76
         },
-        "exit": {
-          "color": "#ff4444",
-          "intensity": 4,
-          "range": 6,
+        "command_terminal": {
+          "color": "#a8e0ff",
+          "intensity": 2,
+          "range": 3.5,
           "decay": 2,
-          "height": 2.1,
-          "mode": "pulse",
-          "speed": 2.2,
-          "min_intensity": 0.76
+          "height": 1.6
         }
       },
       "tactics": {
@@ -1800,13 +2750,21 @@
         "no_double_doors": true
       },
       {
+        "id": "door_keypad",
+        "step": "place",
+        "feature": "door_keypad",
+        "count": "1",
+        "note": "On the wall beside the locked door, on the side it is opened from; the last relay turns it green",
+        "where": "cell.is.floor and cell.near.wall_steel >= 1 and cell.reachable.entry >= 1 and cell.distance.exit <= 8"
+      },
+      {
         "id": "security_relays",
         "step": "place",
         "feature": "security_relay",
         "count": "6",
         "spacing": 8,
         "weight": "1 / (1 + cell.distance.entry * 0.25)",
-        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.value.safe_zone == 0 and cell.distance.entry >= 8"
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.value.safe_zone == 0 and cell.distance.entry >= 8 and cell.near.wall + cell.near.wall_steel + cell.near.wall_tan + cell.near.wall_brown + cell.near.wall_comp >= 1"
       },
       {
         "id": "return_shortcut",
@@ -1859,7 +2817,7 @@
         "feature": "uac_terminal",
         "count": "3",
         "spacing": 8,
-        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.distance.entry >= 6)"
+        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.distance.entry >= 6) and cell.near.wall + cell.near.wall_steel + cell.near.wall_tan + cell.near.wall_brown + cell.near.wall_comp >= 1"
       },
       {
         "id": "rad_suits",
@@ -2120,12 +3078,26 @@
           "mode": "real_time"
         },
         "lighting": {
-          "ambient": "0.18"
+          "ambient": "0.45",
+          "tint": [
+            {
+              "color": "#b6ccb0"
+            }
+          ],
+          "bounced": {
+            "spacing": 1,
+            "bounces": 3
+          },
+          "exposure": 1.6,
+          "tone_mapping": "aces",
+          "carried": {
+            "when": "false"
+          }
         },
         "atmosphere": {
           "bloom": {
-            "threshold": 0.76,
-            "intensity": 0.48
+            "threshold": 1.8,
+            "intensity": 0.12
           },
           "precipitation": {
             "drops": 36,
@@ -2144,12 +3116,15 @@
           }
         },
         "voxels": {
-          "surfaces": "uac_surfaces",
+          "surfaces": "doom-art:foundry_surfaces",
+          "kit": "doom-art:foundry_relief",
+          "style": "works_passage",
+          "cell_size": 1,
           "walls": "brown_wall",
           "floors": "slate_floor",
           "ceilings": "ceil_dark",
           "doors": "blast_door",
-          "door_motion": "slide",
+          "door_motion": "lift",
           "resolution": 8,
           "ceiling": 20,
           "profiles": {
@@ -2159,7 +3134,8 @@
               "ceiling": 20,
               "floors": "nukage",
               "walls": "brown_wall",
-              "ceilings": "ceil_dark"
+              "ceilings": "ceil_dark",
+              "style": "works_trench"
             },
             "=": {
               "shape": "open",
@@ -2167,7 +3143,8 @@
               "ceiling": 22,
               "floors": "steel_floor",
               "walls": "step_trim",
-              "ceilings": "ceil_light"
+              "ceilings": "ceil_light",
+              "style": "works_hall"
             },
             "^": {
               "shape": "open",
@@ -2175,7 +3152,8 @@
               "ceiling": 24,
               "floors": "cobalt_floor",
               "walls": "comp_bank",
-              "ceilings": "ceil_light"
+              "ceilings": "ceil_light",
+              "style": "works_hall"
             },
             "+": {
               "shape": "open",
@@ -2183,7 +3161,8 @@
               "ceiling": 28,
               "floors": "slate_floor",
               "walls": "tech_tan",
-              "ceilings": "ceil_light"
+              "ceilings": "ceil_light",
+              "style": "works_atrium"
             },
             ",": {
               "shape": "open",
@@ -2191,11 +3170,13 @@
               "ceiling": 12,
               "floors": "slate_floor",
               "walls": "steel_wall",
-              "ceilings": "ceil_dark"
+              "ceilings": "ceil_dark",
+              "style": "duct"
             },
             "O": {
               "shape": "solid",
-              "walls": "support_strut"
+              "walls": "support_strut",
+              "style": "pillar"
             },
             "a": {
               "shape": "diagonal",
@@ -2231,7 +3212,8 @@
               "ceiling": 22,
               "floors": "steel_floor",
               "walls": "steel_wall",
-              "ceilings": "ceil_light"
+              "ceilings": "ceil_light",
+              "style": "works_hall"
             },
             "f": {
               "shape": "open",
@@ -2239,7 +3221,8 @@
               "ceiling": 22,
               "floors": "slate_floor",
               "walls": "brown_wall",
-              "ceilings": "ceil_dark"
+              "ceilings": "ceil_dark",
+              "style": "works_hall"
             },
             "m": {
               "shape": "open",
@@ -2247,7 +3230,8 @@
               "ceiling": 24,
               "floors": "cobalt_floor",
               "walls": "comp_bank",
-              "ceilings": "ceil_light"
+              "ceilings": "ceil_light",
+              "style": "works_hall"
             },
             "h": {
               "shape": "open",
@@ -2255,7 +3239,8 @@
               "ceiling": 22,
               "floors": "steel_floor",
               "walls": "steel_wall",
-              "ceilings": "ceil_dark"
+              "ceilings": "ceil_dark",
+              "style": "works_hall"
             },
             "W": {
               "shape": "solid",
@@ -2275,7 +3260,8 @@
             },
             "H": {
               "shape": "solid",
-              "walls": "light_strip"
+              "walls": "light_strip",
+              "style": "pillar"
             }
           },
           "surface_mode": "greedy_cubes",
@@ -2286,105 +3272,294 @@
             "crate": [
               {
                 "min": [
-                  -0.42,
-                  -0.42,
-                  0
+                  -0.4375,
+                  -0.4375,
+                  0.0
                 ],
                 "max": [
-                  0.42,
-                  0.42,
-                  0.84
+                  0.4375,
+                  0.4375,
+                  0.875
                 ],
-                "surface": "tech_tan"
+                "surface": "steel_wall"
               },
               {
                 "min": [
-                  -0.42,
-                  -0.42,
-                  0
+                  -0.375,
+                  -0.375,
+                  0.125
                 ],
                 "max": [
-                  0.42,
-                  0.42,
-                  0.1
+                  0.375,
+                  0.375,
+                  0.625
                 ],
-                "surface": "support_strut"
+                "surface": "ochre_plate"
               },
               {
                 "min": [
-                  -0.42,
-                  -0.42,
-                  0.74
+                  -0.375,
+                  -0.375,
+                  0.25
                 ],
                 "max": [
-                  0.42,
-                  0.42,
-                  0.84
+                  0.375,
+                  0.375,
+                  0.4375
                 ],
-                "surface": "support_strut"
+                "surface": "hazard"
               },
               {
                 "min": [
-                  -0.42,
-                  -0.42,
-                  0
+                  -0.3125,
+                  -0.4375,
+                  0.125
                 ],
                 "max": [
-                  -0.3,
-                  -0.3,
-                  0.84
-                ],
-                "surface": "support_strut"
+                  0.3125,
+                  -0.375,
+                  0.5625
+                ]
               },
               {
                 "min": [
-                  -0.42,
-                  0.3,
-                  0
+                  -0.3125,
+                  0.375,
+                  0.125
                 ],
                 "max": [
-                  -0.3,
-                  0.42,
-                  0.84
-                ],
-                "surface": "support_strut"
+                  0.3125,
+                  0.4375,
+                  0.5625
+                ]
               },
               {
                 "min": [
-                  0.3,
-                  -0.42,
-                  0
+                  -0.4375,
+                  -0.3125,
+                  0.125
                 ],
                 "max": [
-                  0.42,
-                  -0.3,
-                  0.84
-                ],
-                "surface": "support_strut"
+                  -0.375,
+                  0.3125,
+                  0.5625
+                ]
               },
               {
                 "min": [
-                  0.3,
-                  0.3,
-                  0
+                  0.375,
+                  -0.3125,
+                  0.125
                 ],
                 "max": [
-                  0.42,
-                  0.42,
-                  0.84
-                ],
-                "surface": "support_strut"
+                  0.4375,
+                  0.3125,
+                  0.5625
+                ]
               },
               {
                 "min": [
-                  -0.3,
-                  -0.3,
-                  0.12
+                  -0.375,
+                  -0.375,
+                  0.625
                 ],
                 "max": [
-                  0.3,
-                  0.3,
-                  0.72
+                  0.375,
+                  0.375,
+                  0.6875
+                ],
+                "surface": "black"
+              },
+              {
+                "min": [
+                  -0.4375,
+                  -0.4375,
+                  0.625
+                ],
+                "max": [
+                  0.4375,
+                  -0.375,
+                  0.6875
+                ]
+              },
+              {
+                "min": [
+                  -0.4375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.4375,
+                  0.4375,
+                  0.6875
+                ]
+              },
+              {
+                "min": [
+                  -0.4375,
+                  -0.4375,
+                  0.625
+                ],
+                "max": [
+                  -0.375,
+                  0.4375,
+                  0.6875
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  -0.4375,
+                  0.625
+                ],
+                "max": [
+                  0.4375,
+                  0.4375,
+                  0.6875
+                ]
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.4375,
+                  0.5625
+                ],
+                "max": [
+                  -0.1875,
+                  -0.375,
+                  0.75
+                ],
+                "surface": "ochre_plate"
+              },
+              {
+                "min": [
+                  -0.3125,
+                  0.375,
+                  0.5625
+                ],
+                "max": [
+                  -0.1875,
+                  0.4375,
+                  0.75
+                ],
+                "surface": "ochre_plate"
+              },
+              {
+                "min": [
+                  0.1875,
+                  -0.4375,
+                  0.5625
+                ],
+                "max": [
+                  0.3125,
+                  -0.375,
+                  0.75
+                ],
+                "surface": "ochre_plate"
+              },
+              {
+                "min": [
+                  0.1875,
+                  0.375,
+                  0.5625
+                ],
+                "max": [
+                  0.3125,
+                  0.4375,
+                  0.75
+                ],
+                "surface": "ochre_plate"
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.3125,
+                  0.75
+                ],
+                "max": [
+                  0.3125,
+                  0.3125,
+                  0.8125
+                ],
+                "surface": "ochre_plate"
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.3125,
+                  0.8125
+                ],
+                "max": [
+                  0.3125,
+                  0.3125,
+                  0.875
+                ]
+              },
+              {
+                "min": [
+                  -0.0625,
+                  -0.3125,
+                  0.8125
+                ],
+                "max": [
+                  0.0625,
+                  0.3125,
+                  0.875
+                ],
+                "surface": "steel_wall"
+              },
+              {
+                "min": [
+                  -0.4375,
+                  -0.4375,
+                  0.0625
+                ],
+                "max": [
+                  -0.375,
+                  0.4375,
+                  0.125
+                ],
+                "surface": "dark_steel",
+                "repeat": {
+                  "by": [
+                    0.0,
+                    0.0,
+                    0.4375
+                  ],
+                  "times": 2
+                }
+              },
+              {
+                "min": [
+                  0.375,
+                  -0.4375,
+                  0.0625
+                ],
+                "max": [
+                  0.4375,
+                  0.4375,
+                  0.125
+                ],
+                "surface": "dark_steel",
+                "repeat": {
+                  "by": [
+                    0.0,
+                    0.0,
+                    0.4375
+                  ],
+                  "times": 2
+                }
+              },
+              {
+                "min": [
+                  -0.4375,
+                  -0.25,
+                  0.0
+                ],
+                "max": [
+                  0.4375,
+                  0.25,
+                  0.0625
                 ]
               }
             ],
@@ -2392,79 +3567,238 @@
               {
                 "min": [
                   -0.5,
-                  -0.19,
-                  0
+                  -0.1875,
+                  0.0
                 ],
                 "max": [
                   0.5,
-                  0.19,
-                  0.36
+                  0.1875,
+                  0.1875
+                ],
+                "surface": "dark_steel"
+              },
+              {
+                "min": [
+                  -0.5,
+                  -0.125,
+                  0.1875
+                ],
+                "max": [
+                  0.5,
+                  0.125,
+                  0.9375
                 ],
                 "surface": "steel_wall"
               },
               {
                 "min": [
+                  -0.3125,
+                  -0.0625,
+                  0.25
+                ],
+                "max": [
+                  0.3125,
+                  0.0625,
+                  0.875
+                ],
+                "surface": "ochre_plate"
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.125,
+                  0.25
+                ],
+                "max": [
+                  0.3125,
+                  -0.0625,
+                  0.5
+                ]
+              },
+              {
+                "min": [
+                  -0.3125,
+                  0.0625,
+                  0.25
+                ],
+                "max": [
+                  0.3125,
+                  0.125,
+                  0.5
+                ]
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.125,
+                  0.5625
+                ],
+                "max": [
+                  0.3125,
+                  -0.0625,
+                  0.875
+                ]
+              },
+              {
+                "min": [
+                  -0.3125,
+                  0.0625,
+                  0.5625
+                ],
+                "max": [
+                  0.3125,
+                  0.125,
+                  0.875
+                ]
+              },
+              {
+                "min": [
+                  -0.25,
+                  -0.0625,
+                  0.25
+                ],
+                "max": [
+                  -0.1875,
+                  0.0625,
+                  0.3125
+                ],
+                "surface": "black",
+                "repeat": {
+                  "by": [
+                    0.4375,
+                    0.0,
+                    0.0
+                  ],
+                  "times": 2
+                }
+              },
+              {
+                "min": [
+                  -0.25,
+                  -0.0625,
+                  0.8125
+                ],
+                "max": [
+                  -0.1875,
+                  0.0625,
+                  0.875
+                ],
+                "surface": "black",
+                "repeat": {
+                  "by": [
+                    0.4375,
+                    0.0,
+                    0.0
+                  ],
+                  "times": 2
+                }
+              },
+              {
+                "min": [
                   -0.5,
-                  -0.13,
-                  0.36
+                  -0.1875,
+                  0.9375
                 ],
                 "max": [
                   0.5,
-                  0.13,
-                  1.12
+                  0.1875,
+                  1.125
+                ],
+                "surface": "hazard"
+              },
+              {
+                "min": [
+                  -0.5,
+                  -0.1875,
+                  0.0
+                ],
+                "max": [
+                  -0.375,
+                  0.1875,
+                  1.125
                 ],
                 "surface": "steel_wall"
               },
               {
                 "min": [
-                  -0.5,
-                  -0.19,
+                  0.375,
+                  -0.1875,
+                  0.0
+                ],
+                "max": [
+                  0.5,
+                  0.1875,
+                  1.125
+                ],
+                "surface": "steel_wall"
+              },
+              {
+                "min": [
+                  -0.4375,
+                  -0.1875,
+                  0.25
+                ],
+                "max": [
+                  -0.375,
+                  0.1875,
+                  0.3125
+                ],
+                "surface": "black",
+                "repeat": {
+                  "by": [
+                    0.0,
+                    0.0,
+                    0.25
+                  ],
+                  "times": 3
+                }
+              },
+              {
+                "min": [
+                  0.375,
+                  -0.1875,
+                  0.25
+                ],
+                "max": [
+                  0.4375,
+                  0.1875,
+                  0.3125
+                ],
+                "surface": "black",
+                "repeat": {
+                  "by": [
+                    0.0,
+                    0.0,
+                    0.25
+                  ],
+                  "times": 3
+                }
+              },
+              {
+                "min": [
+                  -0.4375,
+                  -0.1875,
+                  0.9375
+                ],
+                "max": [
+                  -0.375,
+                  0.1875,
                   1.0
                 ],
-                "max": [
-                  0.5,
-                  0.19,
-                  1.12
-                ],
-                "surface": "step_trim"
+                "surface": "amber_glow"
               },
               {
                 "min": [
-                  -0.5,
-                  -0.19,
-                  0
+                  0.375,
+                  -0.1875,
+                  0.9375
                 ],
                 "max": [
-                  -0.38,
-                  0.19,
-                  1.12
+                  0.4375,
+                  0.1875,
+                  1.0
                 ],
-                "surface": "support_strut"
-              },
-              {
-                "min": [
-                  0.38,
-                  -0.19,
-                  0
-                ],
-                "max": [
-                  0.5,
-                  0.19,
-                  1.12
-                ],
-                "surface": "support_strut"
-              },
-              {
-                "min": [
-                  -0.14,
-                  -0.2,
-                  0.62
-                ],
-                "max": [
-                  0.14,
-                  0.2,
-                  0.8
-                ]
+                "surface": "amber_glow"
               }
             ],
             "column": [
@@ -2472,94 +3806,679 @@
                 "min": [
                   -0.25,
                   -0.25,
-                  0
+                  0.0
                 ],
                 "max": [
                   0.25,
                   0.25,
                   2.5
                 ],
-                "surface": "support_strut"
+                "surface": "steel_wall"
               },
               {
                 "min": [
-                  -0.38,
-                  -0.38,
-                  0
+                  -0.0625,
+                  -0.25,
+                  0.5
                 ],
                 "max": [
-                  0.38,
-                  0.38,
+                  0.0625,
+                  0.25,
+                  2.0
+                ],
+                "surface": "copper"
+              },
+              {
+                "min": [
+                  -0.25,
+                  -0.0625,
+                  0.5
+                ],
+                "max": [
+                  0.25,
+                  0.0625,
+                  2.0
+                ],
+                "surface": "copper"
+              },
+              {
+                "min": [
+                  -0.0625,
+                  -0.25,
+                  0.5
+                ],
+                "max": [
+                  0.0625,
+                  -0.1875,
+                  2.0
+                ]
+              },
+              {
+                "min": [
+                  -0.0625,
+                  0.1875,
+                  0.5
+                ],
+                "max": [
+                  0.0625,
+                  0.25,
+                  2.0
+                ]
+              },
+              {
+                "min": [
+                  -0.25,
+                  -0.0625,
+                  0.5
+                ],
+                "max": [
+                  -0.1875,
+                  0.0625,
+                  2.0
+                ]
+              },
+              {
+                "min": [
+                  0.1875,
+                  -0.0625,
+                  0.5
+                ],
+                "max": [
+                  0.25,
+                  0.0625,
+                  2.0
+                ]
+              },
+              {
+                "min": [
+                  -0.375,
+                  -0.375,
+                  0.0
+                ],
+                "max": [
+                  0.375,
+                  0.375,
                   0.25
                 ],
-                "surface": "steel_wall"
+                "surface": "dark_steel"
               },
               {
                 "min": [
-                  -0.38,
-                  -0.38,
-                  2.12
+                  -0.3125,
+                  -0.3125,
+                  0.25
                 ],
                 "max": [
-                  0.38,
-                  0.38,
+                  0.3125,
+                  0.3125,
+                  0.375
+                ],
+                "surface": "ochre_plate"
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.3125,
+                  1.0625
+                ],
+                "max": [
+                  0.3125,
+                  0.3125,
+                  1.375
+                ],
+                "surface": "hazard"
+              },
+              {
+                "min": [
+                  -0.0625,
+                  -0.3125,
+                  1.125
+                ],
+                "max": [
+                  0.0625,
+                  0.3125,
+                  1.3125
+                ],
+                "surface": "amber_glow"
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.0625,
+                  1.125
+                ],
+                "max": [
+                  0.3125,
+                  0.0625,
+                  1.3125
+                ],
+                "surface": "amber_glow"
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.3125,
+                  2.125
+                ],
+                "max": [
+                  0.3125,
+                  0.3125,
+                  2.25
+                ],
+                "surface": "ochre_plate"
+              },
+              {
+                "min": [
+                  -0.375,
+                  -0.375,
+                  2.25
+                ],
+                "max": [
+                  0.375,
+                  0.375,
                   2.5
                 ],
-                "surface": "steel_wall"
-              },
-              {
-                "min": [
-                  -0.32,
-                  -0.32,
-                  1.1
-                ],
-                "max": [
-                  0.32,
-                  0.32,
-                  1.3
-                ],
-                "surface": "step_trim"
+                "surface": "dark_steel"
               }
             ],
             "bulkhead": [
               {
                 "min": [
                   -0.5,
-                  -0.13,
-                  0
+                  -0.125,
+                  0.0
                 ],
                 "max": [
                   0.5,
-                  0.13,
+                  0.125,
                   2.5
                 ],
-                "surface": "blast_door"
+                "surface": "comp_bank"
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.0625,
+                  0.375
+                ],
+                "max": [
+                  0.3125,
+                  0.0625,
+                  0.9375
+                ],
+                "surface": "rust"
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.125,
+                  0.375
+                ],
+                "max": [
+                  0.3125,
+                  -0.0625,
+                  0.9375
+                ]
+              },
+              {
+                "min": [
+                  -0.3125,
+                  0.0625,
+                  0.375
+                ],
+                "max": [
+                  0.3125,
+                  0.125,
+                  0.9375
+                ]
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.0625,
+                  1.5
+                ],
+                "max": [
+                  0.3125,
+                  0.0625,
+                  2.1875
+                ],
+                "surface": "black"
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.125,
+                  1.5
+                ],
+                "max": [
+                  0.3125,
+                  -0.0625,
+                  2.1875
+                ]
+              },
+              {
+                "min": [
+                  -0.3125,
+                  0.0625,
+                  1.5
+                ],
+                "max": [
+                  0.3125,
+                  0.125,
+                  2.1875
+                ]
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.125,
+                  1.5625
+                ],
+                "max": [
+                  0.3125,
+                  0.125,
+                  1.625
+                ],
+                "surface": "steel_wall",
+                "repeat": {
+                  "by": [
+                    0.0,
+                    0.0,
+                    0.1875
+                  ],
+                  "times": 4
+                }
               },
               {
                 "min": [
                   -0.5,
-                  -0.19,
-                  0
+                  -0.125,
+                  1.0625
                 ],
                 "max": [
-                  -0.4,
-                  0.19,
+                  0.5,
+                  0.125,
+                  1.375
+                ],
+                "surface": "hazard"
+              },
+              {
+                "min": [
+                  -0.5,
+                  -0.1875,
+                  0.0
+                ],
+                "max": [
+                  -0.375,
+                  0.1875,
                   2.5
                 ],
                 "surface": "steel_wall"
               },
               {
                 "min": [
-                  0.4,
-                  -0.19,
-                  0
+                  0.375,
+                  -0.1875,
+                  0.0
                 ],
                 "max": [
                   0.5,
-                  0.19,
+                  0.1875,
                   2.5
                 ],
                 "surface": "steel_wall"
+              },
+              {
+                "min": [
+                  -0.4375,
+                  -0.1875,
+                  0.375
+                ],
+                "max": [
+                  -0.375,
+                  0.1875,
+                  0.4375
+                ],
+                "surface": "black",
+                "repeat": {
+                  "by": [
+                    0.0,
+                    0.0,
+                    0.375
+                  ],
+                  "times": 5
+                }
+              },
+              {
+                "min": [
+                  0.375,
+                  -0.1875,
+                  0.375
+                ],
+                "max": [
+                  0.4375,
+                  0.1875,
+                  0.4375
+                ],
+                "surface": "black",
+                "repeat": {
+                  "by": [
+                    0.0,
+                    0.0,
+                    0.375
+                  ],
+                  "times": 5
+                }
+              },
+              {
+                "min": [
+                  -0.5,
+                  -0.1875,
+                  0.0
+                ],
+                "max": [
+                  0.5,
+                  0.1875,
+                  0.25
+                ],
+                "surface": "dark_steel"
+              },
+              {
+                "min": [
+                  -0.5,
+                  -0.1875,
+                  2.3125
+                ],
+                "max": [
+                  0.5,
+                  0.1875,
+                  2.5
+                ],
+                "surface": "ochre_plate"
+              }
+            ],
+            "terminal": [
+              {
+                "min": [
+                  -0.3125,
+                  -0.3125,
+                  0.125
+                ],
+                "max": [
+                  0.3125,
+                  0.3125,
+                  1.3125
+                ],
+                "surface": "steel_wall"
+              },
+              {
+                "min": [
+                  -0.375,
+                  -0.375,
+                  0.0
+                ],
+                "max": [
+                  0.375,
+                  0.375,
+                  0.125
+                ],
+                "surface": "dark_steel"
+              },
+              {
+                "min": [
+                  -0.1875,
+                  -0.3125,
+                  0.1875
+                ],
+                "max": [
+                  0.1875,
+                  0.3125,
+                  0.4375
+                ],
+                "surface": "ochre_plate"
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.1875,
+                  0.1875
+                ],
+                "max": [
+                  0.3125,
+                  0.1875,
+                  0.4375
+                ],
+                "surface": "ochre_plate"
+              },
+              {
+                "min": [
+                  -0.1875,
+                  -0.25,
+                  0.75
+                ],
+                "max": [
+                  0.1875,
+                  0.25,
+                  1.0625
+                ],
+                "surface": "screen"
+              },
+              {
+                "min": [
+                  -0.25,
+                  -0.1875,
+                  0.75
+                ],
+                "max": [
+                  0.25,
+                  0.1875,
+                  1.0625
+                ],
+                "surface": "screen"
+              },
+              {
+                "min": [
+                  -0.1875,
+                  -0.3125,
+                  0.1875
+                ],
+                "max": [
+                  0.1875,
+                  -0.25,
+                  0.4375
+                ]
+              },
+              {
+                "min": [
+                  -0.1875,
+                  0.25,
+                  0.1875
+                ],
+                "max": [
+                  0.1875,
+                  0.3125,
+                  0.4375
+                ]
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.1875,
+                  0.1875
+                ],
+                "max": [
+                  -0.25,
+                  0.1875,
+                  0.4375
+                ]
+              },
+              {
+                "min": [
+                  0.25,
+                  -0.1875,
+                  0.1875
+                ],
+                "max": [
+                  0.3125,
+                  0.1875,
+                  0.4375
+                ]
+              },
+              {
+                "min": [
+                  -0.1875,
+                  -0.3125,
+                  0.75
+                ],
+                "max": [
+                  0.1875,
+                  -0.25,
+                  1.0625
+                ]
+              },
+              {
+                "min": [
+                  -0.1875,
+                  0.25,
+                  0.75
+                ],
+                "max": [
+                  0.1875,
+                  0.3125,
+                  1.0625
+                ]
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.1875,
+                  0.75
+                ],
+                "max": [
+                  -0.25,
+                  0.1875,
+                  1.0625
+                ]
+              },
+              {
+                "min": [
+                  0.25,
+                  -0.1875,
+                  0.75
+                ],
+                "max": [
+                  0.3125,
+                  0.1875,
+                  1.0625
+                ]
+              },
+              {
+                "min": [
+                  -0.375,
+                  -0.375,
+                  0.5
+                ],
+                "max": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "surface": "steel_wall"
+              },
+              {
+                "min": [
+                  -0.25,
+                  -0.375,
+                  0.5625
+                ],
+                "max": [
+                  -0.1875,
+                  0.375,
+                  0.625
+                ],
+                "surface": "white",
+                "repeat": {
+                  "by": [
+                    0.125,
+                    0.0,
+                    0.0
+                  ],
+                  "times": 5
+                }
+              },
+              {
+                "min": [
+                  -0.375,
+                  -0.25,
+                  0.5625
+                ],
+                "max": [
+                  0.375,
+                  -0.1875,
+                  0.625
+                ],
+                "surface": "white",
+                "repeat": {
+                  "by": [
+                    0.0,
+                    0.125,
+                    0.0
+                  ],
+                  "times": 5
+                }
+              },
+              {
+                "min": [
+                  0.0,
+                  -0.375,
+                  0.5625
+                ],
+                "max": [
+                  0.0625,
+                  0.375,
+                  0.625
+                ],
+                "surface": "red"
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.3125,
+                  0.625
+                ],
+                "max": [
+                  0.3125,
+                  0.3125,
+                  0.6875
+                ],
+                "surface": "steel_wall"
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.3125,
+                  1.1875
+                ],
+                "max": [
+                  0.3125,
+                  0.3125,
+                  1.3125
+                ],
+                "surface": "light_strip"
+              },
+              {
+                "min": [
+                  -0.375,
+                  -0.375,
+                  1.3125
+                ],
+                "max": [
+                  0.375,
+                  0.375,
+                  1.375
+                ],
+                "surface": "dark_steel"
               }
             ]
           },
@@ -2654,13 +4573,32 @@
           "crate": "crate",
           "barricade": "barricade",
           "column": "column",
-          "bulkhead": "bulkhead"
+          "bulkhead": "bulkhead",
+          "command_terminal": "terminal"
         },
         "feature_breaks": {
           "crate": "on_crate_smashed",
           "barricade": "on_cover_shattered",
           "column": "on_cover_shattered",
           "bulkhead": "on_cover_shattered"
+        },
+        "feature_pieces": {
+          "door_keypad": {
+            "piece": "keypad_locked",
+            "height": 15
+          },
+          "security_relay": {
+            "piece": "relay_off",
+            "height": 8
+          },
+          "uac_terminal": {
+            "piece": "console",
+            "height": 8
+          },
+          "exit": {
+            "piece": "airlock",
+            "height": 0
+          }
         }
       },
       "entries": {
@@ -2858,77 +4796,92 @@
           "auto_collect": true,
           "collect_radius": 1.2,
           "event": "pickup_gadget_locker"
+        },
+        "command_terminal": {
+          "name": "UAC Field Terminal",
+          "kind": "lever",
+          "radius": 1.0,
+          "reach": 3.2,
+          "sight": false,
+          "once": true,
+          "height": 0.95,
+          "label": "Access UAC Terminal",
+          "event": "use_uac_terminal"
         }
       },
       "lights": {
-        "light": {
-          "color": "#e6efe8",
-          "intensity": 2.9,
-          "range": 10.5,
-          "height": 2.35,
-          "mode": "steady"
-        },
-        "light_sconce": {
-          "color": "#ffd296",
-          "intensity": 2.4,
-          "range": 8.5,
-          "height": 1.85,
-          "mount": "wall",
-          "mode": "steady"
-        },
         "light_blue": {
+          "kind": "spot",
+          "mount": "ceiling",
+          "drop": 0.15,
           "color": "#64c4ff",
-          "intensity": 3.2,
-          "range": 11.5,
-          "height": 2.25,
+          "intensity": 7,
+          "range": 6.5,
+          "angle": 150,
+          "softness": 0.8,
+          "shadows": true,
           "mode": "pulse",
           "speed": 0.9,
-          "min_intensity": 0.72
+          "min_intensity": 0.8
         },
         "light_amber": {
+          "kind": "spot",
+          "mount": "ceiling",
+          "drop": 0.15,
           "color": "#ffae42",
-          "intensity": 3.3,
-          "range": 12.5,
-          "height": 2.65,
+          "intensity": 7,
+          "range": 6.5,
+          "angle": 150,
+          "softness": 0.8,
+          "shadows": true,
           "mode": "flicker",
           "speed": 1.7,
-          "min_intensity": 0.58
+          "min_intensity": 0.8
         },
         "light_green": {
           "color": "#4dff7c",
-          "intensity": 3.2,
-          "range": 9.5,
+          "intensity": 3,
+          "range": 5,
+          "decay": 2,
           "height": 0.75,
           "mode": "pulse",
           "speed": 1.4,
-          "min_intensity": 0.45
+          "min_intensity": 0.76
         },
         "light_red": {
+          "kind": "spot",
+          "mount": "ceiling",
+          "drop": 0.15,
           "color": "#ff3b3b",
-          "intensity": 3.5,
-          "range": 12.0,
-          "height": 2.3,
+          "intensity": 9,
+          "range": 7,
+          "angle": 150,
+          "softness": 0.8,
+          "shadows": true,
           "mode": "strobe",
           "speed": 1.9,
-          "min_intensity": 0.18
+          "min_intensity": 0.76
         },
         "light_flicker_dim": {
+          "kind": "spot",
+          "mount": "ceiling",
+          "drop": 0.05,
           "color": "#b8d4c8",
-          "intensity": 1.9,
-          "range": 6.8,
-          "height": 1.45,
+          "intensity": 2,
+          "range": 4,
+          "angle": 150,
+          "softness": 0.8,
+          "shadows": true,
           "mode": "flicker",
           "speed": 4.2,
-          "min_intensity": 0.14
+          "min_intensity": 0.76
         },
-        "exit": {
-          "color": "#ff4444",
-          "intensity": 3.0,
-          "range": 10.5,
-          "height": 2.1,
-          "mode": "pulse",
-          "speed": 2.2,
-          "min_intensity": 0.28
+        "command_terminal": {
+          "color": "#a8e0ff",
+          "intensity": 2,
+          "range": 3.5,
+          "decay": 2,
+          "height": 1.6
         }
       },
       "tactics": {
@@ -3306,13 +5259,21 @@
         "no_double_doors": true
       },
       {
+        "id": "door_keypad",
+        "step": "place",
+        "feature": "door_keypad",
+        "count": "1",
+        "note": "On the wall beside the locked door, on the side it is opened from; the last relay turns it green",
+        "where": "cell.is.floor and cell.near.wall_steel >= 1 and cell.reachable.entry >= 1 and cell.distance.exit <= 8"
+      },
+      {
         "id": "security_relays",
         "step": "place",
         "feature": "security_relay",
         "count": "8",
         "spacing": 8,
         "weight": "1 / (1 + cell.distance.entry * 0.25)",
-        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.value.safe_zone == 0 and cell.distance.entry >= 8"
+        "where": "(cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.value.safe_zone == 0 and cell.distance.entry >= 8 and cell.near.wall + cell.near.wall_steel + cell.near.wall_tan + cell.near.wall_brown + cell.near.wall_comp >= 1"
       },
       {
         "id": "return_shortcut",
@@ -3373,7 +5334,7 @@
         "feature": "uac_terminal",
         "count": "3",
         "spacing": 8,
-        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.distance.entry >= 6)"
+        "where": "not cell.is.staging and ((cell.is.floor or cell.is.atrium or cell.is.dais or cell.is.foundry_floor or cell.is.comp_floor or cell.is.steel_hall) and cell.distance.entry >= 6) and cell.near.wall + cell.near.wall_steel + cell.near.wall_tan + cell.near.wall_brown + cell.near.wall_comp >= 1"
       },
       {
         "id": "rad_suits",
@@ -3635,12 +5596,26 @@
           "mode": "real_time"
         },
         "lighting": {
-          "ambient": "0.15"
+          "ambient": "0.4",
+          "tint": [
+            {
+              "color": "#d2b0a4"
+            }
+          ],
+          "bounced": {
+            "spacing": 1,
+            "bounces": 3
+          },
+          "exposure": 1.6,
+          "tone_mapping": "aces",
+          "carried": {
+            "when": "false"
+          }
         },
         "atmosphere": {
           "bloom": {
-            "threshold": 0.76,
-            "intensity": 0.48
+            "threshold": 1.8,
+            "intensity": 0.12
           },
           "precipitation": {
             "drops": 42,
@@ -3659,12 +5634,15 @@
           }
         },
         "voxels": {
-          "surfaces": "uac_surfaces",
+          "surfaces": "doom-art:foundry_surfaces",
+          "kit": "doom-art:foundry_relief",
+          "style": "core_passage",
+          "cell_size": 1,
           "walls": "steel_wall",
           "floors": "steel_floor",
           "ceilings": "ceil_dark",
           "doors": "blast_door",
-          "door_motion": "slide",
+          "door_motion": "lift",
           "resolution": 8,
           "ceiling": 20,
           "profiles": {
@@ -3674,7 +5652,8 @@
               "ceiling": 20,
               "floors": "nukage",
               "walls": "brown_wall",
-              "ceilings": "ceil_dark"
+              "ceilings": "ceil_dark",
+              "style": "core_trench"
             },
             "=": {
               "shape": "open",
@@ -3682,7 +5661,8 @@
               "ceiling": 22,
               "floors": "steel_floor",
               "walls": "step_trim",
-              "ceilings": "ceil_light"
+              "ceilings": "ceil_light",
+              "style": "core_hall"
             },
             "^": {
               "shape": "open",
@@ -3690,7 +5670,8 @@
               "ceiling": 24,
               "floors": "cobalt_floor",
               "walls": "comp_bank",
-              "ceilings": "ceil_light"
+              "ceilings": "ceil_light",
+              "style": "core_hall"
             },
             "+": {
               "shape": "open",
@@ -3698,7 +5679,8 @@
               "ceiling": 28,
               "floors": "slate_floor",
               "walls": "tech_tan",
-              "ceilings": "ceil_light"
+              "ceilings": "ceil_light",
+              "style": "core_atrium"
             },
             ",": {
               "shape": "open",
@@ -3706,11 +5688,13 @@
               "ceiling": 12,
               "floors": "slate_floor",
               "walls": "steel_wall",
-              "ceilings": "ceil_dark"
+              "ceilings": "ceil_dark",
+              "style": "duct"
             },
             "O": {
               "shape": "solid",
-              "walls": "support_strut"
+              "walls": "support_strut",
+              "style": "core_pillar"
             },
             "a": {
               "shape": "diagonal",
@@ -3746,7 +5730,8 @@
               "ceiling": 22,
               "floors": "steel_floor",
               "walls": "steel_wall",
-              "ceilings": "ceil_light"
+              "ceilings": "ceil_light",
+              "style": "core_hall"
             },
             "f": {
               "shape": "open",
@@ -3754,7 +5739,8 @@
               "ceiling": 22,
               "floors": "slate_floor",
               "walls": "brown_wall",
-              "ceilings": "ceil_dark"
+              "ceilings": "ceil_dark",
+              "style": "core_hall"
             },
             "m": {
               "shape": "open",
@@ -3762,7 +5748,8 @@
               "ceiling": 24,
               "floors": "cobalt_floor",
               "walls": "comp_bank",
-              "ceilings": "ceil_light"
+              "ceilings": "ceil_light",
+              "style": "core_hall"
             },
             "h": {
               "shape": "open",
@@ -3770,7 +5757,8 @@
               "ceiling": 22,
               "floors": "steel_floor",
               "walls": "steel_wall",
-              "ceilings": "ceil_dark"
+              "ceilings": "ceil_dark",
+              "style": "core_hall"
             },
             "W": {
               "shape": "solid",
@@ -3790,7 +5778,8 @@
             },
             "H": {
               "shape": "solid",
-              "walls": "light_strip"
+              "walls": "light_strip",
+              "style": "core_pillar"
             }
           },
           "surface_mode": "greedy_cubes",
@@ -3801,105 +5790,294 @@
             "crate": [
               {
                 "min": [
-                  -0.42,
-                  -0.42,
-                  0
+                  -0.4375,
+                  -0.4375,
+                  0.0
                 ],
                 "max": [
-                  0.42,
-                  0.42,
-                  0.84
+                  0.4375,
+                  0.4375,
+                  0.875
+                ],
+                "surface": "steel_wall"
+              },
+              {
+                "min": [
+                  -0.375,
+                  -0.375,
+                  0.125
+                ],
+                "max": [
+                  0.375,
+                  0.375,
+                  0.625
                 ],
                 "surface": "tech_tan"
               },
               {
                 "min": [
-                  -0.42,
-                  -0.42,
-                  0
+                  -0.375,
+                  -0.375,
+                  0.25
                 ],
                 "max": [
-                  0.42,
-                  0.42,
-                  0.1
+                  0.375,
+                  0.375,
+                  0.4375
                 ],
-                "surface": "support_strut"
+                "surface": "hazard"
               },
               {
                 "min": [
-                  -0.42,
-                  -0.42,
-                  0.74
+                  -0.3125,
+                  -0.4375,
+                  0.125
                 ],
                 "max": [
-                  0.42,
-                  0.42,
-                  0.84
-                ],
-                "surface": "support_strut"
+                  0.3125,
+                  -0.375,
+                  0.5625
+                ]
               },
               {
                 "min": [
-                  -0.42,
-                  -0.42,
-                  0
+                  -0.3125,
+                  0.375,
+                  0.125
                 ],
                 "max": [
-                  -0.3,
-                  -0.3,
-                  0.84
-                ],
-                "surface": "support_strut"
+                  0.3125,
+                  0.4375,
+                  0.5625
+                ]
               },
               {
                 "min": [
-                  -0.42,
-                  0.3,
-                  0
+                  -0.4375,
+                  -0.3125,
+                  0.125
                 ],
                 "max": [
-                  -0.3,
-                  0.42,
-                  0.84
-                ],
-                "surface": "support_strut"
+                  -0.375,
+                  0.3125,
+                  0.5625
+                ]
               },
               {
                 "min": [
-                  0.3,
-                  -0.42,
-                  0
+                  0.375,
+                  -0.3125,
+                  0.125
                 ],
                 "max": [
-                  0.42,
-                  -0.3,
-                  0.84
-                ],
-                "surface": "support_strut"
+                  0.4375,
+                  0.3125,
+                  0.5625
+                ]
               },
               {
                 "min": [
-                  0.3,
-                  0.3,
-                  0
+                  -0.375,
+                  -0.375,
+                  0.625
                 ],
                 "max": [
-                  0.42,
-                  0.42,
-                  0.84
+                  0.375,
+                  0.375,
+                  0.6875
                 ],
-                "surface": "support_strut"
+                "surface": "black"
               },
               {
                 "min": [
-                  -0.3,
-                  -0.3,
-                  0.12
+                  -0.4375,
+                  -0.4375,
+                  0.625
                 ],
                 "max": [
-                  0.3,
-                  0.3,
-                  0.72
+                  0.4375,
+                  -0.375,
+                  0.6875
+                ]
+              },
+              {
+                "min": [
+                  -0.4375,
+                  0.375,
+                  0.625
+                ],
+                "max": [
+                  0.4375,
+                  0.4375,
+                  0.6875
+                ]
+              },
+              {
+                "min": [
+                  -0.4375,
+                  -0.4375,
+                  0.625
+                ],
+                "max": [
+                  -0.375,
+                  0.4375,
+                  0.6875
+                ]
+              },
+              {
+                "min": [
+                  0.375,
+                  -0.4375,
+                  0.625
+                ],
+                "max": [
+                  0.4375,
+                  0.4375,
+                  0.6875
+                ]
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.4375,
+                  0.5625
+                ],
+                "max": [
+                  -0.1875,
+                  -0.375,
+                  0.75
+                ],
+                "surface": "ochre_plate"
+              },
+              {
+                "min": [
+                  -0.3125,
+                  0.375,
+                  0.5625
+                ],
+                "max": [
+                  -0.1875,
+                  0.4375,
+                  0.75
+                ],
+                "surface": "ochre_plate"
+              },
+              {
+                "min": [
+                  0.1875,
+                  -0.4375,
+                  0.5625
+                ],
+                "max": [
+                  0.3125,
+                  -0.375,
+                  0.75
+                ],
+                "surface": "ochre_plate"
+              },
+              {
+                "min": [
+                  0.1875,
+                  0.375,
+                  0.5625
+                ],
+                "max": [
+                  0.3125,
+                  0.4375,
+                  0.75
+                ],
+                "surface": "ochre_plate"
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.3125,
+                  0.75
+                ],
+                "max": [
+                  0.3125,
+                  0.3125,
+                  0.8125
+                ],
+                "surface": "tech_tan"
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.3125,
+                  0.8125
+                ],
+                "max": [
+                  0.3125,
+                  0.3125,
+                  0.875
+                ]
+              },
+              {
+                "min": [
+                  -0.0625,
+                  -0.3125,
+                  0.8125
+                ],
+                "max": [
+                  0.0625,
+                  0.3125,
+                  0.875
+                ],
+                "surface": "steel_wall"
+              },
+              {
+                "min": [
+                  -0.4375,
+                  -0.4375,
+                  0.0625
+                ],
+                "max": [
+                  -0.375,
+                  0.4375,
+                  0.125
+                ],
+                "surface": "dark_steel",
+                "repeat": {
+                  "by": [
+                    0.0,
+                    0.0,
+                    0.4375
+                  ],
+                  "times": 2
+                }
+              },
+              {
+                "min": [
+                  0.375,
+                  -0.4375,
+                  0.0625
+                ],
+                "max": [
+                  0.4375,
+                  0.4375,
+                  0.125
+                ],
+                "surface": "dark_steel",
+                "repeat": {
+                  "by": [
+                    0.0,
+                    0.0,
+                    0.4375
+                  ],
+                  "times": 2
+                }
+              },
+              {
+                "min": [
+                  -0.4375,
+                  -0.25,
+                  0.0
+                ],
+                "max": [
+                  0.4375,
+                  0.25,
+                  0.0625
                 ]
               }
             ],
@@ -3907,79 +6085,238 @@
               {
                 "min": [
                   -0.5,
-                  -0.19,
-                  0
+                  -0.1875,
+                  0.0
                 ],
                 "max": [
                   0.5,
-                  0.19,
-                  0.36
+                  0.1875,
+                  0.1875
+                ],
+                "surface": "dark_steel"
+              },
+              {
+                "min": [
+                  -0.5,
+                  -0.125,
+                  0.1875
+                ],
+                "max": [
+                  0.5,
+                  0.125,
+                  0.9375
                 ],
                 "surface": "steel_wall"
               },
               {
                 "min": [
+                  -0.3125,
+                  -0.0625,
+                  0.25
+                ],
+                "max": [
+                  0.3125,
+                  0.0625,
+                  0.875
+                ],
+                "surface": "tech_tan"
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.125,
+                  0.25
+                ],
+                "max": [
+                  0.3125,
+                  -0.0625,
+                  0.5
+                ]
+              },
+              {
+                "min": [
+                  -0.3125,
+                  0.0625,
+                  0.25
+                ],
+                "max": [
+                  0.3125,
+                  0.125,
+                  0.5
+                ]
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.125,
+                  0.5625
+                ],
+                "max": [
+                  0.3125,
+                  -0.0625,
+                  0.875
+                ]
+              },
+              {
+                "min": [
+                  -0.3125,
+                  0.0625,
+                  0.5625
+                ],
+                "max": [
+                  0.3125,
+                  0.125,
+                  0.875
+                ]
+              },
+              {
+                "min": [
+                  -0.25,
+                  -0.0625,
+                  0.25
+                ],
+                "max": [
+                  -0.1875,
+                  0.0625,
+                  0.3125
+                ],
+                "surface": "black",
+                "repeat": {
+                  "by": [
+                    0.4375,
+                    0.0,
+                    0.0
+                  ],
+                  "times": 2
+                }
+              },
+              {
+                "min": [
+                  -0.25,
+                  -0.0625,
+                  0.8125
+                ],
+                "max": [
+                  -0.1875,
+                  0.0625,
+                  0.875
+                ],
+                "surface": "black",
+                "repeat": {
+                  "by": [
+                    0.4375,
+                    0.0,
+                    0.0
+                  ],
+                  "times": 2
+                }
+              },
+              {
+                "min": [
                   -0.5,
-                  -0.13,
-                  0.36
+                  -0.1875,
+                  0.9375
                 ],
                 "max": [
                   0.5,
-                  0.13,
-                  1.12
+                  0.1875,
+                  1.125
+                ],
+                "surface": "hazard"
+              },
+              {
+                "min": [
+                  -0.5,
+                  -0.1875,
+                  0.0
+                ],
+                "max": [
+                  -0.375,
+                  0.1875,
+                  1.125
                 ],
                 "surface": "steel_wall"
               },
               {
                 "min": [
-                  -0.5,
-                  -0.19,
+                  0.375,
+                  -0.1875,
+                  0.0
+                ],
+                "max": [
+                  0.5,
+                  0.1875,
+                  1.125
+                ],
+                "surface": "steel_wall"
+              },
+              {
+                "min": [
+                  -0.4375,
+                  -0.1875,
+                  0.25
+                ],
+                "max": [
+                  -0.375,
+                  0.1875,
+                  0.3125
+                ],
+                "surface": "black",
+                "repeat": {
+                  "by": [
+                    0.0,
+                    0.0,
+                    0.25
+                  ],
+                  "times": 3
+                }
+              },
+              {
+                "min": [
+                  0.375,
+                  -0.1875,
+                  0.25
+                ],
+                "max": [
+                  0.4375,
+                  0.1875,
+                  0.3125
+                ],
+                "surface": "black",
+                "repeat": {
+                  "by": [
+                    0.0,
+                    0.0,
+                    0.25
+                  ],
+                  "times": 3
+                }
+              },
+              {
+                "min": [
+                  -0.4375,
+                  -0.1875,
+                  0.9375
+                ],
+                "max": [
+                  -0.375,
+                  0.1875,
                   1.0
                 ],
-                "max": [
-                  0.5,
-                  0.19,
-                  1.12
-                ],
-                "surface": "step_trim"
+                "surface": "amber_glow"
               },
               {
                 "min": [
-                  -0.5,
-                  -0.19,
-                  0
+                  0.375,
+                  -0.1875,
+                  0.9375
                 ],
                 "max": [
-                  -0.38,
-                  0.19,
-                  1.12
+                  0.4375,
+                  0.1875,
+                  1.0
                 ],
-                "surface": "support_strut"
-              },
-              {
-                "min": [
-                  0.38,
-                  -0.19,
-                  0
-                ],
-                "max": [
-                  0.5,
-                  0.19,
-                  1.12
-                ],
-                "surface": "support_strut"
-              },
-              {
-                "min": [
-                  -0.14,
-                  -0.2,
-                  0.62
-                ],
-                "max": [
-                  0.14,
-                  0.2,
-                  0.8
-                ]
+                "surface": "amber_glow"
               }
             ],
             "column": [
@@ -3987,94 +6324,679 @@
                 "min": [
                   -0.25,
                   -0.25,
-                  0
+                  0.0
                 ],
                 "max": [
                   0.25,
                   0.25,
                   2.5
                 ],
-                "surface": "support_strut"
+                "surface": "steel_wall"
               },
               {
                 "min": [
-                  -0.38,
-                  -0.38,
-                  0
+                  -0.0625,
+                  -0.25,
+                  0.5
                 ],
                 "max": [
-                  0.38,
-                  0.38,
+                  0.0625,
+                  0.25,
+                  2.0
+                ],
+                "surface": "copper"
+              },
+              {
+                "min": [
+                  -0.25,
+                  -0.0625,
+                  0.5
+                ],
+                "max": [
+                  0.25,
+                  0.0625,
+                  2.0
+                ],
+                "surface": "copper"
+              },
+              {
+                "min": [
+                  -0.0625,
+                  -0.25,
+                  0.5
+                ],
+                "max": [
+                  0.0625,
+                  -0.1875,
+                  2.0
+                ]
+              },
+              {
+                "min": [
+                  -0.0625,
+                  0.1875,
+                  0.5
+                ],
+                "max": [
+                  0.0625,
+                  0.25,
+                  2.0
+                ]
+              },
+              {
+                "min": [
+                  -0.25,
+                  -0.0625,
+                  0.5
+                ],
+                "max": [
+                  -0.1875,
+                  0.0625,
+                  2.0
+                ]
+              },
+              {
+                "min": [
+                  0.1875,
+                  -0.0625,
+                  0.5
+                ],
+                "max": [
+                  0.25,
+                  0.0625,
+                  2.0
+                ]
+              },
+              {
+                "min": [
+                  -0.375,
+                  -0.375,
+                  0.0
+                ],
+                "max": [
+                  0.375,
+                  0.375,
                   0.25
                 ],
-                "surface": "steel_wall"
+                "surface": "dark_steel"
               },
               {
                 "min": [
-                  -0.38,
-                  -0.38,
-                  2.12
+                  -0.3125,
+                  -0.3125,
+                  0.25
                 ],
                 "max": [
-                  0.38,
-                  0.38,
+                  0.3125,
+                  0.3125,
+                  0.375
+                ],
+                "surface": "tech_tan"
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.3125,
+                  1.0625
+                ],
+                "max": [
+                  0.3125,
+                  0.3125,
+                  1.375
+                ],
+                "surface": "hazard"
+              },
+              {
+                "min": [
+                  -0.0625,
+                  -0.3125,
+                  1.125
+                ],
+                "max": [
+                  0.0625,
+                  0.3125,
+                  1.3125
+                ],
+                "surface": "amber_glow"
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.0625,
+                  1.125
+                ],
+                "max": [
+                  0.3125,
+                  0.0625,
+                  1.3125
+                ],
+                "surface": "amber_glow"
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.3125,
+                  2.125
+                ],
+                "max": [
+                  0.3125,
+                  0.3125,
+                  2.25
+                ],
+                "surface": "tech_tan"
+              },
+              {
+                "min": [
+                  -0.375,
+                  -0.375,
+                  2.25
+                ],
+                "max": [
+                  0.375,
+                  0.375,
                   2.5
                 ],
-                "surface": "steel_wall"
-              },
-              {
-                "min": [
-                  -0.32,
-                  -0.32,
-                  1.1
-                ],
-                "max": [
-                  0.32,
-                  0.32,
-                  1.3
-                ],
-                "surface": "step_trim"
+                "surface": "dark_steel"
               }
             ],
             "bulkhead": [
               {
                 "min": [
                   -0.5,
-                  -0.13,
-                  0
+                  -0.125,
+                  0.0
                 ],
                 "max": [
                   0.5,
-                  0.13,
+                  0.125,
                   2.5
                 ],
-                "surface": "blast_door"
+                "surface": "comp_bank"
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.0625,
+                  0.375
+                ],
+                "max": [
+                  0.3125,
+                  0.0625,
+                  0.9375
+                ],
+                "surface": "flesh"
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.125,
+                  0.375
+                ],
+                "max": [
+                  0.3125,
+                  -0.0625,
+                  0.9375
+                ]
+              },
+              {
+                "min": [
+                  -0.3125,
+                  0.0625,
+                  0.375
+                ],
+                "max": [
+                  0.3125,
+                  0.125,
+                  0.9375
+                ]
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.0625,
+                  1.5
+                ],
+                "max": [
+                  0.3125,
+                  0.0625,
+                  2.1875
+                ],
+                "surface": "black"
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.125,
+                  1.5
+                ],
+                "max": [
+                  0.3125,
+                  -0.0625,
+                  2.1875
+                ]
+              },
+              {
+                "min": [
+                  -0.3125,
+                  0.0625,
+                  1.5
+                ],
+                "max": [
+                  0.3125,
+                  0.125,
+                  2.1875
+                ]
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.125,
+                  1.5625
+                ],
+                "max": [
+                  0.3125,
+                  0.125,
+                  1.625
+                ],
+                "surface": "steel_wall",
+                "repeat": {
+                  "by": [
+                    0.0,
+                    0.0,
+                    0.1875
+                  ],
+                  "times": 4
+                }
               },
               {
                 "min": [
                   -0.5,
-                  -0.19,
-                  0
+                  -0.125,
+                  1.0625
                 ],
                 "max": [
-                  -0.4,
-                  0.19,
+                  0.5,
+                  0.125,
+                  1.375
+                ],
+                "surface": "hazard"
+              },
+              {
+                "min": [
+                  -0.5,
+                  -0.1875,
+                  0.0
+                ],
+                "max": [
+                  -0.375,
+                  0.1875,
                   2.5
                 ],
                 "surface": "steel_wall"
               },
               {
                 "min": [
-                  0.4,
-                  -0.19,
-                  0
+                  0.375,
+                  -0.1875,
+                  0.0
                 ],
                 "max": [
                   0.5,
-                  0.19,
+                  0.1875,
                   2.5
                 ],
                 "surface": "steel_wall"
+              },
+              {
+                "min": [
+                  -0.4375,
+                  -0.1875,
+                  0.375
+                ],
+                "max": [
+                  -0.375,
+                  0.1875,
+                  0.4375
+                ],
+                "surface": "black",
+                "repeat": {
+                  "by": [
+                    0.0,
+                    0.0,
+                    0.375
+                  ],
+                  "times": 5
+                }
+              },
+              {
+                "min": [
+                  0.375,
+                  -0.1875,
+                  0.375
+                ],
+                "max": [
+                  0.4375,
+                  0.1875,
+                  0.4375
+                ],
+                "surface": "black",
+                "repeat": {
+                  "by": [
+                    0.0,
+                    0.0,
+                    0.375
+                  ],
+                  "times": 5
+                }
+              },
+              {
+                "min": [
+                  -0.5,
+                  -0.1875,
+                  0.0
+                ],
+                "max": [
+                  0.5,
+                  0.1875,
+                  0.25
+                ],
+                "surface": "dark_steel"
+              },
+              {
+                "min": [
+                  -0.5,
+                  -0.1875,
+                  2.3125
+                ],
+                "max": [
+                  0.5,
+                  0.1875,
+                  2.5
+                ],
+                "surface": "tech_tan"
+              }
+            ],
+            "terminal": [
+              {
+                "min": [
+                  -0.3125,
+                  -0.3125,
+                  0.125
+                ],
+                "max": [
+                  0.3125,
+                  0.3125,
+                  1.3125
+                ],
+                "surface": "steel_wall"
+              },
+              {
+                "min": [
+                  -0.375,
+                  -0.375,
+                  0.0
+                ],
+                "max": [
+                  0.375,
+                  0.375,
+                  0.125
+                ],
+                "surface": "dark_steel"
+              },
+              {
+                "min": [
+                  -0.1875,
+                  -0.3125,
+                  0.1875
+                ],
+                "max": [
+                  0.1875,
+                  0.3125,
+                  0.4375
+                ],
+                "surface": "tech_tan"
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.1875,
+                  0.1875
+                ],
+                "max": [
+                  0.3125,
+                  0.1875,
+                  0.4375
+                ],
+                "surface": "tech_tan"
+              },
+              {
+                "min": [
+                  -0.1875,
+                  -0.25,
+                  0.75
+                ],
+                "max": [
+                  0.1875,
+                  0.25,
+                  1.0625
+                ],
+                "surface": "screen"
+              },
+              {
+                "min": [
+                  -0.25,
+                  -0.1875,
+                  0.75
+                ],
+                "max": [
+                  0.25,
+                  0.1875,
+                  1.0625
+                ],
+                "surface": "screen"
+              },
+              {
+                "min": [
+                  -0.1875,
+                  -0.3125,
+                  0.1875
+                ],
+                "max": [
+                  0.1875,
+                  -0.25,
+                  0.4375
+                ]
+              },
+              {
+                "min": [
+                  -0.1875,
+                  0.25,
+                  0.1875
+                ],
+                "max": [
+                  0.1875,
+                  0.3125,
+                  0.4375
+                ]
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.1875,
+                  0.1875
+                ],
+                "max": [
+                  -0.25,
+                  0.1875,
+                  0.4375
+                ]
+              },
+              {
+                "min": [
+                  0.25,
+                  -0.1875,
+                  0.1875
+                ],
+                "max": [
+                  0.3125,
+                  0.1875,
+                  0.4375
+                ]
+              },
+              {
+                "min": [
+                  -0.1875,
+                  -0.3125,
+                  0.75
+                ],
+                "max": [
+                  0.1875,
+                  -0.25,
+                  1.0625
+                ]
+              },
+              {
+                "min": [
+                  -0.1875,
+                  0.25,
+                  0.75
+                ],
+                "max": [
+                  0.1875,
+                  0.3125,
+                  1.0625
+                ]
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.1875,
+                  0.75
+                ],
+                "max": [
+                  -0.25,
+                  0.1875,
+                  1.0625
+                ]
+              },
+              {
+                "min": [
+                  0.25,
+                  -0.1875,
+                  0.75
+                ],
+                "max": [
+                  0.3125,
+                  0.1875,
+                  1.0625
+                ]
+              },
+              {
+                "min": [
+                  -0.375,
+                  -0.375,
+                  0.5
+                ],
+                "max": [
+                  0.375,
+                  0.375,
+                  0.625
+                ],
+                "surface": "steel_wall"
+              },
+              {
+                "min": [
+                  -0.25,
+                  -0.375,
+                  0.5625
+                ],
+                "max": [
+                  -0.1875,
+                  0.375,
+                  0.625
+                ],
+                "surface": "white",
+                "repeat": {
+                  "by": [
+                    0.125,
+                    0.0,
+                    0.0
+                  ],
+                  "times": 5
+                }
+              },
+              {
+                "min": [
+                  -0.375,
+                  -0.25,
+                  0.5625
+                ],
+                "max": [
+                  0.375,
+                  -0.1875,
+                  0.625
+                ],
+                "surface": "white",
+                "repeat": {
+                  "by": [
+                    0.0,
+                    0.125,
+                    0.0
+                  ],
+                  "times": 5
+                }
+              },
+              {
+                "min": [
+                  0.0,
+                  -0.375,
+                  0.5625
+                ],
+                "max": [
+                  0.0625,
+                  0.375,
+                  0.625
+                ],
+                "surface": "red"
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.3125,
+                  0.625
+                ],
+                "max": [
+                  0.3125,
+                  0.3125,
+                  0.6875
+                ],
+                "surface": "steel_wall"
+              },
+              {
+                "min": [
+                  -0.3125,
+                  -0.3125,
+                  1.1875
+                ],
+                "max": [
+                  0.3125,
+                  0.3125,
+                  1.3125
+                ],
+                "surface": "light_strip"
+              },
+              {
+                "min": [
+                  -0.375,
+                  -0.375,
+                  1.3125
+                ],
+                "max": [
+                  0.375,
+                  0.375,
+                  1.375
+                ],
+                "surface": "dark_steel"
               }
             ]
           },
@@ -4169,13 +7091,32 @@
           "crate": "crate",
           "barricade": "barricade",
           "column": "column",
-          "bulkhead": "bulkhead"
+          "bulkhead": "bulkhead",
+          "command_terminal": "terminal"
         },
         "feature_breaks": {
           "crate": "on_crate_smashed",
           "barricade": "on_cover_shattered",
           "column": "on_cover_shattered",
           "bulkhead": "on_cover_shattered"
+        },
+        "feature_pieces": {
+          "door_keypad": {
+            "piece": "keypad_locked",
+            "height": 15
+          },
+          "security_relay": {
+            "piece": "relay_off",
+            "height": 8
+          },
+          "uac_terminal": {
+            "piece": "console",
+            "height": 8
+          },
+          "exit": {
+            "piece": "airlock",
+            "height": 0
+          }
         }
       },
       "entries": {
@@ -4373,77 +7314,92 @@
           "auto_collect": true,
           "collect_radius": 1.2,
           "event": "pickup_gadget_locker"
+        },
+        "command_terminal": {
+          "name": "UAC Field Terminal",
+          "kind": "lever",
+          "radius": 1.0,
+          "reach": 3.2,
+          "sight": false,
+          "once": true,
+          "height": 0.95,
+          "label": "Access UAC Terminal",
+          "event": "use_uac_terminal"
         }
       },
       "lights": {
-        "light": {
-          "color": "#e6efe8",
-          "intensity": 2.9,
-          "range": 10.5,
-          "height": 2.35,
-          "mode": "steady"
-        },
-        "light_sconce": {
-          "color": "#ffd296",
-          "intensity": 2.4,
-          "range": 8.5,
-          "height": 1.85,
-          "mount": "wall",
-          "mode": "steady"
-        },
         "light_blue": {
+          "kind": "spot",
+          "mount": "ceiling",
+          "drop": 0.15,
           "color": "#64c4ff",
-          "intensity": 3.2,
-          "range": 11.5,
-          "height": 2.25,
+          "intensity": 7,
+          "range": 6.5,
+          "angle": 150,
+          "softness": 0.8,
+          "shadows": true,
           "mode": "pulse",
           "speed": 0.9,
-          "min_intensity": 0.72
+          "min_intensity": 0.8
         },
         "light_amber": {
+          "kind": "spot",
+          "mount": "ceiling",
+          "drop": 0.15,
           "color": "#ffae42",
-          "intensity": 3.3,
-          "range": 12.5,
-          "height": 2.65,
+          "intensity": 7,
+          "range": 6.5,
+          "angle": 150,
+          "softness": 0.8,
+          "shadows": true,
           "mode": "flicker",
           "speed": 1.7,
-          "min_intensity": 0.58
+          "min_intensity": 0.8
         },
         "light_green": {
           "color": "#4dff7c",
-          "intensity": 3.2,
-          "range": 9.5,
+          "intensity": 3,
+          "range": 5,
+          "decay": 2,
           "height": 0.75,
           "mode": "pulse",
           "speed": 1.4,
-          "min_intensity": 0.45
+          "min_intensity": 0.76
         },
         "light_red": {
+          "kind": "spot",
+          "mount": "ceiling",
+          "drop": 0.15,
           "color": "#ff3b3b",
-          "intensity": 3.5,
-          "range": 12.0,
-          "height": 2.3,
+          "intensity": 9,
+          "range": 7,
+          "angle": 150,
+          "softness": 0.8,
+          "shadows": true,
           "mode": "strobe",
           "speed": 1.9,
-          "min_intensity": 0.18
+          "min_intensity": 0.76
         },
         "light_flicker_dim": {
+          "kind": "spot",
+          "mount": "ceiling",
+          "drop": 0.05,
           "color": "#b8d4c8",
-          "intensity": 1.9,
-          "range": 6.8,
-          "height": 1.45,
+          "intensity": 2,
+          "range": 4,
+          "angle": 150,
+          "softness": 0.8,
+          "shadows": true,
           "mode": "flicker",
           "speed": 4.2,
-          "min_intensity": 0.14
+          "min_intensity": 0.76
         },
-        "exit": {
-          "color": "#ff4444",
-          "intensity": 3.0,
-          "range": 10.5,
-          "height": 2.1,
-          "mode": "pulse",
-          "speed": 2.2,
-          "min_intensity": 0.28
+        "command_terminal": {
+          "color": "#a8e0ff",
+          "intensity": 2,
+          "range": 3.5,
+          "decay": 2,
+          "height": 1.6
         }
       },
       "tactics": {

@@ -26,6 +26,11 @@ def lamp(color, strength):
     return surface("lamp", 16, color=color, roughness=0.4, glow=color, glow_strength=strength, t_cube=0.1, t_patch=0, t_stretch=0, t_grime_amount=0)
 
 
+def spent(picture, color, pixels=16):
+    """What gave light and was shot out: the same picture, dull and dark."""
+    return surface(picture, pixels, color=color, roughness=0.55, t_cube=0.12, t_patch=0, t_stretch=0.05, t_grime_amount=0)
+
+
 ALL = {}
 for name, look in {
     "tech_tan": painted("tan", 0.09, 0.07, 0.22, 0.62, "#7c8078"),
@@ -58,13 +63,26 @@ ALL |= {
     "red": surface("steel", color="#ff4a38", roughness=0.5, t_cube=0.16, t_patch=0.1, t_stretch=0.2),
     "blue": surface("steel", color="#4a92ff", roughness=0.5, t_cube=0.16, t_patch=0.1, t_stretch=0.2),
     "yellow": surface("ochre", color="#ffe070", roughness=0.5, t_cube=0.16, t_patch=0.1, t_stretch=0.2),
+    "copper_plate": surface("steel", color="#e8a47c", roughness=0.42, metalness=0.55, t_cube=0.14, t_patch=0.1, t_stretch=0.2, t_odd="#4e8a78", t_odd_share=0.04),
+    "flesh": surface("flesh", 64, roughness=0.32, t_cube=0.16, t_patch=0.14, t_stretch=0.1, t_grime_amount=0.1),
+    "egg": surface("lamp", 16, roughness=0.3, color="#ffb050", glow="#ff9020", glow_strength=1.7, t_cube=0.2, t_patch=0.1, t_stretch=0, t_grime_amount=0),
+    "ember": surface("lamp", 16, roughness=0.4, color="#ffb890", glow="#ff9a60", glow_strength=2.2, glow_picture=True, t_cube=0.03, t_patch=0, t_stretch=0.05, t_grime_amount=0),
     "lamp": surface("lamp", 16, roughness=0.4, glow="#fff0d8", glow_strength=2.6, glow_picture=True, t_cube=0.03, t_patch=0, t_stretch=0.05, t_grime_amount=0),
     "screen": surface("screen", 32, roughness=0.25, glow_strength=2.6, glow_picture=True, t_cube=0, t_patch=0, t_stretch=0, t_grain=0, t_grime_amount=0),
     "nukage": surface("slime", 64, roughness=0.2, glow_strength=2.2, glow_picture=True, t_cube=0.2, t_patch=0.1, t_stretch=0.2, t_grime_amount=0, t_flicker=0.35, t_flicker_speed=1.3),
-    "red_glow": lamp("#ff3018", 6), "amber_glow": lamp("#ffa020", 6), "green_glow": lamp("#50ff40", 5),
+    "red_glow": lamp("#ff3018", 1.8), "amber_glow": lamp("#ffa020", 2.2), "green_glow": lamp("#50ff40", 1.6),
     "exit_sign": lamp("#ff3018", 3), "light_strip": surface("lamp", 16, roughness=0.4, color="#c8ecff", glow="#a8e0ff", glow_strength=1.6, glow_picture=True, t_cube=0.03, t_patch=0, t_stretch=0.05, t_grime_amount=0),
+    "spent_lamp": spent("lamp", "#5a554a"), "spent_strip": spent("lamp", "#48545a"), "spent_ember": spent("lamp", "#50362c"), "spent_egg": spent("lamp", "#5a3c18"),
+    "spent_red": spent("lamp", "#4e140e"), "spent_amber": spent("lamp", "#543812"), "spent_green": spent("lamp", "#18441a"),
+    "spent_screen": spent("screen", "#3c444a", 32), "spent_nukage": spent("slime", "#4e6840", 64),
     "broken_inside": surface("concrete", roughness=0.96, t_cube=0.2, t_patch=0.14, t_stretch=0.18, t_patch_size=[2, 2]),
     "scorch_crater": surface("concrete", color="#7a7068", roughness=0.96, t_cube=0.3, t_patch=0.2, t_stretch=0.1, t_odd="#141210", t_odd_share=0.4),
+}
+
+# What a piece's glowing cubes turn into once its light is shot out.
+SPENT = {
+    "lamp": "spent_lamp", "light_strip": "spent_strip", "ember": "spent_ember", "egg": "spent_egg", "red_glow": "spent_red", "exit_sign": "spent_red",
+    "amber_glow": "spent_amber", "green_glow": "spent_green", "screen": "spent_screen", "nukage": "spent_nukage",
 }
 
 PICTURES = sorted({entry["texture"] for entry in ALL.values()})

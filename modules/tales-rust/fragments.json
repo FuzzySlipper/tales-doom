@@ -42,9 +42,9 @@
       "WWWWWWWWW",
       "WhhhhhhhW",
       "WhHhhhHhW",
-      "WhhhXhhhW",
-      "WhhhRhhhW",
       "WhhhhhhhW",
+      "WhhhRhhhW",
+      "WhhhXhhhW",
       "WWWWWWWWW"
     ],
     "legend": {
@@ -241,7 +241,7 @@
       "L": "atrium"
     },
     "features": {
-      "T": "uac_terminal",
+      "T": "command_terminal",
       "C": "light_blue",
       "L": "light_amber"
     },
@@ -360,7 +360,7 @@
     },
     "features": {
       "L": "light_blue",
-      "T": "uac_terminal"
+      "T": "command_terminal"
     },
     "ports": [
       { "edge": "north", "offset": 4, "width": 3, "kind": "avenue", "door": "open" },
@@ -504,7 +504,7 @@
       "C": "dais"
     },
     "features": {
-      "T": "uac_terminal",
+      "T": "command_terminal",
       "C": "light_blue"
     },
     "ports": [

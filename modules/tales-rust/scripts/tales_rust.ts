@@ -823,6 +823,22 @@ on("area.entered", (_ev, state) => {
 // Campaign Event Tracking (Sectors, Kills, Loot, Secrets, Terminal Repair)
 // ---------------------------------------------------------------------------
 
+const HAND_REACH_CELLS = 3;
+
+/** Puts another piece on the wall where one of these hangs within the party's reach. */
+function showBeside(feature: string, piece: string): void {
+    const party = tactics()?.party_at;
+    if (!party) {
+        return;
+    }
+
+    const away = (hung: VoxelPieceInfo): number => Math.abs(hung.x - party.x) + Math.abs(hung.y - party.y);
+    const nearest = voxel_pieces().filter((hung) => hung.id.startsWith(feature) && away(hung) <= HAND_REACH_CELLS).sort((a, b) => away(a) - away(b))[0];
+    if (nearest) {
+        op({ op: "set_voxel_piece", id: nearest.id, piece });
+    }
+}
+
 on("campaign.event", (ev, state) => {
     // A crate or a piece of cover broke: the on_break events of the sectors' voxel props.
     if (ev.event === "tales-rust:on_crate_smashed" || ev.event === "tales-rust:on_cover_shattered") {
@@ -831,8 +847,15 @@ on("campaign.event", (ev, state) => {
 
     const id: string = `${ev.event}`;
 
-    // The keypads by the security doors show that the card opens them.
-    if (id.endsWith(":pickup_blue_keycard")) {
+    // What the party has its hands on shows that it was used.
+    if (id.endsWith(":use_security_relay")) {
+        showBeside("security_relay", "relay_on");
+    } else if (id.endsWith(":use_uac_terminal")) {
+        showBeside("uac_terminal", "console_read");
+    }
+
+    // The keypads by the locked doors show that the card, or the last relay, opens them.
+    if (id.endsWith(":pickup_blue_keycard") || id.endsWith(":relay_unlock_clearance")) {
         voxel_pieces().filter((piece) => piece.id.startsWith("door_keypad")).forEach((piece) => op({ op: "set_voxel_piece", id: piece.id, piece: "keypad_open" }));
     }
 

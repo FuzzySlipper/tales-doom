@@ -165,6 +165,14 @@ def slime(seed):
     save("slime", blend((14, 92, 16), (120, 255, 70), 0.35 * whorl + 0.65 * line))
 
 
+def flesh(seed):
+    """Something grown: dark and wet, with veins just under it."""
+    rng, size = np.random.default_rng(seed), 64
+    swell = smooth(rng, size, size, 6, 6, 4)
+    vein = 1 - np.clip(np.abs(smooth(rng, size, size, 4, 5, 3) - 0.5) * 22, 0, 1)
+    save("flesh", blend((62, 22, 26), (128, 46, 40), swell) * (1 - 0.45 * vein[..., None]) + vein[..., None] * np.array((66, 18, 44)) * 0.5)
+
+
 if __name__ == "__main__":
     painted("tan", 101, (152, 132, 96), (106, 78, 56), (104, 104, 102), 1.0)
     painted("green", 102, (112, 134, 92), (104, 82, 60), (100, 104, 104), 1.0)
@@ -186,4 +194,5 @@ if __name__ == "__main__":
     lamp(118)
     screen(119)
     slime(120)
+    flesh(121)
     print(f"{len(list(OUT.glob('*.png')))} pictures in {OUT}")

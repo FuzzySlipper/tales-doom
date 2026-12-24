@@ -6,8 +6,14 @@ characters and a legend of layers, which is what `tales schema voxel_kit` descri
 """
 from math import sqrt
 
+from surfaces import SPENT
+
 CUT = "~cut"
 MARKS = "#=-+:.oOxX*%&@$abcdefghijklmnpqrstuvwyzABCDEFGHIJKLMNPQRSTUVWYZ0123456789!?;,<>()[]{}|/^_"
+
+# Five cubes high, from the top.
+LETTERS = {"A": ".#. #.# ### #.# #.#", "C": "### #.. #.. #.. ###", "E": "### #.. ##. #.. ###", "I": "# # # # #", "K": "#.# #.# ##. #.# #.#",
+           "O": "### #.# #.# #.# ###", "T": "### .#. .#. .#. .#.", "U": "#.# #.# #.# #.# ###", "X": "#.# #.# .#. #.# #.#"}
 
 
 class Piece:
@@ -48,6 +54,17 @@ class Piece:
                 for a in range(thick):
                     if sqrt((a - middle) ** 2 + (b - middle) ** 2) <= reach:
                         self.set(*((u + a, v + along) if up else (u + along, v + a)), n + b, stuff)
+        return self
+
+    def write(self, text, u, v, n, stuff):
+        """Letters of cubes, their lower left corner at u, v and one cube between them."""
+        for letter in text:
+            rows = LETTERS[letter].split()
+            for down, row in enumerate(rows):
+                for along, mark in enumerate(row):
+                    if mark == "#":
+                        self.set(u + along, v + 4 - down, n, stuff)
+            u += len(rows[0]) + 1
         return self
 
     def clear(self, u, v, wide, high):
@@ -109,4 +126,6 @@ class Piece:
             piece["size"] = list(self.size)
         if self.light:
             piece["light"] = self.light
+            if spent := {stuff: SPENT[stuff] for stuff in sorted(set(self.cubes.values())) if stuff in SPENT}:
+                piece["light"] = self.light | {"spent": spent}
         return piece
