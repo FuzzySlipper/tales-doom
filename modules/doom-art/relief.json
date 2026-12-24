@@ -1,0 +1,1556 @@
+[
+  {
+    "type": "voxel_kit",
+    "id": "foundry_relief",
+    "name": "Foundry relief",
+    "surfaces": "foundry_surfaces",
+    "resolution": 16,
+    "materials": {"second": "olive_plate", "trim": "dark_steel", "frame": "steel_wall", "dark": "dark_steel"},
+    "pieces": {
+      "kerb": {
+        "rows": ["#", "=", "=", "="],
+        "legend": {"#": [{"from": 0, "to": 1, "surface": "trim"}], "=": [{"from": 0, "to": 2, "surface": "trim"}]}
+      },
+      "belt": {
+        "rows": ["############", "============", "======-=====", "============", "############"],
+        "legend": {
+          "#": [{"from": 0, "to": 1, "surface": "trim"}],
+          "=": [{"from": 0, "to": 1, "surface": "second"}],
+          "-": [{"from": 0, "to": 1, "surface": "second"}, {"from": 1, "to": 2, "surface": "trim"}]
+        }
+      },
+      "cornice": {
+        "rows": ["#", "#", "#", "=", "=", "-", "-", "-"],
+        "legend": {"#": [{"from": 0, "to": 4, "surface": "frame"}], "=": [{"from": 0, "to": 2, "surface": "trim"}], "-": [{"from": 0, "to": 1, "surface": "trim"}]}
+      },
+      "rail": {
+        "rows": ["############", "======-=====", "############"],
+        "legend": {
+          "#": [{"from": 0, "to": 1, "surface": "trim"}],
+          "=": [{"from": 0, "to": 2, "surface": "frame"}],
+          "-": [{"from": 0, "to": 2, "surface": "frame"}, {"from": 2, "to": 3, "surface": "trim"}]
+        }
+      },
+      "eaves": {
+        "rows": ["#", "#", "#", "=", "="],
+        "legend": {"#": [{"from": 0, "to": 3, "surface": "frame"}], "=": [{"from": 0, "to": 1, "surface": "trim"}]}
+      },
+      "high_pipes": {
+        "rows": [
+          "    ##          ##      ",
+          "====--==========--======",
+          "++++::++++++++++::++++++",
+          "====--==========--======",
+          "    ..          ..      ",
+          "ooooOOooooooooooOOoooooo",
+          "xxxxXXxxxxxxxxxxXXxxxxxx",
+          "ooooOOooooooooooOOoooooo"
+        ],
+        "legend": {
+          "#": [{"from": 0, "to": 4, "surface": "frame"}],
+          "=": [{"from": 2, "to": 3, "surface": "copper"}],
+          "-": [{"from": 0, "to": 1, "surface": "frame"}, {"from": 2, "to": 3, "surface": "copper"}],
+          "+": [{"from": 1, "to": 4, "surface": "copper"}],
+          ":": [{"from": 0, "to": 1, "surface": "frame"}, {"from": 1, "to": 4, "surface": "copper"}],
+          ".": [{"from": 0, "to": 3, "surface": "frame"}],
+          "o": [{"from": 2, "to": 3, "surface": "pipe"}],
+          "O": [{"from": 0, "to": 1, "surface": "frame"}, {"from": 2, "to": 3, "surface": "pipe"}],
+          "x": [{"from": 1, "to": 4, "surface": "pipe"}],
+          "X": [{"from": 0, "to": 1, "surface": "frame"}, {"from": 1, "to": 4, "surface": "pipe"}]
+        }
+      },
+      "strut": {
+        "rows": [
+          " ###### ",
+          " ###### ",
+          " ###### ",
+          " ###### ",
+          " ###### ",
+          " ###### ",
+          "========",
+          "========",
+          "========",
+          "========",
+          " #----# ",
+          " #----# ",
+          " #----# ",
+          " #----# ",
+          " #-++-# ",
+          " #----# ",
+          " #----# ",
+          " #----# ",
+          " #----# ",
+          " #----# ",
+          " :::::: ",
+          " :::::: ",
+          " :::::: ",
+          " :::::: ",
+          " :::::: ",
+          " #----# ",
+          " #----# ",
+          "========",
+          "========",
+          "========",
+          "========",
+          "========",
+          "========"
+        ],
+        "legend": {
+          "#": [{"from": 0, "to": 3, "surface": "frame"}],
+          "=": [{"from": 0, "to": 4, "surface": "trim"}],
+          "-": [{"from": 0, "to": 3, "surface": "frame"}, {"from": 3, "to": 4, "surface": "trim"}],
+          "+": [{"from": 0, "to": 4, "surface": "frame"}],
+          ":": [{"from": 0, "to": 4, "surface": "hazard"}]
+        },
+        "repeat": {"rows": [10, 18]}
+      },
+      "corner_post": {
+        "rows": ["  ", "  ", "  ", "##", "  ", "  ", "  ", "  "],
+        "legend": {"#": [{"from": 0, "to": 2, "surface": "frame"}]},
+        "repeat": {"rows": [3, 3]}
+      },
+      "corner_iron": {
+        "rows": [
+          "  ",
+          "  ",
+          "  ",
+          "  ",
+          "  ",
+          "  ",
+          "  ",
+          "  ",
+          "##",
+          "##",
+          "##",
+          "##",
+          "##",
+          "##",
+          "##",
+          "=#",
+          "##",
+          "##",
+          "##",
+          "##",
+          "  ",
+          "  ",
+          "  ",
+          "  ",
+          "  ",
+          "  "
+        ],
+        "legend": {"#": [{"from": 0, "to": 1, "surface": "frame"}], "=": [{"from": 0, "to": 2, "surface": "frame"}]},
+        "repeat": {"rows": [8, 18]}
+      },
+      "plate": {
+        "rows": ["#######", "#     #", "# = = #", "#     #", "# = = #", "#     #", "#######"],
+        "legend": {"#": [{"from": -2, "to": -1, "surface": "trim"}, {"from": -1, "to": 0}], "=": [{"from": -1, "to": 0, "surface": "trim"}]},
+        "repeat": {"columns": [3, 3], "rows": [3, 3]}
+      },
+      "plate_split": {
+        "rows": ["#######", "#     #", "# = = #", "#     #", "#     #", "#######", "#     #", "#     #", "#     #", "#     #", "# = = #", "#     #", "#######"],
+        "legend": {"#": [{"from": -2, "to": -1, "surface": "trim"}, {"from": -1, "to": 0}], "=": [{"from": -1, "to": 0, "surface": "trim"}]},
+        "repeat": {"columns": [3, 3], "rows": [4, 4]}
+      },
+      "plate_split_high": {
+        "rows": [
+          "#######",
+          "#     #",
+          "# = = #",
+          "#     #",
+          "#     #",
+          "#######",
+          "#     #",
+          "#     #",
+          "#     #",
+          "#     #",
+          "#     #",
+          "#     #",
+          "#     #",
+          "#     #",
+          "# = = #",
+          "#     #",
+          "#######"
+        ],
+        "legend": {"#": [{"from": -2, "to": -1, "surface": "trim"}, {"from": -1, "to": 0}], "=": [{"from": -1, "to": 0, "surface": "trim"}]},
+        "repeat": {"columns": [3, 3], "rows": [4, 4]}
+      },
+      "second_plate": {
+        "rows": ["#######", "#=====#", "#=-=-=#", "#=====#", "#=-=-=#", "#=====#", "#######"],
+        "legend": {
+          "#": [{"from": -2, "to": -1, "surface": "trim"}, {"from": -1, "to": 0}],
+          "=": [{"from": -1, "to": 0, "surface": "second"}],
+          "-": [{"from": -1, "to": 0, "surface": "trim"}]
+        },
+        "repeat": {"columns": [3, 3], "rows": [3, 3]}
+      },
+      "second_split": {
+        "rows": ["#######", "#=====#", "#=-=-=#", "#=====#", "#=====#", "#######", "#=====#", "#=====#", "#=====#", "#=====#", "#=-=-=#", "#=====#", "#######"],
+        "legend": {
+          "#": [{"from": -2, "to": -1, "surface": "trim"}, {"from": -1, "to": 0}],
+          "=": [{"from": -1, "to": 0, "surface": "second"}],
+          "-": [{"from": -1, "to": 0, "surface": "trim"}]
+        },
+        "repeat": {"columns": [3, 3], "rows": [4, 4]}
+      },
+      "strip": {
+        "rows": ["###", "# #", "###"],
+        "legend": {"#": [{"from": -2, "to": -1, "surface": "trim"}, {"from": -1, "to": 0}]},
+        "repeat": {"columns": [1, 1], "rows": [1, 1]}
+      },
+      "throat": {
+        "rows": [
+          "###    ",
+          "###    ",
+          "###    ",
+          "###    ",
+          "###    ",
+          "###    ",
+          "###====",
+          "###====",
+          "###====",
+          "###====",
+          "###    ",
+          "###    ",
+          "###    ",
+          "###    ",
+          "###    ",
+          "###    "
+        ],
+        "legend": {"#": [{"from": 0, "to": 2, "surface": "frame"}], "=": [{"from": -2, "to": -1, "surface": "trim"}, {"from": -1, "to": 0}]},
+        "repeat": {"columns": [0, 6], "rows": [7, 8]}
+      },
+      "vent": {
+        "rows": [
+          "#======================#",
+          "=----------++----------=",
+          "=-:::::::::..:::::::::-=",
+          "=-oooooooooOOooooooooo-=",
+          "=-xxxxxxxxxXXxxxxxxxxx-=",
+          "=-:::::::::..:::::::::-=",
+          "=-oooooooooOOooooooooo-=",
+          "=-xxxxxxxxxXXxxxxxxxxx-=",
+          "=-:::::::::..:::::::::-=",
+          "=-oooooooooOOooooooooo-=",
+          "=-xxxxxxxxxXXxxxxxxxxx-=",
+          "=-:::::::::..:::::::::-=",
+          "=-oooooooooOOooooooooo-=",
+          "=-xxxxxxxxxXXxxxxxxxxx-=",
+          "=----------++----------=",
+          "#======================#"
+        ],
+        "legend": {
+          "#": [{"from": 0, "to": 1, "surface": "frame"}, {"from": 1, "to": 2, "surface": "trim"}],
+          "=": [{"from": 0, "to": 1, "surface": "frame"}],
+          "-": [{"from": -6, "to": -5, "surface": "black"}, {"from": -5, "to": 0}, {"from": 0, "to": 1, "surface": "frame"}],
+          "+": [
+            {"from": -6, "to": -5, "surface": "black"},
+            {"from": -5, "to": -2},
+            {"from": -2, "to": -1, "surface": "frame"},
+            {"from": -1, "to": 0},
+            {"from": 0, "to": 1, "surface": "frame"}
+          ],
+          ":": [{"from": -6, "to": -5, "surface": "black"}, {"from": -5, "to": -3}, {"from": -3, "to": -2, "surface": "trim"}, {"from": -2, "to": 0}],
+          ".": [
+            {"from": -6, "to": -5, "surface": "black"},
+            {"from": -5, "to": -3},
+            {"from": -3, "to": -2, "surface": "trim"},
+            {"from": -2, "to": -1, "surface": "frame"},
+            {"from": -1, "to": 0}
+          ],
+          "o": [{"from": -6, "to": -5, "surface": "black"}, {"from": -5, "to": -2}, {"from": -2, "to": 0, "surface": "trim"}],
+          "O": [
+            {"from": -6, "to": -5, "surface": "black"},
+            {"from": -5, "to": -2},
+            {"from": -2, "to": -1, "surface": "frame"},
+            {"from": -1, "to": 0, "surface": "trim"}
+          ],
+          "x": [{"from": -6, "to": -5, "surface": "black"}, {"from": -5, "to": 0}],
+          "X": [{"from": -6, "to": -5, "surface": "black"}, {"from": -5, "to": -2}, {"from": -2, "to": -1, "surface": "frame"}, {"from": -1, "to": 0}]
+        }
+      },
+      "narrow_vent": {
+        "rows": [
+          "#============#",
+          "=------------=",
+          "=-++++++++++-=",
+          "=-::::::::::-=",
+          "=-..........-=",
+          "=-++++++++++-=",
+          "=-::::::::::-=",
+          "=-..........-=",
+          "=-++++++++++-=",
+          "=-::::::::::-=",
+          "=-..........-=",
+          "=-++++++++++-=",
+          "=-::::::::::-=",
+          "=-..........-=",
+          "=------------=",
+          "#============#"
+        ],
+        "legend": {
+          "#": [{"from": 0, "to": 1, "surface": "frame"}, {"from": 1, "to": 2, "surface": "trim"}],
+          "=": [{"from": 0, "to": 1, "surface": "frame"}],
+          "-": [{"from": -6, "to": -5, "surface": "black"}, {"from": -5, "to": 0}, {"from": 0, "to": 1, "surface": "frame"}],
+          "+": [{"from": -6, "to": -5, "surface": "black"}, {"from": -5, "to": -3}, {"from": -3, "to": -2, "surface": "trim"}, {"from": -2, "to": 0}],
+          ":": [{"from": -6, "to": -5, "surface": "black"}, {"from": -5, "to": -2}, {"from": -2, "to": 0, "surface": "trim"}],
+          ".": [{"from": -6, "to": -5, "surface": "black"}, {"from": -5, "to": 0}]
+        }
+      },
+      "low_vent": {
+        "rows": [
+          "#======================#",
+          "=----------++----------=",
+          "=-:::::::::..:::::::::-=",
+          "=-oooooooooOOooooooooo-=",
+          "=-xxxxxxxxxXXxxxxxxxxx-=",
+          "=----------++----------=",
+          "#======================#"
+        ],
+        "legend": {
+          "#": [{"from": 0, "to": 1, "surface": "frame"}, {"from": 1, "to": 2, "surface": "trim"}],
+          "=": [{"from": 0, "to": 1, "surface": "frame"}],
+          "-": [{"from": -6, "to": -5, "surface": "black"}, {"from": -5, "to": 0}, {"from": 0, "to": 1, "surface": "frame"}],
+          "+": [
+            {"from": -6, "to": -5, "surface": "black"},
+            {"from": -5, "to": -2},
+            {"from": -2, "to": -1, "surface": "frame"},
+            {"from": -1, "to": 0},
+            {"from": 0, "to": 1, "surface": "frame"}
+          ],
+          ":": [{"from": -6, "to": -5, "surface": "black"}, {"from": -5, "to": -3}, {"from": -3, "to": -2, "surface": "trim"}, {"from": -2, "to": 0}],
+          ".": [
+            {"from": -6, "to": -5, "surface": "black"},
+            {"from": -5, "to": -3},
+            {"from": -3, "to": -2, "surface": "trim"},
+            {"from": -2, "to": -1, "surface": "frame"},
+            {"from": -1, "to": 0}
+          ],
+          "o": [{"from": -6, "to": -5, "surface": "black"}, {"from": -5, "to": -2}, {"from": -2, "to": 0, "surface": "trim"}],
+          "O": [
+            {"from": -6, "to": -5, "surface": "black"},
+            {"from": -5, "to": -2},
+            {"from": -2, "to": -1, "surface": "frame"},
+            {"from": -1, "to": 0, "surface": "trim"}
+          ],
+          "x": [{"from": -6, "to": -5, "surface": "black"}, {"from": -5, "to": 0}],
+          "X": [{"from": -6, "to": -5, "surface": "black"}, {"from": -5, "to": -2}, {"from": -2, "to": -1, "surface": "frame"}, {"from": -1, "to": 0}]
+        }
+      },
+      "conduits": {
+        "rows": [
+          "#####################################",
+          "# ==---+++++++:::.ooOOxxOOOOOO====- #",
+          "# XX**%%&&@@@@xxx$a-::::==-b$$ccccX #",
+          "# ..xxddcccxxx===ee@@===::::$$::::. #",
+          "# ====$$===XXXXXX$$XXfff@@@@ee@@@@= #",
+          "# ====$$=========$$=========$$===== #",
+          "# ====$$=========$$=========$$===== #",
+          "# gggghhggggggggghhggggggggghhggggg #",
+          "# iiiijjiiiiiiiiijjiiiiiiiiijjiiiii #",
+          "# gggghhggggggggghhggggggggghhggggg #",
+          "# ====$$=========$$=========$$===== #",
+          "# ====$$=========$$=========$$===== #",
+          "# kkkkllkkkkkkkkkllkkkkkkkkkllkkkkk #",
+          "# mmmmnnmmmmmmmmmnnmmmmmmmmmnnmmmmm #",
+          "# kkkkppkkkkkkkkkppkkkkkkkkkppkkkkk #",
+          "# ====qq--======-aq=========qq----= #",
+          "# --====----==------====--==------- #",
+          "#####################################"
+        ],
+        "legend": {
+          "#": [{"from": 0, "to": 1, "surface": "trim"}],
+          "=": [{"from": -5, "to": -4, "surface": "black"}, {"from": -4, "to": 0}],
+          "-": [{"from": -5, "to": -4, "surface": "black"}, {"from": -4, "to": -1}, {"from": -1, "to": 0, "surface": "main"}],
+          "+": [
+            {"from": -5, "to": -4, "surface": "black"},
+            {"from": -4, "to": -2},
+            {"from": -2, "to": -1, "surface": "black"},
+            {"from": -1, "to": 0, "surface": "main"}
+          ],
+          ":": [{"from": -5, "to": -4, "surface": "black"}, {"from": -4, "to": -2}, {"from": -2, "to": -1, "surface": "black"}, {"from": -1, "to": 0}],
+          ".": [
+            {"from": -5, "to": -4, "surface": "black"},
+            {"from": -4, "to": -3},
+            {"from": -3, "to": -2, "surface": "blue"},
+            {"from": -2, "to": -1, "surface": "black"},
+            {"from": -1, "to": 0}
+          ],
+          "o": [
+            {"from": -5, "to": -4, "surface": "black"},
+            {"from": -4, "to": -3},
+            {"from": -3, "to": -2, "surface": "blue"},
+            {"from": -2, "to": -1, "surface": "black"},
+            {"from": -1, "to": 0, "surface": "main"}
+          ],
+          "O": [
+            {"from": -5, "to": -4, "surface": "black"},
+            {"from": -4, "to": -3},
+            {"from": -3, "to": -2, "surface": "blue"},
+            {"from": -2, "to": -1},
+            {"from": -1, "to": 0, "surface": "main"}
+          ],
+          "x": [{"from": -5, "to": -4, "surface": "black"}, {"from": -4, "to": -3}, {"from": -3, "to": -2, "surface": "blue"}, {"from": -2, "to": 0}],
+          "X": [{"from": -5, "to": -4, "surface": "black"}, {"from": -4, "to": -2}, {"from": -2, "to": -1, "surface": "yellow"}, {"from": -1, "to": 0}],
+          "*": [
+            {"from": -5, "to": -4, "surface": "black"},
+            {"from": -4, "to": -3},
+            {"from": -3, "to": -2, "surface": "red"},
+            {"from": -2, "to": -1, "surface": "black"},
+            {"from": -1, "to": 0}
+          ],
+          "%": [
+            {"from": -5, "to": -4, "surface": "black"},
+            {"from": -4, "to": -3},
+            {"from": -3, "to": -2, "surface": "red"},
+            {"from": -2, "to": -1, "surface": "trim"},
+            {"from": -1, "to": 0, "surface": "main"}
+          ],
+          "&": [
+            {"from": -5, "to": -4, "surface": "black"},
+            {"from": -4, "to": -3},
+            {"from": -3, "to": -2, "surface": "red"},
+            {"from": -2, "to": -1},
+            {"from": -1, "to": 0, "surface": "main"}
+          ],
+          "@": [{"from": -5, "to": -4, "surface": "black"}, {"from": -4, "to": -3}, {"from": -3, "to": -2, "surface": "red"}, {"from": -2, "to": 0}],
+          "$": [{"from": -5, "to": -4, "surface": "black"}, {"from": -4, "to": -2}, {"from": -2, "to": -1, "surface": "trim"}, {"from": -1, "to": 0}],
+          "a": [
+            {"from": -5, "to": -4, "surface": "black"},
+            {"from": -4, "to": -2},
+            {"from": -2, "to": -1, "surface": "trim"},
+            {"from": -1, "to": 0, "surface": "main"}
+          ],
+          "b": [
+            {"from": -5, "to": -4, "surface": "black"},
+            {"from": -4, "to": -2},
+            {"from": -2, "to": -1, "surface": "yellow"},
+            {"from": -1, "to": 0, "surface": "main"}
+          ],
+          "c": [
+            {"from": -5, "to": -4, "surface": "black"},
+            {"from": -4, "to": -3},
+            {"from": -3, "to": -2, "surface": "blue"},
+            {"from": -2, "to": -1, "surface": "yellow"},
+            {"from": -1, "to": 0}
+          ],
+          "d": [
+            {"from": -5, "to": -4, "surface": "black"},
+            {"from": -4, "to": -3},
+            {"from": -3, "to": -2, "surface": "blue"},
+            {"from": -2, "to": -1, "surface": "trim"},
+            {"from": -1, "to": 0}
+          ],
+          "e": [
+            {"from": -5, "to": -4, "surface": "black"},
+            {"from": -4, "to": -3},
+            {"from": -3, "to": -2, "surface": "red"},
+            {"from": -2, "to": -1, "surface": "trim"},
+            {"from": -1, "to": 0}
+          ],
+          "f": [
+            {"from": -5, "to": -4, "surface": "black"},
+            {"from": -4, "to": -3},
+            {"from": -3, "to": -2, "surface": "red"},
+            {"from": -2, "to": -1, "surface": "yellow"},
+            {"from": -1, "to": 0}
+          ],
+          "g": [{"from": -5, "to": -4, "surface": "black"}, {"from": -4, "to": -3}, {"from": -3, "to": -2, "surface": "copper"}, {"from": -2, "to": 0}],
+          "h": [
+            {"from": -5, "to": -4, "surface": "black"},
+            {"from": -4, "to": -3},
+            {"from": -3, "to": -2, "surface": "copper"},
+            {"from": -2, "to": -1, "surface": "trim"},
+            {"from": -1, "to": 0}
+          ],
+          "i": [{"from": -5, "to": -4, "surface": "black"}, {"from": -4, "to": -1, "surface": "copper"}, {"from": -1, "to": 0}],
+          "j": [
+            {"from": -5, "to": -4, "surface": "black"},
+            {"from": -4, "to": -2, "surface": "copper"},
+            {"from": -2, "to": -1, "surface": "trim"},
+            {"from": -1, "to": 0}
+          ],
+          "k": [{"from": -5, "to": -4, "surface": "black"}, {"from": -4, "to": -3}, {"from": -3, "to": -2, "surface": "pipe"}, {"from": -2, "to": 0}],
+          "l": [
+            {"from": -5, "to": -4, "surface": "black"},
+            {"from": -4, "to": -3},
+            {"from": -3, "to": -2, "surface": "pipe"},
+            {"from": -2, "to": -1, "surface": "trim"},
+            {"from": -1, "to": 0}
+          ],
+          "m": [{"from": -5, "to": -4, "surface": "black"}, {"from": -4, "to": -1, "surface": "pipe"}, {"from": -1, "to": 0}],
+          "n": [
+            {"from": -5, "to": -4, "surface": "black"},
+            {"from": -4, "to": -2, "surface": "pipe"},
+            {"from": -2, "to": -1, "surface": "trim"},
+            {"from": -1, "to": 0}
+          ],
+          "p": [
+            {"from": -5, "to": -4, "surface": "black"},
+            {"from": -4, "to": -3},
+            {"from": -3, "to": -2, "surface": "pipe"},
+            {"from": -2, "to": 0, "surface": "trim"}
+          ],
+          "q": [{"from": -5, "to": -4, "surface": "black"}, {"from": -4, "to": -2}, {"from": -2, "to": 0, "surface": "trim"}]
+        },
+        "repeat": {"columns": [2, 34]}
+      },
+      "lockers": {
+        "rows": [
+          "############ ############",
+          "#==========# #==========#",
+          "#=--------=# #=--------=#",
+          "#=--------=# #=--------=#",
+          "#=--++++--=# #=--++++--=#",
+          "#=--------=# #=--------=#",
+          "#=--++++-:=# #=--++++-:=#",
+          "#=-------:=# #=-------:=#",
+          "#=--++++-:=# #=--++++-:=#",
+          "#=-------:=# #=-------:=#",
+          "#=--------=# #=--------=#",
+          "#=-.ooo---=# #=-Oooo---=#",
+          "#=--ooo---=# #=--ooo---=#",
+          "#=--------=# #=--------=#",
+          "#==========# #==========#",
+          "############ ############"
+        ],
+        "legend": {
+          "#": [{"from": 0, "to": 2, "surface": "second"}, {"from": 2, "to": 3, "surface": "trim"}],
+          "=": [{"from": 0, "to": 2, "surface": "second"}],
+          "-": [{"from": 0, "to": 3, "surface": "second"}],
+          "+": [{"from": 0, "to": 2, "surface": "second"}, {"from": 2, "to": 3, "surface": "black"}],
+          ":": [{"from": 0, "to": 3, "surface": "second"}, {"from": 3, "to": 4, "surface": "frame"}],
+          ".": [{"from": 0, "to": 3, "surface": "second"}, {"from": 3, "to": 4, "surface": "green_glow"}],
+          "o": [{"from": 0, "to": 3, "surface": "second"}, {"from": 3, "to": 4, "surface": "hazard"}],
+          "O": [{"from": 0, "to": 3, "surface": "second"}, {"from": 3, "to": 4, "surface": "red_glow"}]
+        }
+      },
+      "terminal": {
+        "rows": [
+          "########################",
+          "#======================#",
+          "#=---------------+++++=#",
+          "#=-:::::::::::::-+++++=#",
+          "#=-:::::::::::::-++.+o=#",
+          "#=-:::::::::::::-+++++=#",
+          "#=-:::::::::::::-++O+.=#",
+          "#=-:::::::::::::-+++++=#",
+          "#=-:::::::::::::-++.+x=#",
+          "#=-:::::::::::::-+++++=#",
+          "#=-:::::::::::::-++.+O=#",
+          "#=-:::::::::::::-+++++=#",
+          "#=-:::::::::::::-++o+X=#",
+          "#=---------------+++++=#",
+          "#=++++++++++++++++++++=#",
+          "#======================#",
+          "###*#%#%#&#%#@#$#a#%####",
+          " bbbbbbbbbbbbbbbbbbbbbb ",
+          " bbbbbbbbbbbbbbbbbbbbbb ",
+          " cccccccccccccccccccccc ",
+          " ###################### "
+        ],
+        "legend": {
+          "#": [{"from": 0, "to": 2, "surface": "frame"}],
+          "=": [{"from": -5, "to": -4, "surface": "trim"}, {"from": -4, "to": 0}, {"from": 0, "to": 2, "surface": "frame"}],
+          "-": [{"from": -5, "to": -4, "surface": "trim"}, {"from": -4, "to": -3}, {"from": -3, "to": -2, "surface": "black"}, {"from": -2, "to": 0}],
+          "+": [{"from": -5, "to": -4, "surface": "trim"}, {"from": -4, "to": 0}],
+          ":": [{"from": -5, "to": -4, "surface": "trim"}, {"from": -4, "to": -3, "surface": "screen"}, {"from": -3, "to": 0}],
+          ".": [{"from": -5, "to": -4, "surface": "trim"}, {"from": -4, "to": -3, "surface": "frame"}, {"from": -3, "to": 0}],
+          "o": [{"from": -5, "to": -4, "surface": "trim"}, {"from": -4, "to": -3, "surface": "red_glow"}, {"from": -3, "to": 0}],
+          "O": [{"from": -5, "to": -4, "surface": "trim"}, {"from": -4, "to": -3, "surface": "amber_glow"}, {"from": -3, "to": 0}],
+          "x": [{"from": -5, "to": -4, "surface": "trim"}, {"from": -4, "to": -3, "surface": "green_glow"}, {"from": -3, "to": 0}],
+          "X": [{"from": -5, "to": -3, "surface": "trim"}, {"from": -3, "to": 0}],
+          "*": [{"from": 0, "to": 2, "surface": "frame"}, {"from": 2, "to": 3, "surface": "red"}, {"from": 3, "to": 4, "surface": "white"}],
+          "%": [{"from": 0, "to": 2, "surface": "frame"}, {"from": 2, "to": 4, "surface": "black"}],
+          "&": [{"from": 0, "to": 2, "surface": "frame"}, {"from": 2, "to": 3, "surface": "yellow"}, {"from": 3, "to": 4, "surface": "white"}],
+          "@": [{"from": 0, "to": 2, "surface": "frame"}, {"from": 2, "to": 3, "surface": "white"}, {"from": 3, "to": 4, "surface": "black"}],
+          "$": [{"from": 0, "to": 2, "surface": "frame"}, {"from": 2, "to": 3, "surface": "black"}, {"from": 3, "to": 4, "surface": "white"}],
+          "a": [{"from": 0, "to": 2, "surface": "frame"}, {"from": 2, "to": 3, "surface": "red"}, {"from": 3, "to": 4, "surface": "black"}],
+          "b": [{"from": 0, "to": 4, "surface": "frame"}],
+          "c": [{"from": 0, "to": 3, "surface": "frame"}]
+        }
+      },
+      "grille": {
+        "rows": [
+          "########################",
+          "#==-=========-=========#",
+          "#=+++:::::::+++:::::::-#",
+          "#=:+::::+::::+::::+:::=#",
+          "#=:::::+++:::::::+++::=#",
+          "#=::::::+:::::::::+:::=#",
+          "#=:+:::::::::+::::::::=#",
+          "#=+++:::::::+++:::::::-#",
+          "#=:+::::+::::+::::+:::=#",
+          "#=:::::+++:::::::+++::=#",
+          "#=::::::+:::::::::+:::=#",
+          "#=:+:::::::::+::::::::=#",
+          "#=+++:::::::+++:::::::-#",
+          "#=:+::::+::::+::::+:::=#",
+          "#=:::::+++:::::::+++::=#",
+          "#=::::::+:::::::::+:::=#",
+          "#=:+:::::::::+::::::::=#",
+          "#=+++:::::::+++:::::::-#",
+          "#=:+::::+::::+::::+:::=#",
+          "#======---=======---===#",
+          "########################"
+        ],
+        "legend": {
+          "#": [{"from": 0, "to": 1, "surface": "trim"}],
+          "=": [
+            {"from": -6, "to": -5, "surface": "black"},
+            {"from": -5, "to": -1},
+            {"from": -1, "to": 0, "surface": "frame"},
+            {"from": 0, "to": 1, "surface": "trim"}
+          ],
+          "-": [{"from": -6, "to": -5, "surface": "black"}, {"from": -5, "to": 0}, {"from": 0, "to": 1, "surface": "trim"}],
+          "+": [{"from": -6, "to": -5, "surface": "black"}, {"from": -5, "to": 0}],
+          ":": [{"from": -6, "to": -5, "surface": "black"}, {"from": -5, "to": -1}, {"from": -1, "to": 0, "surface": "frame"}]
+        }
+      },
+      "pipes": {
+        "rows": [
+          "#=---=##+::+##=---=###",
+          "#=---=##+::+##=---=###",
+          "#=---=##+::+##=---=###",
+          "#=---=##+::+##=---=###",
+          "#=---=##+::+##=---=###",
+          ".......::::::.......##",
+          ".......::::::.......##",
+          "#=---=##oOO+##=---=###",
+          "#=---=#x+O:o##=---=###",
+          "#=---=x#+O:+x#=---=###",
+          "X*%%%*&&@$a@&X*%%%*XX#",
+          "X*%%%*&Xbacb&X*%%%*XX#",
+          "#=---=#x+O:o##=---=###",
+          "#=---=##oOO+##=---=###",
+          "#=---=##+::+##=---=###",
+          ".......::::::.......##",
+          ".......::::::.......##",
+          "#=---=##+::+##=---=###",
+          "#=---=##+::+##=---=###",
+          "#=---=##+::+##=---=###",
+          "#=---=##+::+##=---=###"
+        ],
+        "legend": {
+          "#": [{"from": -3, "to": -2, "surface": "trim"}, {"from": -2, "to": 0}],
+          "=": [{"from": -3, "to": -2, "surface": "trim"}, {"from": -2, "to": 0}, {"from": 0, "to": 3, "surface": "pipe"}],
+          "-": [{"from": -3, "to": -2, "surface": "trim"}, {"from": -2, "to": -1}, {"from": -1, "to": 4, "surface": "pipe"}],
+          "+": [{"from": -3, "to": -2, "surface": "trim"}, {"from": -2, "to": 0}, {"from": 0, "to": 2, "surface": "copper"}],
+          ":": [{"from": -3, "to": -2, "surface": "trim"}, {"from": -2, "to": -1}, {"from": -1, "to": 3, "surface": "copper"}],
+          ".": [{"from": -3, "to": -2, "surface": "trim"}, {"from": -2, "to": -1}, {"from": -1, "to": 4, "surface": "frame"}],
+          "o": [{"from": -3, "to": -2, "surface": "trim"}, {"from": -2, "to": 0}, {"from": 0, "to": 2, "surface": "copper"}, {"from": 3, "to": 4, "surface": "red"}],
+          "O": [
+            {"from": -3, "to": -2, "surface": "trim"},
+            {"from": -2, "to": -1},
+            {"from": -1, "to": 3, "surface": "copper"},
+            {"from": 3, "to": 4, "surface": "red"}
+          ],
+          "x": [{"from": -3, "to": -2, "surface": "trim"}, {"from": -2, "to": 0}, {"from": 3, "to": 4, "surface": "red"}],
+          "X": [{"from": -3, "to": 0, "surface": "trim"}],
+          "*": [{"from": -3, "to": 0, "surface": "trim"}, {"from": 0, "to": 3, "surface": "pipe"}],
+          "%": [{"from": -3, "to": 0, "surface": "trim"}, {"from": 0, "to": 4, "surface": "pipe"}],
+          "&": [{"from": -3, "to": 0, "surface": "trim"}, {"from": 3, "to": 4, "surface": "red"}],
+          "@": [{"from": -3, "to": 0, "surface": "trim"}, {"from": 0, "to": 2, "surface": "copper"}, {"from": 3, "to": 4, "surface": "red"}],
+          "$": [{"from": -3, "to": 0, "surface": "trim"}, {"from": 0, "to": 3, "surface": "copper"}, {"from": 3, "to": 4, "surface": "frame"}],
+          "a": [{"from": -3, "to": 0, "surface": "trim"}, {"from": 0, "to": 3, "surface": "copper"}, {"from": 3, "to": 4, "surface": "red"}],
+          "b": [{"from": -3, "to": 0, "surface": "trim"}, {"from": 0, "to": 2, "surface": "copper"}],
+          "c": [{"from": -3, "to": 0, "surface": "trim"}, {"from": 0, "to": 3, "surface": "copper"}]
+        }
+      },
+      "fan": {
+        "rows": [
+          "      ########      ",
+          "    ############    ",
+          "   ###====-===###   ",
+          "  ###====+:+..=###  ",
+          " ###-====+:....-### ",
+          " ##=o====+o..==-=## ",
+          "##=.o====+o====-==##",
+          "##=.o.===+o====-==##",
+          "##=+o.==OOxO===-==##",
+          "##=+:...OOxO+++:+=##",
+          "##-:::::xxxxooo::-##",
+          "##==-===OOxO==.o+=##",
+          "##==-====.:===.o.=##",
+          "##==-====.:====o.=##",
+          " ##=-==...:====o=## ",
+          " ###-....+:====-### ",
+          "  ###=..++:====###  ",
+          "   ###====-===###   ",
+          "    ############    ",
+          "      ########      "
+        ],
+        "legend": {
+          "#": [{"from": 0, "to": 2, "surface": "frame"}],
+          "=": [{"from": -7, "to": -6, "surface": "black"}, {"from": -6, "to": 0}],
+          "-": [{"from": -7, "to": -6, "surface": "black"}, {"from": -6, "to": -1}, {"from": -1, "to": 0, "surface": "frame"}],
+          "+": [{"from": -7, "to": -6, "surface": "black"}, {"from": -6, "to": -5, "surface": "trim"}, {"from": -5, "to": 0}],
+          ":": [
+            {"from": -7, "to": -6, "surface": "black"},
+            {"from": -6, "to": -5, "surface": "trim"},
+            {"from": -5, "to": -1},
+            {"from": -1, "to": 0, "surface": "frame"}
+          ],
+          ".": [{"from": -7, "to": -6, "surface": "black"}, {"from": -6, "to": -5}, {"from": -5, "to": -4, "surface": "trim"}, {"from": -4, "to": 0}],
+          "o": [
+            {"from": -7, "to": -6, "surface": "black"},
+            {"from": -6, "to": -5},
+            {"from": -5, "to": -4, "surface": "trim"},
+            {"from": -4, "to": -1},
+            {"from": -1, "to": 0, "surface": "frame"}
+          ],
+          "O": [{"from": -7, "to": -6, "surface": "black"}, {"from": -6, "to": -3, "surface": "frame"}, {"from": -3, "to": 0}],
+          "x": [
+            {"from": -7, "to": -6, "surface": "black"},
+            {"from": -6, "to": -3, "surface": "frame"},
+            {"from": -3, "to": -1},
+            {"from": -1, "to": 0, "surface": "frame"}
+          ]
+        }
+      },
+      "junction": {
+        "rows": [
+          " # = # -  ",
+          "+++++++++ ",
+          " # = # -  ",
+          " # = # -  ",
+          " # = # -  ",
+          "::::::::::",
+          ":.......o:",
+          ":........:",
+          ":..OOOO..:",
+          ":..OOOO..:",
+          ":..OOOO..:",
+          ":..OOOO..:",
+          ":........:",
+          ":........:",
+          "::::::::::",
+          "          ",
+          "          ",
+          "          ",
+          "          "
+        ],
+        "legend": {
+          "#": [{"from": 1, "to": 2, "surface": "black"}],
+          "=": [{"from": 1, "to": 2, "surface": "red"}],
+          "-": [{"from": 1, "to": 2, "surface": "yellow"}],
+          "+": [{"from": 0, "to": 3, "surface": "trim"}],
+          ":": [{"from": 0, "to": 3, "surface": "frame"}, {"from": 3, "to": 4, "surface": "trim"}],
+          ".": [{"from": 0, "to": 3, "surface": "frame"}],
+          "o": [{"from": 0, "to": 3, "surface": "frame"}, {"from": 3, "to": 4, "surface": "amber_glow"}],
+          "O": [{"from": 0, "to": 3, "surface": "frame"}, {"from": 3, "to": 4, "surface": "hazard"}]
+        },
+        "repeat": {"rows": [3, 3]}
+      },
+      "lamp_niche": {
+        "rows": [
+          "################",
+          "#==============#",
+          "#=------------=#",
+          "#=--+++--+++--=#",
+          "#=--+++--+++--=#",
+          "#:..ooo..ooo..:#",
+          "#=--+++--+++--=#",
+          "#=--+++--+++--=#",
+          "#=--+++--+++--=#",
+          "#:..ooo..ooo..:#",
+          "#=--+++--+++--=#",
+          "#=--+++--+++--=#",
+          "#=--+++--+++--=#",
+          "#:..ooo..ooo..:#",
+          "#=--+++--+++--=#",
+          "#=--+++--+++--=#",
+          "#=------------=#",
+          "#==============#",
+          "################"
+        ],
+        "legend": {
+          "#": [{"from": 0, "to": 1, "surface": "frame"}],
+          "=": [{"from": -5, "to": -4, "surface": "white"}, {"from": -4, "to": 0}, {"from": 0, "to": 1, "surface": "frame"}],
+          "-": [{"from": -5, "to": -4, "surface": "white"}, {"from": -4, "to": 0}],
+          "+": [{"from": -5, "to": -4, "surface": "white"}, {"from": -4, "to": -2, "surface": "lamp"}, {"from": -2, "to": 0}],
+          ":": [
+            {"from": -5, "to": -4, "surface": "white"},
+            {"from": -4, "to": -1},
+            {"from": -1, "to": 0, "surface": "trim"},
+            {"from": 0, "to": 1, "surface": "frame"}
+          ],
+          ".": [{"from": -5, "to": -4, "surface": "white"}, {"from": -4, "to": -1}, {"from": -1, "to": 0, "surface": "trim"}],
+          "o": [
+            {"from": -5, "to": -4, "surface": "white"},
+            {"from": -4, "to": -2, "surface": "lamp"},
+            {"from": -2, "to": -1},
+            {"from": -1, "to": 0, "surface": "trim"}
+          ]
+        }
+      },
+      "pillar_foot": {
+        "rows": ["#", "#", "#", "=", "=", "="],
+        "legend": {"#": [{"from": 0, "to": 1, "surface": "trim"}], "=": [{"from": 0, "to": 2, "surface": "frame"}]}
+      },
+      "pillar_collar": {
+        "rows": ["####################", "====================", "====-==========-====", "====================", "####################"],
+        "legend": {
+          "#": [{"from": 0, "to": 1, "surface": "trim"}],
+          "=": [{"from": 0, "to": 1, "surface": "second"}],
+          "-": [{"from": 0, "to": 1, "surface": "second"}, {"from": 1, "to": 2, "surface": "trim"}]
+        }
+      },
+      "pillar_head": {
+        "rows": ["#", "=", "=", "-", "-", "+", "+", "+"],
+        "legend": {
+          "#": [{"from": 0, "to": 4, "surface": "frame"}],
+          "=": [{"from": 0, "to": 3, "surface": "trim"}],
+          "-": [{"from": 0, "to": 2, "surface": "frame"}],
+          "+": [{"from": 0, "to": 1, "surface": "trim"}]
+        }
+      },
+      "pillar_lamp": {
+        "rows": [
+          "##############",
+          "#============#",
+          "#=----------=#",
+          "#=----------=#",
+          "#+::::::::::+#",
+          "#=----------=#",
+          "#=----------=#",
+          "#=----------=#",
+          "#=----------=#",
+          "#+::::::::::+#",
+          "#=----------=#",
+          "#=----------=#",
+          "#=----------=#",
+          "#=----------=#",
+          "#+::::::::::+#",
+          "#=----------=#",
+          "#=----------=#",
+          "#============#",
+          "##############"
+        ],
+        "legend": {
+          "#": [{"from": 0, "to": 1, "surface": "trim"}],
+          "=": [{"from": -4, "to": -3, "surface": "white"}, {"from": -3, "to": 0}],
+          "-": [{"from": -4, "to": -3, "surface": "white"}, {"from": -3, "to": -2, "surface": "lamp"}, {"from": -2, "to": 0}],
+          "+": [{"from": -4, "to": -3, "surface": "white"}, {"from": -3, "to": -1}, {"from": -1, "to": 0, "surface": "trim"}],
+          ":": [
+            {"from": -4, "to": -3, "surface": "white"},
+            {"from": -3, "to": -2, "surface": "lamp"},
+            {"from": -2, "to": -1},
+            {"from": -1, "to": 0, "surface": "trim"}
+          ]
+        }
+      },
+      "pillar_sign": {
+        "rows": [
+          "##############",
+          "#============#",
+          "#============#",
+          "#============#",
+          "#============#",
+          "#============#",
+          "#============#",
+          "#============#",
+          "##############"
+        ],
+        "legend": {"#": [{"from": 0, "to": 2, "surface": "trim"}], "=": [{"from": 0, "to": 1, "surface": "hazard"}]}
+      },
+      "door_frame": {
+        "rows": [
+          "##################",
+          "#================#",
+          "#====--------====#",
+          "#====--------====#",
+          "#====--------====#",
+          "#====--------====#",
+          "#=--=        =--=#",
+          "#=--=        =--=#",
+          "#====        ====#",
+          "#####        #####",
+          "#####        #####",
+          "#####        #####",
+          "#####        #####",
+          "#####        #####"
+        ],
+        "legend": {
+          "#": [{"from": 0, "to": 4, "surface": "trim"}],
+          "=": [{"from": 0, "to": 2, "surface": "frame"}],
+          "-": [{"from": 0, "to": 2, "surface": "frame"}, {"from": 2, "to": 3, "surface": "hazard"}]
+        },
+        "repeat": {"columns": [5, 12], "rows": [6, 13]}
+      },
+      "floor_plate": {
+        "rows": [
+          "################",
+          "#               ",
+          "#               ",
+          "#  =         =  ",
+          "#               ",
+          "#               ",
+          "#               ",
+          "#               ",
+          "#               ",
+          "#               ",
+          "#               ",
+          "#               ",
+          "#               ",
+          "#  =         =  ",
+          "#               ",
+          "#               "
+        ],
+        "legend": {"#": [{"from": -2, "to": -1, "surface": "trim"}, {"from": -1, "to": 0}], "=": [{"from": -1, "to": 0, "surface": "trim"}]}
+      },
+      "tread_plate": {
+        "rows": [
+          "################",
+          "#===============",
+          "#===============",
+          "#==-=========-==",
+          "#===============",
+          "#===============",
+          "#===============",
+          "#===============",
+          "#===============",
+          "#===============",
+          "#===============",
+          "#===============",
+          "#===============",
+          "#==-=========-==",
+          "#===============",
+          "#==============="
+        ],
+        "legend": {
+          "#": [{"from": -2, "to": -1, "surface": "trim"}, {"from": -1, "to": 0}],
+          "=": [{"from": -1, "to": 0, "surface": "tread"}],
+          "-": [{"from": -1, "to": 0, "surface": "trim"}]
+        }
+      },
+      "rusty_plate": {
+        "rows": [
+          "################",
+          "#===============",
+          "#===============",
+          "#==-=========-==",
+          "#===============",
+          "#===============",
+          "#===============",
+          "#===============",
+          "#===============",
+          "#===============",
+          "#===============",
+          "#===============",
+          "#===============",
+          "#==-=========-==",
+          "#===============",
+          "#==============="
+        ],
+        "legend": {
+          "#": [{"from": -2, "to": -1, "surface": "trim"}, {"from": -1, "to": 0}],
+          "=": [{"from": -1, "to": 0, "surface": "rust"}],
+          "-": [{"from": -1, "to": 0, "surface": "trim"}]
+        }
+      },
+      "lamp_bay": {
+        "rows": [
+          "################",
+          "#===-===-===-==#",
+          "#===-===-===-==#",
+          "#+++:+++:+++:++#",
+          "#+++:+++:+++:++#",
+          "#+++:+++:+++:++#",
+          "#===-===-===-==#",
+          "#===-===-===-==#",
+          "#===-===-===-==#",
+          "#===-===-===-==#",
+          "#+++:+++:+++:++#",
+          "#+++:+++:+++:++#",
+          "#+++:+++:+++:++#",
+          "#===-===-===-==#",
+          "#===-===-===-==#",
+          "################"
+        ],
+        "legend": {
+          "#": [{"from": 0, "to": 1, "surface": "frame"}],
+          "=": [{"from": -5, "to": -4, "surface": "white"}, {"from": -4, "to": 0}],
+          "-": [{"from": -5, "to": -4, "surface": "white"}, {"from": -4, "to": -1}, {"from": -1, "to": 0, "surface": "dark"}],
+          "+": [{"from": -5, "to": -4, "surface": "white"}, {"from": -4, "to": -2, "surface": "lamp"}, {"from": -2, "to": 0}],
+          ":": [
+            {"from": -5, "to": -4, "surface": "white"},
+            {"from": -4, "to": -2, "surface": "lamp"},
+            {"from": -2, "to": -1},
+            {"from": -1, "to": 0, "surface": "dark"}
+          ]
+        }
+      },
+      "dead_lamp_bay": {
+        "rows": [
+          "################",
+          "#===-===-===-==#",
+          "#===-===-===-==#",
+          "#+++:+++:+++:++#",
+          "#+++:+++:+++:++#",
+          "#+++:+++:+++:++#",
+          "#===-===-===-==#",
+          "#===-===-===-==#",
+          "#===-===-===-==#",
+          "#===-===-===-==#",
+          "#+++:+++:+++:++#",
+          "#+++:+++:+++:++#",
+          "#+++:+++:+++:++#",
+          "#===-===-===-==#",
+          "#===-===-===-==#",
+          "################"
+        ],
+        "legend": {
+          "#": [{"from": 0, "to": 1, "surface": "frame"}],
+          "=": [{"from": -5, "to": -4, "surface": "white"}, {"from": -4, "to": 0}],
+          "-": [{"from": -5, "to": -4, "surface": "white"}, {"from": -4, "to": -1}, {"from": -1, "to": 0, "surface": "dark"}],
+          "+": [{"from": -5, "to": -2, "surface": "white"}, {"from": -2, "to": 0}],
+          ":": [{"from": -5, "to": -2, "surface": "white"}, {"from": -2, "to": -1}, {"from": -1, "to": 0, "surface": "dark"}]
+        }
+      },
+      "beam": {
+        "rows": [
+          "################",
+          "################",
+          "################",
+          "================",
+          "========-=======",
+          "========-=======",
+          "++++++++-+++++++",
+          "++++++++-+++++++",
+          "++++++++-+++++++",
+          "++++++++-+++++++",
+          "========-=======",
+          "========-=======",
+          "================",
+          "################",
+          "################",
+          "################"
+        ],
+        "legend": {
+          "#": [{"from": -1, "to": 0, "surface": "dark"}],
+          "=": [{"from": -1, "to": 0, "surface": "dark"}, {"from": 0, "to": 2, "surface": "frame"}, {"from": 6, "to": 8, "surface": "frame"}],
+          "-": [{"from": -1, "to": 0, "surface": "dark"}, {"from": 0, "to": 8, "surface": "frame"}],
+          "+": [
+            {"from": -1, "to": 0, "surface": "dark"},
+            {"from": 0, "to": 2, "surface": "frame"},
+            {"from": 2, "to": 6, "surface": "dark"},
+            {"from": 6, "to": 8, "surface": "frame"}
+          ]
+        }
+      },
+      "low_beam": {
+        "rows": [
+          "################",
+          "################",
+          "################",
+          "################",
+          "================",
+          "========-=======",
+          "++++++++-+++++++",
+          "++++++++-+++++++",
+          "++++++++-+++++++",
+          "++++++++-+++++++",
+          "========-=======",
+          "================",
+          "################",
+          "################",
+          "################",
+          "################"
+        ],
+        "legend": {
+          "#": [{"from": -1, "to": 0, "surface": "dark"}],
+          "=": [{"from": -1, "to": 0, "surface": "dark"}, {"from": 0, "to": 1, "surface": "frame"}, {"from": 3, "to": 4, "surface": "frame"}],
+          "-": [{"from": -1, "to": 0, "surface": "dark"}, {"from": 0, "to": 4, "surface": "frame"}],
+          "+": [
+            {"from": -1, "to": 0, "surface": "dark"},
+            {"from": 0, "to": 1, "surface": "frame"},
+            {"from": 1, "to": 3, "surface": "dark"},
+            {"from": 3, "to": 4, "surface": "frame"}
+          ]
+        }
+      },
+      "ceiling_plate": {
+        "rows": [
+          "################",
+          "#==============#",
+          "#==============#",
+          "#==----------==#",
+          "#==-+------+-==#",
+          "#==----------==#",
+          "#==----------==#",
+          "#==----------==#",
+          "#==----------==#",
+          "#==----------==#",
+          "#==----------==#",
+          "#==-+------+-==#",
+          "#==----------==#",
+          "#==============#",
+          "#==============#",
+          "################"
+        ],
+        "legend": {
+          "#": [{"from": -2, "to": -1, "surface": "black"}, {"from": -1, "to": 0}],
+          "=": [{"from": -1, "to": 0, "surface": "dark"}],
+          "-": [{"from": -1, "to": 0, "surface": "dark"}, {"from": 0, "to": 1, "surface": "frame"}],
+          "+": [{"from": -1, "to": 0, "surface": "dark"}, {"from": 0, "to": 1, "surface": "frame"}, {"from": 1, "to": 2, "surface": "trim"}]
+        }
+      }
+    },
+    "styles": {
+      "atrium": {
+        "bands": [{"id": "kerb", "piece": "kerb"}, {"id": "belt", "piece": "belt", "at": 22}, {"id": "cornice", "piece": "cornice", "at": -8}],
+        "bay": 2.25,
+        "rib": "strut",
+        "post": "corner_post",
+        "edge": "corner_iron",
+        "panels": [
+          {"piece": "plate", "weight": 5},
+          {"piece": "plate_split", "weight": 2},
+          {"piece": "plate_split_high", "weight": 2},
+          {"piece": "second_plate", "weight": 2},
+          {"piece": "second_split", "weight": 1}
+        ],
+        "panel_width": 15,
+        "inserts": [
+          {"piece": "vent", "every": 7, "under": "belt"},
+          {"piece": "conduits", "every": 9, "under": "belt"},
+          {"piece": "lockers", "every": 9, "under": "belt", "stand": "bottom"},
+          {"piece": "terminal", "every": 9, "stand": "bottom", "over": "belt"},
+          {"piece": "grille", "every": 11, "over": "belt"},
+          {"piece": "pipes", "every": 10, "over": "belt"},
+          {"piece": "fan", "every": 10, "over": "belt"},
+          {"piece": "junction", "every": 10, "over": "belt"},
+          {"piece": "lamp_niche", "every": 12, "over": "belt"}
+        ],
+        "doorway": {"frame": "door_frame"},
+        "floor": {
+          "rows": ["p"],
+          "tiles": {"p": [{"piece": "floor_plate", "weight": 6}, {"piece": "tread_plate", "weight": 3}, {"piece": "rusty_plate", "weight": 1}]}
+        },
+        "ceiling": {"rows": ["l", "l", "b"], "tiles": {"l": [{"piece": "lamp_bay", "weight": 5}, {"piece": "dead_lamp_bay"}], "b": [{"piece": "beam"}]}}
+      },
+      "hall": {
+        "bands": [{"id": "kerb", "piece": "kerb"}, {"id": "rail", "piece": "rail", "at": 11}, {"id": "eaves", "piece": "eaves", "at": -5}],
+        "bay": 2.25,
+        "rib": "strut",
+        "post": "corner_post",
+        "edge": "corner_iron",
+        "panels": [
+          {"piece": "plate", "weight": 5},
+          {"piece": "plate_split", "weight": 2},
+          {"piece": "plate_split_high", "weight": 2},
+          {"piece": "second_plate", "weight": 2},
+          {"piece": "second_split", "weight": 1},
+          {"piece": "strip", "weight": 0.01}
+        ],
+        "panel_width": 15,
+        "inserts": [
+          {"piece": "low_vent", "every": 6, "under": "rail"},
+          {"piece": "terminal", "every": 9, "stand": "bottom", "over": "rail"},
+          {"piece": "grille", "every": 11, "over": "rail"},
+          {"piece": "pipes", "every": 10, "over": "rail"},
+          {"piece": "fan", "every": 10, "over": "rail"},
+          {"piece": "junction", "every": 10, "over": "rail"},
+          {"piece": "lamp_niche", "every": 12, "over": "rail"}
+        ],
+        "doorway": {"frame": "door_frame"},
+        "floor": {
+          "rows": ["p"],
+          "tiles": {"p": [{"piece": "floor_plate", "weight": 6}, {"piece": "tread_plate", "weight": 3}, {"piece": "rusty_plate", "weight": 1}]}
+        },
+        "ceiling": {"rows": ["bccLcc"], "tiles": {"b": [{"piece": "low_beam"}], "c": [{"piece": "ceiling_plate"}], "L": [{"piece": "lamp_bay"}]}}
+      },
+      "trench": {
+        "bands": [{"id": "kerb", "piece": "kerb"}, {"id": "rail", "piece": "rail", "at": 11}, {"id": "eaves", "piece": "eaves", "at": -5}],
+        "bay": 2.25,
+        "rib": "strut",
+        "post": "corner_post",
+        "edge": "corner_iron",
+        "panels": [
+          {"piece": "plate", "weight": 5},
+          {"piece": "plate_split", "weight": 2},
+          {"piece": "plate_split_high", "weight": 2},
+          {"piece": "second_plate", "weight": 2},
+          {"piece": "second_split", "weight": 1},
+          {"piece": "strip", "weight": 0.01}
+        ],
+        "panel_width": 15,
+        "inserts": [
+          {"piece": "low_vent", "every": 6, "under": "rail"},
+          {"piece": "terminal", "every": 9, "stand": "bottom", "over": "rail"},
+          {"piece": "grille", "every": 11, "over": "rail"},
+          {"piece": "pipes", "every": 10, "over": "rail"},
+          {"piece": "fan", "every": 10, "over": "rail"},
+          {"piece": "junction", "every": 10, "over": "rail"},
+          {"piece": "lamp_niche", "every": 12, "over": "rail"}
+        ],
+        "doorway": {"frame": "door_frame"},
+        "ceiling": {"rows": ["bccLcc"], "tiles": {"b": [{"piece": "low_beam"}], "c": [{"piece": "ceiling_plate"}], "L": [{"piece": "lamp_bay"}]}}
+      },
+      "duct": {
+        "bands": [{"id": "kerb", "piece": "kerb"}, {"id": "eaves", "piece": "eaves", "at": -5}],
+        "panels": [{"piece": "throat"}],
+        "panel_width": 21,
+        "floor": {"rows": ["t"], "tiles": {"t": [{"piece": "tread_plate"}]}}
+      },
+      "passage": {
+        "bands": [{"id": "kerb", "piece": "kerb"}, {"id": "pipes", "piece": "high_pipes", "at": -12}],
+        "panels": [{"piece": "throat"}],
+        "panel_width": 21,
+        "doorway": {"frame": "door_frame"},
+        "floor": {"rows": ["t"], "tiles": {"t": [{"piece": "tread_plate"}]}},
+        "ceiling": {"rows": ["ccL"], "tiles": {"c": [{"piece": "ceiling_plate"}], "L": [{"piece": "lamp_bay"}]}}
+      },
+      "pillar": {
+        "materials": {"second": "ochre_plate"},
+        "bands": [{"id": "foot", "piece": "pillar_foot"}, {"id": "belt", "piece": "pillar_collar", "at": 22}, {"id": "head", "piece": "pillar_head", "at": -8}],
+        "edge": "corner_iron",
+        "panels": [
+          {"piece": "plate", "weight": 5},
+          {"piece": "plate_split", "weight": 2},
+          {"piece": "plate_split_high", "weight": 2},
+          {"piece": "second_plate", "weight": 2},
+          {"piece": "second_split", "weight": 1}
+        ],
+        "panel_width": 20,
+        "inserts": [
+          {"piece": "pillar_lamp", "every": 3, "over": "belt"},
+          {"piece": "pillar_sign", "every": 5, "over": "belt"},
+          {"piece": "narrow_vent", "every": 4, "under": "belt"}
+        ]
+      }
+    }
+  },
+  {
+    "type": "surface_set",
+    "id": "foundry_surfaces",
+    "surfaces": {
+      "tech_tan": {"texture": "relief_tan", "size": [8.0, 8.0], "roughness": 0.62, "tones": {"cube": 0.09, "patch": 0.07, "stretch": 0.22}, "worn": "tech_tan_worn"},
+      "tech_tan_worn": {
+        "texture": "relief_tan",
+        "size": [8.0, 8.0],
+        "color": "#fffff0",
+        "roughness": 0.5,
+        "tones": {"cube": 0.26, "patch": 0.12, "stretch": 0.1, "dark": "#c8a890", "light": "#fffff4", "odd": "#7c8078", "odd_share": 0.4, "odd_clump": 0}
+      },
+      "green_tech": {
+        "texture": "relief_green",
+        "size": [8.0, 8.0],
+        "roughness": 0.62,
+        "tones": {"cube": 0.09, "patch": 0.07, "stretch": 0.22},
+        "worn": "green_tech_worn"
+      },
+      "green_tech_worn": {
+        "texture": "relief_green",
+        "size": [8.0, 8.0],
+        "color": "#fffff0",
+        "roughness": 0.5,
+        "tones": {"cube": 0.26, "patch": 0.12, "stretch": 0.1, "dark": "#c8a890", "light": "#fffff4", "odd": "#7c8078", "odd_share": 0.4, "odd_clump": 0}
+      },
+      "olive_plate": {
+        "texture": "relief_olive",
+        "size": [8.0, 8.0],
+        "roughness": 0.66,
+        "tones": {"cube": 0.12, "patch": 0.1, "stretch": 0.24},
+        "worn": "olive_plate_worn"
+      },
+      "olive_plate_worn": {
+        "texture": "relief_olive",
+        "size": [8.0, 8.0],
+        "color": "#fffff0",
+        "roughness": 0.54,
+        "tones": {"cube": 0.26, "patch": 0.12, "stretch": 0.1, "dark": "#c8a890", "light": "#fffff4", "odd": "#5c6254", "odd_share": 0.4, "odd_clump": 0}
+      },
+      "ochre_plate": {
+        "texture": "relief_ochre",
+        "size": [8.0, 8.0],
+        "roughness": 0.6,
+        "tones": {"cube": 0.11, "patch": 0.09, "stretch": 0.24},
+        "worn": "ochre_plate_worn"
+      },
+      "ochre_plate_worn": {
+        "texture": "relief_ochre",
+        "size": [8.0, 8.0],
+        "color": "#fffff0",
+        "roughness": 0.48,
+        "tones": {"cube": 0.26, "patch": 0.12, "stretch": 0.1, "dark": "#c8a890", "light": "#fffff4", "odd": "#7e766a", "odd_share": 0.4, "odd_clump": 0}
+      },
+      "brown_wall": {"texture": "relief_brown", "size": [8.0, 8.0], "roughness": 0.68, "tones": {"cube": 0.12, "patch": 0.1, "stretch": 0.24}, "worn": "brown_wall_worn"},
+      "brown_wall_worn": {
+        "texture": "relief_brown",
+        "size": [8.0, 8.0],
+        "color": "#fffff0",
+        "roughness": 0.56,
+        "tones": {"cube": 0.26, "patch": 0.12, "stretch": 0.1, "dark": "#c8a890", "light": "#fffff4", "odd": "#7a7068", "odd_share": 0.4, "odd_clump": 0}
+      },
+      "comp_bank": {"texture": "relief_blue", "size": [8.0, 8.0], "roughness": 0.55, "tones": {"cube": 0.1, "patch": 0.08, "stretch": 0.2}, "worn": "comp_bank_worn"},
+      "comp_bank_worn": {
+        "texture": "relief_blue",
+        "size": [8.0, 8.0],
+        "color": "#fffff0",
+        "roughness": 0.43,
+        "tones": {"cube": 0.26, "patch": 0.12, "stretch": 0.1, "dark": "#c8a890", "light": "#fffff4", "odd": "#7a8290", "odd_share": 0.4, "odd_clump": 0}
+      },
+      "steel_wall": {
+        "texture": "relief_steel",
+        "size": [8.0, 8.0],
+        "roughness": 0.52,
+        "metalness": 0.2,
+        "tones": {"cube": 0.1, "patch": 0.08, "stretch": 0.22},
+        "worn": "steel_wall_worn"
+      },
+      "steel_wall_worn": {
+        "texture": "relief_steel",
+        "size": [8.0, 8.0],
+        "color": "#fffff0",
+        "roughness": 0.4,
+        "metalness": 0.2,
+        "tones": {"cube": 0.26, "patch": 0.12, "stretch": 0.1, "dark": "#c8a890", "light": "#fffff4", "odd": "#7a8290", "odd_share": 0.4, "odd_clump": 0}
+      },
+      "dark_steel": {
+        "texture": "relief_dark",
+        "size": [8.0, 8.0],
+        "roughness": 0.55,
+        "metalness": 0.15,
+        "tones": {"cube": 0.13, "patch": 0.1, "stretch": 0.22},
+        "worn": "dark_steel_worn"
+      },
+      "dark_steel_worn": {
+        "texture": "relief_dark",
+        "size": [8.0, 8.0],
+        "color": "#fffff0",
+        "roughness": 0.43,
+        "metalness": 0.15,
+        "tones": {"cube": 0.26, "patch": 0.12, "stretch": 0.1, "dark": "#c8a890", "light": "#fffff4", "odd": "#50565f", "odd_share": 0.4, "odd_clump": 0}
+      },
+      "pipe": {
+        "texture": "relief_pipe",
+        "size": [8.0, 8.0],
+        "roughness": 0.42,
+        "metalness": 0.35,
+        "tones": {"cube": 0.12, "patch": 0.08, "stretch": 0.2},
+        "worn": "pipe_worn"
+      },
+      "pipe_worn": {
+        "texture": "relief_pipe",
+        "size": [8.0, 8.0],
+        "color": "#fffff0",
+        "roughness": 0.3,
+        "metalness": 0.35,
+        "tones": {"cube": 0.26, "patch": 0.12, "stretch": 0.1, "dark": "#c8a890", "light": "#fffff4", "odd": "#9a5a2c", "odd_share": 0.4, "odd_clump": 0}
+      },
+      "steel_floor": {
+        "texture": "relief_floor",
+        "size": [8.0, 8.0],
+        "roughness": 0.55,
+        "metalness": 0.12,
+        "tones": {"cube": 0.13, "patch": 0.12, "stretch": 0.26},
+        "worn": "steel_floor_worn"
+      },
+      "steel_floor_worn": {
+        "texture": "relief_floor",
+        "size": [8.0, 8.0],
+        "color": "#fffff0",
+        "roughness": 0.43,
+        "metalness": 0.12,
+        "tones": {"cube": 0.26, "patch": 0.12, "stretch": 0.1, "dark": "#c8a890", "light": "#fffff4", "odd": "#82868c", "odd_share": 0.4, "odd_clump": 0}
+      },
+      "slate_floor": {
+        "texture": "relief_slate",
+        "size": [8.0, 8.0],
+        "roughness": 0.58,
+        "metalness": 0.1,
+        "tones": {"cube": 0.13, "patch": 0.12, "stretch": 0.26},
+        "worn": "slate_floor_worn"
+      },
+      "slate_floor_worn": {
+        "texture": "relief_slate",
+        "size": [8.0, 8.0],
+        "color": "#fffff0",
+        "roughness": 0.46,
+        "metalness": 0.1,
+        "tones": {"cube": 0.26, "patch": 0.12, "stretch": 0.1, "dark": "#c8a890", "light": "#fffff4", "odd": "#74787e", "odd_share": 0.4, "odd_clump": 0}
+      },
+      "cobalt_floor": {
+        "texture": "relief_cobalt",
+        "size": [8.0, 8.0],
+        "roughness": 0.55,
+        "metalness": 0.12,
+        "tones": {"cube": 0.12, "patch": 0.1, "stretch": 0.24},
+        "worn": "cobalt_floor_worn"
+      },
+      "cobalt_floor_worn": {
+        "texture": "relief_cobalt",
+        "size": [8.0, 8.0],
+        "color": "#fffff0",
+        "roughness": 0.43,
+        "metalness": 0.12,
+        "tones": {"cube": 0.26, "patch": 0.12, "stretch": 0.1, "dark": "#c8a890", "light": "#fffff4", "odd": "#7a86a0", "odd_share": 0.4, "odd_clump": 0}
+      },
+      "support_strut": {
+        "texture": "relief_steel",
+        "size": [8.0, 8.0],
+        "roughness": 0.52,
+        "metalness": 0.2,
+        "tones": {"cube": 0.1, "patch": 0.08, "stretch": 0.22},
+        "worn": "steel_wall_worn"
+      },
+      "step_trim": {
+        "texture": "relief_ochre",
+        "size": [8.0, 8.0],
+        "roughness": 0.6,
+        "tones": {"cube": 0.11, "patch": 0.09, "stretch": 0.24},
+        "worn": "ochre_plate_worn"
+      },
+      "ceil_dark": {
+        "texture": "relief_dark",
+        "size": [8.0, 8.0],
+        "roughness": 0.55,
+        "metalness": 0.15,
+        "tones": {"cube": 0.13, "patch": 0.1, "stretch": 0.22},
+        "worn": "dark_steel_worn"
+      },
+      "ceil_light": {
+        "texture": "relief_steel",
+        "size": [8.0, 8.0],
+        "roughness": 0.52,
+        "metalness": 0.2,
+        "tones": {"cube": 0.1, "patch": 0.08, "stretch": 0.22},
+        "worn": "steel_wall_worn"
+      },
+      "blast_door": {"texture": "relief_blue", "size": [8.0, 8.0], "roughness": 0.55, "tones": {"cube": 0.1, "patch": 0.08, "stretch": 0.2}, "worn": "comp_bank_worn"},
+      "exit_door": {"texture": "relief_blue", "size": [8.0, 8.0], "roughness": 0.55, "tones": {"cube": 0.1, "patch": 0.08, "stretch": 0.2}, "worn": "comp_bank_worn"},
+      "door_track": {
+        "texture": "relief_dark",
+        "size": [8.0, 8.0],
+        "roughness": 0.55,
+        "metalness": 0.15,
+        "tones": {"cube": 0.13, "patch": 0.1, "stretch": 0.22},
+        "worn": "dark_steel_worn"
+      },
+      "switch_wall": {
+        "texture": "relief_steel",
+        "size": [8.0, 8.0],
+        "roughness": 0.52,
+        "metalness": 0.2,
+        "tones": {"cube": 0.1, "patch": 0.08, "stretch": 0.22},
+        "worn": "steel_wall_worn"
+      },
+      "rust": {"texture": "relief_rust", "size": [8.0, 8.0], "roughness": 0.9, "tones": {"cube": 0.26, "patch": 0.14, "stretch": 0.2}},
+      "copper": {
+        "texture": "relief_pipe",
+        "size": [8.0, 8.0],
+        "color": "#ffa468",
+        "roughness": 0.34,
+        "metalness": 0.85,
+        "tones": {"cube": 0.2, "patch": 0.1, "stretch": 0.15, "odd": "#4e9a82", "odd_share": 0.06}
+      },
+      "tread": {
+        "texture": "relief_tread",
+        "size": [4.0, 4.0],
+        "roughness": 0.45,
+        "metalness": 0.3,
+        "tones": {"cube": 0.08, "patch": 0.06, "stretch": 0.2, "grain": 0.05}
+      },
+      "hazard": {"texture": "relief_hazard", "size": [3.0, 3.0], "roughness": 0.6, "tones": {"cube": 0.12, "patch": 0.05, "stretch": 0.18}},
+      "black": {"texture": "relief_dark", "size": [8.0, 8.0], "color": "#38383c", "roughness": 0.9, "tones": {"cube": 0.2, "patch": 0.1, "stretch": 0.1}},
+      "white": {"texture": "relief_white", "size": [8.0, 8.0], "roughness": 0.6, "tones": {"cube": 0.08, "patch": 0.06, "stretch": 0.1}},
+      "red": {"texture": "relief_steel", "size": [8.0, 8.0], "color": "#ff4a38", "roughness": 0.5, "tones": {"cube": 0.16, "patch": 0.1, "stretch": 0.2}},
+      "blue": {"texture": "relief_steel", "size": [8.0, 8.0], "color": "#4a92ff", "roughness": 0.5, "tones": {"cube": 0.16, "patch": 0.1, "stretch": 0.2}},
+      "yellow": {"texture": "relief_ochre", "size": [8.0, 8.0], "color": "#ffe070", "roughness": 0.5, "tones": {"cube": 0.16, "patch": 0.1, "stretch": 0.2}},
+      "lamp": {
+        "texture": "relief_lamp",
+        "size": [1.0, 1.0],
+        "roughness": 0.4,
+        "glow": "#fff0d8",
+        "glow_strength": 2.6,
+        "glow_picture": true,
+        "tones": {"cube": 0.03, "patch": 0, "stretch": 0.05, "grime_amount": 0}
+      },
+      "screen": {
+        "texture": "relief_screen",
+        "size": [2.0, 2.0],
+        "roughness": 0.25,
+        "glow_strength": 2.6,
+        "glow_picture": true,
+        "tones": {"cube": 0, "patch": 0, "stretch": 0, "grain": 0, "grime_amount": 0}
+      },
+      "nukage": {
+        "texture": "relief_slime",
+        "size": [4.0, 4.0],
+        "roughness": 0.2,
+        "glow_strength": 2.2,
+        "glow_picture": true,
+        "tones": {"cube": 0.2, "patch": 0.1, "stretch": 0.2, "grime_amount": 0, "flicker": 0.35, "flicker_speed": 1.3}
+      },
+      "red_glow": {
+        "texture": "relief_lamp",
+        "size": [1.0, 1.0],
+        "color": "#ff3018",
+        "roughness": 0.4,
+        "glow": "#ff3018",
+        "glow_strength": 6,
+        "tones": {"cube": 0.1, "patch": 0, "stretch": 0, "grime_amount": 0}
+      },
+      "amber_glow": {
+        "texture": "relief_lamp",
+        "size": [1.0, 1.0],
+        "color": "#ffa020",
+        "roughness": 0.4,
+        "glow": "#ffa020",
+        "glow_strength": 6,
+        "tones": {"cube": 0.1, "patch": 0, "stretch": 0, "grime_amount": 0}
+      },
+      "green_glow": {
+        "texture": "relief_lamp",
+        "size": [1.0, 1.0],
+        "color": "#50ff40",
+        "roughness": 0.4,
+        "glow": "#50ff40",
+        "glow_strength": 5,
+        "tones": {"cube": 0.1, "patch": 0, "stretch": 0, "grime_amount": 0}
+      },
+      "exit_sign": {
+        "texture": "relief_lamp",
+        "size": [1.0, 1.0],
+        "color": "#ff3018",
+        "roughness": 0.4,
+        "glow": "#ff3018",
+        "glow_strength": 3,
+        "tones": {"cube": 0.1, "patch": 0, "stretch": 0, "grime_amount": 0}
+      },
+      "light_strip": {
+        "texture": "relief_lamp",
+        "size": [1.0, 1.0],
+        "roughness": 0.4,
+        "color": "#c8ecff",
+        "glow": "#a8e0ff",
+        "glow_strength": 1.6,
+        "glow_picture": true,
+        "tones": {"cube": 0.03, "patch": 0, "stretch": 0.05, "grime_amount": 0}
+      },
+      "broken_inside": {"texture": "relief_concrete", "size": [8.0, 8.0], "roughness": 0.96, "tones": {"cube": 0.2, "patch": 0.14, "stretch": 0.18, "patch_size": [2, 2]}},
+      "scorch_crater": {"texture": "relief_dark", "size": [8.0, 8.0], "color": "#6a605a", "roughness": 0.96, "tones": {"cube": 0.3, "patch": 0.2, "stretch": 0.1}}
+    }
+  },
+  {"type": "asset", "id": "relief_blue", "media": "image", "file": "textures/relief/blue.png", "sampling": "nearest"},
+  {"type": "asset", "id": "relief_brown", "media": "image", "file": "textures/relief/brown.png", "sampling": "nearest"},
+  {"type": "asset", "id": "relief_cobalt", "media": "image", "file": "textures/relief/cobalt.png", "sampling": "nearest"},
+  {"type": "asset", "id": "relief_concrete", "media": "image", "file": "textures/relief/concrete.png", "sampling": "nearest"},
+  {"type": "asset", "id": "relief_dark", "media": "image", "file": "textures/relief/dark.png", "sampling": "nearest"},
+  {"type": "asset", "id": "relief_floor", "media": "image", "file": "textures/relief/floor.png", "sampling": "nearest"},
+  {"type": "asset", "id": "relief_green", "media": "image", "file": "textures/relief/green.png", "sampling": "nearest"},
+  {"type": "asset", "id": "relief_hazard", "media": "image", "file": "textures/relief/hazard.png", "sampling": "nearest"},
+  {"type": "asset", "id": "relief_lamp", "media": "image", "file": "textures/relief/lamp.png", "sampling": "nearest"},
+  {"type": "asset", "id": "relief_ochre", "media": "image", "file": "textures/relief/ochre.png", "sampling": "nearest"},
+  {"type": "asset", "id": "relief_olive", "media": "image", "file": "textures/relief/olive.png", "sampling": "nearest"},
+  {"type": "asset", "id": "relief_pipe", "media": "image", "file": "textures/relief/pipe.png", "sampling": "nearest"},
+  {"type": "asset", "id": "relief_rust", "media": "image", "file": "textures/relief/rust.png", "sampling": "nearest"},
+  {"type": "asset", "id": "relief_screen", "media": "image", "file": "textures/relief/screen.png", "sampling": "nearest"},
+  {"type": "asset", "id": "relief_slate", "media": "image", "file": "textures/relief/slate.png", "sampling": "nearest"},
+  {"type": "asset", "id": "relief_slime", "media": "image", "file": "textures/relief/slime.png", "sampling": "nearest"},
+  {"type": "asset", "id": "relief_steel", "media": "image", "file": "textures/relief/steel.png", "sampling": "nearest"},
+  {"type": "asset", "id": "relief_tan", "media": "image", "file": "textures/relief/tan.png", "sampling": "nearest"},
+  {"type": "asset", "id": "relief_tread", "media": "image", "file": "textures/relief/tread.png", "sampling": "nearest"},
+  {"type": "asset", "id": "relief_white", "media": "image", "file": "textures/relief/white.png", "sampling": "nearest"}
+]

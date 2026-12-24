@@ -586,7 +586,10 @@
           }
         },
         "voxels": {
-          "surfaces": "uac_surfaces",
+          "surfaces": "doom-art:foundry_surfaces",
+          "kit": "doom-art:foundry_relief",
+          "style": "passage",
+          "cell_size": 1,
           "walls": "green_tech",
           "floors": "steel_floor",
           "ceilings": "ceil_dark",
@@ -596,6 +599,7 @@
           "ceiling": 20,
           "profiles": {
             "~": {
+              "style": "trench",
               "shape": "open",
               "floor": 0,
               "ceiling": 20,
@@ -604,6 +608,7 @@
               "ceilings": "ceil_dark"
             },
             "=": {
+              "style": "hall",
               "shape": "open",
               "floor": 1,
               "ceiling": 22,
@@ -612,6 +617,7 @@
               "ceilings": "ceil_light"
             },
             "^": {
+              "style": "hall",
               "shape": "open",
               "floor": 1,
               "ceiling": 24,
@@ -620,6 +626,7 @@
               "ceilings": "ceil_light"
             },
             "+": {
+              "style": "atrium",
               "shape": "open",
               "floor": 0,
               "ceiling": 28,
@@ -628,6 +635,7 @@
               "ceilings": "ceil_light"
             },
             ",": {
+              "style": "duct",
               "shape": "open",
               "floor": 0,
               "ceiling": 12,
@@ -636,6 +644,7 @@
               "ceilings": "ceil_dark"
             },
             "O": {
+              "style": "pillar",
               "shape": "solid",
               "walls": "support_strut"
             },
@@ -668,6 +677,7 @@
               "ceilings": "ceil_light"
             },
             "S": {
+              "style": "hall",
               "shape": "open",
               "floor": 0,
               "ceiling": 22,
@@ -676,6 +686,7 @@
               "ceilings": "ceil_light"
             },
             "f": {
+              "style": "hall",
               "shape": "open",
               "floor": 0,
               "ceiling": 22,
@@ -684,6 +695,7 @@
               "ceilings": "ceil_dark"
             },
             "m": {
+              "style": "hall",
               "shape": "open",
               "floor": 0,
               "ceiling": 24,
@@ -692,6 +704,7 @@
               "ceilings": "ceil_light"
             },
             "h": {
+              "style": "hall",
               "shape": "open",
               "floor": 0,
               "ceiling": 22,
@@ -716,6 +729,7 @@
               "walls": "comp_bank"
             },
             "H": {
+              "style": "pillar",
               "shape": "solid",
               "walls": "light_strip"
             }
