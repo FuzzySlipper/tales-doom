@@ -18,7 +18,7 @@
     "lights": [
       {
         "color": "#78ff30",
-        "intensity": 4.8,
+        "intensity": 3,
         "offset": [
           0,
           0.2,
@@ -92,10 +92,10 @@
     "lights": [
       {
         "color": "#58dcff",
-        "intensity": 4.2,
+        "intensity": 1.3,
         "offset": [
           0,
-          0.35,
+          1,
           0
         ],
         "range": 4.5
@@ -143,15 +143,15 @@
         "size_curve": [
           {
             "age": 0,
-            "value": 0.11
+            "value": 0.05
           },
           {
             "age": 0.5,
-            "value": 0.07
+            "value": 0.032
           },
           {
             "age": 1,
-            "value": 0.01
+            "value": 0.006
           }
         ],
         "sprite": "spark_streak_tex",
@@ -203,11 +203,11 @@
         "size_curve": [
           {
             "age": 0,
-            "value": 0.08
+            "value": 0.036
           },
           {
             "age": 1,
-            "value": 0.01
+            "value": 0.006
           }
         ],
         "velocity_max": [
@@ -258,11 +258,11 @@
         "size_curve": [
           {
             "age": 0,
-            "value": 0.06
+            "value": 0.027
           },
           {
             "age": 1,
-            "value": 0.04
+            "value": 0.018
           }
         ],
         "velocity_max": [
@@ -299,7 +299,7 @@
     "lights": [
       {
         "color": "#7cff38",
-        "intensity": 3.4,
+        "intensity": 2.1,
         "offset": [
           0,
           0.35,
@@ -505,7 +505,7 @@
     "lights": [
       {
         "color": "#88ff44",
-        "intensity": 5.2,
+        "intensity": 3.2,
         "offset": [
           0,
           0.4,
@@ -712,7 +712,7 @@
     "lights": [
       {
         "color": "#8cff3a",
-        "intensity": 6.4,
+        "intensity": 4,
         "offset": [
           0,
           0.55,
@@ -863,7 +863,7 @@
     "lights": [
       {
         "color": "#ff8a24",
-        "intensity": 11,
+        "intensity": 6.8,
         "offset": [
           0,
           0.65,
@@ -881,7 +881,7 @@
           0
         ],
         "blend": "additive",
-        "burst": 48,
+        "burst": 120,
         "color_curve": [
           {
             "age": 0,
@@ -904,7 +904,7 @@
           0.22,
           0.68
         ],
-        "max_particles": 64,
+        "max_particles": 128,
         "mode": "burst",
         "offset": [
           0,
@@ -915,15 +915,15 @@
         "size_curve": [
           {
             "age": 0,
-            "value": 0.34
+            "value": 0.125
           },
           {
             "age": 0.4,
-            "value": 0.24
+            "value": 0.125
           },
           {
             "age": 1,
-            "value": 0.03
+            "value": 0.0625
           }
         ],
         "velocity_max": [
@@ -1077,7 +1077,7 @@
     "lights": [
       {
         "color": "#40f0d8",
-        "intensity": 4.2,
+        "intensity": 2.6,
         "offset": [
           0,
           0.6,
@@ -1169,7 +1169,7 @@
     "lights": [
       {
         "color": "#ff9e2c",
-        "intensity": 4.2,
+        "intensity": 2.6,
         "offset": [
           0,
           0.3,
@@ -1350,7 +1350,7 @@
     "lights": [
       {
         "color": "#ffb64c",
-        "intensity": 5.8,
+        "intensity": 3.6,
         "offset": [
           0,
           0.05,
@@ -1503,7 +1503,7 @@
     "lights": [
       {
         "color": "#ffbe5a",
-        "intensity": 4.5,
+        "intensity": 2.8,
         "offset": [
           0,
           0.04,
@@ -1614,7 +1614,7 @@
     "lights": [
       {
         "color": "#ffca66",
-        "intensity": 8,
+        "intensity": 5,
         "offset": [
           0,
           0.05,
@@ -1780,7 +1780,7 @@
     "lights": [
       {
         "color": "#ffaa38",
-        "intensity": 2.4,
+        "intensity": 1.5,
         "offset": [
           0,
           0.55,
@@ -1976,7 +1976,7 @@
     "lights": [
       {
         "color": "#ff9828",
-        "intensity": 4.8,
+        "intensity": 3,
         "offset": [
           0,
           0.75,
@@ -2180,7 +2180,7 @@
     "lights": [
       {
         "color": "#ffb84c",
-        "intensity": 2.6,
+        "intensity": 1.6,
         "offset": [
           0,
           0.45,
