@@ -16,6 +16,6 @@
   },
   "tales": {
     "repository": "https://github.com/FuzzySlipper/rusty-tales.git",
-    "commit": "f64530639d3ac0007cb80b8105c98035df78edbe"
+    "commit": "ae6ec05379ab911bb19eeea1f727b294742cf961"
   }
 }
