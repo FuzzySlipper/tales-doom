@@ -27,6 +27,7 @@
     "type": "character",
     "id": "zbot_rifleman",
     "name": "Infested Security Bot",
+    "modifiers": [{ "damage_type": "drowning", "multiplier": "0" }],
     "vitals": {
       "tracks": {
         "hp": "34",
@@ -48,6 +49,7 @@
     "type": "character",
     "id": "zbot_breacher",
     "name": "Infested Breacher Bot",
+    "modifiers": [{ "damage_type": "drowning", "multiplier": "0" }],
     "vitals": {
       "tracks": {
         "hp": "52",

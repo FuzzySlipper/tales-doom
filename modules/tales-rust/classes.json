@@ -3,6 +3,7 @@
     "type": "class",
     "id": "uac_pointman",
     "name": "Pointbot Vanguard",
+    "modifiers": [{ "damage_type": "drowning", "multiplier": "0" }],
     "prime_requisites": ["grit", "reflex"],
     "starting_skills": ["doom-rules:unarmed", "doom-rules:sidearms", "doom-rules:scatterguns", "doom-rules:fieldcraft"],
     "levels": [
@@ -28,6 +29,7 @@
     "type": "class",
     "id": "uac_heavy",
     "name": "Juggernaut Heavy Bot",
+    "modifiers": [{ "damage_type": "drowning", "multiplier": "0" }],
     "prime_requisites": ["grit", "nerve"],
     "starting_skills": ["doom-rules:unarmed", "doom-rules:sidearms", "doom-rules:demolitions"],
     "levels": [
@@ -53,6 +55,7 @@
     "type": "class",
     "id": "uac_medic",
     "name": "Trauma-Repair Bot",
+    "modifiers": [{ "damage_type": "drowning", "multiplier": "0" }],
     "prime_requisites": ["nerve", "tech"],
     "starting_skills": ["doom-rules:sidearms", "doom-rules:fieldcraft"],
     "levels": [
@@ -78,6 +81,7 @@
     "type": "class",
     "id": "uac_tech",
     "name": "Field-Rig Tech Bot",
+    "modifiers": [{ "damage_type": "drowning", "multiplier": "0" }],
     "prime_requisites": ["tech", "reflex"],
     "starting_skills": ["doom-rules:sidearms", "doom-rules:scatterguns", "doom-rules:demolitions", "doom-rules:fieldcraft"],
     "levels": [

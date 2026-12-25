@@ -63,6 +63,7 @@
     "type": "character",
     "id": "explosive_barrel",
     "name": "Hazard Drum",
+    "modifiers": [{ "damage_type": "drowning", "multiplier": "0" }],
     "vitals": { "tracks": { "hp": "20", "armor": "0", "ammo_bullets": "0", "ammo_shells": "0" } },
     "stats": { "grit": 4, "reflex": 1, "tech": 1, "nerve": 1 }
   }
