@@ -15,8 +15,8 @@ seed 7
   Marine loses 1 bullets (49 left).
   Marine's Fire Pistol: effect (80-120 ms).
   Marine's Fire Pistol strikes the wall.
+  Former Breacher #5 goes from idle to engage at 100 ms, after UAC Marine.
   Marine's Fire Pistol: recovery (120-400 ms).
-  Former Breacher #5 goes from idle to engage at 350 ms, after UAC Marine.
   Marine finishes Fire Pistol at 400 ms.
 > act fire_pistol
   Marine's Fire Pistol: windup (450-530 ms).
