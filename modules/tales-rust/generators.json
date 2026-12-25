@@ -4400,6 +4400,40 @@
               }
             ]
           },
+          "prop_lights": {
+            "terminal": {
+              "at": [
+                0,
+                0,
+                1.6
+              ],
+              "color": "#a8e0ff",
+              "intensity": 2,
+              "range": 3.5,
+              "decay": 2,
+              "spent": {
+                "screen": "spent_screen",
+                "light_strip": "spent_strip"
+              }
+            },
+            "deck_lamp": {
+              "at": [
+                0,
+                0,
+                1.85
+              ],
+              "kind": "spot",
+              "color": "#ffd49e",
+              "intensity": 11,
+              "range": 7,
+              "angle": 150,
+              "softness": 0.8,
+              "shadows": true,
+              "spent": {
+                "lamp": "spent_lamp"
+              }
+            }
+          },
           "inside": "broken_inside"
         },
         "continuous": {
@@ -4837,23 +4871,6 @@
           "mode": "flicker",
           "speed": 4.2,
           "min_intensity": 0.76
-        },
-        "command_terminal": {
-          "color": "#a8e0ff",
-          "intensity": 2,
-          "range": 3.5,
-          "decay": 2,
-          "height": 1.6
-        },
-        "deck_lamp": {
-          "kind": "spot",
-          "color": "#ffd49e",
-          "intensity": 11,
-          "range": 7,
-          "height": 1.85,
-          "angle": 150,
-          "softness": 0.8,
-          "shadows": true
         },
         "light_low": {
           "kind": "spot",
@@ -7002,6 +7019,23 @@
               }
             ]
           },
+          "prop_lights": {
+            "terminal": {
+              "at": [
+                0,
+                0,
+                1.6
+              ],
+              "color": "#a8e0ff",
+              "intensity": 2,
+              "range": 3.5,
+              "decay": 2,
+              "spent": {
+                "screen": "spent_screen",
+                "light_strip": "spent_strip"
+              }
+            }
+          },
           "inside": "broken_inside"
         },
         "continuous": {
@@ -7395,13 +7429,6 @@
           "mode": "flicker",
           "speed": 4.2,
           "min_intensity": 0.76
-        },
-        "command_terminal": {
-          "color": "#a8e0ff",
-          "intensity": 2,
-          "range": 3.5,
-          "decay": 2,
-          "height": 1.6
         }
       },
       "tactics": {
@@ -9510,6 +9537,23 @@
               }
             ]
           },
+          "prop_lights": {
+            "terminal": {
+              "at": [
+                0,
+                0,
+                1.6
+              ],
+              "color": "#a8e0ff",
+              "intensity": 2,
+              "range": 3.5,
+              "decay": 2,
+              "spent": {
+                "screen": "spent_screen",
+                "light_strip": "spent_strip"
+              }
+            }
+          },
           "inside": "broken_inside"
         },
         "continuous": {
@@ -9903,13 +9947,6 @@
           "mode": "flicker",
           "speed": 4.2,
           "min_intensity": 0.76
-        },
-        "command_terminal": {
-          "color": "#a8e0ff",
-          "intensity": 2,
-          "range": 3.5,
-          "decay": 2,
-          "height": 1.6
         }
       },
       "tactics": {
