@@ -122,12 +122,14 @@ def generator(plates):
 
 
 def bay_panel(plates):
-    """A wall's worth of partition: ribs at its ends, a striped rail, and a plate let into either face under and over it."""
-    p = Prop().put(-8, -2, 0, 16, 4, 44, "steel_wall").put(-6, -1, 5, 12, 2, 13, plates).both(-6, 5, 12, 13, 2)
-    p.put(-6, -1, 24, 12, 2, 15, "comp_bank").both(-6, 24, 12, 15, 2).put(-1, -2, 24, 2, 4, 15, "steel_wall")
+    """A wall's worth of partition, thin and light enough for a blast to blow out: ribs at its ends, a striped rail, and a plate let into either face under and over it."""
+    p = Prop().put(-8, -2, 0, 16, 4, 44, "panel_sheet")
+    for z, high, plate in ((5, 13, plates), (24, 15, "panel_blue")):
+        p.cut(-6, -2, z, 12, 4, high).put(-6, -1, z, 12, 2, high, plate)
+    p.put(-1, -2, 24, 2, 4, 15, "panel_rail")
     for x in (-8, 7):
-        p.put(x, -3, 0, 1, 6, 44, "steel_wall").put(x, -3, 7, 1, 6, 1, "black", by=(0, 0, 9), times=4)
-    return p.put(-8, -3, 0, 16, 6, 4, "dark_steel").put(-8, -3, 20, 16, 6, 2, "hazard").put(-8, -3, 41, 16, 6, 3, "dark_steel")
+        p.put(x, -2, 7, 1, 4, 1, "panel_rail", by=(0, 0, 9), times=4)
+    return p.put(-8, -2, 0, 16, 4, 4, "panel_rail").put(-8, -2, 20, 16, 4, 2, "panel_hazard").put(-8, -2, 41, 16, 4, 3, "panel_rail")
 
 
 # ---- the pump hall ----
@@ -185,7 +187,7 @@ def shapes(sector):
     plates, patch = SECTORS[sector]
     made = {"crate": crate("steel_wall", plates, "hazard"), "barricade": barricade(plates), "column": column(plates), "bulkhead": bulkhead(plates, patch), "terminal": terminal(plates)}
     if sector == "phobos_sector_1":
-        made |= {"crate": crate(*FLOATING), "crate_stack": crate_stack(*FLOATING), "generator_set": generator(plates), "bay_panel": bay_panel(plates),
+        made |= {"crate": crate(*FLOATING), "crate_stack": crate_stack(*FLOATING), "generator_set": generator(plates), "bay_panel": bay_panel("panel_olive"),
                  "deck": deck(), "deck_lamp": deck(lamp=True), "deck_lip": deck(lip=True), "deck_post": deck(lip=True, post=True),
                  "coolant_tank": tank(), "water_main": water_main(), "main_valve": main_valve()}
     return {name: prop.boxes for name, prop in made.items()}

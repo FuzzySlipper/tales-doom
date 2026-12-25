@@ -1,8 +1,8 @@
 """The foundry's surfaces: which picture each wears, how far its cubes differ in tone, and what its edges wear to.
 
 `make_kit.py` writes them into relief.json with the kit. A picture without its own size has one pixel to a cube.
-The names of tales-rust's older surfaces are all here, so an area can change to this set without other changes.
-What a cubic metre of each weighs, in kilograms, says what floats and what sinks.
+The names of doom-fireteam's flat surfaces are all here, so an area can change to this set without other changes.
+What each is of stands under MATTER: what it sounds like, what a blast does to it, and what burns.
 """
 
 CUBES_A_METRE = 16
@@ -81,14 +81,64 @@ ALL |= {
 }
 
 # Crates are light, worn edges and all: they float when water comes.
-FLOATS, STONE, STEEL = 350, 2300, 7000
 for name, like in (("crate_strut", "steel_wall"), ("crate_side", "olive_plate")):
-    ALL[name] = ALL[like] | {"worn": f"{name}_worn", "density": FLOATS}
-    ALL[f"{name}_worn"] = ALL[f"{like}_worn"] | {"density": FLOATS}
-ALL["crate_band"] = ALL["hazard"] | {"density": FLOATS}
-for entry in ALL.values():
-    metal = entry["texture"].removeprefix("relief_") in ("steel", "dark", "floor", "pipe", "rust", "tread")
-    entry.setdefault("density", STEEL if metal else STONE)
+    ALL[name] = ALL[like] | {"worn": f"{name}_worn"}
+    ALL[f"{name}_worn"] = ALL[f"{like}_worn"]
+ALL["crate_band"] = ALL["hazard"]
+ALL["crate_char"] = surface("dark", color="#5a4a42", roughness=0.95, t_cube=0.3, t_patch=0.2, t_stretch=0.1)
+
+# The generator bay's partition is thin and light, so that a blast blows it out.
+for name, like in (("panel_sheet", "steel_wall"), ("panel_rail", "dark_steel"), ("panel_hazard", "hazard"), ("panel_olive", "olive_plate"), ("panel_blue", "comp_bank")):
+    ALL[name] = {field: value for field, value in ALL[like].items() if field != "worn"}
+
+# Paint is over sheet metal, and what no blast breaks says no "stands": the kilopascals that one cube of it takes, twice as
+# thick four times that. "density" is kilograms a cubic metre and says what floats, too.
+SHEET = {"like": "metal", "pitch": 0.9, "ring": 0.6, "hollow": 0.7, "volume": 1.8}
+STEEL = {"like": "metal", "pitch": 0.75, "ring": 0.7, "volume": 1.8}
+DRUM = {"like": "metal", "pitch": 0.6, "hollow": 1, "volume": 1.8}
+STONE = {"like": "stone", "pitch": 0.9, "volume": 1.8}
+GLASS = {"like": "glass"}
+WET = {"like": "earth", "brightness": 0.7, "volume": 1.8}
+WOOD = {"like": "wood", "hollow": 0.6, "volume": 1.8}
+CHAR = {"like": "wood", "ring": 0.5, "brightness": 0.6, "volume": 1.2, "hollow": 0.6}
+MATTER = {
+    "tech_tan ochre_plate hazard": {"stands": 5, "sounds": SHEET},
+    "green_tech olive_plate": {"stands": 8, "sounds": SHEET},
+    "brown_wall": {"stands": 10, "sounds": SHEET},
+    "white": {"stands": 4, "sounds": SHEET},
+    "comp_bank": {"density": 1500, "stands": 4, "sounds": SHEET},
+    "switch_wall": {"density": 7000, "stands": 8, "sounds": SHEET},
+    "copper_plate": {"density": 7000, "stands": 5, "conducts": True, "sounds": SHEET},
+    "blast_door": {"density": 1100, "stands": 8, "conducts": True, "sounds": SHEET},
+    "exit_door": {"density": 1100, "stands": 20, "conducts": True, "sounds": SHEET},
+    "steel_wall dark_steel door_track red blue": {"density": 7000, "stands": 10, "conducts": True, "sounds": STEEL},
+    "yellow": {"stands": 10, "conducts": True, "sounds": STEEL},
+    "support_strut": {"density": 7000, "stands": 14, "conducts": True, "sounds": STEEL},
+    "steel_floor copper tread black": {"density": 7000, "stands": 8, "conducts": True, "sounds": STEEL},
+    "step_trim": {"stands": 8, "conducts": True, "sounds": STEEL},
+    "rust": {"density": 7000, "stands": 5, "conducts": True, "sounds": STEEL},
+    "pipe": {"density": 7000, "stands": 10, "conducts": True, "sounds": DRUM},
+    "broken_inside": {"stands": 8, "sounds": STONE},
+    "cobalt_floor": {"stands": 10, "sounds": STONE},
+    "slate_floor": {"sounds": STONE},
+    "ceil_dark": {"density": 7000, "sounds": STONE},
+    "ceil_light": {"density": 7000, "stands": 6, "sounds": STONE},
+    "ember lamp screen red_glow amber_glow green_glow light_strip": {"stands": 3, "sounds": GLASS},
+    "spent_lamp spent_strip spent_ember spent_red spent_amber spent_green spent_screen": {"stands": 3, "sounds": GLASS},
+    "exit_sign": {"sounds": GLASS},
+    "nukage spent_nukage": {"stands": 3},
+    "flesh": {"stands": 3, "sounds": WET},
+    "egg spent_egg": {"stands": 2, "sounds": WET},
+    "crate_strut crate_side crate_band": {"density": 350, "stands": 1.5, "sounds": WOOD, "burns": {"like": "timber", "smoke": 0.6, "seconds": 12, "chars": "crate_char"}},
+    "crate_char": {"density": 180, "stands": 0.7, "sounds": CHAR, "burns": {"like": "char", "seconds": 16}},
+    "panel_olive panel_blue": {"density": 1050, "stands": 2, "sounds": SHEET},
+    "panel_sheet panel_hazard": {"density": 1050, "stands": 0.8, "sounds": SHEET},
+    "panel_rail": {"density": 1050, "stands": 0.8, "conducts": True, "sounds": SHEET},
+    # What a blast or a shot has marked goes on sounding as the wall does.
+    "scorch_crater": {},
+}
+OF = {name: matter for names, matter in MATTER.items() for name in names.split()}
+ALL = {name: look | {"density": 2300} | OF[name.removesuffix("_worn")] for name, look in ALL.items()}
 
 # What a piece's glowing cubes turn into once its light is shot out.
 SPENT = {
