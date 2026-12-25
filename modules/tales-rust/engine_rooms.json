@@ -41,7 +41,7 @@
       "Kddddddddi22K",
       "Kqiiqiiqii11K",
       "KlllllllllllK",
-      "KlCCBllCllllK",
+      "KlCCBlxCllllK",
       "KlllllllBlllK",
       "KKKKKKKKKKKKK"
     ],
@@ -59,6 +59,7 @@
       "l": "foundry_floor",
       "B": "foundry_floor",
       "C": "foundry_floor",
+      "x": "foundry_floor",
       "1": "stair_1",
       "2": "stair_2",
       "3": "stair_3",
@@ -74,7 +75,8 @@
       "A": "light_pump",
       "B": "light_low",
       "V": "main_valve",
-      "C": "crate_stack"
+      "C": "crate_stack",
+      "x": "barrel"
     },
     "ports": [
       {"edge": "west", "offset": 8, "width": 2, "kind": "hall", "door": "door"},

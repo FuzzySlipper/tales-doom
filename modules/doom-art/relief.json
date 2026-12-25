@@ -2827,7 +2827,9 @@
         "roughness": 0.62,
         "tones": {"cube": 0.09, "patch": 0.07, "stretch": 0.22},
         "worn": "tech_tan_worn",
-        "density": 2300
+        "density": 2300,
+        "stands": 5,
+        "sounds": {"like": "metal", "pitch": 0.9, "ring": 0.6, "hollow": 0.7, "volume": 1.8}
       },
       "tech_tan_worn": {
         "texture": "relief_tan",
@@ -2835,7 +2837,9 @@
         "color": "#fffff0",
         "roughness": 0.5,
         "tones": {"cube": 0.26, "patch": 0.12, "stretch": 0.1, "dark": "#c8a890", "light": "#fffff4", "odd": "#7c8078", "odd_share": 0.4, "odd_clump": 0},
-        "density": 2300
+        "density": 2300,
+        "stands": 5,
+        "sounds": {"like": "metal", "pitch": 0.9, "ring": 0.6, "hollow": 0.7, "volume": 1.8}
       },
       "green_tech": {
         "texture": "relief_green",
@@ -2843,7 +2847,9 @@
         "roughness": 0.62,
         "tones": {"cube": 0.09, "patch": 0.07, "stretch": 0.22},
         "worn": "green_tech_worn",
-        "density": 2300
+        "density": 2300,
+        "stands": 8,
+        "sounds": {"like": "metal", "pitch": 0.9, "ring": 0.6, "hollow": 0.7, "volume": 1.8}
       },
       "green_tech_worn": {
         "texture": "relief_green",
@@ -2851,7 +2857,9 @@
         "color": "#fffff0",
         "roughness": 0.5,
         "tones": {"cube": 0.26, "patch": 0.12, "stretch": 0.1, "dark": "#c8a890", "light": "#fffff4", "odd": "#7c8078", "odd_share": 0.4, "odd_clump": 0},
-        "density": 2300
+        "density": 2300,
+        "stands": 8,
+        "sounds": {"like": "metal", "pitch": 0.9, "ring": 0.6, "hollow": 0.7, "volume": 1.8}
       },
       "olive_plate": {
         "texture": "relief_olive",
@@ -2859,7 +2867,9 @@
         "roughness": 0.66,
         "tones": {"cube": 0.12, "patch": 0.1, "stretch": 0.24},
         "worn": "olive_plate_worn",
-        "density": 2300
+        "density": 2300,
+        "stands": 8,
+        "sounds": {"like": "metal", "pitch": 0.9, "ring": 0.6, "hollow": 0.7, "volume": 1.8}
       },
       "olive_plate_worn": {
         "texture": "relief_olive",
@@ -2867,7 +2877,9 @@
         "color": "#fffff0",
         "roughness": 0.54,
         "tones": {"cube": 0.26, "patch": 0.12, "stretch": 0.1, "dark": "#c8a890", "light": "#fffff4", "odd": "#5c6254", "odd_share": 0.4, "odd_clump": 0},
-        "density": 2300
+        "density": 2300,
+        "stands": 8,
+        "sounds": {"like": "metal", "pitch": 0.9, "ring": 0.6, "hollow": 0.7, "volume": 1.8}
       },
       "ochre_plate": {
         "texture": "relief_ochre",
@@ -2875,7 +2887,9 @@
         "roughness": 0.6,
         "tones": {"cube": 0.11, "patch": 0.09, "stretch": 0.24},
         "worn": "ochre_plate_worn",
-        "density": 2300
+        "density": 2300,
+        "stands": 5,
+        "sounds": {"like": "metal", "pitch": 0.9, "ring": 0.6, "hollow": 0.7, "volume": 1.8}
       },
       "ochre_plate_worn": {
         "texture": "relief_ochre",
@@ -2883,7 +2897,9 @@
         "color": "#fffff0",
         "roughness": 0.48,
         "tones": {"cube": 0.26, "patch": 0.12, "stretch": 0.1, "dark": "#c8a890", "light": "#fffff4", "odd": "#7e766a", "odd_share": 0.4, "odd_clump": 0},
-        "density": 2300
+        "density": 2300,
+        "stands": 5,
+        "sounds": {"like": "metal", "pitch": 0.9, "ring": 0.6, "hollow": 0.7, "volume": 1.8}
       },
       "brown_wall": {
         "texture": "relief_brown",
@@ -2891,7 +2907,9 @@
         "roughness": 0.68,
         "tones": {"cube": 0.12, "patch": 0.1, "stretch": 0.24},
         "worn": "brown_wall_worn",
-        "density": 2300
+        "density": 2300,
+        "stands": 10,
+        "sounds": {"like": "metal", "pitch": 0.9, "ring": 0.6, "hollow": 0.7, "volume": 1.8}
       },
       "brown_wall_worn": {
         "texture": "relief_brown",
@@ -2899,7 +2917,9 @@
         "color": "#fffff0",
         "roughness": 0.56,
         "tones": {"cube": 0.26, "patch": 0.12, "stretch": 0.1, "dark": "#c8a890", "light": "#fffff4", "odd": "#7a7068", "odd_share": 0.4, "odd_clump": 0},
-        "density": 2300
+        "density": 2300,
+        "stands": 10,
+        "sounds": {"like": "metal", "pitch": 0.9, "ring": 0.6, "hollow": 0.7, "volume": 1.8}
       },
       "comp_bank": {
         "texture": "relief_blue",
@@ -2907,7 +2927,9 @@
         "roughness": 0.55,
         "tones": {"cube": 0.1, "patch": 0.08, "stretch": 0.2},
         "worn": "comp_bank_worn",
-        "density": 2300
+        "density": 1500,
+        "stands": 4,
+        "sounds": {"like": "metal", "pitch": 0.9, "ring": 0.6, "hollow": 0.7, "volume": 1.8}
       },
       "comp_bank_worn": {
         "texture": "relief_blue",
@@ -2915,7 +2937,9 @@
         "color": "#fffff0",
         "roughness": 0.43,
         "tones": {"cube": 0.26, "patch": 0.12, "stretch": 0.1, "dark": "#c8a890", "light": "#fffff4", "odd": "#7a8290", "odd_share": 0.4, "odd_clump": 0},
-        "density": 2300
+        "density": 1500,
+        "stands": 4,
+        "sounds": {"like": "metal", "pitch": 0.9, "ring": 0.6, "hollow": 0.7, "volume": 1.8}
       },
       "steel_wall": {
         "texture": "relief_steel",
@@ -2924,7 +2948,10 @@
         "metalness": 0.2,
         "tones": {"cube": 0.1, "patch": 0.08, "stretch": 0.22},
         "worn": "steel_wall_worn",
-        "density": 7000
+        "density": 7000,
+        "stands": 10,
+        "conducts": true,
+        "sounds": {"like": "metal", "pitch": 0.75, "ring": 0.7, "volume": 1.8}
       },
       "steel_wall_worn": {
         "texture": "relief_steel",
@@ -2933,7 +2960,10 @@
         "roughness": 0.4,
         "metalness": 0.2,
         "tones": {"cube": 0.26, "patch": 0.12, "stretch": 0.1, "dark": "#c8a890", "light": "#fffff4", "odd": "#7a8290", "odd_share": 0.4, "odd_clump": 0},
-        "density": 7000
+        "density": 7000,
+        "stands": 10,
+        "conducts": true,
+        "sounds": {"like": "metal", "pitch": 0.75, "ring": 0.7, "volume": 1.8}
       },
       "dark_steel": {
         "texture": "relief_dark",
@@ -2942,7 +2972,10 @@
         "metalness": 0.15,
         "tones": {"cube": 0.13, "patch": 0.1, "stretch": 0.22},
         "worn": "dark_steel_worn",
-        "density": 7000
+        "density": 7000,
+        "stands": 10,
+        "conducts": true,
+        "sounds": {"like": "metal", "pitch": 0.75, "ring": 0.7, "volume": 1.8}
       },
       "dark_steel_worn": {
         "texture": "relief_dark",
@@ -2951,7 +2984,10 @@
         "roughness": 0.43,
         "metalness": 0.15,
         "tones": {"cube": 0.26, "patch": 0.12, "stretch": 0.1, "dark": "#c8a890", "light": "#fffff4", "odd": "#50565f", "odd_share": 0.4, "odd_clump": 0},
-        "density": 7000
+        "density": 7000,
+        "stands": 10,
+        "conducts": true,
+        "sounds": {"like": "metal", "pitch": 0.75, "ring": 0.7, "volume": 1.8}
       },
       "pipe": {
         "texture": "relief_pipe",
@@ -2960,7 +2996,10 @@
         "metalness": 0.35,
         "tones": {"cube": 0.12, "patch": 0.08, "stretch": 0.2},
         "worn": "pipe_worn",
-        "density": 7000
+        "density": 7000,
+        "stands": 10,
+        "conducts": true,
+        "sounds": {"like": "metal", "pitch": 0.6, "hollow": 1, "volume": 1.8}
       },
       "pipe_worn": {
         "texture": "relief_pipe",
@@ -2969,7 +3008,10 @@
         "roughness": 0.3,
         "metalness": 0.35,
         "tones": {"cube": 0.26, "patch": 0.12, "stretch": 0.1, "dark": "#c8a890", "light": "#fffff4", "odd": "#9a5a2c", "odd_share": 0.4, "odd_clump": 0},
-        "density": 7000
+        "density": 7000,
+        "stands": 10,
+        "conducts": true,
+        "sounds": {"like": "metal", "pitch": 0.6, "hollow": 1, "volume": 1.8}
       },
       "steel_floor": {
         "texture": "relief_floor",
@@ -2978,7 +3020,10 @@
         "metalness": 0.12,
         "tones": {"cube": 0.13, "patch": 0.12, "stretch": 0.26},
         "worn": "steel_floor_worn",
-        "density": 7000
+        "density": 7000,
+        "stands": 8,
+        "conducts": true,
+        "sounds": {"like": "metal", "pitch": 0.75, "ring": 0.7, "volume": 1.8}
       },
       "steel_floor_worn": {
         "texture": "relief_floor",
@@ -2987,7 +3032,10 @@
         "roughness": 0.43,
         "metalness": 0.12,
         "tones": {"cube": 0.26, "patch": 0.12, "stretch": 0.1, "dark": "#c8a890", "light": "#fffff4", "odd": "#82868c", "odd_share": 0.4, "odd_clump": 0},
-        "density": 7000
+        "density": 7000,
+        "stands": 8,
+        "conducts": true,
+        "sounds": {"like": "metal", "pitch": 0.75, "ring": 0.7, "volume": 1.8}
       },
       "slate_floor": {
         "texture": "relief_slate",
@@ -2996,7 +3044,8 @@
         "metalness": 0.1,
         "tones": {"cube": 0.13, "patch": 0.12, "stretch": 0.26},
         "worn": "slate_floor_worn",
-        "density": 2300
+        "density": 2300,
+        "sounds": {"like": "stone", "pitch": 0.9, "volume": 1.8}
       },
       "slate_floor_worn": {
         "texture": "relief_slate",
@@ -3005,7 +3054,8 @@
         "roughness": 0.46,
         "metalness": 0.1,
         "tones": {"cube": 0.26, "patch": 0.12, "stretch": 0.1, "dark": "#c8a890", "light": "#fffff4", "odd": "#74787e", "odd_share": 0.4, "odd_clump": 0},
-        "density": 2300
+        "density": 2300,
+        "sounds": {"like": "stone", "pitch": 0.9, "volume": 1.8}
       },
       "cobalt_floor": {
         "texture": "relief_cobalt",
@@ -3014,7 +3064,9 @@
         "metalness": 0.12,
         "tones": {"cube": 0.12, "patch": 0.1, "stretch": 0.24},
         "worn": "cobalt_floor_worn",
-        "density": 2300
+        "density": 2300,
+        "stands": 10,
+        "sounds": {"like": "stone", "pitch": 0.9, "volume": 1.8}
       },
       "cobalt_floor_worn": {
         "texture": "relief_cobalt",
@@ -3023,7 +3075,9 @@
         "roughness": 0.43,
         "metalness": 0.12,
         "tones": {"cube": 0.26, "patch": 0.12, "stretch": 0.1, "dark": "#c8a890", "light": "#fffff4", "odd": "#7a86a0", "odd_share": 0.4, "odd_clump": 0},
-        "density": 2300
+        "density": 2300,
+        "stands": 10,
+        "sounds": {"like": "stone", "pitch": 0.9, "volume": 1.8}
       },
       "support_strut": {
         "texture": "relief_steel",
@@ -3032,7 +3086,10 @@
         "metalness": 0.2,
         "tones": {"cube": 0.1, "patch": 0.08, "stretch": 0.22},
         "worn": "steel_wall_worn",
-        "density": 7000
+        "density": 7000,
+        "stands": 14,
+        "conducts": true,
+        "sounds": {"like": "metal", "pitch": 0.75, "ring": 0.7, "volume": 1.8}
       },
       "step_trim": {
         "texture": "relief_ochre",
@@ -3040,7 +3097,10 @@
         "roughness": 0.6,
         "tones": {"cube": 0.11, "patch": 0.09, "stretch": 0.24},
         "worn": "ochre_plate_worn",
-        "density": 2300
+        "density": 2300,
+        "stands": 8,
+        "conducts": true,
+        "sounds": {"like": "metal", "pitch": 0.75, "ring": 0.7, "volume": 1.8}
       },
       "ceil_dark": {
         "texture": "relief_dark",
@@ -3049,7 +3109,8 @@
         "metalness": 0.15,
         "tones": {"cube": 0.13, "patch": 0.1, "stretch": 0.22},
         "worn": "dark_steel_worn",
-        "density": 7000
+        "density": 7000,
+        "sounds": {"like": "stone", "pitch": 0.9, "volume": 1.8}
       },
       "ceil_light": {
         "texture": "relief_steel",
@@ -3058,7 +3119,9 @@
         "metalness": 0.2,
         "tones": {"cube": 0.1, "patch": 0.08, "stretch": 0.22},
         "worn": "steel_wall_worn",
-        "density": 7000
+        "density": 7000,
+        "stands": 6,
+        "sounds": {"like": "stone", "pitch": 0.9, "volume": 1.8}
       },
       "blast_door": {
         "texture": "relief_blue",
@@ -3066,7 +3129,10 @@
         "roughness": 0.55,
         "tones": {"cube": 0.1, "patch": 0.08, "stretch": 0.2},
         "worn": "comp_bank_worn",
-        "density": 2300
+        "density": 1100,
+        "stands": 8,
+        "conducts": true,
+        "sounds": {"like": "metal", "pitch": 0.9, "ring": 0.6, "hollow": 0.7, "volume": 1.8}
       },
       "exit_door": {
         "texture": "relief_blue",
@@ -3074,7 +3140,10 @@
         "roughness": 0.55,
         "tones": {"cube": 0.1, "patch": 0.08, "stretch": 0.2},
         "worn": "comp_bank_worn",
-        "density": 2300
+        "density": 1100,
+        "stands": 20,
+        "conducts": true,
+        "sounds": {"like": "metal", "pitch": 0.9, "ring": 0.6, "hollow": 0.7, "volume": 1.8}
       },
       "door_track": {
         "texture": "relief_dark",
@@ -3083,7 +3152,10 @@
         "metalness": 0.15,
         "tones": {"cube": 0.13, "patch": 0.1, "stretch": 0.22},
         "worn": "dark_steel_worn",
-        "density": 7000
+        "density": 7000,
+        "stands": 10,
+        "conducts": true,
+        "sounds": {"like": "metal", "pitch": 0.75, "ring": 0.7, "volume": 1.8}
       },
       "switch_wall": {
         "texture": "relief_steel",
@@ -3092,9 +3164,11 @@
         "metalness": 0.2,
         "tones": {"cube": 0.1, "patch": 0.08, "stretch": 0.22},
         "worn": "steel_wall_worn",
-        "density": 7000
+        "density": 7000,
+        "stands": 8,
+        "sounds": {"like": "metal", "pitch": 0.9, "ring": 0.6, "hollow": 0.7, "volume": 1.8}
       },
-      "rust": {"texture": "relief_rust", "size": [8.0, 8.0], "roughness": 0.9, "tones": {"cube": 0.26, "patch": 0.14, "stretch": 0.2}, "density": 7000},
+      "rust": {"texture": "relief_rust", "size": [8.0, 8.0], "roughness": 0.9, "tones": {"cube": 0.26, "patch": 0.14, "stretch": 0.2}, "density": 7000, "stands": 5, "conducts": true, "sounds": {"like": "metal", "pitch": 0.75, "ring": 0.7, "volume": 1.8}},
       "copper": {
         "texture": "relief_pipe",
         "size": [8.0, 8.0],
@@ -3102,7 +3176,10 @@
         "roughness": 0.34,
         "metalness": 0.85,
         "tones": {"cube": 0.2, "patch": 0.1, "stretch": 0.15, "odd": "#4e9a82", "odd_share": 0.06},
-        "density": 7000
+        "density": 7000,
+        "stands": 8,
+        "conducts": true,
+        "sounds": {"like": "metal", "pitch": 0.75, "ring": 0.7, "volume": 1.8}
       },
       "tread": {
         "texture": "relief_tread",
@@ -3110,25 +3187,34 @@
         "roughness": 0.45,
         "metalness": 0.3,
         "tones": {"cube": 0.08, "patch": 0.06, "stretch": 0.2, "grain": 0.05},
-        "density": 7000
+        "density": 7000,
+        "stands": 8,
+        "conducts": true,
+        "sounds": {"like": "metal", "pitch": 0.75, "ring": 0.7, "volume": 1.8}
       },
-      "hazard": {"texture": "relief_hazard", "size": [3.0, 3.0], "roughness": 0.6, "tones": {"cube": 0.12, "patch": 0.05, "stretch": 0.18}, "density": 2300},
+      "hazard": {"texture": "relief_hazard", "size": [3.0, 3.0], "roughness": 0.6, "tones": {"cube": 0.12, "patch": 0.05, "stretch": 0.18}, "density": 2300, "stands": 5, "sounds": {"like": "metal", "pitch": 0.9, "ring": 0.6, "hollow": 0.7, "volume": 1.8}},
       "black": {
         "texture": "relief_dark",
         "size": [8.0, 8.0],
         "color": "#38383c",
         "roughness": 0.9,
         "tones": {"cube": 0.2, "patch": 0.1, "stretch": 0.1},
-        "density": 7000
+        "density": 7000,
+        "stands": 8,
+        "conducts": true,
+        "sounds": {"like": "metal", "pitch": 0.75, "ring": 0.7, "volume": 1.8}
       },
-      "white": {"texture": "relief_white", "size": [8.0, 8.0], "roughness": 0.6, "tones": {"cube": 0.08, "patch": 0.06, "stretch": 0.1}, "density": 2300},
+      "white": {"texture": "relief_white", "size": [8.0, 8.0], "roughness": 0.6, "tones": {"cube": 0.08, "patch": 0.06, "stretch": 0.1}, "density": 2300, "stands": 4, "sounds": {"like": "metal", "pitch": 0.9, "ring": 0.6, "hollow": 0.7, "volume": 1.8}},
       "red": {
         "texture": "relief_steel",
         "size": [8.0, 8.0],
         "color": "#ff4a38",
         "roughness": 0.5,
         "tones": {"cube": 0.16, "patch": 0.1, "stretch": 0.2},
-        "density": 7000
+        "density": 7000,
+        "stands": 10,
+        "conducts": true,
+        "sounds": {"like": "metal", "pitch": 0.75, "ring": 0.7, "volume": 1.8}
       },
       "blue": {
         "texture": "relief_steel",
@@ -3136,7 +3222,10 @@
         "color": "#4a92ff",
         "roughness": 0.5,
         "tones": {"cube": 0.16, "patch": 0.1, "stretch": 0.2},
-        "density": 7000
+        "density": 7000,
+        "stands": 10,
+        "conducts": true,
+        "sounds": {"like": "metal", "pitch": 0.75, "ring": 0.7, "volume": 1.8}
       },
       "yellow": {
         "texture": "relief_ochre",
@@ -3144,7 +3233,10 @@
         "color": "#ffe070",
         "roughness": 0.5,
         "tones": {"cube": 0.16, "patch": 0.1, "stretch": 0.2},
-        "density": 2300
+        "density": 2300,
+        "stands": 10,
+        "conducts": true,
+        "sounds": {"like": "metal", "pitch": 0.75, "ring": 0.7, "volume": 1.8}
       },
       "copper_plate": {
         "texture": "relief_steel",
@@ -3153,14 +3245,19 @@
         "roughness": 0.42,
         "metalness": 0.55,
         "tones": {"cube": 0.14, "patch": 0.1, "stretch": 0.2, "odd": "#4e8a78", "odd_share": 0.04},
-        "density": 7000
+        "density": 7000,
+        "stands": 5,
+        "conducts": true,
+        "sounds": {"like": "metal", "pitch": 0.9, "ring": 0.6, "hollow": 0.7, "volume": 1.8}
       },
       "flesh": {
         "texture": "relief_flesh",
         "size": [4.0, 4.0],
         "roughness": 0.32,
         "tones": {"cube": 0.16, "patch": 0.14, "stretch": 0.1, "grime_amount": 0.1},
-        "density": 2300
+        "density": 2300,
+        "stands": 3,
+        "sounds": {"like": "earth", "brightness": 0.7, "volume": 1.8}
       },
       "egg": {
         "texture": "relief_lamp",
@@ -3170,7 +3267,9 @@
         "glow": "#ff9020",
         "glow_strength": 1.7,
         "tones": {"cube": 0.2, "patch": 0.1, "stretch": 0, "grime_amount": 0},
-        "density": 2300
+        "density": 2300,
+        "stands": 2,
+        "sounds": {"like": "earth", "brightness": 0.7, "volume": 1.8}
       },
       "ember": {
         "texture": "relief_lamp",
@@ -3181,7 +3280,9 @@
         "glow_strength": 2.2,
         "glow_picture": true,
         "tones": {"cube": 0.03, "patch": 0, "stretch": 0.05, "grime_amount": 0},
-        "density": 2300
+        "density": 2300,
+        "stands": 3,
+        "sounds": {"like": "glass"}
       },
       "lamp": {
         "texture": "relief_lamp",
@@ -3191,7 +3292,9 @@
         "glow_strength": 2.6,
         "glow_picture": true,
         "tones": {"cube": 0.03, "patch": 0, "stretch": 0.05, "grime_amount": 0},
-        "density": 2300
+        "density": 2300,
+        "stands": 3,
+        "sounds": {"like": "glass"}
       },
       "screen": {
         "texture": "relief_screen",
@@ -3200,7 +3303,9 @@
         "glow_strength": 2.6,
         "glow_picture": true,
         "tones": {"cube": 0, "patch": 0, "stretch": 0, "grain": 0, "grime_amount": 0},
-        "density": 2300
+        "density": 2300,
+        "stands": 3,
+        "sounds": {"like": "glass"}
       },
       "nukage": {
         "texture": "relief_slime",
@@ -3209,7 +3314,8 @@
         "glow_strength": 2.2,
         "glow_picture": true,
         "tones": {"cube": 0.2, "patch": 0.1, "stretch": 0.2, "grime_amount": 0, "flicker": 0.35, "flicker_speed": 1.3},
-        "density": 2300
+        "density": 2300,
+        "stands": 3
       },
       "red_glow": {
         "texture": "relief_lamp",
@@ -3219,7 +3325,9 @@
         "glow": "#ff3018",
         "glow_strength": 1.8,
         "tones": {"cube": 0.1, "patch": 0, "stretch": 0, "grime_amount": 0},
-        "density": 2300
+        "density": 2300,
+        "stands": 3,
+        "sounds": {"like": "glass"}
       },
       "amber_glow": {
         "texture": "relief_lamp",
@@ -3229,7 +3337,9 @@
         "glow": "#ffa020",
         "glow_strength": 2.2,
         "tones": {"cube": 0.1, "patch": 0, "stretch": 0, "grime_amount": 0},
-        "density": 2300
+        "density": 2300,
+        "stands": 3,
+        "sounds": {"like": "glass"}
       },
       "green_glow": {
         "texture": "relief_lamp",
@@ -3239,7 +3349,9 @@
         "glow": "#50ff40",
         "glow_strength": 1.6,
         "tones": {"cube": 0.1, "patch": 0, "stretch": 0, "grime_amount": 0},
-        "density": 2300
+        "density": 2300,
+        "stands": 3,
+        "sounds": {"like": "glass"}
       },
       "exit_sign": {
         "texture": "relief_lamp",
@@ -3249,7 +3361,8 @@
         "glow": "#ff3018",
         "glow_strength": 3,
         "tones": {"cube": 0.1, "patch": 0, "stretch": 0, "grime_amount": 0},
-        "density": 2300
+        "density": 2300,
+        "sounds": {"like": "glass"}
       },
       "light_strip": {
         "texture": "relief_lamp",
@@ -3260,7 +3373,9 @@
         "glow_strength": 1.6,
         "glow_picture": true,
         "tones": {"cube": 0.03, "patch": 0, "stretch": 0.05, "grime_amount": 0},
-        "density": 2300
+        "density": 2300,
+        "stands": 3,
+        "sounds": {"like": "glass"}
       },
       "spent_lamp": {
         "texture": "relief_lamp",
@@ -3268,7 +3383,9 @@
         "color": "#5a554a",
         "roughness": 0.55,
         "tones": {"cube": 0.12, "patch": 0, "stretch": 0.05, "grime_amount": 0},
-        "density": 2300
+        "density": 2300,
+        "stands": 3,
+        "sounds": {"like": "glass"}
       },
       "spent_strip": {
         "texture": "relief_lamp",
@@ -3276,7 +3393,9 @@
         "color": "#48545a",
         "roughness": 0.55,
         "tones": {"cube": 0.12, "patch": 0, "stretch": 0.05, "grime_amount": 0},
-        "density": 2300
+        "density": 2300,
+        "stands": 3,
+        "sounds": {"like": "glass"}
       },
       "spent_ember": {
         "texture": "relief_lamp",
@@ -3284,7 +3403,9 @@
         "color": "#50362c",
         "roughness": 0.55,
         "tones": {"cube": 0.12, "patch": 0, "stretch": 0.05, "grime_amount": 0},
-        "density": 2300
+        "density": 2300,
+        "stands": 3,
+        "sounds": {"like": "glass"}
       },
       "spent_egg": {
         "texture": "relief_lamp",
@@ -3292,7 +3413,9 @@
         "color": "#5a3c18",
         "roughness": 0.55,
         "tones": {"cube": 0.12, "patch": 0, "stretch": 0.05, "grime_amount": 0},
-        "density": 2300
+        "density": 2300,
+        "stands": 2,
+        "sounds": {"like": "earth", "brightness": 0.7, "volume": 1.8}
       },
       "spent_red": {
         "texture": "relief_lamp",
@@ -3300,7 +3423,9 @@
         "color": "#4e140e",
         "roughness": 0.55,
         "tones": {"cube": 0.12, "patch": 0, "stretch": 0.05, "grime_amount": 0},
-        "density": 2300
+        "density": 2300,
+        "stands": 3,
+        "sounds": {"like": "glass"}
       },
       "spent_amber": {
         "texture": "relief_lamp",
@@ -3308,7 +3433,9 @@
         "color": "#543812",
         "roughness": 0.55,
         "tones": {"cube": 0.12, "patch": 0, "stretch": 0.05, "grime_amount": 0},
-        "density": 2300
+        "density": 2300,
+        "stands": 3,
+        "sounds": {"like": "glass"}
       },
       "spent_green": {
         "texture": "relief_lamp",
@@ -3316,7 +3443,9 @@
         "color": "#18441a",
         "roughness": 0.55,
         "tones": {"cube": 0.12, "patch": 0, "stretch": 0.05, "grime_amount": 0},
-        "density": 2300
+        "density": 2300,
+        "stands": 3,
+        "sounds": {"like": "glass"}
       },
       "spent_screen": {
         "texture": "relief_screen",
@@ -3324,7 +3453,9 @@
         "color": "#3c444a",
         "roughness": 0.55,
         "tones": {"cube": 0.12, "patch": 0, "stretch": 0.05, "grime_amount": 0},
-        "density": 2300
+        "density": 2300,
+        "stands": 3,
+        "sounds": {"like": "glass"}
       },
       "spent_nukage": {
         "texture": "relief_slime",
@@ -3332,14 +3463,17 @@
         "color": "#4e6840",
         "roughness": 0.55,
         "tones": {"cube": 0.12, "patch": 0, "stretch": 0.05, "grime_amount": 0},
-        "density": 2300
+        "density": 2300,
+        "stands": 3
       },
       "broken_inside": {
         "texture": "relief_concrete",
         "size": [8.0, 8.0],
         "roughness": 0.96,
         "tones": {"cube": 0.2, "patch": 0.14, "stretch": 0.18, "patch_size": [2, 2]},
-        "density": 2300
+        "density": 2300,
+        "stands": 8,
+        "sounds": {"like": "stone", "pitch": 0.9, "volume": 1.8}
       },
       "scorch_crater": {
         "texture": "relief_concrete",
@@ -3356,7 +3490,10 @@
         "metalness": 0.2,
         "tones": {"cube": 0.1, "patch": 0.08, "stretch": 0.22},
         "worn": "crate_strut_worn",
-        "density": 350
+        "density": 350,
+        "stands": 1.5,
+        "sounds": {"like": "wood", "hollow": 0.6, "volume": 1.8},
+        "burns": {"like": "timber", "smoke": 0.6, "seconds": 12, "chars": "crate_char"}
       },
       "crate_strut_worn": {
         "texture": "relief_steel",
@@ -3365,7 +3502,10 @@
         "roughness": 0.4,
         "metalness": 0.2,
         "tones": {"cube": 0.26, "patch": 0.12, "stretch": 0.1, "dark": "#c8a890", "light": "#fffff4", "odd": "#7a8290", "odd_share": 0.4, "odd_clump": 0},
-        "density": 350
+        "density": 350,
+        "stands": 1.5,
+        "sounds": {"like": "wood", "hollow": 0.6, "volume": 1.8},
+        "burns": {"like": "timber", "smoke": 0.6, "seconds": 12, "chars": "crate_char"}
       },
       "crate_side": {
         "texture": "relief_olive",
@@ -3373,7 +3513,10 @@
         "roughness": 0.66,
         "tones": {"cube": 0.12, "patch": 0.1, "stretch": 0.24},
         "worn": "crate_side_worn",
-        "density": 350
+        "density": 350,
+        "stands": 1.5,
+        "sounds": {"like": "wood", "hollow": 0.6, "volume": 1.8},
+        "burns": {"like": "timber", "smoke": 0.6, "seconds": 12, "chars": "crate_char"}
       },
       "crate_side_worn": {
         "texture": "relief_olive",
@@ -3381,9 +3524,18 @@
         "color": "#fffff0",
         "roughness": 0.54,
         "tones": {"cube": 0.26, "patch": 0.12, "stretch": 0.1, "dark": "#c8a890", "light": "#fffff4", "odd": "#5c6254", "odd_share": 0.4, "odd_clump": 0},
-        "density": 350
+        "density": 350,
+        "stands": 1.5,
+        "sounds": {"like": "wood", "hollow": 0.6, "volume": 1.8},
+        "burns": {"like": "timber", "smoke": 0.6, "seconds": 12, "chars": "crate_char"}
       },
-      "crate_band": {"texture": "relief_hazard", "size": [3.0, 3.0], "roughness": 0.6, "tones": {"cube": 0.12, "patch": 0.05, "stretch": 0.18}, "density": 350}
+      "crate_band": {"texture": "relief_hazard", "size": [3.0, 3.0], "roughness": 0.6, "tones": {"cube": 0.12, "patch": 0.05, "stretch": 0.18}, "density": 350, "stands": 1.5, "sounds": {"like": "wood", "hollow": 0.6, "volume": 1.8}, "burns": {"like": "timber", "smoke": 0.6, "seconds": 12, "chars": "crate_char"}},
+      "crate_char": {"texture": "relief_dark", "size": [8.0, 8.0], "color": "#5a4a42", "roughness": 0.95, "tones": {"cube": 0.3, "patch": 0.2, "stretch": 0.1}, "density": 180, "stands": 0.7, "sounds": {"like": "wood", "ring": 0.5, "brightness": 0.6, "volume": 1.2, "hollow": 0.6}, "burns": {"like": "char", "seconds": 16}},
+      "panel_sheet": {"texture": "relief_steel", "size": [8.0, 8.0], "roughness": 0.52, "metalness": 0.2, "tones": {"cube": 0.1, "patch": 0.08, "stretch": 0.22}, "density": 1050, "stands": 0.8, "sounds": {"like": "metal", "pitch": 0.9, "ring": 0.6, "hollow": 0.7, "volume": 1.8}},
+      "panel_olive": {"texture": "relief_olive", "size": [8.0, 8.0], "roughness": 0.66, "tones": {"cube": 0.12, "patch": 0.1, "stretch": 0.24}, "density": 1050, "stands": 2, "sounds": {"like": "metal", "pitch": 0.9, "ring": 0.6, "hollow": 0.7, "volume": 1.8}},
+      "panel_blue": {"texture": "relief_blue", "size": [8.0, 8.0], "roughness": 0.55, "tones": {"cube": 0.1, "patch": 0.08, "stretch": 0.2}, "density": 1050, "stands": 2, "sounds": {"like": "metal", "pitch": 0.9, "ring": 0.6, "hollow": 0.7, "volume": 1.8}},
+      "panel_rail": {"texture": "relief_dark", "size": [8.0, 8.0], "roughness": 0.55, "metalness": 0.15, "tones": {"cube": 0.13, "patch": 0.1, "stretch": 0.22}, "density": 1050, "stands": 0.8, "conducts": true, "sounds": {"like": "metal", "pitch": 0.9, "ring": 0.6, "hollow": 0.7, "volume": 1.8}},
+      "panel_hazard": {"texture": "relief_hazard", "size": [3.0, 3.0], "roughness": 0.6, "tones": {"cube": 0.12, "patch": 0.05, "stretch": 0.18}, "density": 1050, "stands": 0.8, "sounds": {"like": "metal", "pitch": 0.9, "ring": 0.6, "hollow": 0.7, "volume": 1.8}}
     }
   },
   {"type": "asset", "id": "relief_blue", "media": "image", "file": "textures/relief/blue.png", "sampling": "nearest"},
