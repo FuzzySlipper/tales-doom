@@ -149,23 +149,6 @@
     "cooldown_ms": 140
   },
 
-  { "type": "asset", "id": "loop_fire", "media": "audio", "file": "audio/loop_fire.ogg" },
-  { "type": "asset", "id": "loop_burner", "media": "audio", "file": "audio/loop_burner.ogg" },
-  { "type": "asset", "id": "loop_water_jet", "media": "audio", "file": "audio/loop_water_jet.ogg" },
-  { "type": "asset", "id": "loop_water_fall", "media": "audio", "file": "audio/loop_water_fall.ogg" },
-  { "type": "asset", "id": "sfx_wade_1", "media": "audio", "file": "audio/sfx_wade_1.ogg" },
-  { "type": "asset", "id": "sfx_wade_2", "media": "audio", "file": "audio/sfx_wade_2.ogg" },
-  { "type": "asset", "id": "sfx_wade_3", "media": "audio", "file": "audio/sfx_wade_3.ogg" },
-  {
-    "type": "sound_bank",
-    "id": "wade_bank",
-    "name": "Marine Boot in Knee-Deep Coolant",
-    "clips": ["sfx_wade_1", "sfx_wade_2", "sfx_wade_3"],
-    "volume": [0.22, 0.32],
-    "pitch": [0.9, 1.12],
-    "bus": "sfx"
-  },
-
   {
     "type": "asset",
     "id": "music_e1m1_cover",

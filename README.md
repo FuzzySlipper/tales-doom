@@ -16,8 +16,9 @@ A faithful, **full-RPG-under-the-hood** recreation of classic **Doom E1M1 (*Hang
 1. **Pure Doom on the surface, full RPG under the hood:**
    - Every shot, punch, fireball, armor absorption, pain stagger, ammo spend, pickup, barrel blast, and enemy drop runs through Rusty Tales' real RPG ruleset engine (`attribute`, `skill`, `track`, `slot`, `item`, `action`, `check`, `damage_type`, `condition`, `loot_table`, `timed_action`, and `tactical_behavior`) — never an abbreviated shooter bypass.
    - Baseline Marine stats and dice expressions are tuned to establish authentic E1M1 feel and feature parity first.
-2. **Modular foundation for future extemporization:**
-   - Because the E1M1 cover sits on a real modular Tales stack (`doom-rules`, `doom-art`, `doom-e1m1`), follow-up extension modules can layer on original twists — such as turning the Hangar into a 4-Marine squad dungeon crawler, adding RPG class builds, or toggling into turn-based tactical combat — without rewriting the base module.
+2. **Modular foundation & graduated spin-off:**
+   - The base stack (`doom-rules`, `doom-art`, `doom-e1m1`) stays focused on faithful solo-Marine E1M1 parity and serves as a clean public example of Rusty Tales + Asset Studio Hub workflows.
+   - The 4-bot fireteam roguelike with 6.25 cm breakable small-cube voxels (`tales-rust`) grew out of this workspace and has graduated into its own standalone repository (`tales-rust`).
 3. **Self-contained public demo (clone & play):**
    - Anyone cloning this repository gets all game definitions, level geometry, scripts, and original generated artwork/audio directly in git — no local WAD or regeneration step required to validate or play.
    - Includes a complete **Asset Studio Hub** setup (`asset-studio.json`, YAML-frontmattered `docs/`, doc templates, style profile, data collections, and a seedable task board) so it also serves as a public reference project for Asset Studio + Rusty Tales workflows.

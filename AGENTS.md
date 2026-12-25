@@ -57,9 +57,6 @@ dotnet run --project ../rusty-tales/src/RustyTales.Cli -- module validate module
 dotnet run --project ../rusty-tales/src/RustyTales.Cli -- module validate modules/doom-art
 dotnet run --project ../rusty-tales/src/RustyTales.Cli -- module validate modules/doom-e1m1
 
-# Check the squad's first-person arms, holds and clips (docs/tales-of-rust.md, "First-Person Arms, Holds & Clips")
-python3 tools/parabot-paint/check_fps.py
-
 # Check campaign reachability & graph diagnostics
 dotnet run --project ../rusty-tales/src/RustyTales.Cli -- module graph modules/doom-e1m1 --json
 
