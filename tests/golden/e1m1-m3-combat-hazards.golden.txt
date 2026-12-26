@@ -5,9 +5,9 @@ seed 7
 > pose
   Pose [57.00, 49.00, 4.25] yaw 0.0° pitch 0.0°, airborne.
 > goto 51.5 42
-  Pose [51.56, 41.87, 4.26] yaw 97.2° pitch 0.0°.
+  Pose [51.40, 41.87, 4.27] yaw 321.7° pitch 0.0°, on e1_floor_brown.
 > turn left 46
-  Pose [51.56, 41.87, 4.26] yaw 51.2° pitch 0.0°.
+  Pose [51.40, 41.87, 4.27] yaw 275.7° pitch 0.0°, on e1_floor_brown.
 > act fire_pistol
   Marine's Fire Pistol: windup (0-80 ms).
 > wait 450ms
@@ -30,7 +30,7 @@ seed 7
 > tallies
   E1M1: Hangar — Kills: 0/29 (0%) | Items: 0 | Secrets: 0/3 (0%) | Barrels Detonated: 0 | Armor Tier: none
 > goto 54 44
-  Pose [53.92, 44.01, 4.26] yaw 110.2° pitch 0.0°.
+  Pose [53.81, 43.85, 4.27] yaw 309.3° pitch 0.0°, on e1_floor_brown.
 > goto 82 38
   collect Combat Armor (Blue) (pickup_0_2019): Collected Combat Armor (Blue)..
   Picked up Combat MegaArmor (Blue, 50% absorption)!
@@ -39,7 +39,7 @@ seed 7
   Corrosive green nukage sears your boots!
   Marine loses 2 armor (nukage, 198 left).
   Marine loses 3 health (nukage, 97 left).
-  Pose [81.90, 38.01, 1.77] yaw 84.3° pitch 0.0°, on nukage_sec13.
+  Pose [81.90, 38.01, 1.77] yaw 86.7° pitch 0.0°, on nukage_sec13.
 > wait 2000ms
   Corrosive green nukage sears your boots!
   Marine loses 2 armor (nukage, 196 left).

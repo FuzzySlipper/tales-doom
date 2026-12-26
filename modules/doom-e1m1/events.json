@@ -9,10 +9,10 @@
   {
     "type": "event",
     "id": "activate_floor_59",
-    "kind": "place_door",
-    "door": "floor_sec59",
-    "action": "open",
-    "next": "set_floor_59"
+    "kind": "set",
+    "variable": "floor_59_lowered",
+    "value": "true",
+    "next": "note_floor_59"
   },
   {
     "type": "event",
@@ -31,10 +31,8 @@
   {
     "type": "event",
     "id": "activate_lift_70",
-    "kind": "place_door",
-    "door": "lift_sec70",
-    "action": "open",
-    "next": "note_lift_70"
+    "kind": "text",
+    "text": "The eastern gallery lift descends with a metallic hiss."
   },
   {
     "type": "event",
@@ -55,7 +53,12 @@
     "kind": "effect",
     "member": 1,
     "operations": [
-      { "op": "damage", "track": "doom-rules:hp", "amount": "5", "damage_type": "nukage" }
+      {
+        "op": "damage",
+        "track": "doom-rules:hp",
+        "amount": "5",
+        "damage_type": "nukage"
+      }
     ]
   },
   {
@@ -137,7 +140,11 @@
     "id": "pickup_health_bonus_fx",
     "kind": "effect",
     "operations": [
-      { "op": "heal", "track": "doom-rules:hp", "amount": "1" }
+      {
+        "op": "heal",
+        "track": "doom-rules:hp",
+        "amount": "1"
+      }
     ]
   },
   {
@@ -152,7 +159,11 @@
     "id": "pickup_stimpack_fx",
     "kind": "effect",
     "operations": [
-      { "op": "heal", "track": "doom-rules:hp", "amount": "10" }
+      {
+        "op": "heal",
+        "track": "doom-rules:hp",
+        "amount": "10"
+      }
     ]
   },
   {
@@ -167,7 +178,11 @@
     "id": "pickup_medikit_fx",
     "kind": "effect",
     "operations": [
-      { "op": "heal", "track": "doom-rules:hp", "amount": "25" }
+      {
+        "op": "heal",
+        "track": "doom-rules:hp",
+        "amount": "25"
+      }
     ]
   },
   {
@@ -182,7 +197,11 @@
     "id": "pickup_armor_bonus_fx",
     "kind": "effect",
     "operations": [
-      { "op": "heal", "track": "doom-rules:armor", "amount": "1" }
+      {
+        "op": "heal",
+        "track": "doom-rules:armor",
+        "amount": "1"
+      }
     ]
   },
   {
@@ -197,9 +216,19 @@
     "id": "pickup_green_armor_fx",
     "kind": "effect",
     "operations": [
-      { "op": "heal", "track": "doom-rules:armor", "amount": "100" },
-      { "op": "remove_condition", "condition": "doom-rules:armor_blue" },
-      { "op": "apply_condition", "condition": "doom-rules:armor_green" }
+      {
+        "op": "heal",
+        "track": "doom-rules:armor",
+        "amount": "100"
+      },
+      {
+        "op": "remove_condition",
+        "condition": "doom-rules:armor_blue"
+      },
+      {
+        "op": "apply_condition",
+        "condition": "doom-rules:armor_green"
+      }
     ]
   },
   {
@@ -214,9 +243,19 @@
     "id": "pickup_blue_armor_fx",
     "kind": "effect",
     "operations": [
-      { "op": "heal", "track": "doom-rules:armor", "amount": "200" },
-      { "op": "remove_condition", "condition": "doom-rules:armor_green" },
-      { "op": "apply_condition", "condition": "doom-rules:armor_blue" }
+      {
+        "op": "heal",
+        "track": "doom-rules:armor",
+        "amount": "200"
+      },
+      {
+        "op": "remove_condition",
+        "condition": "doom-rules:armor_green"
+      },
+      {
+        "op": "apply_condition",
+        "condition": "doom-rules:armor_blue"
+      }
     ]
   },
   {
@@ -231,7 +270,11 @@
     "id": "pickup_bullet_clip_fx",
     "kind": "effect",
     "operations": [
-      { "op": "heal", "track": "doom-rules:ammo_bullets", "amount": "10" }
+      {
+        "op": "heal",
+        "track": "doom-rules:ammo_bullets",
+        "amount": "10"
+      }
     ]
   },
   {
@@ -246,7 +289,11 @@
     "id": "pickup_bullet_box_fx",
     "kind": "effect",
     "operations": [
-      { "op": "heal", "track": "doom-rules:ammo_bullets", "amount": "50" }
+      {
+        "op": "heal",
+        "track": "doom-rules:ammo_bullets",
+        "amount": "50"
+      }
     ]
   },
   {
@@ -261,7 +308,11 @@
     "id": "pickup_shell_pack_fx",
     "kind": "effect",
     "operations": [
-      { "op": "heal", "track": "doom-rules:ammo_shells", "amount": "4" }
+      {
+        "op": "heal",
+        "track": "doom-rules:ammo_shells",
+        "amount": "4"
+      }
     ]
   },
   {
@@ -276,7 +327,11 @@
     "id": "pickup_shell_box_fx",
     "kind": "effect",
     "operations": [
-      { "op": "heal", "track": "doom-rules:ammo_shells", "amount": "20" }
+      {
+        "op": "heal",
+        "track": "doom-rules:ammo_shells",
+        "amount": "20"
+      }
     ]
   },
   {
@@ -299,7 +354,11 @@
     "id": "pickup_shotgun_shells",
     "kind": "effect",
     "operations": [
-      { "op": "heal", "track": "doom-rules:ammo_shells", "amount": "8" }
+      {
+        "op": "heal",
+        "track": "doom-rules:ammo_shells",
+        "amount": "8"
+      }
     ]
   },
   {
@@ -315,5 +374,127 @@
     "id": "exit_e1m1_msg",
     "kind": "text",
     "text": "The heavy exit switch slams down! E1M1: Hangar Complete — Entering E1M2: Nuclear Plant (coming soon)."
+  },
+  {
+    "type": "event",
+    "id": "open_door_sec4",
+    "kind": "open",
+    "door": "door_sec4",
+    "next": "open_door_sec4_1"
+  },
+  {
+    "type": "event",
+    "id": "open_door_sec4_1",
+    "kind": "open",
+    "door": "door_sec4_1",
+    "next": "open_door_sec4_2"
+  },
+  {
+    "type": "event",
+    "id": "open_door_sec4_2",
+    "kind": "open",
+    "door": "door_sec4_2",
+    "next": "open_door_sec4_3"
+  },
+  {
+    "type": "event",
+    "id": "open_door_sec4_3",
+    "kind": "open",
+    "door": "door_sec4_3",
+    "next": "open_door_sec4_msg"
+  },
+  {
+    "type": "event",
+    "id": "open_door_sec4_msg",
+    "kind": "text",
+    "text": "The Phobos blast door hisses upward."
+  },
+  {
+    "type": "event",
+    "id": "open_door_sec68",
+    "kind": "open",
+    "door": "door_sec68",
+    "next": "open_door_sec68_1"
+  },
+  {
+    "type": "event",
+    "id": "open_door_sec68_1",
+    "kind": "open",
+    "door": "door_sec68_1",
+    "next": "open_door_sec68_2"
+  },
+  {
+    "type": "event",
+    "id": "open_door_sec68_2",
+    "kind": "open",
+    "door": "door_sec68_2",
+    "next": "open_door_sec68_3"
+  },
+  {
+    "type": "event",
+    "id": "open_door_sec68_3",
+    "kind": "open",
+    "door": "door_sec68_3",
+    "next": "open_door_sec68_msg"
+  },
+  {
+    "type": "event",
+    "id": "open_door_sec68_msg",
+    "kind": "text",
+    "text": "A hidden service bulkhead slides open into the ceiling!"
+  },
+  {
+    "type": "event",
+    "id": "open_door_sec76",
+    "kind": "open",
+    "door": "door_sec76",
+    "next": "open_door_sec76_1"
+  },
+  {
+    "type": "event",
+    "id": "open_door_sec76_1",
+    "kind": "open",
+    "door": "door_sec76_1",
+    "next": "open_door_sec76_2"
+  },
+  {
+    "type": "event",
+    "id": "open_door_sec76_2",
+    "kind": "open",
+    "door": "door_sec76_2",
+    "next": "open_door_sec76_3"
+  },
+  {
+    "type": "event",
+    "id": "open_door_sec76_3",
+    "kind": "open",
+    "door": "door_sec76_3",
+    "next": "open_door_sec76_msg"
+  },
+  {
+    "type": "event",
+    "id": "open_door_sec76_msg",
+    "kind": "text",
+    "text": "The heavy hangar blast door lifts open."
+  },
+  {
+    "type": "event",
+    "id": "open_door_sec81",
+    "kind": "open",
+    "door": "door_sec81",
+    "next": "open_door_sec81_1"
+  },
+  {
+    "type": "event",
+    "id": "open_door_sec81_1",
+    "kind": "open",
+    "door": "door_sec81_1",
+    "next": "open_door_sec81_msg"
+  },
+  {
+    "type": "event",
+    "id": "open_door_sec81_msg",
+    "kind": "text",
+    "text": "The exit airlock bulkhead rises with a pneumatic roar."
   }
 ]
