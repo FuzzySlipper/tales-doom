@@ -269,9 +269,9 @@ def main():
             f_vox = max(0, int(round(fy * 4)))
             # Quantize ceiling to 0.5m (2-voxel) steps to keep unique profile count crisp and compact
             if is_sky and 66 <= cx <= 105 and 25 <= cy <= 54:
-                c_vox = 36  # Uniform open Phobos sky ceiling across the entire central courtyard!
+                c_vox = 26  # Open Phobos sky parapet height over the central courtyard (matches 'W' parapet!)
             elif is_sky:
-                c_vox = 44  # Uniform open Phobos sky ceiling across the western scenic exterior!
+                c_vox = 42  # Open Phobos sky parapet height over the western scenic exterior
             else:
                 c_vox = max(f_vox + 10, int(round(cy_h * 2)) * 2)
                 c_vox = min(c_vox, 50)
@@ -345,6 +345,26 @@ def main():
                 if open_nbrs >= 3:
                     solid_pillars.add((cx, cy))
 
+    # Identify outer courtyard parapet solids (solid cells not touching any indoor open cell)
+    # so they stop cleanly at the courtyard parapet height and reveal the Phobos mountain horizon!
+    sky_grid = [[bool(open_grid[cy][cx] and cell_info[cy][cx][2] in ("courtyard", "courtyard_nukage")) for cx in range(W)] for cy in range(H)]
+    parapet_solids = set()
+    for cy in range(H):
+        for cx in range(W):
+            if open_grid[cy][cx] or (cx, cy) in solid_pillars:
+                continue
+            touches_indoor = False
+            for dy in (-2, -1, 0, 1, 2):
+                for dx in (-2, -1, 0, 1, 2):
+                    nx, ny = cx + dx, cy + dy
+                    if 0 <= nx < W and 0 <= ny < H and open_grid[ny][nx] and not sky_grid[ny][nx]:
+                        touches_indoor = True
+                        break
+                if touches_indoor:
+                    break
+            if not touches_indoor:
+                parapet_solids.add((cx, cy))
+
     # Quantize profiles cleanly to fit inside PROFILE_CHARS
     # Group exact (f_vox, c_vox, style, wall_s, floor_s, ceil_s)
     # First check count; if > len(PROFILE_CHARS) - 2, merge nearby ceil heights to multiples of 4 (1m)
@@ -363,7 +383,7 @@ def main():
                 prof_map[key] = prof_map.get(key, 0) + 1
         return prof_map
 
-    avail = [c for c in PROFILE_CHARS if c not in ("#", "P", ".")]
+    avail = [c for c in PROFILE_CHARS if c not in ("#", "P", "W", ".")]
     ceil_step = 2
     prof_counts = collect_profiles(ceil_step)
     while len(prof_counts) > len(avail) and ceil_step < 12:
@@ -389,10 +409,11 @@ def main():
     profiles = {
         "#": {"shape": "solid", "walls": "e1_startan"},
         "P": {"shape": "solid", "style": "pillar", "walls": "e1_steel"},
+        "W": {"shape": "solid", "sky": True, "ceiling": 26, "walls": "e1_brown144"},
     }
     for key, ch in key_to_char.items():
         fv, cv, st, ws, fs, cs = key
-        profiles[ch] = {
+        prof = {
             "shape": "open",
             "floor": fv,
             "ceiling": cv,
@@ -401,6 +422,9 @@ def main():
             "floors": fs,
             "ceilings": cs,
         }
+        if st in ("courtyard", "courtyard_nukage"):
+            prof["sky"] = True
+        profiles[ch] = prof
 
     cells_rows = []
     open_count = 0
@@ -408,7 +432,12 @@ def main():
         row = []
         for cx in range(W):
             if not open_grid[cy][cx]:
-                row.append("P" if (cx, cy) in solid_pillars else "#")
+                if (cx, cy) in solid_pillars:
+                    row.append("P")
+                elif (cx, cy) in parapet_solids:
+                    row.append("W")
+                else:
+                    row.append("#")
             else:
                 open_count += 1
                 fv, cv, st, ws, fs, cs = cell_info[cy][cx]
@@ -464,6 +493,7 @@ def main():
         "clock": hangar.get("clock", {"mode": "real_time"}),
         "entries": hangar["entries"],
         "continuous": hangar["continuous"],
+        "sky": hangar["sky"],
         "lighting": {
             "ambient": "0.34",
             "tint": [{"color": "#c6d2e2"}],
