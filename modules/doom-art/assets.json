@@ -380,5 +380,24 @@
     "media": "image",
     "file": "sprites/icon_weapon.png",
     "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "voxel_barrel_model",
+    "media": "model",
+    "file": "models/voxel_barrel.glb",
+    "tags": ["figure", "prop", "hazard", "voxel"],
+    "figure": {
+      "kind": "rigged_glb",
+      "height": 1.15,
+      "facing": 0,
+      "clips": {
+        "idle": { "clip": "Idle", "loop": true },
+        "pain": { "clip": "Pain", "loop": false },
+        "hit": { "clip": "Pain", "loop": false },
+        "death": { "clip": "Death", "loop": false },
+        "die": { "clip": "Death", "loop": false }
+      }
+    }
   }
 ]

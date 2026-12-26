@@ -103,28 +103,27 @@ def sample_tris(bins, px, pz):
     return hits
 
 
-def classify_zone(cx, cy, fmat, cmat, wmat):
+def classify_zone(cx, cy, fmat, cmat, wmat, is_sky=False):
     """Maps E1M1 PRMESH material names to authentic E1M1 micro-voxel style + surfaces."""
     fl = (fmat or "").lower()
-    cl = (cmat or "").lower()
     wl = (wmat or "").lower()
 
     # Exit room (south end of map)
     if cy >= 81 and 113 <= cx <= 123:
         return "exit_room", "e1_dark_steel", "e1_floor_hex", "e1_ceil"
 
-    # Glowing nukage pit (outdoor courtyard pool vs indoor zigzag pit)
-    if "nukage" in fl:
-        if 70 <= cx <= 96 and 25 <= cy <= 50:
+    # True open-air F_SKY1 outdoor courtyards (only where hangar.prmesh has no ceiling tris!)
+    if is_sky:
+        if "nukage" in fl:
             return "courtyard_nukage", "e1_brown144", "e1_nukage", "e1_sky_lamp"
-        return "nukage_pit", "e1_sladwall", "e1_nukage", "e1_ceil"
-
-    # Outdoor courtyard (central yard & overlook)
-    if "floor1_1" in fl or "floor7_2" in cl or "floor6_2" in cl or (70 <= cx <= 96 and 25 <= cy <= 50 and "floor7_2" in fl):
         return "courtyard", "e1_brown144", "e1_floor_yard", "e1_sky_lamp"
 
-    # Iconic cobalt-blue carpet arrival hall
-    if "flat14" in fl:
+    # Indoor glowing nukage pit (zigzag room)
+    if "nukage" in fl:
+        return "nukage_pit", "e1_sladwall", "e1_nukage", "e1_ceil"
+
+    # Iconic cobalt-blue carpet arrival hall & west armor pedestals
+    if "flat14" in fl or "floor1_1" in fl:
         return "blue_carpet", "e1_startan", "e1_blue_carpet", "e1_ceil"
 
     # Computer station / mainframe wing
@@ -182,17 +181,20 @@ def make_box_map(open_grid, door_edges):
     return ["".join(r) for r in rows]
 
 
+BASE_PLACE_MESH_REV = "e275201"
+
+
 def load_source_json(rel_path: str):
     p = ROOT / rel_path
     data = json.loads(p.read_text())
     if rel_path.endswith("areas.json") and data[0].get("place_mesh") is None:
-        raw = subprocess.check_output(["git", "show", f"HEAD:{rel_path}"], cwd=ROOT, text=True)
+        raw = subprocess.check_output(["git", "show", f"{BASE_PLACE_MESH_REV}:{rel_path}"], cwd=ROOT, text=True)
         return json.loads(raw)
     if rel_path.endswith("events.json"):
-        # Always derive cleanly from HEAD if areas.json was already converted
+        # Always derive cleanly from the pre-conversion place_mesh commit if areas.json was already converted
         areas_cur = json.loads(AREAS_JSON.read_text())
         if areas_cur[0].get("place_mesh") is None:
-            raw = subprocess.check_output(["git", "show", f"HEAD:{rel_path}"], cwd=ROOT, text=True)
+            raw = subprocess.check_output(["git", "show", f"{BASE_PLACE_MESH_REV}:{rel_path}"], cwd=ROOT, text=True)
             return json.loads(raw)
     return data
 
@@ -253,17 +255,23 @@ def main():
             above = [t for t in chits if t[0] > fy + 0.5]
             if above:
                 cy_h, cmat = min(above, key=lambda t: t[0])
+                is_sky = False
             else:
-                cy_h, cmat = fy + 6.5, "m13_floor7_2"  # Outdoor sky sector (tall Phobos skylight!)
+                # True open-air F_SKY1 sectors only exist in the central courtyard & west scenic exterior
+                is_sky = (66 <= cx <= 105 and 25 <= cy <= 54) or (cx <= 25 and 22 <= cy <= 50)
+                cy_h = (fy + 6.5) if is_sky else (fy + 3.5)
+                cmat = "f_sky1" if is_sky else "m1_ceil3_5"
 
             wmat = nearest_wall_mat(cx + 0.5, cy + 0.5)
-            style, wall_s, floor_s, ceil_s = classify_zone(cx, cy, fmat, cmat, wmat)
+            style, wall_s, floor_s, ceil_s = classify_zone(cx, cy, fmat, cmat, wmat, is_sky=is_sky)
 
             # Quantize to authored voxels (resolution=4 -> 1 voxel = 0.25m!)
             f_vox = max(0, int(round(fy * 4)))
             # Quantize ceiling to 0.5m (2-voxel) steps to keep unique profile count crisp and compact
-            if style in ("courtyard", "courtyard_nukage") and 70 <= cx <= 96 and 25 <= cy <= 50:
-                c_vox = 36  # Uniform open Phobos sky ceiling across the entire outdoor courtyard!
+            if is_sky and 66 <= cx <= 105 and 25 <= cy <= 54:
+                c_vox = 36  # Uniform open Phobos sky ceiling across the entire central courtyard!
+            elif is_sky:
+                c_vox = 44  # Uniform open Phobos sky ceiling across the western scenic exterior!
             else:
                 c_vox = max(f_vox + 10, int(round(cy_h * 2)) * 2)
                 c_vox = min(c_vox, 50)

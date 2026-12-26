@@ -42,7 +42,7 @@ seed 1
   Picked up Security Armor (Green, 33% absorption).
   Marine regains 100 armor (102).
   Marine is Security Armor (33%).
-  Pose [17.27, 37.00, 8.27] yaw 269.3° pitch -5.0°, on e1_floor_yard.
+  Pose [17.27, 37.00, 8.27] yaw 269.3° pitch -5.0°, on e1_blue_carpet.
 > goto 57 36
   Pose [56.92, 36.00, 3.77] yaw 88.6° pitch -5.0°, on e1_blue_carpet.
 > goto 66 19
