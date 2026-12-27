@@ -1,0 +1,32 @@
+{
+  "type": "voxel_references",
+  "pieces": {
+    "e1m1_relief/vga_exit_sign": {
+      "views": {
+        "front": {
+          "image": "textures/tex_exit_sign.png",
+          "region": [0, 0, 128, 128]
+        }
+      },
+      "height": 5
+    },
+    "e1m1_relief/vga_exit_switch": {
+      "views": {
+        "front": {
+          "image": "textures/tex_switch_wall.png",
+          "region": [0, 0, 128, 128]
+        }
+      },
+      "height": 3
+    },
+    "e1m1_relief/vga_comp_mural": {
+      "views": {
+        "front": {
+          "image": "textures/tex_comp_bank.png",
+          "region": [0, 0, 128, 128]
+        }
+      },
+      "height": 6
+    }
+  }
+}

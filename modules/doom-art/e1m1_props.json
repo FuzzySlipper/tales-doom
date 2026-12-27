@@ -1,0 +1,339 @@
+[
+  {
+    "type": "asset",
+    "id": "vga_barrel_south",
+    "media": "image",
+    "file": "objects/vga_barrel_south.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "vga_barrel_north",
+    "media": "image",
+    "file": "objects/vga_barrel_north.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "vga_barrel_east",
+    "media": "image",
+    "file": "objects/vga_barrel_east.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "vga_barrel_west",
+    "media": "image",
+    "file": "objects/vga_barrel_west.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "vga_stimpack_south",
+    "media": "image",
+    "file": "objects/vga_stimpack_south.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "vga_stimpack_north",
+    "media": "image",
+    "file": "objects/vga_stimpack_north.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "vga_medikit_south",
+    "media": "image",
+    "file": "objects/vga_medikit_south.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "vga_medikit_north",
+    "media": "image",
+    "file": "objects/vga_medikit_north.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "vga_ammo_shells_south",
+    "media": "image",
+    "file": "objects/vga_ammo_shells_south.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "vga_ammo_shells_north",
+    "media": "image",
+    "file": "objects/vga_ammo_shells_north.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "vga_ammo_clip_south",
+    "media": "image",
+    "file": "objects/vga_ammo_clip_south.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "vga_ammo_clip_north",
+    "media": "image",
+    "file": "objects/vga_ammo_clip_north.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "vga_health_bonus_south",
+    "media": "image",
+    "file": "objects/vga_health_bonus_south.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "vga_health_bonus_north",
+    "media": "image",
+    "file": "objects/vga_health_bonus_north.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "vga_health_bonus_east",
+    "media": "image",
+    "file": "objects/vga_health_bonus_east.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "vga_health_bonus_west",
+    "media": "image",
+    "file": "objects/vga_health_bonus_west.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "vga_armor_bonus_south",
+    "media": "image",
+    "file": "objects/vga_armor_bonus_south.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "vga_armor_bonus_north",
+    "media": "image",
+    "file": "objects/vga_armor_bonus_north.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "vga_armor_green_south",
+    "media": "image",
+    "file": "objects/vga_armor_green_south.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "vga_armor_green_north",
+    "media": "image",
+    "file": "objects/vga_armor_green_north.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "vga_armor_blue_south",
+    "media": "image",
+    "file": "objects/vga_armor_blue_south.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "vga_armor_blue_north",
+    "media": "image",
+    "file": "objects/vga_armor_blue_north.png",
+    "sampling": "nearest"
+  },
+  {
+    "type": "asset",
+    "id": "vga_barrel",
+    "media": "cube_object",
+    "file": "objects/vga_barrel.cubeobject",
+    "pictures": {
+      "south": "vga_barrel_south",
+      "north": "vga_barrel_north",
+      "east": "vga_barrel_east",
+      "west": "vga_barrel_west"
+    }
+  },
+  {
+    "type": "asset",
+    "id": "vga_stimpack",
+    "media": "cube_object",
+    "file": "objects/vga_stimpack.cubeobject",
+    "pictures": {
+      "south": "vga_stimpack_south",
+      "north": "vga_stimpack_north"
+    }
+  },
+  {
+    "type": "asset",
+    "id": "vga_medikit",
+    "media": "cube_object",
+    "file": "objects/vga_medikit.cubeobject",
+    "pictures": {
+      "south": "vga_medikit_south",
+      "north": "vga_medikit_north"
+    }
+  },
+  {
+    "type": "asset",
+    "id": "vga_ammo_shells",
+    "media": "cube_object",
+    "file": "objects/vga_ammo_shells.cubeobject",
+    "pictures": {
+      "south": "vga_ammo_shells_south",
+      "north": "vga_ammo_shells_north"
+    }
+  },
+  {
+    "type": "asset",
+    "id": "vga_ammo_clip",
+    "media": "cube_object",
+    "file": "objects/vga_ammo_clip.cubeobject",
+    "pictures": {
+      "south": "vga_ammo_clip_south",
+      "north": "vga_ammo_clip_north"
+    }
+  },
+  {
+    "type": "asset",
+    "id": "vga_health_bonus",
+    "media": "cube_object",
+    "file": "objects/vga_health_bonus.cubeobject",
+    "pictures": {
+      "south": "vga_health_bonus_south",
+      "north": "vga_health_bonus_north",
+      "east": "vga_health_bonus_east",
+      "west": "vga_health_bonus_west"
+    }
+  },
+  {
+    "type": "asset",
+    "id": "vga_armor_bonus",
+    "media": "cube_object",
+    "file": "objects/vga_armor_bonus.cubeobject",
+    "pictures": {
+      "south": "vga_armor_bonus_south",
+      "north": "vga_armor_bonus_north"
+    }
+  },
+  {
+    "type": "asset",
+    "id": "vga_armor_green",
+    "media": "cube_object",
+    "file": "objects/vga_armor_green.cubeobject",
+    "pictures": {
+      "south": "vga_armor_green_south",
+      "north": "vga_armor_green_north"
+    }
+  },
+  {
+    "type": "asset",
+    "id": "vga_armor_blue",
+    "media": "cube_object",
+    "file": "objects/vga_armor_blue.cubeobject",
+    "pictures": {
+      "south": "vga_armor_blue_south",
+      "north": "vga_armor_blue_north"
+    }
+  },
+  {
+    "type": "prop_set",
+    "id": "e1m1_props",
+    "surfaces": "e1m1_surfaces",
+    "props": {
+      "vga_barrel": {
+        "tags": [
+          "e1m1",
+          "vga"
+        ],
+        "anchor": "floor",
+        "breakable": true,
+        "object": "vga_barrel"
+      },
+      "vga_stimpack": {
+        "tags": [
+          "e1m1",
+          "vga"
+        ],
+        "anchor": "floor",
+        "breakable": true,
+        "object": "vga_stimpack"
+      },
+      "vga_medikit": {
+        "tags": [
+          "e1m1",
+          "vga"
+        ],
+        "anchor": "floor",
+        "breakable": true,
+        "object": "vga_medikit"
+      },
+      "vga_ammo_shells": {
+        "tags": [
+          "e1m1",
+          "vga"
+        ],
+        "anchor": "floor",
+        "breakable": true,
+        "object": "vga_ammo_shells"
+      },
+      "vga_ammo_clip": {
+        "tags": [
+          "e1m1",
+          "vga"
+        ],
+        "anchor": "floor",
+        "breakable": true,
+        "object": "vga_ammo_clip"
+      },
+      "vga_health_bonus": {
+        "tags": [
+          "e1m1",
+          "vga"
+        ],
+        "anchor": "floor",
+        "breakable": true,
+        "object": "vga_health_bonus"
+      },
+      "vga_armor_bonus": {
+        "tags": [
+          "e1m1",
+          "vga"
+        ],
+        "anchor": "floor",
+        "breakable": true,
+        "object": "vga_armor_bonus"
+      },
+      "vga_armor_green": {
+        "tags": [
+          "e1m1",
+          "vga"
+        ],
+        "anchor": "floor",
+        "breakable": true,
+        "object": "vga_armor_green"
+      },
+      "vga_armor_blue": {
+        "tags": [
+          "e1m1",
+          "vga"
+        ],
+        "anchor": "floor",
+        "breakable": true,
+        "object": "vga_armor_blue"
+      }
+    },
+    "name": "E1M1 VGA Pickups & Hazard Drums"
+  }
+]

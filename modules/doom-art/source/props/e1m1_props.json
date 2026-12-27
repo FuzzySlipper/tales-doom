@@ -1,0 +1,1661 @@
+[
+  {
+    "type": "voxel_model",
+    "id": "vga_barrel",
+    "surfaces_file": "../../e1m1_relief.json",
+    "surfaces": "e1m1_surfaces",
+    "cube": 0.0625,
+    "size": [
+      12,
+      12,
+      16
+    ],
+    "legend": {
+      "e": "e1_floor_yard",
+      "b": "e1_black",
+      "r": "e1_brown1",
+      "n": "e1_nukage",
+      "R": "e1_dark_steel"
+    },
+    "layers": [
+      {
+        "rows": [
+          "............",
+          "............",
+          "............",
+          "....eeee....",
+          "...eeeeeb...",
+          "...eeeeee...",
+          "...eeeeee...",
+          "...eeeeeb...",
+          "....eeee....",
+          "............",
+          "............",
+          "............"
+        ]
+      },
+      {
+        "rows": [
+          "............",
+          "....ee......",
+          "..rreeee....",
+          "..rreeeee...",
+          ".eereeeeeb..",
+          ".eeeeeeeee..",
+          ".eeeeeeeee..",
+          ".eereeeeeb..",
+          "..ereeeee...",
+          "..rreeee....",
+          "....ee......",
+          "............"
+        ]
+      },
+      {
+        "rows": [
+          "....ee......",
+          "..rreebe....",
+          ".rrreebebb..",
+          ".rrreebebb..",
+          "eeereebebeb.",
+          "eeeeeebbbbb.",
+          "bbbbbebeeee.",
+          "eeereebebeb.",
+          ".bbreebebr..",
+          ".rrreebebb..",
+          "..rreebe....",
+          "....ee......"
+        ]
+      },
+      {
+        "rows": [
+          "....eeeb....",
+          "..eeeeebbb..",
+          ".reeeeebbbb.",
+          ".eeeeeebbbb.",
+          "reeeeeebbbbb",
+          "eeeeeeeeeeee",
+          "eeeeeeeeeeee",
+          "rbbeeeebbeeb",
+          ".bbeeeebbee.",
+          ".reeeeebbbb.",
+          "..eeeeebbb..",
+          "....eeeb...."
+        ]
+      },
+      {
+        "rows": [
+          "....eebb....",
+          "..eeeebbbb..",
+          ".eeeeebbbbb.",
+          ".eeeeebbbbb.",
+          "eeeeeebbbbbb",
+          "eeeeeebbbbbb",
+          "bbbbbebeeeee",
+          "ebbeeebbbeeb",
+          ".bbeeebbbee.",
+          ".eeeeebbbbb.",
+          "..eeeebbbb..",
+          "....eebb...."
+        ]
+      },
+      {
+        "rows": [
+          "....eeee....",
+          "..eeeeeebb..",
+          ".eeeeeeebbb.",
+          ".eeeeeeebbb.",
+          "eeeeeeeebeeb",
+          "eeeeeeeeeeee",
+          "eeeeeeeeeeee",
+          "eeeeeeeebeeb",
+          ".bbeeeeebee.",
+          ".eeeeeeebbb.",
+          "..eeeeeebb..",
+          "....eeee...."
+        ]
+      },
+      {
+        "rows": [
+          "....eeee....",
+          "..rreeeeeb..",
+          ".rrreeeeebb.",
+          ".rrreeeeeee.",
+          "eeereeeeeeeb",
+          "eeeeeeeeeeee",
+          "eeeeeeeeeeee",
+          "eeereeeeeeeb",
+          ".eereeeeerr.",
+          ".rrreeeeebb.",
+          "..rreeeeeb..",
+          "....eeee...."
+        ]
+      },
+      {
+        "rows": [
+          "....eeee....",
+          "..rreeeeeb..",
+          ".rrreeeeebb.",
+          ".rrreeeeeee.",
+          "reereeeeeeeb",
+          "eeeeeeeeeeee",
+          "eeeeeeeeeeee",
+          "reereeeeeeeb",
+          ".eereeeeerr.",
+          ".rrreeeeebb.",
+          "..rreeeeeb..",
+          "....eeee...."
+        ]
+      },
+      {
+        "rows": [
+          "....eeee....",
+          "..rreeeebb..",
+          ".rrreeeebbb.",
+          ".rrreeeebbb.",
+          "reereeeebeeb",
+          "eeeeeeeeeeee",
+          "eeeeeeeeeeee",
+          "reereeeebeeb",
+          ".bbreeeebrr.",
+          ".rrreeeebbb.",
+          "..rreeeebb..",
+          "....eeee...."
+        ]
+      },
+      {
+        "rows": [
+          "....eeeb....",
+          "..reeeebbb..",
+          ".rreeeebbbb.",
+          ".eeeeeebbbb.",
+          "reeeeeebbbbb",
+          "eeeeeeeeeeee",
+          "eeeeeeeeeeee",
+          "rbbeeeebbeeb",
+          ".bbeeeebbee.",
+          ".rreeeebbbb.",
+          "..reeeebbb..",
+          "....eeeb...."
+        ]
+      },
+      {
+        "rows": [
+          "....eeee....",
+          "..rreeeeeb..",
+          ".erreeeeebb.",
+          ".rrreeeeeee.",
+          "eeereeeeeeeb",
+          "eeeeeeeeeeee",
+          "eeeeeeeeeeee",
+          "eeereeeeeeeb",
+          ".eereeeeerr.",
+          ".erreeeeebb.",
+          "..rreeeeeb..",
+          "....eeee...."
+        ]
+      },
+      {
+        "rows": [
+          "....eeee....",
+          "..reeeeebb..",
+          ".rreeeeebbb.",
+          ".eeeeeeebbb.",
+          "eeeeeeeebeeb",
+          "eeeeeeeeeeee",
+          "eeeeeeeeeeee",
+          "eeeeeeeebeeb",
+          ".bbeeeeebee.",
+          ".rreeeeebbb.",
+          "..reeeeebb..",
+          "....eeee...."
+        ]
+      },
+      {
+        "rows": [
+          "....eeee....",
+          "..eeeeeebb..",
+          ".reeeeeebbb.",
+          ".eeeeeeebbb.",
+          "eeeeeeeebeeb",
+          "eeeeeeeeeeee",
+          "eeeeeeeeeeee",
+          "eeeeeeeebeeb",
+          ".bbeeeeebee.",
+          ".reeeeeebbb.",
+          "..eeeeeebb..",
+          "....eeee...."
+        ]
+      },
+      {
+        "rows": [
+          "....eeee....",
+          "..reeeeeeb..",
+          ".ereeeeeebb.",
+          ".eeeeeeeeee.",
+          "eeeeeeeeeeeb",
+          "eeeeeeeeeeee",
+          "eeeeeeeeeeee",
+          "eeeeeeeeeeeb",
+          ".eeeeeeeeee.",
+          ".ereeeeeebb.",
+          "..reeeeeeb..",
+          "....eeee...."
+        ]
+      },
+      {
+        "rows": [
+          "....RRRR....",
+          "..RRnnnnRR..",
+          ".RnnnnnnnnR.",
+          ".RnnnnnnnnR.",
+          "RnnnnnnnnnnR",
+          "RnnnnnnnnnnR",
+          "RnnnnnnnnnnR",
+          "RnnnnnnnnnnR",
+          ".RnnnnnnnnR.",
+          ".RnnnnnnnnR.",
+          "..RRnnnnRR..",
+          "....RRRR...."
+        ]
+      },
+      {
+        "rows": [
+          "....RRRR....",
+          "..RR....RR..",
+          ".R........R.",
+          ".R........R.",
+          "R..........R",
+          "R..........R",
+          "R..........R",
+          "R..........R",
+          ".R........R.",
+          ".R........R.",
+          "..RR....RR..",
+          "....RRRR...."
+        ]
+      }
+    ],
+    "pictures": {
+      "south": {
+        "side": "south",
+        "marks": [
+          "e",
+          "b",
+          "r"
+        ],
+        "image": "pictures/vga_barrel_south.png"
+      },
+      "north": {
+        "side": "north",
+        "marks": [
+          "e",
+          "b",
+          "r"
+        ],
+        "image": "pictures/vga_barrel_north.png"
+      },
+      "east": {
+        "side": "east",
+        "marks": [
+          "e",
+          "b",
+          "r"
+        ],
+        "image": "pictures/vga_barrel_east.png"
+      },
+      "west": {
+        "side": "west",
+        "marks": [
+          "e",
+          "b",
+          "r"
+        ],
+        "image": "pictures/vga_barrel_west.png"
+      }
+    },
+    "references": {
+      "views": {
+        "front": {
+          "image": "../../sprites/sprite_barrel.png",
+          "region": [
+            22,
+            32,
+            52,
+            62
+          ]
+        }
+      }
+    },
+    "lights": [
+      {
+        "at": [
+          6.0,
+          6.0,
+          16.4
+        ],
+        "color": "#5cff54",
+        "intensity": 1.4,
+        "range": 3.5
+      }
+    ]
+  },
+  {
+    "type": "voxel_model",
+    "id": "vga_stimpack",
+    "surfaces_file": "../../e1m1_relief.json",
+    "surfaces": "e1m1_surfaces",
+    "cube": 0.048,
+    "size": [
+      10,
+      4,
+      10
+    ],
+    "legend": {
+      "e": "e1_black",
+      "w": "e1_white",
+      "f": "e1_floor_yard",
+      "s": "e1_steel",
+      "c": "e1_copper",
+      "b": "e1_brown1"
+    },
+    "layers": [
+      {
+        "rows": [
+          "......ew..",
+          "......ew..",
+          "......ew..",
+          "......ew.."
+        ]
+      },
+      {
+        "rows": [
+          "....efffws",
+          "....efffws",
+          "....efffws",
+          "....efffws"
+        ]
+      },
+      {
+        "rows": [
+          "..efecefws",
+          "..efecefws",
+          "..efecefws",
+          "..efecefws"
+        ]
+      },
+      {
+        "rows": [
+          ".eeeeefsww",
+          ".eeeeefsww",
+          ".eeeeefsww",
+          ".eeeeefsww"
+        ]
+      },
+      {
+        "rows": [
+          ".eeeefswww",
+          ".eeeefswww",
+          ".eeeefswww",
+          ".eeeefswww"
+        ]
+      },
+      {
+        "rows": [
+          "eeeefwccs.",
+          "eeeefwccs.",
+          "eeeefwccs.",
+          "eeeefwccs."
+        ]
+      },
+      {
+        "rows": [
+          ".eeefwsw..",
+          ".eeefwsw..",
+          ".eeefwsw..",
+          ".eeefwsw.."
+        ]
+      },
+      {
+        "rows": [
+          ".fffbssw..",
+          ".fffbssw..",
+          ".fffbssw..",
+          ".fffbssw.."
+        ]
+      },
+      {
+        "rows": [
+          "..sswwww..",
+          "..sswwww..",
+          "..sswwww..",
+          "..sswwww.."
+        ]
+      },
+      {
+        "rows": [
+          "...wsw....",
+          "...wsw....",
+          "...wsw....",
+          "...wsw...."
+        ]
+      }
+    ],
+    "pictures": {
+      "south": {
+        "side": "south",
+        "marks": [
+          "e",
+          "w",
+          "f",
+          "s",
+          "c",
+          "b"
+        ],
+        "image": "pictures/vga_stimpack_south.png"
+      },
+      "north": {
+        "side": "north",
+        "marks": [
+          "e",
+          "w",
+          "f",
+          "s",
+          "c",
+          "b"
+        ],
+        "image": "pictures/vga_stimpack_north.png"
+      }
+    },
+    "references": {
+      "views": {
+        "front": {
+          "image": "../../sprites/sprite_stimpack.png",
+          "region": [
+            7,
+            2,
+            49,
+            60
+          ]
+        }
+      }
+    }
+  },
+  {
+    "type": "voxel_model",
+    "id": "vga_medikit",
+    "surfaces_file": "../../e1m1_relief.json",
+    "surfaces": "e1m1_surfaces",
+    "cube": 0.054,
+    "size": [
+      10,
+      4,
+      10
+    ],
+    "legend": {
+      "e": "e1_black",
+      "s": "e1_steel",
+      "w": "e1_white",
+      "c": "e1_copper",
+      "d": "e1_dark_steel"
+    },
+    "layers": [
+      {
+        "rows": [
+          ".eeee.....",
+          ".eeee.....",
+          ".eeee.....",
+          ".eeee....."
+        ]
+      },
+      {
+        "rows": [
+          ".eseswsee.",
+          ".eseswsee.",
+          ".eseswsee.",
+          ".eseswsee."
+        ]
+      },
+      {
+        "rows": [
+          "eesssccses",
+          "eesssccses",
+          "eesssccses",
+          "eesssccses"
+        ]
+      },
+      {
+        "rows": [
+          "eessscccss",
+          "eessscccss",
+          "eessscccss",
+          "eessscccss"
+        ]
+      },
+      {
+        "rows": [
+          "eeeesccsss",
+          "eeeesccsss",
+          "eeeesccsss",
+          "eeeesccsss"
+        ]
+      },
+      {
+        "rows": [
+          "eeseeeeees",
+          "eeseeeeees",
+          "eeseeeeees",
+          "eeseeeeees"
+        ]
+      },
+      {
+        "rows": [
+          "edwewddsed",
+          "edwewddsed",
+          "edwewddsed",
+          "edwewddsed"
+        ]
+      },
+      {
+        "rows": [
+          "ewwwwwwsew",
+          "ewwwwwwsew",
+          "ewwwwwwsew",
+          "ewwwwwwsew"
+        ]
+      },
+      {
+        "rows": [
+          ".wweddwww.",
+          ".wweddwww.",
+          ".wweddwww.",
+          ".wweddwww."
+        ]
+      },
+      {
+        "rows": [
+          ".....www..",
+          ".....www..",
+          ".....www..",
+          ".....www.."
+        ]
+      }
+    ],
+    "pictures": {
+      "south": {
+        "side": "south",
+        "marks": [
+          "e",
+          "s",
+          "w",
+          "c",
+          "d"
+        ],
+        "image": "pictures/vga_medikit_south.png"
+      },
+      "north": {
+        "side": "north",
+        "marks": [
+          "e",
+          "s",
+          "w",
+          "c",
+          "d"
+        ],
+        "image": "pictures/vga_medikit_north.png"
+      }
+    },
+    "references": {
+      "views": {
+        "front": {
+          "image": "../../sprites/icon_health.png",
+          "region": [
+            3,
+            9,
+            58,
+            46
+          ]
+        }
+      }
+    }
+  },
+  {
+    "type": "voxel_model",
+    "id": "vga_ammo_shells",
+    "surfaces_file": "../../e1m1_relief.json",
+    "surfaces": "e1m1_surfaces",
+    "cube": 0.048,
+    "size": [
+      12,
+      4,
+      8
+    ],
+    "legend": {
+      "e": "e1_floor_yard",
+      "c": "e1_copper",
+      "b": "e1_black"
+    },
+    "layers": [
+      {
+        "rows": [
+          ".....cccc...",
+          ".....cccc...",
+          ".....cccc...",
+          ".....cccc..."
+        ]
+      },
+      {
+        "rows": [
+          "..bbeecccccc",
+          "..bbeecccccc",
+          "..bbeecccccc",
+          "..bbeecccccc"
+        ]
+      },
+      {
+        "rows": [
+          "bbbbeebccccc",
+          "bbbbeebccccc",
+          "bbbbeebccccc",
+          "bbbbeebccccc"
+        ]
+      },
+      {
+        "rows": [
+          "bbeeebebeec.",
+          "bbeeebebeec.",
+          "bbeeebebeec.",
+          "bbeeebebeec."
+        ]
+      },
+      {
+        "rows": [
+          "eeeeebeeee..",
+          "eeeeebeeee..",
+          "eeeeebeeee..",
+          "eeeeebeeee.."
+        ]
+      },
+      {
+        "rows": [
+          ".bebbeeee...",
+          ".bebbeeee...",
+          ".bebbeeee...",
+          ".bebbeeee..."
+        ]
+      },
+      {
+        "rows": [
+          ".eeeee......",
+          ".eeeee......",
+          ".eeeee......",
+          ".eeeee......"
+        ]
+      },
+      {
+        "rows": [
+          "...ee.......",
+          "...ee.......",
+          "...ee.......",
+          "...ee......."
+        ]
+      }
+    ],
+    "pictures": {
+      "south": {
+        "side": "south",
+        "marks": [
+          "e",
+          "c",
+          "b"
+        ],
+        "image": "pictures/vga_ammo_shells_south.png"
+      },
+      "north": {
+        "side": "north",
+        "marks": [
+          "e",
+          "c",
+          "b"
+        ],
+        "image": "pictures/vga_ammo_shells_north.png"
+      }
+    },
+    "references": {
+      "views": {
+        "front": {
+          "image": "../../sprites/sprite_ammo_shells.png",
+          "region": [
+            3,
+            10,
+            58,
+            43
+          ]
+        }
+      }
+    }
+  },
+  {
+    "type": "voxel_model",
+    "id": "vga_ammo_clip",
+    "surfaces_file": "../../e1m1_relief.json",
+    "surfaces": "e1m1_surfaces",
+    "cube": 0.048,
+    "size": [
+      10,
+      4,
+      9
+    ],
+    "legend": {
+      "e": "e1_copper",
+      "b": "e1_black",
+      "r": "e1_brown1",
+      "f": "e1_floor_yard",
+      "s": "e1_steel",
+      "w": "e1_white"
+    },
+    "layers": [
+      {
+        "rows": [
+          ".bbee.....",
+          ".bbee.....",
+          ".bbee.....",
+          ".bbee....."
+        ]
+      },
+      {
+        "rows": [
+          "beeeebbbb.",
+          "beeeebbbb.",
+          "beeeebbbb.",
+          "beeeebbbb."
+        ]
+      },
+      {
+        "rows": [
+          "bbbeebbsee",
+          "bbbeebbsee",
+          "bbbeebbsee",
+          "bbbeebbsee"
+        ]
+      },
+      {
+        "rows": [
+          "bbeeebbbee",
+          "bbeeebbbee",
+          "bbeeebbbee",
+          "bbeeebbbee"
+        ]
+      },
+      {
+        "rows": [
+          "ffeeebbbee",
+          "ffeeebbbee",
+          "ffeeebbbee",
+          "ffeeebbbee"
+        ]
+      },
+      {
+        "rows": [
+          "eeeeebbbee",
+          "eeeeebbbee",
+          "eeeeebbbee",
+          "eeeeebbbee"
+        ]
+      },
+      {
+        "rows": [
+          "bbbeebbbee",
+          "bbbeebbbee",
+          "bbbeebbbee",
+          "bbbeebbbee"
+        ]
+      },
+      {
+        "rows": [
+          ".rrrrwwbee",
+          ".rrrrwwbee",
+          ".rrrrwwbee",
+          ".rrrrwwbee"
+        ]
+      },
+      {
+        "rows": [
+          "....sfee..",
+          "....sfee..",
+          "....sfee..",
+          "....sfee.."
+        ]
+      }
+    ],
+    "pictures": {
+      "south": {
+        "side": "south",
+        "marks": [
+          "e",
+          "b",
+          "r",
+          "f",
+          "s",
+          "w"
+        ],
+        "image": "pictures/vga_ammo_clip_south.png"
+      },
+      "north": {
+        "side": "north",
+        "marks": [
+          "e",
+          "b",
+          "r",
+          "f",
+          "s",
+          "w"
+        ],
+        "image": "pictures/vga_ammo_clip_north.png"
+      }
+    },
+    "references": {
+      "views": {
+        "front": {
+          "image": "../../sprites/icon_ammo.png",
+          "region": [
+            6,
+            2,
+            52,
+            60
+          ]
+        }
+      }
+    }
+  },
+  {
+    "type": "voxel_model",
+    "id": "vga_health_bonus",
+    "surfaces_file": "../../e1m1_relief.json",
+    "surfaces": "e1m1_surfaces",
+    "cube": 0.042,
+    "size": [
+      9,
+      9,
+      11
+    ],
+    "legend": {
+      "e": "e1_steel",
+      "b": "e1_black",
+      "c": "e1_compblue",
+      "f": "e1_floor_yard",
+      "r": "e1_browngrn",
+      "s": "e1_startan",
+      "d": "e1_dark_steel"
+    },
+    "layers": [
+      {
+        "rows": [
+          ".........",
+          ".........",
+          "...bbb...",
+          "..bbbbb..",
+          "..bbbbb..",
+          "..bbbbb..",
+          "...bbb...",
+          ".........",
+          "........."
+        ]
+      },
+      {
+        "rows": [
+          ".........",
+          "...bcb...",
+          "..bbcbb..",
+          ".bbbcbbe.",
+          ".ccccccc.",
+          ".bbbcbbe.",
+          "..bbcbb..",
+          "...bcb...",
+          "........."
+        ]
+      },
+      {
+        "rows": [
+          "..ceeee..",
+          ".cceeeec.",
+          "ecceeeecb",
+          "eeeeeeeee",
+          "eeeeeeeee",
+          "eeeeeeeee",
+          "ecceeeecb",
+          ".cceeeec.",
+          "..ceeee.."
+        ]
+      },
+      {
+        "rows": [
+          "..eeeee..",
+          ".ceeeeee.",
+          "dceeeeeee",
+          "eeeeeeeee",
+          "eeeeeeeee",
+          "eeeeeeeee",
+          "dceeeeeee",
+          ".ceeeeee.",
+          "..eeeee.."
+        ]
+      },
+      {
+        "rows": [
+          "..eeeee..",
+          ".beeeeee.",
+          "bbeeeeeeb",
+          "eeeeeeeee",
+          "eeeeeeeee",
+          "eeeeeeeee",
+          "bbeeeeeeb",
+          ".beeeeee.",
+          "..eeeee.."
+        ]
+      },
+      {
+        "rows": [
+          "..cccbe..",
+          ".bcccbee.",
+          "bbcccbeeb",
+          "cccccbbbb",
+          "ccccccccc",
+          "bbbccbccc",
+          "bbcccbeeb",
+          ".bcccbee.",
+          "..cccbe.."
+        ]
+      },
+      {
+        "rows": [
+          ".........",
+          "...bfs...",
+          "..bbfsf..",
+          ".bbbfsfb.",
+          ".fffffff.",
+          ".bbbfsfb.",
+          "..bbfsf..",
+          "...bfs...",
+          "........."
+        ]
+      },
+      {
+        "rows": [
+          ".........",
+          ".........",
+          "...bbf...",
+          "..bbbff..",
+          "..bbbbb..",
+          "..bbbff..",
+          "...bbf...",
+          ".........",
+          "........."
+        ]
+      },
+      {
+        "rows": [
+          ".........",
+          ".........",
+          "...b.....",
+          "..bbff...",
+          "..ffff...",
+          "..bbff...",
+          "...b.....",
+          ".........",
+          "........."
+        ]
+      },
+      {
+        "rows": [
+          ".........",
+          ".........",
+          ".........",
+          "...bbf...",
+          "...bbb...",
+          "...bbf...",
+          ".........",
+          ".........",
+          "........."
+        ]
+      },
+      {
+        "rows": [
+          ".........",
+          ".........",
+          ".........",
+          "...rrr...",
+          "...rrr...",
+          "...rrr...",
+          ".........",
+          ".........",
+          "........."
+        ]
+      }
+    ],
+    "pictures": {
+      "south": {
+        "side": "south",
+        "marks": [
+          "e",
+          "b",
+          "c",
+          "f",
+          "r",
+          "s",
+          "d"
+        ],
+        "image": "pictures/vga_health_bonus_south.png"
+      },
+      "north": {
+        "side": "north",
+        "marks": [
+          "e",
+          "b",
+          "c",
+          "f",
+          "r",
+          "s",
+          "d"
+        ],
+        "image": "pictures/vga_health_bonus_north.png"
+      },
+      "east": {
+        "side": "east",
+        "marks": [
+          "e",
+          "b",
+          "c",
+          "f",
+          "r",
+          "s",
+          "d"
+        ],
+        "image": "pictures/vga_health_bonus_east.png"
+      },
+      "west": {
+        "side": "west",
+        "marks": [
+          "e",
+          "b",
+          "c",
+          "f",
+          "r",
+          "s",
+          "d"
+        ],
+        "image": "pictures/vga_health_bonus_west.png"
+      }
+    },
+    "references": {
+      "views": {
+        "front": {
+          "image": "../../sprites/sprite_health_bonus.png",
+          "region": [
+            9,
+            2,
+            46,
+            60
+          ]
+        }
+      }
+    }
+  },
+  {
+    "type": "voxel_model",
+    "id": "vga_armor_bonus",
+    "surfaces_file": "../../e1m1_relief.json",
+    "surfaces": "e1m1_surfaces",
+    "cube": 0.045,
+    "size": [
+      10,
+      5,
+      9
+    ],
+    "legend": {
+      "e": "e1_floor_yard",
+      "b": "e1_black",
+      "r": "e1_browngrn",
+      "s": "e1_sladwall",
+      "t": "e1_startan"
+    },
+    "layers": [
+      {
+        "rows": [
+          ".ee.......",
+          ".ee.......",
+          ".ee.......",
+          ".ee.......",
+          ".ee......."
+        ]
+      },
+      {
+        "rows": [
+          "eeeeeee...",
+          "eeeeeee...",
+          "eeeeeee...",
+          "eeeeeee...",
+          "eeeeeee..."
+        ]
+      },
+      {
+        "rows": [
+          "eeeeeeeee.",
+          "eeeeeeeee.",
+          "eeeeeeeee.",
+          "eeeeeeeee.",
+          "eeeeeeeee."
+        ]
+      },
+      {
+        "rows": [
+          "bbbeeeeree",
+          "bbbeeeeree",
+          "bbbeeeeree",
+          "bbbeeeeree",
+          "bbbeeeeree"
+        ]
+      },
+      {
+        "rows": [
+          ".bbbebeee.",
+          ".bbbebeee.",
+          ".bbbebeee.",
+          ".bbbebeee.",
+          ".bbbebeee."
+        ]
+      },
+      {
+        "rows": [
+          "bbbbbbeee.",
+          "bbbbbbeee.",
+          "bbbbbbeee.",
+          "bbbbbbeee.",
+          "bbbbbbeee."
+        ]
+      },
+      {
+        "rows": [
+          "bbbbeees..",
+          "bbbbeees..",
+          "bbbbeees..",
+          "bbbbeees..",
+          "bbbbeees.."
+        ]
+      },
+      {
+        "rows": [
+          ".eerrrrs..",
+          ".eerrrrs..",
+          ".eerrrrs..",
+          ".eerrrrs..",
+          ".eerrrrs.."
+        ]
+      },
+      {
+        "rows": [
+          "..eetrr...",
+          "..eetrr...",
+          "..eetrr...",
+          "..eetrr...",
+          "..eetrr..."
+        ]
+      }
+    ],
+    "pictures": {
+      "south": {
+        "side": "south",
+        "marks": [
+          "e",
+          "b",
+          "r",
+          "s",
+          "t"
+        ],
+        "image": "pictures/vga_armor_bonus_south.png"
+      },
+      "north": {
+        "side": "north",
+        "marks": [
+          "e",
+          "b",
+          "r",
+          "s",
+          "t"
+        ],
+        "image": "pictures/vga_armor_bonus_north.png"
+      }
+    },
+    "references": {
+      "views": {
+        "front": {
+          "image": "../../sprites/sprite_armor_bonus.png",
+          "region": [
+            3,
+            5,
+            58,
+            54
+          ]
+        }
+      }
+    }
+  },
+  {
+    "type": "voxel_model",
+    "id": "vga_armor_green",
+    "surfaces_file": "../../e1m1_relief.json",
+    "surfaces": "e1m1_surfaces",
+    "cube": 0.058,
+    "size": [
+      12,
+      4,
+      14
+    ],
+    "legend": {
+      "e": "e1_floor_yard",
+      "b": "e1_black",
+      "s": "e1_sladwall",
+      "f": "e1_floor_hex",
+      "d": "e1_dark_steel"
+    },
+    "layers": [
+      {
+        "rows": [
+          "..ee....ee..",
+          "..ee....ee..",
+          "..ee....ee..",
+          "..ee....ee.."
+        ]
+      },
+      {
+        "rows": [
+          "..eee..eb...",
+          "..eee..eb...",
+          "..eee..eb...",
+          "..eee..eb..."
+        ]
+      },
+      {
+        "rows": [
+          "...ee..ee...",
+          "...ee..ee...",
+          "...ee..ee...",
+          "...ee..ee..."
+        ]
+      },
+      {
+        "rows": [
+          "...ee..be...",
+          "...ee..be...",
+          "...ee..be...",
+          "...ee..be..."
+        ]
+      },
+      {
+        "rows": [
+          "...ee.bee...",
+          "...ee.bee...",
+          "...ee.bee...",
+          "...ee.bee..."
+        ]
+      },
+      {
+        "rows": [
+          ".bbbbbbsbb..",
+          ".bbbbbbsbb..",
+          ".bbbbbbsbb..",
+          ".bbbbbbsbb.."
+        ]
+      },
+      {
+        "rows": [
+          ".bdbbeebebb.",
+          ".bdbbeebebb.",
+          ".bdbbeebebb.",
+          ".bdbbeebebb."
+        ]
+      },
+      {
+        "rows": [
+          "eefbbbbbfeee",
+          "eefbbbbbfeee",
+          "eefbbbbbfeee",
+          "eefbbbbbfeee"
+        ]
+      },
+      {
+        "rows": [
+          "ebbbbbbbbbse",
+          "ebbbbbbbbbse",
+          "ebbbbbbbbbse",
+          "ebbbbbbbbbse"
+        ]
+      },
+      {
+        "rows": [
+          ".ebebebeeee.",
+          ".ebebebeeee.",
+          ".ebebebeeee.",
+          ".ebebebeeee."
+        ]
+      },
+      {
+        "rows": [
+          ".ebeeeseees.",
+          ".ebeeeseees.",
+          ".ebeeeseees.",
+          ".ebeeeseees."
+        ]
+      },
+      {
+        "rows": [
+          ".eebeeeeee..",
+          ".eebeeeeee..",
+          ".eebeeeeee..",
+          ".eebeeeeee.."
+        ]
+      },
+      {
+        "rows": [
+          "....eeee....",
+          "....eeee....",
+          "....eeee....",
+          "....eeee...."
+        ]
+      },
+      {
+        "rows": [
+          ".....ee.....",
+          ".....ee.....",
+          ".....ee.....",
+          ".....ee....."
+        ]
+      }
+    ],
+    "pictures": {
+      "south": {
+        "side": "south",
+        "marks": [
+          "e",
+          "b",
+          "s",
+          "f",
+          "d"
+        ],
+        "image": "pictures/vga_armor_green_south.png"
+      },
+      "north": {
+        "side": "north",
+        "marks": [
+          "e",
+          "b",
+          "s",
+          "f",
+          "d"
+        ],
+        "image": "pictures/vga_armor_green_north.png"
+      }
+    },
+    "references": {
+      "views": {
+        "front": {
+          "image": "../../sprites/icon_armor_green.png",
+          "region": [
+            11,
+            2,
+            42,
+            60
+          ]
+        }
+      }
+    }
+  },
+  {
+    "type": "voxel_model",
+    "id": "vga_armor_blue",
+    "surfaces_file": "../../e1m1_relief.json",
+    "surfaces": "e1m1_surfaces",
+    "cube": 0.058,
+    "size": [
+      12,
+      4,
+      14
+    ],
+    "legend": {
+      "e": "e1_compblue",
+      "b": "e1_black",
+      "d": "e1_dark_steel",
+      "s": "e1_steel"
+    },
+    "layers": [
+      {
+        "rows": [
+          "........eb..",
+          "........eb..",
+          "........eb..",
+          "........eb.."
+        ]
+      },
+      {
+        "rows": [
+          "eeeb...beb..",
+          "eeeb...beb..",
+          "eeeb...beb..",
+          "eeeb...beb.."
+        ]
+      },
+      {
+        "rows": [
+          ".eebb..deb..",
+          ".eebb..deb..",
+          ".eebb..deb..",
+          ".eebb..deb.."
+        ]
+      },
+      {
+        "rows": [
+          "..eeb..ebb..",
+          "..eeb..ebb..",
+          "..eeb..ebb..",
+          "..eeb..ebb.."
+        ]
+      },
+      {
+        "rows": [
+          ".eeb..eeb...",
+          ".eeb..eeb...",
+          ".eeb..eeb...",
+          ".eeb..eeb..."
+        ]
+      },
+      {
+        "rows": [
+          ".eeb..eee...",
+          ".eeb..eee...",
+          ".eeb..eee...",
+          ".eeb..eee..."
+        ]
+      },
+      {
+        "rows": [
+          ".eeebeeeeb..",
+          ".eeebeeeeb..",
+          ".eeebeeeeb..",
+          ".eeebeeeeb.."
+        ]
+      },
+      {
+        "times": 2,
+        "rows": [
+          "eeeeeeeeeee.",
+          "eeeeeeeeeee.",
+          "eeeeeeeeeee.",
+          "eeeeeeeeeee."
+        ]
+      },
+      {
+        "rows": [
+          ".ebbddbbbeee",
+          ".ebbddbbbeee",
+          ".ebbddbbbeee",
+          ".ebbddbbbeee"
+        ]
+      },
+      {
+        "rows": [
+          ".eeeeeebeeb.",
+          ".eeeeeebeeb.",
+          ".eeeeeebeeb.",
+          ".eeeeeebeeb."
+        ]
+      },
+      {
+        "rows": [
+          "eeeeeeebeeee",
+          "eeeeeeebeeee",
+          "eeeeeeebeeee",
+          "eeeeeeebeeee"
+        ]
+      },
+      {
+        "rows": [
+          "eeeeeeeeseee",
+          "eeeeeeeeseee",
+          "eeeeeeeeseee",
+          "eeeeeeeeseee"
+        ]
+      },
+      {
+        "rows": [
+          "..eeeeeeeee.",
+          "..eeeeeeeee.",
+          "..eeeeeeeee.",
+          "..eeeeeeeee."
+        ]
+      }
+    ],
+    "pictures": {
+      "south": {
+        "side": "south",
+        "marks": [
+          "e",
+          "b",
+          "d",
+          "s"
+        ],
+        "image": "pictures/vga_armor_blue_south.png"
+      },
+      "north": {
+        "side": "north",
+        "marks": [
+          "e",
+          "b",
+          "d",
+          "s"
+        ],
+        "image": "pictures/vga_armor_blue_north.png"
+      }
+    },
+    "references": {
+      "views": {
+        "front": {
+          "image": "../../sprites/icon_armor_blue.png",
+          "region": [
+            13,
+            2,
+            37,
+            60
+          ]
+        }
+      }
+    }
+  },
+  {
+    "type": "prop_set",
+    "id": "e1m1_props",
+    "surfaces": "e1m1_surfaces",
+    "props": {
+      "vga_barrel": {
+        "tags": [
+          "e1m1",
+          "vga"
+        ],
+        "anchor": "floor",
+        "breakable": true,
+        "object": "vga_barrel"
+      },
+      "vga_stimpack": {
+        "tags": [
+          "e1m1",
+          "vga"
+        ],
+        "anchor": "floor",
+        "breakable": true,
+        "object": "vga_stimpack"
+      },
+      "vga_medikit": {
+        "tags": [
+          "e1m1",
+          "vga"
+        ],
+        "anchor": "floor",
+        "breakable": true,
+        "object": "vga_medikit"
+      },
+      "vga_ammo_shells": {
+        "tags": [
+          "e1m1",
+          "vga"
+        ],
+        "anchor": "floor",
+        "breakable": true,
+        "object": "vga_ammo_shells"
+      },
+      "vga_ammo_clip": {
+        "tags": [
+          "e1m1",
+          "vga"
+        ],
+        "anchor": "floor",
+        "breakable": true,
+        "object": "vga_ammo_clip"
+      },
+      "vga_health_bonus": {
+        "tags": [
+          "e1m1",
+          "vga"
+        ],
+        "anchor": "floor",
+        "breakable": true,
+        "object": "vga_health_bonus"
+      },
+      "vga_armor_bonus": {
+        "tags": [
+          "e1m1",
+          "vga"
+        ],
+        "anchor": "floor",
+        "breakable": true,
+        "object": "vga_armor_bonus"
+      },
+      "vga_armor_green": {
+        "tags": [
+          "e1m1",
+          "vga"
+        ],
+        "anchor": "floor",
+        "breakable": true,
+        "object": "vga_armor_green"
+      },
+      "vga_armor_blue": {
+        "tags": [
+          "e1m1",
+          "vga"
+        ],
+        "anchor": "floor",
+        "breakable": true,
+        "object": "vga_armor_blue"
+      }
+    },
+    "name": "E1M1 VGA Pickups & Hazard Drums"
+  }
+]

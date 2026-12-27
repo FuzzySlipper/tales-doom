@@ -163,6 +163,24 @@
   ],
   "plugins": [
     {
+      "id": "relief-lab",
+      "label": "Voxel Lab",
+      "slots": ["tab"],
+      "preset": "voxel-kit",
+      "config": {
+        "files": [
+          { "id": "e1m1-relief", "label": "E1M1 Relief & Pieces", "path": "modules/doom-art/e1m1_relief.json" },
+          {
+            "id": "e1m1-props",
+            "label": "E1M1 VGA Pickups & Barrels",
+            "path": "modules/doom-art/source/props/e1m1_props.json",
+            "surfaces": "modules/doom-art/e1m1_relief.json",
+            "export": "modules/doom-art"
+          }
+        ]
+      }
+    },
+    {
       "id": "rusty-tales",
       "label": "Rusty Tales Workbench Bridge",
       "tabLabel": "Playtest",

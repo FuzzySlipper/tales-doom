@@ -85,50 +85,43 @@ def carpet_tex(name, seed, low, high, line):
     save_tex(name, pic)
 
 
+TEX_SRC = ART / "textures"
+
+
+def vga_tex(name, src_file, gamma=0.68, scale=1.0, tint=(1.0, 1.0, 1.0), floor_lift=6.0):
+    """Calibrates one of doom-art's original LivingWorlds-Moss 1993 VGA textures for PBR
+    micro-voxel lighting, preserving 100% of the crisp generated pixel art while lifting
+    shadow-heavy VGA albedos into PBR's midtone range."""
+    im = Image.open(TEX_SRC / src_file).convert("RGB")
+    arr = np.asarray(im, dtype=np.float32) / 255.0
+    arr = np.power(np.clip(arr, 0.0, 1.0), gamma) * 255.0 * scale + floor_lift
+    arr *= np.array(tint, dtype=np.float32)[None, None, :]
+    save_tex(name, arr)
+
+
 def make_all_textures():
-    # Classic E1M1 Phobos wall/floor/ceiling palettes
-    painted_tex("startan", 201, (158, 134, 96), (110, 82, 56), (104, 108, 110), 0.95)
-    painted_tex("browngrn", 202, (110, 108, 76), (82, 66, 48), (94, 96, 94), 1.1)
-    painted_tex("brown1", 203, (124, 92, 68), (80, 56, 40), (104, 100, 96), 1.15)
-    painted_tex("compblue", 204, (54, 76, 136), (40, 52, 90), (106, 122, 152), 0.65)
-    painted_tex("sladwall", 205, (84, 110, 82), (62, 76, 56), (96, 102, 98), 0.95)
-    painted_tex("brown144", 206, (104, 98, 84), (72, 68, 56), (86, 86, 82), 1.0)
-    metal_tex("steel", 207, (92, 98, 110), (138, 144, 154), (108, 76, 48), 0.25)
-    metal_tex("dark_steel", 208, (44, 48, 56), (76, 82, 92), (82, 56, 38), 0.28)
-    metal_tex("floor_hex", 209, (52, 56, 64), (82, 86, 94), (72, 62, 48), 0.24)
-    carpet_tex("blue_carpet", 210, (34, 58, 144), (58, 92, 192), (22, 38, 102))
-    metal_tex("floor_brown", 211, (64, 52, 42), (96, 78, 60), (76, 52, 34), 0.30)
+    # Derive E1M1 micro-voxel surfaces directly from doom-art's original generated 1993 VGA textures!
+    vga_tex("startan", "tex_tech_tan.png", gamma=0.72, scale=1.10, tint=(1.06, 1.00, 0.90), floor_lift=10.0)
+    vga_tex("browngrn", "tex_green_tech.png", gamma=0.62, scale=1.15, tint=(1.02, 1.04, 0.92), floor_lift=8.0)
+    vga_tex("brown1", "tex_brown_wall.png", gamma=0.58, scale=1.15, tint=(1.10, 1.02, 0.94), floor_lift=8.0)
+    vga_tex("compblue", "tex_comp_bank.png", gamma=0.60, scale=1.18, tint=(0.82, 0.96, 1.38), floor_lift=10.0)
+    vga_tex("sladwall", "tex_green_tech.png", gamma=0.62, scale=1.12, tint=(0.90, 1.08, 0.92), floor_lift=8.0)
+    vga_tex("brown144", "tex_brown_wall.png", gamma=0.62, scale=1.12, tint=(0.98, 1.04, 0.94), floor_lift=10.0)
+    vga_tex("steel", "tex_steel_wall.png", gamma=0.68, scale=1.12, tint=(0.96, 1.00, 1.06), floor_lift=10.0)
+    vga_tex("dark_steel", "tex_support_strut.png", gamma=0.64, scale=1.10, tint=(0.94, 0.98, 1.04), floor_lift=8.0)
+    vga_tex("door", "tex_door_blast.png", gamma=0.72, scale=1.12, tint=(1.00, 1.00, 1.02), floor_lift=8.0)
+    vga_tex("floor_hex", "tex_floor_steel.png", gamma=0.66, scale=1.10, tint=(0.96, 0.98, 1.04), floor_lift=8.0)
+    vga_tex("blue_carpet", "tex_floor_cobalt.png", gamma=0.56, scale=1.22, tint=(0.76, 0.94, 1.48), floor_lift=8.0)
+    vga_tex("floor_brown", "tex_floor_slate.png", gamma=0.72, scale=1.08, tint=(1.04, 0.98, 0.92), floor_lift=8.0)
     painted_tex("floor_yard", 212, (66, 78, 56), (48, 56, 42), (72, 70, 64), 0.85)
-    metal_tex("ceil_dark", 213, (40, 44, 52), (66, 70, 80), (54, 44, 36), 0.20)
-    metal_tex("step_trim", 214, (112, 108, 98), (150, 144, 132), (104, 80, 54), 0.30)
+    vga_tex("ceil_dark", "tex_ceil_dark.png", gamma=0.62, scale=1.15, tint=(0.94, 0.98, 1.04), floor_lift=8.0)
+    vga_tex("step_trim", "tex_step_trim.png", gamma=0.70, scale=1.12, tint=(1.02, 1.00, 0.96), floor_lift=8.0)
 
-    # Animated toxic green nukage
-    rng, s = np.random.default_rng(215), 64
-    whorl = smooth(rng, s, s, 5, 5, 4)
-    line = 1 - np.clip(np.abs(whorl - 0.5) * 9, 0, 1)
-    save_tex("nukage", blend((12, 96, 18), (124, 255, 68), 0.35 * whorl + 0.65 * line))
-
-    # UAC computer console screen
-    rng, s = np.random.default_rng(216), 64
-    pic = np.full((s, s, 3), (4, 18, 10), float)
-    for y in range(2, s, 4):
-        if rng.random() < 0.18:
-            continue
-        x = 2 + int(rng.integers(0, 3)) * 2
-        while x < s * rng.uniform(0.4, 0.92):
-            ln = int(rng.integers(2, 8))
-            pic[y:y + 2, x:min(x + ln, s - 2)] = (66, 255, 118)
-            x += ln + 2
-    for b in range(6):
-        h = int(rng.integers(4, 18))
-        pic[s - 3 - h:s - 3, s - 26 + b * 4:s - 24 + b * 4] = (255, 176, 44)
-    save_tex("screen", pic)
-
-    # Overhead TLITE lamp & Phobos overcast skylight
-    rng, s = np.random.default_rng(217), 32
-    y, _ = np.mgrid[0:s, 0:s]
-    pic = np.array((255, 240, 210), float) * (1 - 0.14 * (y % 4 == 0))[..., None]
-    save_tex("lamp", pic * (0.95 + 0.05 * rng.random((s, s)))[..., None])
+    # Real generated bubbling VGA nukage, UAC computer screens, overhead TLITE & LITE3 strips!
+    vga_tex("nukage", "tex_nukage_slime.png", gamma=0.78, scale=1.20, tint=(0.92, 1.18, 0.88), floor_lift=4.0)
+    vga_tex("screen", "tex_comp_bank.png", gamma=0.66, scale=1.28, tint=(0.96, 1.08, 1.02), floor_lift=4.0)
+    vga_tex("lamp", "tex_ceil_light.png", gamma=0.85, scale=1.10, tint=(1.04, 1.00, 0.92), floor_lift=6.0)
+    vga_tex("light_strip", "tex_light_strip.png", gamma=0.85, scale=1.10, tint=(0.94, 1.02, 1.08), floor_lift=6.0)
 
     rng, s = np.random.default_rng(218), 64
     cloud = smooth(rng, s, s, 4, 4, 4)
@@ -315,44 +308,44 @@ def surf(tex, size=4.0, relief=None, **kw):
     return d
 
 
-def painted_surf(tex, relief, roughness, worn_to, metalness=0.0):
-    plain = surf(tex, size=4.0, relief=relief, roughness=roughness, metalness=metalness, t_cube=0.10, t_patch=0.08, t_stretch=0.20)
-    worn = surf(tex, size=4.0, relief=relief, color="#fffff2", roughness=max(0.2, round(roughness - 0.12, 2)), metalness=metalness,
-                t_cube=0.24, t_patch=0.10, t_stretch=0.10, t_dark="#b8a088", t_light="#fffff4", t_odd=worn_to, t_odd_share=0.35, t_odd_clump=0)
+def painted_surf(tex, relief, roughness, worn_to, metalness=0.0, size=2.0):
+    plain = surf(tex, size=size, relief=relief, roughness=roughness, metalness=metalness, t_cube=0.06, t_patch=0.05, t_stretch=0.08)
+    worn = surf(tex, size=size, relief=relief, color="#fffff2", roughness=max(0.2, round(roughness - 0.12, 2)), metalness=metalness,
+                t_cube=0.16, t_patch=0.08, t_stretch=0.08, t_dark="#b8a088", t_light="#fffff4", t_odd=worn_to, t_odd_share=0.25, t_odd_clump=0)
     return plain, worn
 
 
 def build_surfaces():
     s = {}
-    for name, tex, rel, rough, worn_to, met in (
-        ("e1_startan", "startan", "startan_rib", 0.60, "#7c786e", 0.08),
-        ("e1_browngrn", "browngrn", "startan_rib", 0.66, "#6a6c62", 0.06),
-        ("e1_brown1", "brown1", "corrugated", 0.68, "#746458", 0.08),
-        ("e1_compblue", "compblue", "comp_grid", 0.48, "#6a7ca4", 0.18),
-        ("e1_sladwall", "sladwall", "startan_rib", 0.62, "#627262", 0.10),
-        ("e1_brown144", "brown144", "corrugated", 0.80, "#706e64", 0.0),
-        ("e1_steel", "steel", "girder", 0.48, "#8c929e", 0.24),
-        ("e1_dark_steel", "dark_steel", "girder", 0.54, "#545a66", 0.18),
-        ("e1_door", "steel", "bulkhead", 0.46, "#8890a0", 0.28),
-        ("e1_floor_hex", "floor_hex", "hex_slab", 0.54, "#848892", 0.12),
-        ("e1_blue_carpet", "blue_carpet", "carpet_tile", 0.86, "#3a56a8", 0.0),
-        ("e1_floor_brown", "floor_brown", "hex_slab", 0.62, "#7c6a58", 0.06),
-        ("e1_floor_yard", "floor_yard", None, 0.86, "#5c6850", 0.0),
-        ("e1_ceil", "ceil_dark", "girder", 0.62, "#585c66", 0.10),
-        ("e1_step", "step_trim", "tread", 0.50, "#908a7e", 0.18),
+    for name, tex, rel, rough, worn_to, met, sz in (
+        ("e1_startan", "startan", "startan_rib", 0.60, "#7c786e", 0.08, 2.0),
+        ("e1_browngrn", "browngrn", "startan_rib", 0.66, "#6a6c62", 0.06, 2.0),
+        ("e1_brown1", "brown1", "corrugated", 0.68, "#746458", 0.08, 2.0),
+        ("e1_compblue", "compblue", "comp_grid", 0.48, "#6a7ca4", 0.18, 2.0),
+        ("e1_sladwall", "sladwall", "startan_rib", 0.62, "#627262", 0.10, 2.0),
+        ("e1_brown144", "brown144", "corrugated", 0.80, "#706e64", 0.0, 2.0),
+        ("e1_steel", "steel", "girder", 0.48, "#8c929e", 0.24, 2.0),
+        ("e1_dark_steel", "dark_steel", "girder", 0.54, "#545a66", 0.18, 2.0),
+        ("e1_door", "door", "bulkhead", 0.46, "#8890a0", 0.28, 2.0),
+        ("e1_floor_hex", "floor_hex", "hex_slab", 0.54, "#848892", 0.12, 2.0),
+        ("e1_blue_carpet", "blue_carpet", "carpet_tile", 0.86, "#3a56a8", 0.0, 2.0),
+        ("e1_floor_brown", "floor_brown", "hex_slab", 0.62, "#7c6a58", 0.06, 2.5),
+        ("e1_floor_yard", "floor_yard", None, 0.86, "#5c6850", 0.0, 4.0),
+        ("e1_ceil", "ceil_dark", "girder", 0.62, "#585c66", 0.10, 2.0),
+        ("e1_step", "step_trim", "tread", 0.50, "#908a7e", 0.18, 1.5),
     ):
-        plain, worn = painted_surf(tex, rel, rough, worn_to, met)
+        plain, worn = painted_surf(tex, rel, rough, worn_to, met, size=sz)
         plain["worn"] = f"{name}_worn"
         s[name] = plain
         s[f"{name}_worn"] = worn
 
-    s["e1_black"] = surf("dark_steel", size=4.0, color="#26282e", roughness=0.92, t_cube=0.14, t_patch=0.06, t_stretch=0.08)
-    s["e1_copper"] = surf("steel", size=4.0, color="#eb9e64", roughness=0.36, metalness=0.72, t_cube=0.16, t_patch=0.08, t_stretch=0.14)
-    s["e1_hazard"] = surf("hazard", size=2.0, relief="tread", roughness=0.58, t_cube=0.10, t_patch=0.05, t_stretch=0.15)
-    s["e1_nukage"] = surf("nukage", size=4.0, roughness=0.20, glow_strength=2.3, glow_picture=True, t_cube=0.18, t_patch=0.10, t_stretch=0.18, t_grime_amount=0, t_flicker=0.32, t_flicker_speed=1.3)
-    s["e1_screen"] = surf("screen", size=2.0, roughness=0.22, glow_strength=2.4, glow_picture=True, t_cube=0, t_patch=0, t_stretch=0, t_grain=0, t_grime_amount=0)
-    s["e1_tlite"] = surf("lamp", size=1.0, roughness=0.35, color="#fff2d4", glow="#ffe8b8", glow_strength=2.6, glow_picture=True, t_cube=0.03, t_patch=0, t_stretch=0.04, t_grime_amount=0)
-    s["e1_lite_cool"] = surf("lamp", size=1.0, roughness=0.30, color="#d6f0ff", glow="#a8e2ff", glow_strength=2.6, glow_picture=True, t_cube=0.03, t_patch=0, t_stretch=0.04, t_grime_amount=0)
+    s["e1_black"] = surf("dark_steel", size=2.0, color="#26282e", roughness=0.92, t_cube=0.10, t_patch=0.05, t_stretch=0.06)
+    s["e1_copper"] = surf("steel", size=2.0, color="#eb9e64", roughness=0.36, metalness=0.72, t_cube=0.12, t_patch=0.06, t_stretch=0.10)
+    s["e1_hazard"] = surf("hazard", size=2.0, relief="tread", roughness=0.58, t_cube=0.08, t_patch=0.04, t_stretch=0.10)
+    s["e1_nukage"] = surf("nukage", size=2.0, roughness=0.20, glow_strength=2.2, glow_picture=True, t_cube=0.10, t_patch=0.06, t_stretch=0.10, t_grime_amount=0, t_flicker=0.28, t_flicker_speed=1.3)
+    s["e1_screen"] = surf("screen", size=1.5, roughness=0.22, glow_strength=2.2, glow_picture=True, t_cube=0, t_patch=0, t_stretch=0, t_grain=0, t_grime_amount=0)
+    s["e1_tlite"] = surf("lamp", size=1.0, roughness=0.35, color="#fff2d4", glow="#ffe8b8", glow_strength=2.4, glow_picture=True, t_cube=0.03, t_patch=0, t_stretch=0.04, t_grime_amount=0)
+    s["e1_lite_cool"] = surf("light_strip", size=1.0, roughness=0.30, color="#d6f0ff", glow="#a8e2ff", glow_strength=2.5, glow_picture=True, t_cube=0.03, t_patch=0, t_stretch=0.04, t_grime_amount=0)
     s["e1_sky_lamp"] = surf("sky_panel", size=4.0, roughness=0.45, color="#b8cadc", glow="#9cb4cc", glow_strength=1.9, glow_picture=True, t_cube=0.04, t_patch=0.04, t_stretch=0.04, t_grime_amount=0)
     s["e1_red_glow"] = surf("lamp", size=1.0, roughness=0.35, color="#ff3a22", glow="#ff2c14", glow_strength=2.8, t_cube=0.06, t_patch=0, t_stretch=0, t_grime_amount=0)
     s["e1_amber_glow"] = surf("lamp", size=1.0, roughness=0.35, color="#ffaa2c", glow="#ffa020", glow_strength=2.2, t_cube=0.06, t_patch=0, t_stretch=0, t_grime_amount=0)

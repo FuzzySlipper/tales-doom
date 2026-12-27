@@ -951,7 +951,7 @@
       "pieces": [
         {
           "id": "exit_sign_west",
-          "piece": "e1_exit_sign",
+          "piece": "vga_exit_sign",
           "at": [
             116,
             79
@@ -961,7 +961,7 @@
         },
         {
           "id": "exit_sign_east",
-          "piece": "e1_exit_sign",
+          "piece": "vga_exit_sign",
           "at": [
             119,
             79
@@ -971,13 +971,63 @@
         },
         {
           "id": "exit_sign_chamber",
-          "piece": "e1_exit_sign",
+          "piece": "vga_exit_sign",
           "at": [
             117,
             87
           ],
           "wall": "south",
           "height": 5
+        },
+        {
+          "id": "exit_switch_panel",
+          "piece": "vga_exit_switch",
+          "at": [
+            115,
+            85
+          ],
+          "wall": "west",
+          "height": 3
+        },
+        {
+          "id": "comp_mural_stage_s",
+          "piece": "vga_comp_mural",
+          "at": [
+            95,
+            14
+          ],
+          "wall": "east",
+          "height": 6
+        },
+        {
+          "id": "comp_mural_stage_n",
+          "piece": "vga_comp_mural",
+          "at": [
+            95,
+            10
+          ],
+          "wall": "east",
+          "height": 6
+        },
+        {
+          "id": "comp_mural_start_w",
+          "piece": "vga_comp_mural",
+          "at": [
+            52,
+            48
+          ],
+          "wall": "west",
+          "height": 6
+        },
+        {
+          "id": "comp_mural_start_e",
+          "piece": "vga_comp_mural",
+          "at": [
+            61,
+            48
+          ],
+          "wall": "east",
+          "height": 6
         }
       ]
     },
@@ -2022,8 +2072,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.armor < 200",
-        "sprite": "doom-art:icon_armor_blue",
-        "height": 0.85
+        "cube_object": "doom-art:vga_armor_blue",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_1_2012",
@@ -2044,8 +2096,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.hp < 100",
-        "sprite": "doom-art:icon_health",
-        "height": 0.72
+        "cube_object": "doom-art:vga_medikit",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_2_2007",
@@ -2066,8 +2120,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.ammo_bullets < 200",
-        "sprite": "doom-art:icon_ammo",
-        "height": 0.55
+        "cube_object": "doom-art:vga_ammo_clip",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_3_2007",
@@ -2088,8 +2144,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.ammo_bullets < 200",
-        "sprite": "doom-art:icon_ammo",
-        "height": 0.55
+        "cube_object": "doom-art:vga_ammo_clip",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_4_2014",
@@ -2110,8 +2168,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.hp < 200",
-        "sprite": "doom-art:sprite_health_bonus",
-        "height": 0.55
+        "cube_object": "doom-art:vga_health_bonus",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_5_2014",
@@ -2132,8 +2192,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.hp < 200",
-        "sprite": "doom-art:sprite_health_bonus",
-        "height": 0.55
+        "cube_object": "doom-art:vga_health_bonus",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_6_2014",
@@ -2154,8 +2216,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.hp < 200",
-        "sprite": "doom-art:sprite_health_bonus",
-        "height": 0.55
+        "cube_object": "doom-art:vga_health_bonus",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_7_2014",
@@ -2176,8 +2240,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.hp < 200",
-        "sprite": "doom-art:sprite_health_bonus",
-        "height": 0.55
+        "cube_object": "doom-art:vga_health_bonus",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_8_2015",
@@ -2198,8 +2264,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.armor < 200",
-        "sprite": "doom-art:sprite_armor_bonus",
-        "height": 0.55
+        "cube_object": "doom-art:vga_armor_bonus",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_9_2015",
@@ -2220,8 +2288,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.armor < 200",
-        "sprite": "doom-art:sprite_armor_bonus",
-        "height": 0.55
+        "cube_object": "doom-art:vga_armor_bonus",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_10_2015",
@@ -2242,8 +2312,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.armor < 200",
-        "sprite": "doom-art:sprite_armor_bonus",
-        "height": 0.55
+        "cube_object": "doom-art:vga_armor_bonus",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_11_2015",
@@ -2264,8 +2336,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.armor < 200",
-        "sprite": "doom-art:sprite_armor_bonus",
-        "height": 0.55
+        "cube_object": "doom-art:vga_armor_bonus",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_12_2014",
@@ -2286,8 +2360,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.hp < 200",
-        "sprite": "doom-art:sprite_health_bonus",
-        "height": 0.55
+        "cube_object": "doom-art:vga_health_bonus",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_13_2014",
@@ -2308,8 +2384,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.hp < 200",
-        "sprite": "doom-art:sprite_health_bonus",
-        "height": 0.55
+        "cube_object": "doom-art:vga_health_bonus",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_14_2015",
@@ -2330,8 +2408,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.armor < 200",
-        "sprite": "doom-art:sprite_armor_bonus",
-        "height": 0.55
+        "cube_object": "doom-art:vga_armor_bonus",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_15_2015",
@@ -2352,8 +2432,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.armor < 200",
-        "sprite": "doom-art:sprite_armor_bonus",
-        "height": 0.55
+        "cube_object": "doom-art:vga_armor_bonus",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_16_2014",
@@ -2374,8 +2456,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.hp < 200",
-        "sprite": "doom-art:sprite_health_bonus",
-        "height": 0.55
+        "cube_object": "doom-art:vga_health_bonus",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_17_2014",
@@ -2396,8 +2480,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.hp < 200",
-        "sprite": "doom-art:sprite_health_bonus",
-        "height": 0.55
+        "cube_object": "doom-art:vga_health_bonus",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_18_2008",
@@ -2418,8 +2504,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.ammo_shells < 50",
-        "sprite": "doom-art:sprite_ammo_shells",
-        "height": 0.55
+        "cube_object": "doom-art:vga_ammo_shells",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_19_2008",
@@ -2440,8 +2528,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.ammo_shells < 50",
-        "sprite": "doom-art:sprite_ammo_shells",
-        "height": 0.55
+        "cube_object": "doom-art:vga_ammo_shells",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_20_2014",
@@ -2462,8 +2552,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.hp < 200",
-        "sprite": "doom-art:sprite_health_bonus",
-        "height": 0.55
+        "cube_object": "doom-art:vga_health_bonus",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_21_2014",
@@ -2484,8 +2576,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.hp < 200",
-        "sprite": "doom-art:sprite_health_bonus",
-        "height": 0.55
+        "cube_object": "doom-art:vga_health_bonus",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_22_2014",
@@ -2506,8 +2600,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.hp < 200",
-        "sprite": "doom-art:sprite_health_bonus",
-        "height": 0.55
+        "cube_object": "doom-art:vga_health_bonus",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_23_2014",
@@ -2528,8 +2624,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.hp < 200",
-        "sprite": "doom-art:sprite_health_bonus",
-        "height": 0.55
+        "cube_object": "doom-art:vga_health_bonus",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_24_2014",
@@ -2550,8 +2648,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.hp < 200",
-        "sprite": "doom-art:sprite_health_bonus",
-        "height": 0.55
+        "cube_object": "doom-art:vga_health_bonus",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_25_2015",
@@ -2572,8 +2672,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.armor < 200",
-        "sprite": "doom-art:sprite_armor_bonus",
-        "height": 0.55
+        "cube_object": "doom-art:vga_armor_bonus",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_26_2015",
@@ -2594,8 +2696,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.armor < 200",
-        "sprite": "doom-art:sprite_armor_bonus",
-        "height": 0.55
+        "cube_object": "doom-art:vga_armor_bonus",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_27_2015",
@@ -2616,8 +2720,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.armor < 200",
-        "sprite": "doom-art:sprite_armor_bonus",
-        "height": 0.55
+        "cube_object": "doom-art:vga_armor_bonus",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_28_2015",
@@ -2638,8 +2744,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.armor < 200",
-        "sprite": "doom-art:sprite_armor_bonus",
-        "height": 0.55
+        "cube_object": "doom-art:vga_armor_bonus",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_29_2015",
@@ -2660,8 +2768,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.armor < 200",
-        "sprite": "doom-art:sprite_armor_bonus",
-        "height": 0.55
+        "cube_object": "doom-art:vga_armor_bonus",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_30_2011",
@@ -2682,8 +2792,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.hp < 100",
-        "sprite": "doom-art:sprite_stimpack",
-        "height": 0.65
+        "cube_object": "doom-art:vga_stimpack",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_31_2012",
@@ -2704,8 +2816,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.hp < 100",
-        "sprite": "doom-art:icon_health",
-        "height": 0.72
+        "cube_object": "doom-art:vga_medikit",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_32_2049",
@@ -2726,8 +2840,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.ammo_shells < 50",
-        "sprite": "doom-art:sprite_ammo_shells",
-        "height": 0.7
+        "cube_object": "doom-art:vga_ammo_shells",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_33_2048",
@@ -2748,8 +2864,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.ammo_bullets < 200",
-        "sprite": "doom-art:icon_ammo",
-        "height": 0.7
+        "cube_object": "doom-art:vga_ammo_clip",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_34_2018",
@@ -2770,8 +2888,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.armor < 100",
-        "sprite": "doom-art:icon_armor_green",
-        "height": 0.85
+        "cube_object": "doom-art:vga_armor_green",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_35_2015",
@@ -2792,8 +2912,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.armor < 200",
-        "sprite": "doom-art:sprite_armor_bonus",
-        "height": 0.55
+        "cube_object": "doom-art:vga_armor_bonus",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_36_2015",
@@ -2814,8 +2936,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.armor < 200",
-        "sprite": "doom-art:sprite_armor_bonus",
-        "height": 0.55
+        "cube_object": "doom-art:vga_armor_bonus",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_37_2015",
@@ -2836,8 +2960,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.armor < 200",
-        "sprite": "doom-art:sprite_armor_bonus",
-        "height": 0.55
+        "cube_object": "doom-art:vga_armor_bonus",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_38_2015",
@@ -2858,8 +2984,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.armor < 200",
-        "sprite": "doom-art:sprite_armor_bonus",
-        "height": 0.55
+        "cube_object": "doom-art:vga_armor_bonus",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_39_2015",
@@ -2880,8 +3008,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.armor < 200",
-        "sprite": "doom-art:sprite_armor_bonus",
-        "height": 0.55
+        "cube_object": "doom-art:vga_armor_bonus",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_40_2015",
@@ -2902,8 +3032,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.armor < 200",
-        "sprite": "doom-art:sprite_armor_bonus",
-        "height": 0.55
+        "cube_object": "doom-art:vga_armor_bonus",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_41_2049",
@@ -2924,8 +3056,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.ammo_shells < 50",
-        "sprite": "doom-art:sprite_ammo_shells",
-        "height": 0.7
+        "cube_object": "doom-art:vga_ammo_shells",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_42_2001",
@@ -2967,8 +3101,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.hp < 100",
-        "sprite": "doom-art:icon_health",
-        "height": 0.72
+        "cube_object": "doom-art:vga_medikit",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_44_2049",
@@ -2989,8 +3125,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.ammo_shells < 50",
-        "sprite": "doom-art:sprite_ammo_shells",
-        "height": 0.7
+        "cube_object": "doom-art:vga_ammo_shells",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_45_2015",
@@ -3011,8 +3149,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.armor < 200",
-        "sprite": "doom-art:sprite_armor_bonus",
-        "height": 0.55
+        "cube_object": "doom-art:vga_armor_bonus",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_46_2015",
@@ -3033,8 +3173,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.armor < 200",
-        "sprite": "doom-art:sprite_armor_bonus",
-        "height": 0.55
+        "cube_object": "doom-art:vga_armor_bonus",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_47_2015",
@@ -3055,8 +3197,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.armor < 200",
-        "sprite": "doom-art:sprite_armor_bonus",
-        "height": 0.55
+        "cube_object": "doom-art:vga_armor_bonus",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_48_2015",
@@ -3077,8 +3221,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.armor < 200",
-        "sprite": "doom-art:sprite_armor_bonus",
-        "height": 0.55
+        "cube_object": "doom-art:vga_armor_bonus",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_49_2015",
@@ -3099,8 +3245,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.armor < 200",
-        "sprite": "doom-art:sprite_armor_bonus",
-        "height": 0.55
+        "cube_object": "doom-art:vga_armor_bonus",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_50_2015",
@@ -3121,8 +3269,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.armor < 200",
-        "sprite": "doom-art:sprite_armor_bonus",
-        "height": 0.55
+        "cube_object": "doom-art:vga_armor_bonus",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_51_2015",
@@ -3143,8 +3293,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.armor < 200",
-        "sprite": "doom-art:sprite_armor_bonus",
-        "height": 0.55
+        "cube_object": "doom-art:vga_armor_bonus",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       },
       {
         "id": "pickup_52_2015",
@@ -3165,8 +3317,10 @@
         "auto_collect": true,
         "collect_radius": 1.35,
         "when": "self.armor < 200",
-        "sprite": "doom-art:sprite_armor_bonus",
-        "height": 0.55
+        "cube_object": "doom-art:vga_armor_bonus",
+        "scale": 1.0,
+        "spin_speed": 40,
+        "bob": 0.04
       }
     ]
   }

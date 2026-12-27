@@ -445,12 +445,22 @@ def main():
                 row.append(key_to_char[snap_key((fv, cv_q, st, ws, fs, cs))])
         cells_rows.append("".join(row))
 
-    # Convert door interactables so `use use_door_sec4` (etc.) triggers campaign events that open ALL panels of that E1M1 door!
+    # Convert door interactables -> chained `open` events, and upgrade 2D pickup sprites -> 3D pictured .cubeobject models (#12915/#12932)!
     door_events_map = {
         "use_door_sec4": "open_door_sec4",
         "use_door_sec68": "open_door_sec68",
         "use_door_sec76": "open_door_sec76",
         "use_door_sec81": "open_door_sec81",
+    }
+    pickup_cube_map = {
+        "doom-art:sprite_stimpack": ("doom-art:vga_stimpack", 1.0),
+        "doom-art:icon_health": ("doom-art:vga_medikit", 1.0),
+        "doom-art:sprite_ammo_shells": ("doom-art:vga_ammo_shells", 1.0),
+        "doom-art:icon_ammo": ("doom-art:vga_ammo_clip", 1.0),
+        "doom-art:sprite_health_bonus": ("doom-art:vga_health_bonus", 1.0),
+        "doom-art:sprite_armor_bonus": ("doom-art:vga_armor_bonus", 1.0),
+        "doom-art:icon_armor_green": ("doom-art:vga_armor_green", 1.0),
+        "doom-art:icon_armor_blue": ("doom-art:vga_armor_blue", 1.0),
     }
     new_interactables = []
     for it in hangar.get("interactables", []):
@@ -460,6 +470,14 @@ def main():
             it2["kind"] = "lever"
             it2["event"] = door_events_map[it2["id"]]
             it2["once"] = False
+        elif it2.get("sprite") in pickup_cube_map:
+            obj_id, sc = pickup_cube_map[it2["sprite"]]
+            it2.pop("sprite", None)
+            it2.pop("height", None)
+            it2["cube_object"] = obj_id
+            it2["scale"] = sc
+            it2["spin_speed"] = 40
+            it2["bob"] = 0.04
         new_interactables.append(it2)
 
     # Convert place_mesh lights -> native area.lights (keeping E1M1 lighting atmosphere!)
@@ -526,9 +544,14 @@ def main():
             "profiles": profiles,
             "cells": cells_rows,
             "pieces": [
-                {"id": "exit_sign_west", "piece": "e1_exit_sign", "at": [116, 79], "wall": "south", "height": 5},
-                {"id": "exit_sign_east", "piece": "e1_exit_sign", "at": [119, 79], "wall": "south", "height": 5},
-                {"id": "exit_sign_chamber", "piece": "e1_exit_sign", "at": [117, 87], "wall": "south", "height": 5},
+                {"id": "exit_sign_west", "piece": "vga_exit_sign", "at": [116, 79], "wall": "south", "height": 5},
+                {"id": "exit_sign_east", "piece": "vga_exit_sign", "at": [119, 79], "wall": "south", "height": 5},
+                {"id": "exit_sign_chamber", "piece": "vga_exit_sign", "at": [117, 87], "wall": "south", "height": 5},
+                {"id": "exit_switch_panel", "piece": "vga_exit_switch", "at": [115, 85], "wall": "west", "height": 3},
+                {"id": "comp_mural_stage_s", "piece": "vga_comp_mural", "at": [95, 14], "wall": "east", "height": 6},
+                {"id": "comp_mural_stage_n", "piece": "vga_comp_mural", "at": [95, 10], "wall": "east", "height": 6},
+                {"id": "comp_mural_start_w", "piece": "vga_comp_mural", "at": [52, 48], "wall": "west", "height": 6},
+                {"id": "comp_mural_start_e", "piece": "vga_comp_mural", "at": [61, 48], "wall": "east", "height": 6},
             ],
         },
         "map": make_box_map(open_grid, door_edges),
