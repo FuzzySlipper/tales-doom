@@ -1,8 +1,8 @@
-"""Generates original procedural E1M1 micro-voxel textures, half-cube 3D reliefs,
-surface_set (`e1m1_surfaces`), and architectural voxel_kit (`e1m1_relief`, resolution 8)
-for Tales Doom's Hangar micro-voxel pass.
+"""Generates E1M1's 6.25 cm micro-voxel kit (`resolution: 16`, 3.125 cm half-cube 3D reliefs),
+PBR-calibrated LivingWorlds-Moss 1993 VGA textures, `studio voxel synth-relief` seamless reliefs,
+surface_set (`e1m1_surfaces`), and high-detail architectural voxel_kit (`e1m1_relief`).
 
-Zero id Software media — 100% original procedural pixel-scale surfaces inspired by
+Zero id Software media — 100% original generated VGA textures & procedural reliefs inspired by
 classic Phobos techbase palettes (STARTAN, COMPBLUE, BROWNGRN, NUKAGE, FLAT14, TLITE).
 
 Run from repo root:
@@ -17,12 +17,14 @@ from draw import CUT, Piece
 
 ROOT = Path(__file__).resolve().parents[4]
 ART = ROOT / "modules" / "doom-art"
+TEX_SRC = ART / "textures"
 TEX_OUT = ART / "textures" / "relief"
+SYNTH_PATH = Path(__file__).resolve().parent / "synth_reliefs.json"
 KIT_OUT = ART / "e1m1_relief.json"
-CELL = 8  # 12.5 cm micro-voxels at cell_size=1.0, resolution=4, detail=2 (half-cube relief = 6.25 cm)
+CELL = 16  # 6.25 cm micro-voxels at cell_size=1.0, resolution=4, detail=4 (half-cube relief = 3.125 cm)
 
 
-# ---- Procedural 1-cube-per-pixel E1M1 textures ----
+# ---- PBR-calibrated VGA textures + helper procedural textures ----
 
 def smooth(rng, high, wide, down, across, layers=4, fade=0.5):
     total, weight = np.zeros((high, wide)), 1.0
@@ -52,7 +54,6 @@ def save_tex(name, pic):
 def painted_tex(name, seed, base, primer, metal, wear=0.8):
     rng, s = np.random.default_rng(seed), 64
     pic = blend(np.array(base) * 0.84, np.array(base) * 1.12, smooth(rng, s, s, 4, 5))
-    # Vertical grime streaks
     for _ in range(int(55 * wear)):
         x, y, ln = int(rng.integers(s)), int(rng.integers(s)), int(rng.integers(4, 20))
         st = rng.uniform(0.12, 0.28)
@@ -64,28 +65,6 @@ def painted_tex(name, seed, base, primer, metal, wear=0.8):
     pic[chip] = np.array(primer) * (0.85 + 0.3 * rng.random((chip.sum(), 1)))
     pic[bare] = np.array(metal) * (0.85 + 0.3 * rng.random((bare.sum(), 1)))
     save_tex(name, pic)
-
-
-def metal_tex(name, seed, low, high, rust, share=0.35):
-    rng, s = np.random.default_rng(seed), 64
-    rolled = 0.65 * smooth(rng, s, s, 4, 4) + 0.35 * smooth(rng, s, s, 32, 3, 2)
-    pic = blend(low, high, rolled)
-    sp = smooth(rng, s, s, 6, 6, 4)
-    eaten = np.clip((sp - (1.0 - share)) * 4.0, 0, 1) * (0.55 + 0.45 * rng.random((s, s)))
-    save_tex(name, blend(pic, np.array(rust) * (0.8 + 0.4 * rng.random((s, s, 1))), eaten))
-
-
-def carpet_tex(name, seed, low, high, line):
-    rng, s = np.random.default_rng(seed), 64
-    y, x = np.mgrid[0:s, 0:s]
-    weave = 0.65 * smooth(rng, s, s, 6, 6, 3) + 0.35 * (((x + y) % 2) * 0.5 + 0.25)
-    pic = blend(low, high, weave)
-    seam = (x % 16 == 0) | (y % 16 == 0)
-    pic[seam] = np.array(line)
-    save_tex(name, pic)
-
-
-TEX_SRC = ART / "textures"
 
 
 def vga_tex(name, src_file, gamma=0.68, scale=1.0, tint=(1.0, 1.0, 1.0), floor_lift=6.0):
@@ -100,7 +79,6 @@ def vga_tex(name, src_file, gamma=0.68, scale=1.0, tint=(1.0, 1.0, 1.0), floor_l
 
 
 def make_all_textures():
-    # Derive E1M1 micro-voxel surfaces directly from doom-art's original generated 1993 VGA textures!
     vga_tex("startan", "tex_tech_tan.png", gamma=0.72, scale=1.10, tint=(1.06, 1.00, 0.90), floor_lift=10.0)
     vga_tex("browngrn", "tex_green_tech.png", gamma=0.62, scale=1.15, tint=(1.02, 1.04, 0.92), floor_lift=8.0)
     vga_tex("brown1", "tex_brown_wall.png", gamma=0.58, scale=1.15, tint=(1.10, 1.02, 0.94), floor_lift=8.0)
@@ -117,7 +95,6 @@ def make_all_textures():
     vga_tex("ceil_dark", "tex_ceil_dark.png", gamma=0.62, scale=1.15, tint=(0.94, 0.98, 1.04), floor_lift=8.0)
     vga_tex("step_trim", "tex_step_trim.png", gamma=0.70, scale=1.12, tint=(1.02, 1.00, 0.96), floor_lift=8.0)
 
-    # Real generated bubbling VGA nukage, UAC computer screens, overhead TLITE & LITE3 strips!
     vga_tex("nukage", "tex_nukage_slime.png", gamma=0.78, scale=1.20, tint=(0.92, 1.18, 0.88), floor_lift=4.0)
     vga_tex("screen", "tex_comp_bank.png", gamma=0.66, scale=1.28, tint=(0.96, 1.08, 1.02), floor_lift=4.0)
     vga_tex("lamp", "tex_ceil_light.png", gamma=0.85, scale=1.10, tint=(1.04, 1.00, 0.92), floor_lift=6.0)
@@ -127,180 +104,186 @@ def make_all_textures():
     cloud = smooth(rng, s, s, 4, 4, 4)
     save_tex("sky_panel", blend((114, 132, 152), (186, 200, 214), cloud))
 
-    # Hazard warning stripe
     rng, s = np.random.default_rng(219), 32
     y, x = np.mgrid[0:s, 0:s]
     haz = np.where(((x + y) % 8 < 4)[..., None], (208, 146, 28), (30, 28, 28)).astype(float)
     save_tex("hazard", haz * (0.85 + 0.25 * smooth(rng, s, s, 4, 4))[..., None])
 
 
-# ---- Surface Set + Half-Cube 3D Reliefs ----
+# ---- High-Detail 3.125 cm Half-Cube 3D SurfaceReliefs (32x32 seamless, 0 warnings!) ----
 
-def _rows(text):
-    return [ln.strip() for ln in text.strip().splitlines() if ln.strip()]
-
-
-RELIEFS = {
-    "startan_rib": {
-        "border": 4,
-        "wear": 0.22,
-        "picture": _rows("""
-            ################
-            ################
-            ##............##
-            ##..#......#..##
-            ##............##
-            ##............##
-            ##............##
-            ################
-            ################
-            ##............##
-            ##............##
-            ##............##
-            ##..#......#..##
-            ##............##
-            ################
-            ################
-        """),
-    },
-    "bulkhead": {
-        "border": 4,
-        "wear": 0.20,
-        "picture": _rows("""
-            ################
-            ################
-            ##............##
-            ##..########..##
-            ##..#......#..##
-            ##..#......#..##
-            ##..########..##
-            ##..########..##
-            ##..########..##
-            ##..########..##
-            ##..#......#..##
-            ##..#......#..##
-            ##..########..##
-            ##............##
-            ################
-            ################
-        """),
-    },
-    "girder": {
-        "border": 4,
-        "wear": 0.26,
-        "picture": _rows("""
-            ################
-            ################
-            ##............##
-            ##............##
-            ##............##
-            ################
-            ################
-            ##............##
-            ##............##
-            ##............##
-            ##............##
-            ##............##
-            ##............##
-            ##............##
-            ################
-            ################
-        """),
-    },
-    "hex_slab": {
-        "border": 2,
-        "wear": 0.0,
-        "picture": _rows("""
-            ............
-            .##########.
-            .##########.
-            .##########.
-            .##########.
-            .##########.
-            .##########.
-            .##########.
-            .##########.
-            .##########.
-            .##########.
-            ............
-        """),
-    },
-    "carpet_tile": {
-        "border": 2,
-        "wear": 0.0,
-        "picture": _rows("""
-            ################
-            #..............#
-            #.############.#
-            #.############.#
-            #.############.#
-            #.############.#
-            #.############.#
-            #.############.#
-            #.############.#
-            #.############.#
-            #.############.#
-            #.############.#
-            #.############.#
-            #.############.#
-            #..............#
-            ################
-        """),
-    },
-    "comp_grid": {
-        "border": 4,
-        "wear": 0.14,
-        "picture": _rows("""
-            ################
-            ################
-            ##..##....##..##
-            ##..##....##..##
-            ################
-            ##....####....##
-            ##....####....##
-            ##....####....##
-            ##....####....##
-            ################
-            ##..##....##..##
-            ##..##....##..##
-            ##..##....##..##
-            ##............##
-            ################
-            ################
-        """),
-    },
-    "corrugated": {
-        "border": 0,
-        "wear": 0.30,
-        "picture": _rows("""
-            ##..##..##..##..
-            ##..##..##..##..
-            ##..##..##..##..
-            ##..##..##..##..
-            ##..##..##..##..
-            ##..##..##..##..
-            ##..##..##..##..
-            ##..##..##..##..
-        """),
-    },
-    "tread": {
-        "border": 0,
-        "wear": 0.0,
-        "picture": _rows("""
-            ........
-            ####....
-            ........
-            ........
-            ........
-            ....####
-            ........
-            ........
-        """),
-    },
-}
+def _make_grid(w, h, fill="#"):
+    return [[fill] * w for _ in range(h)]
 
 
-def surf(tex, size=4.0, relief=None, **kw):
+def _rect(g, x0, y0, x1, y1, ch="."):
+    h, w = len(g), len(g[0])
+    for y in range(max(0, y0), min(h, y1)):
+        for x in range(max(0, x0), min(w, x1)):
+            g[y][x] = ch
+
+
+def _hline(g, y, x0=0, x1=None, ch="."):
+    if x1 is None:
+        x1 = len(g[0])
+    _rect(g, x0, y, x1, y + 1, ch)
+
+
+def _vline(g, x, y0=0, y1=None, ch="."):
+    if y1 is None:
+        y1 = len(g)
+    _rect(g, x, y0, x + 1, y1, ch)
+
+
+def _finish(g, wear=0.16, border=0):
+    d = {"picture": ["".join(r) for r in g], "wear": wear}
+    if border > 0:
+        d["border"] = border
+    return d
+
+
+def build_reliefs():
+    r = {}
+    # Load Asset Studio synth-relief generated seamless 32x32 reliefs (#13189)
+    if SYNTH_PATH.exists():
+        r.update(json.loads(SYNTH_PATH.read_text()))
+
+    # 1. STARTAN3 techbase armor plates (32x32 seamless, ~18% cut, staggered weld seams + bolt dimples + vents)
+    g = _make_grid(32, 32)
+    _hline(g, 0)
+    _hline(g, 15)
+    _hline(g, 16)
+    _vline(g, 0, 0, 16)
+    _vline(g, 16, 0, 16)
+    _vline(g, 8, 16, 32)
+    _vline(g, 24, 16, 32)
+    # Recessed horizontal reinforcement grooves & bolt pockets inside plates
+    for bx in (0, 16):
+        _rect(g, bx + 3, 3, bx + 4, 4)
+        _rect(g, bx + 13, 3, bx + 14, 4)
+        _rect(g, bx + 3, 12, bx + 4, 13)
+        _rect(g, bx + 13, 12, bx + 14, 13)
+        _hline(g, 7, bx + 4, bx + 12)
+        _hline(g, 9, bx + 4, bx + 12)
+    for bx in (8, 24):
+        for off in (3, 13):
+            x = (bx + off) % 32
+            g[19][x] = "."
+            g[28][x] = "."
+        for u in range(4, 12):
+            g[23][(bx + u) % 32] = "."
+            g[25][(bx + u) % 32] = "."
+    r["startan_rib"] = _finish(g, wear=0.18)
+
+    # 2. COMPBLUE UAC mainframe rack (32x32 seamless, ~25% cut, server blades + CRT frames + bus tracks)
+    g = _make_grid(32, 32)
+    _vline(g, 0)
+    _vline(g, 16)
+    for y in (0, 8, 16, 24):
+        _hline(g, y)
+    for bx in (0, 16):
+        # Upper server louver slots
+        _hline(g, 3, bx + 3, bx + 13)
+        _hline(g, 5, bx + 3, bx + 13)
+        # Mid CRT screen recessed border (open bevels, not full 1-box ring on border)
+        _rect(g, bx + 3, 10, bx + 13, 14)
+        _rect(g, bx + 5, 11, bx + 11, 13, "#")
+        # Lower indicator LEDs + tape drive slots
+        for dx in (3, 6, 9, 12):
+            _rect(g, bx + dx, 19, bx + dx + 2, 21)
+        _hline(g, 27, bx + 3, bx + 13)
+        _hline(g, 29, bx + 3, bx + 13)
+    r["comp_grid"] = _finish(g, wear=0.10)
+
+    # 3. Structural steel girder plating (32x32 seamless, ~18% cut, bolted flange seams + recessed channels)
+    g = _make_grid(32, 32)
+    _hline(g, 0)
+    _hline(g, 16)
+    _vline(g, 0)
+    _vline(g, 16)
+    for by in (0, 16):
+        for bx in (0, 16):
+            _rect(g, bx + 4, by + 4, bx + 12, by + 5)
+            _rect(g, bx + 4, by + 12, bx + 12, by + 13)
+            g[by + 3][bx + 3] = "."
+            g[by + 3][bx + 13] = "."
+            g[by + 13][bx + 3] = "."
+            g[by + 13][bx + 13] = "."
+    r["girder"] = _finish(g, wear=0.14)
+
+    # 4. Armored blast door bulkhead (32x32 seamless, ~22% cut, interlocking heavy ribs + hydraulic lock slots)
+    g = _make_grid(32, 32)
+    for y in (0, 15, 16, 31):
+        _hline(g, y)
+    _vline(g, 0)
+    _vline(g, 15)
+    _vline(g, 16)
+    for by in (0, 16):
+        for bx in (0, 16):
+            _hline(g, by + 4, bx + 3, bx + 13)
+            _hline(g, by + 11, bx + 3, bx + 13)
+            _rect(g, bx + 6, by + 6, bx + 10, by + 10)
+            _rect(g, bx + 7, by + 7, bx + 9, by + 9, "#")
+    r["bulkhead"] = _finish(g, wear=0.18)
+
+    # 5. Classic Doom FLOOR4_8 interlocking octagonal/hex steel deck plates (32x32 seamless, ~21% cut)
+    g = _make_grid(32, 32)
+    for by in (0, 16):
+        for bx in (0, 16):
+            # Octagonal/hexagonal beveled deck plate seams
+            _hline(g, by + 0, bx + 4, bx + 12)
+            _hline(g, by + 15, bx + 4, bx + 12)
+            _vline(g, bx + 0, by + 4, by + 12)
+            _vline(g, bx + 15, by + 4, by + 12)
+            for k in range(4):
+                g[by + k][bx + 3 - k] = "."
+                g[by + k][bx + 12 + k] = "."
+                g[by + 15 - k][bx + 3 - k] = "."
+                g[by + 15 - k][bx + 12 + k] = "."
+            # Recessed deck drain / bolt dimples
+            g[by + 7][bx + 7] = "."
+            g[by + 8][bx + 8] = "."
+            g[by + 7][bx + 8] = "."
+            g[by + 8][bx + 7] = "."
+    r["hex_slab"] = _finish(g, wear=0.12)
+
+    # 6. Woven cobalt carpet tiles (32x32 seamless, ~13% cut)
+    g = _make_grid(32, 32)
+    for k in (0, 16):
+        _hline(g, k)
+        _vline(g, k)
+    for by in (0, 16):
+        for bx in (0, 16):
+            for d in (4, 8, 12):
+                g[by + d][bx + d] = "."
+                g[by + d][bx + 16 - d] = "."
+    r["carpet_tile"] = _finish(g, wear=0.04)
+
+    # 7. Ribbed industrial ceiling panels (32x32 seamless, ~20% cut)
+    g = _make_grid(32, 32)
+    for y in (0, 8, 16, 24):
+        _hline(g, y)
+    for x in (0, 16):
+        _vline(g, x)
+    for by in (0, 8, 16, 24):
+        for bx in (0, 16):
+            _hline(g, by + 4, bx + 3, bx + 13)
+    r["ceil_rib"] = _finish(g, wear=0.10)
+
+    # 8. Diamond-plate anti-slip stair tread (16x16 seamless, ~25% cut — replaces overly porous 87.5% tread!)
+    g = _make_grid(16, 16)
+    for y in (0, 8):
+        _hline(g, y)
+    for by in (0, 8):
+        for bx in (0, 8):
+            _rect(g, bx + 2, by + 3, bx + 6, by + 4)
+            _rect(g, bx + 4, by + 5, bx + 8, by + 6)
+    r["tread"] = _finish(g, wear=0.06)
+
+    return r
+
+
+def surf(tex, size=2.0, relief=None, **kw):
     tones = {k[2:]: v for k, v in kw.items() if k.startswith("t_")}
     d = {"texture": f"e1_rel_{tex}", "size": [size, size], **{k: v for k, v in kw.items() if not k.startswith("t_")}, "tones": tones}
     if relief:
@@ -311,28 +294,28 @@ def surf(tex, size=4.0, relief=None, **kw):
 def painted_surf(tex, relief, roughness, worn_to, metalness=0.0, size=2.0):
     plain = surf(tex, size=size, relief=relief, roughness=roughness, metalness=metalness, t_cube=0.06, t_patch=0.05, t_stretch=0.08)
     worn = surf(tex, size=size, relief=relief, color="#fffff2", roughness=max(0.2, round(roughness - 0.12, 2)), metalness=metalness,
-                t_cube=0.16, t_patch=0.08, t_stretch=0.08, t_dark="#b8a088", t_light="#fffff4", t_odd=worn_to, t_odd_share=0.25, t_odd_clump=0)
+                t_cube=0.15, t_patch=0.07, t_stretch=0.08, t_dark="#b8a088", t_light="#fffff4", t_odd=worn_to, t_odd_share=0.22, t_odd_clump=0)
     return plain, worn
 
 
 def build_surfaces():
     s = {}
     for name, tex, rel, rough, worn_to, met, sz in (
-        ("e1_startan", "startan", "startan_rib", 0.60, "#7c786e", 0.08, 2.0),
-        ("e1_browngrn", "browngrn", "startan_rib", 0.66, "#6a6c62", 0.06, 2.0),
-        ("e1_brown1", "brown1", "corrugated", 0.68, "#746458", 0.08, 2.0),
-        ("e1_compblue", "compblue", "comp_grid", 0.48, "#6a7ca4", 0.18, 2.0),
-        ("e1_sladwall", "sladwall", "startan_rib", 0.62, "#627262", 0.10, 2.0),
-        ("e1_brown144", "brown144", "corrugated", 0.80, "#706e64", 0.0, 2.0),
-        ("e1_steel", "steel", "girder", 0.48, "#8c929e", 0.24, 2.0),
-        ("e1_dark_steel", "dark_steel", "girder", 0.54, "#545a66", 0.18, 2.0),
-        ("e1_door", "door", "bulkhead", 0.46, "#8890a0", 0.28, 2.0),
-        ("e1_floor_hex", "floor_hex", "hex_slab", 0.54, "#848892", 0.12, 2.0),
+        ("e1_startan", "startan", "startan_rib", 0.58, "#7c786e", 0.10, 2.0),
+        ("e1_browngrn", "browngrn", "startan_rib", 0.64, "#6a6c62", 0.08, 2.0),
+        ("e1_brown1", "brown1", "industrial_planks", 0.66, "#746458", 0.08, 2.0),
+        ("e1_compblue", "compblue", "comp_grid", 0.46, "#6a7ca4", 0.20, 2.0),
+        ("e1_sladwall", "sladwall", "startan_rib", 0.60, "#627262", 0.10, 2.0),
+        ("e1_brown144", "brown144", "bunker_ashlar", 0.78, "#706e64", 0.02, 2.0),
+        ("e1_steel", "steel", "girder", 0.46, "#8c929e", 0.26, 2.0),
+        ("e1_dark_steel", "dark_steel", "girder", 0.52, "#545a66", 0.20, 2.0),
+        ("e1_door", "door", "bulkhead", 0.44, "#8890a0", 0.30, 2.0),
+        ("e1_floor_hex", "floor_hex", "hex_slab", 0.52, "#848892", 0.14, 2.0),
         ("e1_blue_carpet", "blue_carpet", "carpet_tile", 0.86, "#3a56a8", 0.0, 2.0),
-        ("e1_floor_brown", "floor_brown", "hex_slab", 0.62, "#7c6a58", 0.06, 2.5),
-        ("e1_floor_yard", "floor_yard", None, 0.86, "#5c6850", 0.0, 4.0),
-        ("e1_ceil", "ceil_dark", "girder", 0.62, "#585c66", 0.10, 2.0),
-        ("e1_step", "step_trim", "tread", 0.50, "#908a7e", 0.18, 1.5),
+        ("e1_floor_brown", "floor_brown", "floor_chisel", 0.62, "#7c6a58", 0.06, 2.5),
+        ("e1_floor_yard", "floor_yard", "yard_stone", 0.86, "#5c6850", 0.0, 3.0),
+        ("e1_ceil", "ceil_dark", "ceil_rib", 0.60, "#585c66", 0.12, 2.0),
+        ("e1_step", "step_trim", "tread", 0.48, "#908a7e", 0.20, 1.5),
     ):
         plain, worn = painted_surf(tex, rel, rough, worn_to, met, size=sz)
         plain["worn"] = f"{name}_worn"
@@ -340,8 +323,8 @@ def build_surfaces():
         s[f"{name}_worn"] = worn
 
     s["e1_black"] = surf("dark_steel", size=2.0, color="#26282e", roughness=0.92, t_cube=0.10, t_patch=0.05, t_stretch=0.06)
-    s["e1_copper"] = surf("steel", size=2.0, color="#eb9e64", roughness=0.36, metalness=0.72, t_cube=0.12, t_patch=0.06, t_stretch=0.10)
-    s["e1_hazard"] = surf("hazard", size=2.0, relief="tread", roughness=0.58, t_cube=0.08, t_patch=0.04, t_stretch=0.10)
+    s["e1_copper"] = surf("steel", size=2.0, color="#eb9e64", roughness=0.34, metalness=0.74, t_cube=0.12, t_patch=0.06, t_stretch=0.10)
+    s["e1_hazard"] = surf("hazard", size=2.0, relief="tread", roughness=0.56, t_cube=0.08, t_patch=0.04, t_stretch=0.10)
     s["e1_nukage"] = surf("nukage", size=2.0, roughness=0.20, glow_strength=2.2, glow_picture=True, t_cube=0.10, t_patch=0.06, t_stretch=0.10, t_grime_amount=0, t_flicker=0.28, t_flicker_speed=1.3)
     s["e1_screen"] = surf("screen", size=1.5, roughness=0.22, glow_strength=2.2, glow_picture=True, t_cube=0, t_patch=0, t_stretch=0, t_grain=0, t_grime_amount=0)
     s["e1_tlite"] = surf("lamp", size=1.0, roughness=0.35, color="#fff2d4", glow="#ffe8b8", glow_strength=2.4, glow_picture=True, t_cube=0.03, t_patch=0, t_stretch=0.04, t_grime_amount=0)
@@ -354,7 +337,7 @@ def build_surfaces():
     return s
 
 
-# ---- E1M1 Micro-Voxel Kit (resolution = 8: wall Proud <= 2, Cut <= 4, door leaf Proud <= 1, floor/ceil 8x8) ----
+# ---- High-Detail 6.25 cm E1M1 Micro-Voxel Kit (resolution = 16: Proud <= 5, Cut <= 11 solid / 3 thin, floor/ceil 16x16) ----
 
 def build_kit():
     pieces = {}
@@ -363,123 +346,165 @@ def build_kit():
         pieces[name] = Piece(wide, high)
         return pieces[name]
 
-    # Bands & Ribs (Proud <= 2!)
-    kerb = piece("e1_kerb", 1, 2)
-    kerb.put(0, 0, 0, 1, 2, 1, "trim").put(0, 0, 0, 1, 1, 2, "trim")
+    # ---- Stepped Beveled Bands & Structural Ribs (6.25 cm cubes!) ----
+    kerb = piece("e1_kerb", 1, 4)
+    kerb.put(0, 0, 0, 1, 4, 1, "trim").put(0, 0, 0, 1, 2, 2, "trim").put(0, 0, 0, 1, 1, 3, "frame")
 
-    belt = piece("e1_belt", 8, 3)
-    belt.put(0, 0, 0, 8, 3, 1, "trim").put(0, 1, 0, 8, 1, 2, "frame")
+    belt = piece("e1_belt", 16, 5)
+    belt.put(0, 0, 0, 16, 5, 1, "trim").put(0, 1, 0, 16, 3, 2, "frame")
+    belt.put(0, 2, 1, 16, 1, 1, "trim")  # recessed dark-steel mid groove
+    for u in (2, 7, 13):
+        belt.put(u, 1, 2, 2, 3, 1, "frame")  # bolted girder cleats
 
-    cornice = piece("e1_cornice", 1, 3)
-    cornice.put(0, 0, 0, 1, 1, 1, "trim").put(0, 1, 0, 1, 2, 2, "frame")
+    cornice = piece("e1_cornice", 1, 5)
+    cornice.put(0, 0, 0, 1, 2, 1, "trim").put(0, 2, 0, 1, 3, 2, "frame").put(0, 4, 0, 1, 1, 3, "trim")
 
-    strut = piece("e1_strut", 4, 16)
-    strut.put(1, 0, 0, 2, 16, 2, "frame")
-    strut.put(0, 0, 0, 4, 3, 2, "trim").put(0, 13, 0, 4, 3, 2, "trim")
-    strut.put(1, 6, 0, 2, 2, 2, "trim")
-    strut.grows(rows=(5, 11))
+    strut = piece("e1_strut", 6, 24)
+    strut.put(1, 0, 0, 4, 24, 2, "frame")
+    strut.put(2, 3, 1, 2, 18, 1, "trim")  # recessed I-beam center web
+    strut.put(0, 0, 0, 6, 4, 3, "trim").put(0, 20, 0, 6, 4, 3, "trim")  # bolted base & cap shoes
+    strut.put(1, 10, 0, 4, 4, 3, "trim")  # central bolted clamp
+    strut.grows(rows=(6, 18))
 
-    corner_post = piece("e1_corner_post", 1, 6)
-    corner_post.put(0, 0, 0, 1, 6, 1, "frame").grows(rows=(2, 3))
+    corner_post = piece("e1_corner_post", 2, 12)
+    corner_post.put(0, 0, 0, 2, 12, 2, "frame").put(0, 0, 0, 2, 2, 3, "trim").put(0, 10, 0, 2, 2, 3, "trim")
+    corner_post.grows(rows=(3, 8))
 
-    corner_iron = piece("e1_corner_iron", 1, 12)
-    corner_iron.put(0, 2, 0, 1, 8, 1, "trim").grows(rows=(4, 7))
+    corner_iron = piece("e1_corner_iron", 2, 20)
+    corner_iron.put(0, 2, 0, 2, 16, 1, "trim").put(0, 5, 1, 2, 2, 1, "frame").put(0, 13, 1, 2, 2, 1, "frame")
+    corner_iron.grows(rows=(7, 12))
 
-    # Wall Panels (shallow recessed grooves)
-    plate = piece("e1_plate", 5, 5)
-    plate.rim(0, 0, -1, 5, 5, 1, 1, CUT).rim(0, 0, -2, 5, 5, 1, 1, "trim")
-    plate.grows(columns=(2, 2), rows=(2, 2))
+    # ---- High-Detail 16x16 Wall Panels ----
+    plate = piece("e1_plate", 16, 16)
+    plate.put(0, 0, -1, 16, 16, 1, "main")
+    plate.rim(1, 1, -1, 14, 14, 1, 1, "trim")
+    plate.put(2, 2, 0, 12, 12, 1, "main")
+    for u, v in ((3, 3), (12, 3), (3, 12), (12, 12)):
+        plate.set(u, v, 0, "trim")
+    plate.grows(columns=(5, 10), rows=(5, 10))
 
-    plate_split = piece("e1_plate_split", 5, 8)
-    plate_split.rim(0, 0, -1, 5, 8, 1, 1, CUT).rim(0, 0, -2, 5, 8, 1, 1, "trim")
-    plate_split.put(1, 4, -1, 3, 1, 1, CUT).put(1, 4, -2, 3, 1, 1, "trim")
-    plate_split.grows(columns=(2, 2), rows=(5, 5))
+    plate_split = piece("e1_plate_split", 16, 16)
+    plate_split.put(0, 0, -1, 16, 16, 1, "main")
+    plate_split.put(1, 1, 0, 6, 14, 1, "main").put(9, 1, 0, 6, 14, 1, "main")
+    plate_split.put(7, 0, -1, 2, 16, 1, "trim")  # central conduit groove
+    plate_split.put(7, 6, 0, 2, 4, 1, "frame")  # mid bridge strap
+    plate_split.grows(columns=(3, 12), rows=(4, 11))
 
-    comp_panel = piece("e1_comp_panel", 5, 5)
-    comp_panel.put(1, 1, -1, 3, 3, 1, "second")
-    comp_panel.rim(0, 0, -1, 5, 5, 1, 1, CUT).rim(0, 0, -2, 5, 5, 1, 1, "trim")
-    comp_panel.grows(columns=(2, 2), rows=(2, 2))
+    plate_ribbed = piece("e1_plate_ribbed", 16, 16)
+    plate_ribbed.put(0, 0, -1, 16, 16, 1, "main")
+    for v in (1, 5, 9, 13):
+        plate_ribbed.put(1, v, 0, 14, 3, 1, "main")
+        plate_ribbed.put(0, v + 3 if v + 3 < 16 else 0, -1, 16, 1, 1, "trim")
+    plate_ribbed.grows(columns=(4, 11), rows=(5, 11))
 
-    # ---- Iconic E1M1 Recessed Wall Insets (sunk 2..3 voxels deep, Proud <= 2!) ----
+    comp_panel = piece("e1_comp_panel", 16, 16)
+    comp_panel.put(0, 0, -1, 16, 16, 1, "e1_compblue")
+    comp_panel.rim(0, 0, 0, 16, 16, 1, 1, "frame")
+    comp_panel.put(2, 9, 0, 12, 5, 1, "e1_compblue").put(2, 2, 0, 12, 5, 1, "e1_compblue")
+    comp_panel.put(3, 7, -1, 10, 2, 1, "e1_black")
+    comp_panel.put(3, 7, 0, 2, 1, 1, "e1_green_glow").put(6, 7, 0, 2, 1, 1, "e1_amber_glow").put(11, 7, 0, 2, 1, 1, "e1_red_glow")
+    comp_panel.grows(columns=(4, 11), rows=(3, 12))
 
-    # UAC Mainframe Computer Bank (COMPSTA1 / COMPUTE2)
-    comp = piece("e1_comp_bank", 12, 10)
-    comp.sink(1, 1, 10, 8, 3, "e1_black", "trim").rim(0, 0, 0, 12, 10, 1, 1, "frame")
-    comp.put(2, 4, -2, 8, 4, 1, "e1_screen")
-    comp.put(2, 2, -2, 3, 1, 2, "e1_dark_steel").put(6, 2, -2, 4, 1, 2, "e1_steel")
-    comp.set(3, 2, 0, "e1_green_glow")
-    comp.set(8, 2, 0, "e1_amber_glow")
-    comp.shines(6, 6, "#88f0b8", 2.0, 4.0)
+    # ---- Deep Sculpted 6.25 cm E1M1 Architectural Wall Inserts ----
 
-    # Classic Doom LITE3 vertical illuminated strip recessed in steel bezel
-    lite = piece("e1_lite_col", 4, 12)
-    lite.sink(1, 1, 2, 10, 2, "e1_black", "trim").rim(0, 0, 0, 4, 12, 1, 1, "frame")
-    lite.put(1, 1, -1, 2, 10, 1, "e1_lite_cool")
-    lite.grows(rows=(4, 7))
-    lite.shines(2, 6, "#c4ebff", 2.2, 4.8)
+    # 1. Deeply recessed glowing UAC computer terminal alcove with sloped keyboard deck!
+    comp = piece("e1_comp_bank", 18, 14)
+    comp.sink(1, 1, 16, 12, 4, "e1_black", "trim")
+    comp.rim(0, 0, 0, 18, 14, 2, 1, "frame")
+    comp.put(2, 5, -3, 14, 7, 1, "e1_screen")  # recessed VGA CRT display
+    comp.put(1, 1, -3, 16, 3, 4, "trim")       # recessed -> proud console desk
+    comp.put(2, 2, 0, 14, 2, 2, "frame")       # beveled control keyboard deck
+    comp.put(3, 3, 1, 3, 1, 1, "e1_green_glow").put(7, 3, 1, 3, 1, 1, "e1_amber_glow").put(12, 3, 1, 2, 1, 1, "e1_red_glow")
+    comp.shines(9, 8, "#72ffaa", 2.0, 4.8)
 
-    # Recessed slatted Phobos techbase air vent
-    vent = piece("e1_vent", 10, 8)
-    vent.sink(1, 1, 8, 6, 3, "e1_black", "trim").rim(0, 0, 0, 10, 8, 1, 1, "frame")
-    for v in (2, 4, 6):
-        vent.put(1, v, -1, 8, 1, 1, "trim")
+    # 2. Iconic vertical LITE3 fluorescent column with louvered steel grille!
+    lite = piece("e1_lite_col", 6, 24)
+    lite.put(0, 0, 0, 6, 24, 1, "trim")
+    lite.put(0, 0, 0, 6, 2, 2, "frame").put(0, 22, 0, 6, 2, 2, "frame")
+    lite.put(1, 2, 0, 4, 20, 2, "e1_lite_cool")
+    for v in (6, 12, 18):
+        lite.put(0, v, 1, 6, 1, 2, "trim")  # horizontal louver straps across glowing tube
+    lite.grows(rows=(8, 16))
+    lite.shines(3, 12, "#c4ebff", 2.2, 5.0)
 
-    # Recessed vertical industrial copper & steel pipe chase
-    pipes = piece("e1_pipes", 10, 10)
-    pipes.sink(1, 0, 8, 10, 3, "e1_black", "trim").rim(0, 0, 0, 10, 10, 1, 1, "frame")
-    pipes.put(2, 0, -2, 2, 10, 2, "e1_copper").put(6, 0, -2, 2, 10, 2, "e1_steel")
-    pipes.put(1, 3, -1, 8, 1, 2, "trim").put(1, 7, -1, 8, 1, 2, "trim")
+    # 3. Deep 5-cube recessed slatted Phobos air return duct!
+    vent = piece("e1_vent", 16, 12)
+    vent.sink(1, 1, 14, 10, 5, "e1_black", "trim")
+    vent.rim(0, 0, 0, 16, 12, 2, 1, "frame")
+    for v in (2, 5, 8):
+        vent.put(1, v, -2, 14, 1, 2, "trim")
+        vent.put(1, v + 1, -1, 14, 1, 1, "frame")  # angled louver lip
 
-    # Nukage drainage grate (NUKE24 homage) with glowing slime seepage
-    drain = piece("e1_nukage_drain", 10, 6)
-    drain.sink(1, 1, 8, 4, 3, "e1_black", "trim").rim(0, 0, 0, 10, 6, 1, 1, "frame")
-    drain.put(2, 1, -2, 6, 2, 2, "e1_nukage")
-    for u in (3, 5, 7):
-        drain.put(u, 1, -1, 1, 4, 1, "trim")
-    drain.shines(5, 2, "#58ff70", 1.8, 3.8)
+    # 4. Deep 5-cube industrial triple-pipe coolant chase with bolted clamps & pressure gauge!
+    pipes = piece("e1_pipes", 16, 18)
+    pipes.sink(1, 0, 14, 18, 5, "e1_black", "trim")
+    pipes.rim(0, 0, 0, 16, 18, 2, 1, "frame")
+    pipes.put(2, 0, -4, 3, 18, 3, "e1_copper")
+    pipes.put(7, 0, -4, 3, 18, 3, "e1_steel")
+    pipes.put(12, 0, -3, 2, 18, 2, "e1_dark_steel")
+    for v in (4, 12):
+        pipes.put(1, v, -2, 14, 2, 3, "trim")  # heavy bolted pipe clamp bars
+    pipes.put(7, 8, -1, 3, 3, 2, "frame").put(8, 9, 0, 1, 1, 1, "e1_amber_glow")  # glowing pressure dial
 
-    # Exterior armored bunker observation embrasure
-    slit = piece("e1_bunker_slit", 12, 7)
-    slit.sink(2, 2, 8, 3, 3, "e1_black", "trim").rim(0, 0, 0, 12, 7, 1, 1, "frame")
-    slit.put(5, 2, -1, 2, 3, 1, "frame")
+    # 5. Deep 5-cube NUKE24 radioactive drainage sluice!
+    drain = piece("e1_nukage_drain", 16, 10)
+    drain.sink(1, 1, 14, 8, 5, "e1_black", "trim")
+    drain.rim(0, 0, 0, 16, 10, 2, 1, "frame")
+    drain.put(2, 1, -4, 12, 4, 3, "e1_nukage")  # bubbling radioactive spillway
+    for u in (3, 6, 9, 12):
+        drain.put(u, 1, -1, 1, 8, 2, "trim")  # heavy iron grate bars
+    drain.shines(8, 3, "#58ff70", 2.0, 4.2)
 
-    # Iconic glowing red EXIT sign inset (over the E1M1 exit airlock!)
-    ex = piece("e1_exit_sign", 8, 5)
-    ex.put(0, 0, 0, 8, 5, 1, "e1_dark_steel").rim(0, 0, 0, 8, 5, 2, 1, "trim")
-    ex.put(1, 1, 1, 6, 3, 1, "e1_black").put(2, 2, 1, 4, 1, 1, "e1_red_glow")
-    ex.shines(4, 2, "#ff4028", 2.6, 4.5, mode="pulse", speed=1.4, min_intensity=0.75)
+    # 6. Thick splayed armored courtyard bunker observation embrasure!
+    slit = piece("e1_bunker_slit", 24, 12)
+    slit.sink(2, 2, 20, 8, 5, "e1_black", "trim")
+    slit.rim(0, 0, 0, 24, 12, 2, 2, "frame")
+    slit.put(2, 2, -2, 20, 2, 2, "trim").put(2, 8, -2, 20, 2, 2, "trim")  # splayed armored top/bottom cheeks
+    slit.put(11, 2, -3, 2, 8, 3, "frame")  # central armored mullion
 
-    # ---- Doorways (lift motion -> leaf Proud <= 1; no mid-span posts on multi-cell Doom doors!) ----
-    dframe = piece("e1_door_frame", 8, 8)
-    dframe.put(0, 6, 0, 8, 2, 2, "frame")
-    dframe.put(0, 6, 1, 8, 1, 1, "e1_hazard")
-    dframe.grows(columns=(1, 6), rows=(0, 5))
+    # 7. Thin-wall UAC breaker junction box (cuts only -2 -> works even on thin interior partition walls!)
+    jbox = piece("e1_junction_box", 10, 10)
+    jbox.sink(1, 1, 8, 8, 2, "e1_black", "trim")
+    jbox.rim(0, 0, 0, 10, 10, 2, 1, "frame")
+    jbox.put(2, 2, -1, 6, 6, 2, "trim")
+    jbox.put(2, 2, 1, 6, 1, 1, "e1_hazard")
+    jbox.put(3, 6, 1, 1, 1, 1, "e1_green_glow").put(6, 6, 1, 1, 1, 1, "e1_amber_glow")
 
-    lip = piece("e1_lip", 1, 2)
-    lip.put(0, 0, 0, 1, 2, 1, "trim").put(0, 0, 1, 1, 1, 1, "frame")
+    # 8. Classic sculpted red EXIT sign fallback piece
+    ex = piece("e1_exit_sign", 16, 8)
+    ex.put(0, 0, 0, 16, 8, 1, "e1_dark_steel").rim(0, 0, 0, 16, 8, 2, 1, "trim")
+    ex.put(2, 2, 1, 12, 4, 1, "e1_black").put(3, 3, 1, 10, 2, 1, "e1_red_glow")
+    ex.shines(8, 4, "#ff4028", 2.6, 4.5, mode="pulse", speed=1.4, min_intensity=0.75)
 
-    dleaf = piece("e1_door_leaf", 8, 8)
-    dleaf.put(0, 0, 0, 8, 8, 1, "main")
-    dleaf.put(0, 0, 0, 8, 1, 1, "frame").put(0, 7, 0, 8, 1, 1, "frame")
-    dleaf.put(0, 3, 0, 8, 2, 1, "e1_hazard")
-    dleaf.grows(columns=(2, 5), rows=(5, 6))
+    # ---- Doorways (16x16 lift motion -> 2-cube-thick door leaf with Proud=1 & FULL 3.125 cm bulkhead relief!) ----
+    dframe = piece("e1_door_frame", 16, 16)
+    dframe.put(0, 12, 0, 16, 4, 2, "frame")
+    dframe.put(0, 12, 1, 16, 2, 2, "e1_hazard")
+    dframe.grows(columns=(2, 13), rows=(0, 11))
+
+    lip = piece("e1_lip", 1, 4)
+    lip.put(0, 0, 0, 1, 4, 1, "trim").put(0, 0, 1, 1, 2, 1, "frame")
+
+    # 2-cube-thick door leaf (from -1 to 1 -> Proud=1, thickness=2 -> zero svc_mesh::relief warnings!)
+    dleaf = piece("e1_door_leaf", 16, 16)
+    dleaf.put(0, 0, -1, 16, 16, 2, "main")
+    dleaf.put(0, 0, -1, 16, 2, 2, "frame").put(0, 14, -1, 16, 2, 2, "frame")
+    dleaf.put(0, 6, -1, 16, 3, 2, "e1_hazard")
+    dleaf.grows(columns=(3, 12), rows=(10, 12))
 
     doorway = {"frame": "e1_door_frame", "lip": "e1_lip", "leaf": "e1_door_leaf"}
 
-    # ---- 8x8 Floors & Ceilings (exact kit.resolution x kit.resolution!) ----
-    def floor_slab(name, stuff="main", studs=True):
+    # ---- 16x16 Floors & Stepped Recessed Ceiling Light Bays ----
+    def floor_slab(name, stuff="main"):
         p = piece(name, CELL, CELL)
         p.put(0, 0, -1, CELL, CELL, 1, stuff)
-        if studs:
-            p.set(1, 1, -1, "trim")
-            p.set(6, 6, -1, "trim")
         return p
 
-    floor_slab("e1_floor_hex", "e1_floor_hex", False)
-    floor_slab("e1_floor_carpet", "e1_blue_carpet", False)
-    floor_slab("e1_floor_brown", "e1_floor_brown", False)
-    floor_slab("e1_floor_yard", "e1_floor_yard", False)
-    floor_slab("e1_floor_nukage", "e1_nukage", False)
+    floor_slab("e1_floor_hex", "e1_floor_hex")
+    floor_slab("e1_floor_carpet", "e1_blue_carpet")
+    floor_slab("e1_floor_brown", "e1_floor_brown")
+    floor_slab("e1_floor_yard", "e1_floor_yard")
+    floor_slab("e1_floor_nukage", "e1_nukage")
 
     ceil_plate = piece("e1_ceil_plate", CELL, CELL)
     ceil_plate.put(0, 0, -1, CELL, CELL, 1, "e1_ceil")
@@ -488,23 +513,28 @@ def build_kit():
 
     def tlite_bay(name, lamp_surf):
         p = piece(name, CELL, CELL)
-        p.sink(1, 1, 6, 6, 1, "e1_white")
-        p.put(2, 2, -2, 4, 4, 1, lamp_surf)
+        p.put(0, 0, -1, CELL, CELL, 1, "e1_ceil")
+        p.sink(2, 2, 12, 12, 2, "e1_white", "frame")
+        p.put(3, 3, -3, 10, 10, 1, lamp_surf)
         return p
 
     tlite_bay("e1_tlite_bay", "e1_tlite")
-    tlite_bay("e1_tlite_lamp", "e1_tlite").shines(4, 4, "#ffe2b0", 14, 11, out=1.2, **DOWN, shadow_size=512)
-    tlite_bay("e1_tlite_cool", "e1_lite_cool").shines(4, 4, "#c8ecff", 13, 10, out=1.2, **DOWN, shadow_size=512)
+    tlite_bay("e1_tlite_lamp", "e1_tlite").shines(8, 8, "#ffe2b0", 14, 11, out=1.2, **DOWN, shadow_size=512)
+    tlite_bay("e1_tlite_cool", "e1_lite_cool").shines(8, 8, "#c8ecff", 13, 10, out=1.2, **DOWN, shadow_size=512)
 
     yard_sky = piece("e1_yard_sky", CELL, CELL)
     yard_sky.put(0, 0, -1, CELL, CELL, 1, "e1_sky_lamp")
     yard_sky_lit = piece("e1_yard_sky_lit", CELL, CELL)
     yard_sky_lit.put(0, 0, -1, CELL, CELL, 1, "e1_sky_lamp")
-    yard_sky_lit.shines(4, 4, "#c6d8ec", 18, 16, out=1.5, **DOWN, shadow_size=1024)
+    yard_sky_lit.shines(8, 8, "#c6d8ec", 18, 16, out=1.5, **DOWN, shadow_size=1024)
 
-    # ---- E1M1 Zone Styles ----
-    base_bands = [{"id": "kerb", "piece": "e1_kerb"}, {"id": "belt", "piece": "e1_belt", "at": 10}, {"id": "cornice", "piece": "e1_cornice", "at": -3}]
-    base_panels = [{"piece": "e1_plate", "weight": 4}, {"piece": "e1_plate_split", "weight": 2}]
+    # ---- E1M1 Zone Styles (16-cube/m scale -> bands at 20 / -5, panel_width 16) ----
+    base_bands = [{"id": "kerb", "piece": "e1_kerb"}, {"id": "belt", "piece": "e1_belt", "at": 20}, {"id": "cornice", "piece": "e1_cornice", "at": -5}]
+    base_panels = [
+        {"piece": "e1_plate", "weight": 4},
+        {"piece": "e1_plate_split", "weight": 3},
+        {"piece": "e1_plate_ribbed", "weight": 2},
+    ]
     ceil_warm = {
         "rows": ["cccc", "cLcc", "cccc", "ccbc"],
         "tiles": {
@@ -534,12 +564,13 @@ def build_kit():
             "materials": {"second": "e1_startan", "trim": "e1_dark_steel", "frame": "e1_steel"},
             "bands": base_bands,
             "bay": 3.0, "rib": "e1_strut", "post": "e1_corner_post", "edge": "e1_corner_iron",
-            "panels": base_panels, "panel_width": 8,
+            "panels": base_panels, "panel_width": 16,
             "inserts": [
-                {"piece": "e1_comp_bank", "every": 7, "over": "belt"},
-                {"piece": "e1_lite_col", "every": 6, "over": "belt"},
-                {"piece": "e1_vent", "every": 6, "under": "belt"},
-                {"piece": "e1_pipes", "every": 8, "over": "belt"},
+                {"piece": "e1_comp_bank", "every": 6, "over": "belt"},
+                {"piece": "e1_lite_col", "every": 5, "over": "belt"},
+                {"piece": "e1_vent", "every": 5, "under": "belt"},
+                {"piece": "e1_pipes", "every": 7, "over": "belt"},
+                {"piece": "e1_junction_box", "every": 6, "under": "belt"},
             ],
             "doorway": doorway,
             "floor": {"rows": ["h"], "tiles": {"h": [{"piece": "e1_floor_hex"}]}},
@@ -549,11 +580,12 @@ def build_kit():
             "materials": {"second": "e1_startan", "trim": "e1_dark_steel", "frame": "e1_steel"},
             "bands": base_bands,
             "bay": 3.0, "rib": "e1_strut", "post": "e1_corner_post", "edge": "e1_corner_iron",
-            "panels": base_panels, "panel_width": 8,
+            "panels": base_panels, "panel_width": 16,
             "inserts": [
-                {"piece": "e1_comp_bank", "every": 6, "over": "belt"},
+                {"piece": "e1_comp_bank", "every": 5, "over": "belt"},
                 {"piece": "e1_lite_col", "every": 5, "over": "belt"},
-                {"piece": "e1_vent", "every": 7, "under": "belt"},
+                {"piece": "e1_vent", "every": 6, "under": "belt"},
+                {"piece": "e1_junction_box", "every": 7, "under": "belt"},
             ],
             "doorway": doorway,
             "floor": {"rows": ["c"], "tiles": {"c": [{"piece": "e1_floor_carpet"}]}},
@@ -563,11 +595,12 @@ def build_kit():
             "materials": {"second": "e1_compblue", "trim": "e1_dark_steel", "frame": "e1_steel"},
             "bands": base_bands,
             "bay": 2.5, "rib": "e1_strut", "post": "e1_corner_post", "edge": "e1_corner_iron",
-            "panels": [{"piece": "e1_comp_panel", "weight": 5}, {"piece": "e1_plate_split", "weight": 2}], "panel_width": 8,
+            "panels": [{"piece": "e1_comp_panel", "weight": 5}, {"piece": "e1_plate_split", "weight": 2}], "panel_width": 16,
             "inserts": [
                 {"piece": "e1_comp_bank", "every": 4, "over": "belt"},
                 {"piece": "e1_lite_col", "every": 5, "over": "belt"},
-                {"piece": "e1_vent", "every": 7, "under": "belt"},
+                {"piece": "e1_vent", "every": 6, "under": "belt"},
+                {"piece": "e1_junction_box", "every": 6, "under": "belt"},
             ],
             "doorway": doorway,
             "floor": {"rows": ["h"], "tiles": {"h": [{"piece": "e1_floor_hex"}]}},
@@ -577,11 +610,12 @@ def build_kit():
             "materials": {"second": "e1_browngrn", "trim": "e1_dark_steel", "frame": "e1_steel"},
             "bands": base_bands,
             "bay": 3.0, "rib": "e1_strut", "post": "e1_corner_post", "edge": "e1_corner_iron",
-            "panels": base_panels, "panel_width": 8,
+            "panels": base_panels, "panel_width": 16,
             "inserts": [
-                {"piece": "e1_nukage_drain", "every": 5, "under": "belt"},
+                {"piece": "e1_nukage_drain", "every": 4, "under": "belt"},
                 {"piece": "e1_pipes", "every": 5, "over": "belt"},
-                {"piece": "e1_vent", "every": 6, "over": "belt"},
+                {"piece": "e1_vent", "every": 5, "over": "belt"},
+                {"piece": "e1_junction_box", "every": 7, "under": "belt"},
             ],
             "doorway": doorway,
             "floor": {"rows": ["b"], "tiles": {"b": [{"piece": "e1_floor_brown"}]}},
@@ -589,19 +623,19 @@ def build_kit():
         },
         "nukage_pit": {
             "materials": {"second": "e1_sladwall", "trim": "e1_dark_steel", "frame": "e1_steel"},
-            "bands": [{"id": "kerb", "piece": "e1_kerb"}, {"id": "cornice", "piece": "e1_cornice", "at": -3}],
+            "bands": [{"id": "kerb", "piece": "e1_kerb"}, {"id": "cornice", "piece": "e1_cornice", "at": -5}],
             "bay": 3.0, "rib": "e1_strut",
-            "panels": base_panels, "panel_width": 8,
-            "inserts": [{"piece": "e1_nukage_drain", "every": 4}, {"piece": "e1_pipes", "every": 6}],
+            "panels": base_panels, "panel_width": 16,
+            "inserts": [{"piece": "e1_nukage_drain", "every": 4}, {"piece": "e1_pipes", "every": 5}],
             "doorway": doorway,
             "floor": {"rows": ["n"], "tiles": {"n": [{"piece": "e1_floor_nukage"}]}},
             "ceiling": ceil_warm,
         },
         "courtyard_nukage": {
             "materials": {"second": "e1_brown144", "trim": "e1_dark_steel", "frame": "e1_steel"},
-            "bands": [{"id": "kerb", "piece": "e1_kerb"}, {"id": "cornice", "piece": "e1_cornice", "at": -3}],
+            "bands": [{"id": "kerb", "piece": "e1_kerb"}, {"id": "cornice", "piece": "e1_cornice", "at": -5}],
             "bay": 4.0, "rib": "e1_strut",
-            "panels": base_panels, "panel_width": 8,
+            "panels": base_panels, "panel_width": 16,
             "inserts": [{"piece": "e1_bunker_slit", "every": 5}],
             "doorway": doorway,
             "floor": {"rows": ["n"], "tiles": {"n": [{"piece": "e1_floor_nukage"}]}},
@@ -609,9 +643,9 @@ def build_kit():
         },
         "courtyard": {
             "materials": {"second": "e1_brown144", "trim": "e1_dark_steel", "frame": "e1_steel"},
-            "bands": [{"id": "kerb", "piece": "e1_kerb"}, {"id": "cornice", "piece": "e1_cornice", "at": -3}],
+            "bands": [{"id": "kerb", "piece": "e1_kerb"}, {"id": "cornice", "piece": "e1_cornice", "at": -5}],
             "bay": 4.0, "rib": "e1_strut",
-            "panels": base_panels, "panel_width": 8,
+            "panels": base_panels, "panel_width": 16,
             "inserts": [{"piece": "e1_bunker_slit", "every": 5}],
             "doorway": doorway,
             "floor": {"rows": ["y"], "tiles": {"y": [{"piece": "e1_floor_yard"}]}},
@@ -621,7 +655,7 @@ def build_kit():
             "materials": {"second": "e1_dark_steel", "trim": "e1_dark_steel", "frame": "e1_steel"},
             "bands": base_bands,
             "bay": 2.5, "rib": "e1_strut",
-            "panels": base_panels, "panel_width": 8,
+            "panels": base_panels, "panel_width": 16,
             "inserts": [{"piece": "e1_exit_sign", "every": 3, "over": "belt"}, {"piece": "e1_comp_bank", "every": 5, "over": "belt"}],
             "doorway": doorway,
             "floor": {"rows": ["h"], "tiles": {"h": [{"piece": "e1_floor_hex"}]}},
@@ -629,8 +663,8 @@ def build_kit():
         },
         "pillar": {
             "materials": {"second": "e1_steel", "trim": "e1_dark_steel", "frame": "e1_steel"},
-            "bands": [{"id": "kerb", "piece": "e1_kerb"}, {"id": "cornice", "piece": "e1_cornice", "at": -3}],
-            "panels": base_panels, "panel_width": 8,
+            "bands": [{"id": "kerb", "piece": "e1_kerb"}, {"id": "cornice", "piece": "e1_cornice", "at": -5}],
+            "panels": base_panels, "panel_width": 16,
             "inserts": [{"piece": "e1_lite_col", "every": 2}],
         },
     }
@@ -638,7 +672,7 @@ def build_kit():
     kit = {
         "type": "voxel_kit",
         "id": "e1m1_relief",
-        "name": "E1M1 Hangar Micro-Voxel Relief Kit",
+        "name": "E1M1 Hangar 6.25 cm Micro-Voxel Relief Kit",
         "surfaces": "e1m1_surfaces",
         "resolution": CELL,
         "materials": {"second": "e1_startan", "trim": "e1_dark_steel", "frame": "e1_steel"},
@@ -676,16 +710,17 @@ def build_kit():
 
 def main():
     make_all_textures()
+    reliefs = build_reliefs()
     surfaces = build_surfaces()
     kit = build_kit()
-    surface_set = {"type": "surface_set", "id": "e1m1_surfaces", "reliefs": RELIEFS, "surfaces": surfaces}
+    surface_set = {"type": "surface_set", "id": "e1m1_surfaces", "reliefs": reliefs, "surfaces": surfaces}
     tex_names = sorted({v["texture"] for v in surfaces.values()})
     assets = [
         {"type": "asset", "id": name, "media": "image", "file": f"textures/relief/{name.removeprefix('e1_rel_')}.png", "sampling": "nearest"}
         for name in tex_names
     ]
     KIT_OUT.write_text(json.dumps([kit, surface_set, *assets], indent=2) + "\n")
-    print(f"Wrote {len(assets)} textures + {len(surfaces)} surfaces + {len(kit['pieces'])} pieces + {len(kit['styles'])} styles -> {KIT_OUT.relative_to(ROOT)} ({KIT_OUT.stat().st_size // 1024} KiB)")
+    print(f"Wrote {len(assets)} textures + {len(surfaces)} surfaces + {len(reliefs)} reliefs + {len(kit['pieces'])} pieces + {len(kit['styles'])} styles -> {KIT_OUT.relative_to(ROOT)} ({KIT_OUT.stat().st_size // 1024} KiB)")
 
 
 if __name__ == "__main__":

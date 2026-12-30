@@ -177,7 +177,7 @@
       "style": "start_hall",
       "cell_size": 1,
       "resolution": 4,
-      "detail": 2,
+      "detail": 4,
       "wall_thickness": 1,
       "ceiling": 26,
       "door_height": 9,
@@ -957,7 +957,7 @@
             79
           ],
           "wall": "south",
-          "height": 5
+          "height": 18
         },
         {
           "id": "exit_sign_east",
@@ -967,7 +967,7 @@
             79
           ],
           "wall": "south",
-          "height": 5
+          "height": 18
         },
         {
           "id": "exit_sign_chamber",
@@ -977,7 +977,7 @@
             87
           ],
           "wall": "south",
-          "height": 5
+          "height": 18
         },
         {
           "id": "exit_switch_panel",
@@ -987,7 +987,7 @@
             85
           ],
           "wall": "west",
-          "height": 3
+          "height": 8
         },
         {
           "id": "comp_mural_stage_s",
@@ -997,7 +997,7 @@
             14
           ],
           "wall": "east",
-          "height": 6
+          "height": 16
         },
         {
           "id": "comp_mural_stage_n",
@@ -1007,7 +1007,7 @@
             10
           ],
           "wall": "east",
-          "height": 6
+          "height": 16
         },
         {
           "id": "comp_mural_start_w",
@@ -1017,7 +1017,7 @@
             48
           ],
           "wall": "west",
-          "height": 6
+          "height": 12
         },
         {
           "id": "comp_mural_start_e",
@@ -1027,7 +1027,7 @@
             48
           ],
           "wall": "east",
-          "height": 6
+          "height": 12
         }
       ]
     },
